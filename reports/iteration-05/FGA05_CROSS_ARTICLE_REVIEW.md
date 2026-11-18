@@ -50,6 +50,17 @@ The article receipt was subsequently tightened to preserve this distinction: the
 
 The first receipt used “re-qualified” without making the formal-closure distinction visible in the article itself. The article now says “operational evidence was re-run” and labels the formal closure status explicitly. No implementation code or qualification result was changed by this correction; it only prevents a green operational table from being read as an immutable release seal.
 
+## Post-correction verification
+
+The correction was rechecked on 2026-11-18 without changing the implementation tag or the live receipts:
+
+- The first isolated Python invocation omitted the branch's `src` path and failed during collection with 21 import errors. Repeating the same suite with `PYTHONPATH=src` produced `83 passed in 272.41s`.
+- The first isolated Vitest invocation had no `apps/web/node_modules` and failed with `vitest` not recognized. The already-installed dependency tree from the main workspace was exposed through a temporary junction for the audit only; the junction was removed after the run. Vitest then produced `31 passed` across `17` files.
+- `npm run typecheck` passed and `npm run build` passed with `59` transformed modules.
+- The machine-readable gate still reads `status: pass`, `closure_allowed: false`, `qualified_source_sha: 1e510e4...`, and `live_databricks: not_qualified`, exactly as the article now explains.
+
+These are environment/setup lessons, not implementation regressions. The branch's formal closure remains intentionally open until its evidence lineage is regenerated against the reviewed source.
+
 ## Lessons for the article
 
 - A green package loop is not enough: active-pointer counts must be compared with the local corpus.
