@@ -44,6 +44,12 @@ The article's central claim remains correct: a shared canonical model does not b
 
 The live topology, all-package, count and repeat reports were rerun after the implementation commit. The failure-injection receipt was produced immediately before that commit; its code path was unchanged by the final local-validator alignment. The local gate correctly reports `closure_allowed: false` because the historical `unified-audit-current.json` still carries the previous source SHA. That is evidence bookkeeping, not a live qualification failure.
 
+The article receipt was subsequently tightened to preserve this distinction: the operational checks are green, but the formal immutable closure gate remains open. `gate-cross-review.json` records `status: pass`, `closure_allowed: false`, `qualified_source_sha: 1e510e4...`, and `live_databricks: not_qualified`; the implementation evidence cited by the article is tagged `fga05-v1` at `e6bafd5...`. The security limitation is independent: an administrative `fga` profile cannot prove denied access.
+
+## Corrective editorial iteration
+
+The first receipt used “re-qualified” without making the formal-closure distinction visible in the article itself. The article now says “operational evidence was re-run” and labels the formal closure status explicitly. No implementation code or qualification result was changed by this correction; it only prevents a green operational table from being read as an immutable release seal.
+
 ## Lessons for the article
 
 - A green package loop is not enough: active-pointer counts must be compared with the local corpus.
