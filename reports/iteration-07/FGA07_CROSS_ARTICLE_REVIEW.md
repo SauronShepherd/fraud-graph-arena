@@ -25,7 +25,7 @@ No code correction was justified by this pass. The existing graph implementation
 | `npm run build` from `apps/web` | passed; 61 modules transformed |
 | `python scripts/qualify_databricks.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --create --report reports/iteration-07/databricks-fga07-topology-current.json` | passed; 44/44 objects and zero column mismatches |
 
-The pre-existing full qualification receipt remains part of the branch evidence: Python `188 passed`, frontend `56 passed across 22 files`, standard Playwright `15 passed`, qualification Playwright `11 passed`, all 13 canonical package lifecycles published/reused, 32 physical tables reconciled, ten repeat rounds passed, and the failure-injection pointer remained unchanged. The recorded topology rerun confirms the 44-object topology and is anchored at implementation commit `f50b6f7`; it must not be described as a fresh Databricks run at the later cross-review tip. The JSON receipt now carries both `source_commit: f50b6f7...` and `receipt_recorded_in_commit: 0022986...`, so its provenance no longer depends on the filename.
+The pre-existing full qualification receipt remains part of the branch evidence: Python `188 passed`, frontend `56 passed across 22 files`, standard Playwright `15 passed`, qualification Playwright `11 passed`, all 13 canonical package lifecycles published/reused, 32 physical tables reconciled, ten repeat rounds passed, and the failure-injection pointer remained unchanged. The topology receipt confirms the 44-object topology and was added in branch commit `0022986`; its runner did not emit a source SHA. The cumulative release manifest separately records `f50b6f7` as a historical qualification source. These are distinct anchors and neither should be described as a fresh run at the later cross-review tip.
 
 ## Databricks boundary and failures
 
@@ -37,7 +37,7 @@ The pre-existing full qualification receipt remains part of the branch evidence:
 
 ## Corrective editorial iteration
 
-The article originally labelled the `f50b6f7` receipts “Current-HEAD”. The branch later accumulated evidence, manifest, regression-tooling and cross-review commits, so that label was too strong for a receipt anchored to the earlier implementation commit. The article now calls the run “recorded” and names its implementation-commit anchor. The README and topology JSON were corrected as well: the source commit and the commit that first recorded the receipt are explicit. No qualification result was reinterpreted or upgraded by this wording correction.
+The article originally labelled the `f50b6f7` receipts “Current-HEAD”. The branch later accumulated evidence, manifest, regression-tooling and cross-review commits, so that label was too strong for a historical source anchor. The article now describes the receipt commit and the separate manifest source explicitly. The README and topology JSON make the split provenance visible without inventing a source SHA for the runner. No qualification result was reinterpreted or upgraded by this wording correction.
 
 ## Post-correction verification
 
@@ -49,7 +49,7 @@ The implementation boundary was rechecked on 2026-11-18 without changing the his
 - `npm run build` — passed with `61` transformed modules.
 - The first isolated Vitest attempt failed only because the correction worktree had no installed `vitest` binary. A temporary junction to the already-installed main-workspace dependencies allowed the exact rerun to pass; the junction was removed afterwards.
 
-The Databricks evidence remains explicitly anchored to implementation commit `f50b6f7`; this documentation-only pass did not recast it as a new live qualification at the branch tip.
+The Databricks evidence has split provenance: the topology receipt was recorded in `0022986`, while the cumulative release manifest carries historical source anchor `f50b6f7`. This documentation-only pass did not recast either as a new live qualification at the current branch tip.
 
 ## Lessons retained for the article
 
