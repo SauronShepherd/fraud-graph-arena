@@ -39,6 +39,18 @@ The pre-existing full qualification receipt remains part of the branch evidence:
 
 The article originally labelled the `f50b6f7` receipts “Current-HEAD”. The branch later accumulated evidence, manifest, regression-tooling and cross-review commits, so that label was too strong for a receipt anchored to the earlier implementation commit. The article now calls the run “recorded” and names its implementation-commit anchor. No qualification result was reinterpreted or upgraded by this wording correction.
 
+## Post-correction verification
+
+The implementation boundary was rechecked on 2026-11-18 without changing the historical Databricks receipts:
+
+- `PYTHONPATH=src; python -m pytest tests/iteration_06 -q` — `32 passed in 4.54s`.
+- `npm test -- --run src/board/GraphViewport.test.tsx` — `11 passed`.
+- `npm run typecheck` — passed.
+- `npm run build` — passed with `61` transformed modules.
+- The first isolated Vitest attempt failed only because the correction worktree had no installed `vitest` binary. A temporary junction to the already-installed main-workspace dependencies allowed the exact rerun to pass; the junction was removed afterwards.
+
+The Databricks evidence remains explicitly anchored to implementation commit `f50b6f7`; this documentation-only pass did not recast it as a new live qualification at the branch tip.
+
 ## Lessons retained for the article
 
 - Name the filter jurisdiction precisely: family filtering is not individual type filtering.
