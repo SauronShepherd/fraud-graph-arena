@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGES = sorted((ROOT / "case-data/canonical/v1").iterdir())
 VALID_PACKAGE = ROOT / "case-data/canonical/v1/T1_THE_MISSING_120_canonical_case_data_v3"
 SECOND_VALID_PACKAGE = ROOT / "case-data/canonical/v1/T2_THE_CIRCULAR_COLLAR_canonical_case_data_v3"
+EXTERNAL_MENTION_PACKAGE = ROOT / "case-data/canonical/v1/S3_PANAMA_PAWPERS_canonical_case_data_v2"
 
 def test_registry_is_bounded_and_case_independent():
     assert len(PHYSICAL_TARGETS) == 32
@@ -33,6 +34,10 @@ def test_exact_retry_reuses_publication():
     assert second.status == ImportStatus.REUSED
     assert first.publication_id == second.publication_id
     assert len(warehouse.publications) == 1 and len(warehouse.runs) == 2
+
+def test_external_claim_mentions_are_validated_like_databricks():
+    result = CanonicalImporter(MemoryWarehouse()).import_package(EXTERNAL_MENTION_PACKAGE)
+    assert result.status == ImportStatus.PUBLISHED
 
 def test_concurrent_same_scope_imports_serialize_to_one_publication():
     warehouse = MemoryWarehouse(); importer = CanonicalImporter(warehouse)

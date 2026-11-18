@@ -30,6 +30,11 @@ def validate_candidate(rows: dict[str, list[dict]], *, case_id: str, snapshot_ve
     for relationship in rows.get("authoring/relationships.csv", []):
         for field in ("source_record_id", "target_record_id"):
             value = relationship.get(field)
-            if value and value not in record_ids:
+            external_claim = (
+                field == "target_record_id"
+                and relationship.get("relationship_type") == "MENTIONS"
+                and str(value).startswith("CE-")
+            )
+            if value and value not in record_ids and not external_claim:
                 raise CandidateValidationError(f"foreign key {field} missing in authoring/relationships.csv")
     return semantic_hash(rows)
