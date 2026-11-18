@@ -25,7 +25,7 @@ No code correction was justified by this pass. The existing graph implementation
 | `npm run build` from `apps/web` | passed; 61 modules transformed |
 | `python scripts/qualify_databricks.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --create --report reports/iteration-07/databricks-fga07-topology-current.json` | passed; 44/44 objects and zero column mismatches |
 
-The pre-existing full qualification receipt remains part of the branch evidence: Python `188 passed`, frontend `56 passed across 22 files`, standard Playwright `15 passed`, qualification Playwright `11 passed`, all 13 canonical package lifecycles published/reused, 32 physical tables reconciled, ten repeat rounds passed, and the failure-injection pointer remained unchanged. The current re-run confirms the 44-object topology at the current branch head.
+The pre-existing full qualification receipt remains part of the branch evidence: Python `188 passed`, frontend `56 passed across 22 files`, standard Playwright `15 passed`, qualification Playwright `11 passed`, all 13 canonical package lifecycles published/reused, 32 physical tables reconciled, ten repeat rounds passed, and the failure-injection pointer remained unchanged. The recorded topology rerun confirms the 44-object topology and is anchored at implementation commit `f50b6f7`; it must not be described as a fresh Databricks run at the later cross-review tip.
 
 ## Databricks boundary and failures
 
@@ -34,6 +34,10 @@ The pre-existing full qualification receipt remains part of the branch evidence:
 - The administrator profile remains a negative control for denial testing. The historical non-admin receipt is retained separately and is not conflated with the admin result.
 - No check failed in this cross-article pass.
 - The known Node experimental `localStorage` warning appeared during Vitest and is non-failing.
+
+## Corrective editorial iteration
+
+The article originally labelled the `f50b6f7` receipts “Current-HEAD”. The branch later accumulated evidence, manifest, regression-tooling and cross-review commits, so that label was too strong for a receipt anchored to the earlier implementation commit. The article now calls the run “recorded” and names its implementation-commit anchor. No qualification result was reinterpreted or upgraded by this wording correction.
 
 ## Lessons retained for the article
 
