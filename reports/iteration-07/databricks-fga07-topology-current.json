@@ -1,5 +1,8 @@
 {
   "status": "pass",
+  "source_commit": "f50b6f7f2ef92c5de7aa39e24a6bdd5d2614e4e7",
+  "receipt_recorded_in_commit": "002298662d5be33fb0bdd2e6022947c4daf97002",
+  "provenance_note": "Recorded qualification receipt anchored to the implementation commit; the filename's current qualifier refers to the receipt current at capture time, not the later branch tip.",
   "catalog": "sda_dev",
   "schema": "sandbox",
   "warehouse_id": "eded42c9d0a69b84",
