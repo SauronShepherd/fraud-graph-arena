@@ -1,5 +1,7 @@
 # FGA-07 local implementation evidence
 
+The cross-article review is recorded in [FGA07_CROSS_ARTICLE_REVIEW.md](FGA07_CROSS_ARTICLE_REVIEW.md). The reviewed implementation is tagged locally as `fga07-v1`; the historical detailed chronology remains in `FGA07_AUDIT_LOG.md`.
+
 This report records the verified FGA-07 implementation and qualification evidence. It is not a final product-acceptance report: human product-owner acceptance and the remaining production-scale request performance envelope remain outstanding.
 
 ## Verified commands
