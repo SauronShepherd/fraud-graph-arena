@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "before": "pub_b633c33760213d3738a1e0eb3d91daf5034e3ddfe4ee30a12040699c963bd673",
+  "after": "pub_b633c33760213d3738a1e0eb3d91daf5034e3ddfe4ee30a12040699c963bd673",
+  "failed_run": "dbx_failed_run_17",
+  "candidate_active": false,
+  "qualified_source_sha": "1e510e4e03833e46f247fe6f323bdcc86981b911",
+  "catalog": "sda_dev",
+  "schema": "fga05_cross_review_20261118",
+  "warehouse": "eded42c9d0a69b84"
+}
