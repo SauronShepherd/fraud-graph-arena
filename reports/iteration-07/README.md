@@ -24,7 +24,8 @@ This report records the verified FGA-07 implementation and qualification evidenc
 - targeted graph viewport tests after focus/minimap controls — 11 passed, including selected-node context fitting, controlled filters, collapse selection clearing, unknown-token fallback and the bounded renderer envelope.
 - `npx playwright test -c playwright.qualification.config.ts` — 11 passed with one worker, including renderer exhibit, manual capture and the 12-repetition-per-candidate performance qualification.
 - renderer comparison — four engines exercised with the common contract; Cytoscape recorded as the conditional incumbent in `docs/iteration-06/ADR-0001-renderer-qualification.md`.
-- recorded Databricks topology receipt added in branch commit `0022986` with profile `fga` — topology `44/44`, all `13/13` package lifecycles reused successfully, `32` physical tables with zero count mismatches, `10 × 13` repeat attempts with zero failures, and failure injection preserving the active publication pointer. The cumulative release manifest separately records `f50b6f7` as a historical qualification source.
+- recorded Databricks topology receipt added in branch commit `0022986` with profile `fga` — `44/44` expected objects and zero column mismatches.
+- separate historical Databricks receipts and the cumulative release manifest record `13/13` package lifecycles, `32` physical tables with zero count mismatches, `10 × 13` repeat attempts with zero failures, failure injection preserving the active publication pointer, and the non-admin security probe; the manifest separately records `f50b6f7` as a historical qualification source.
 - recorded security rerun — profile `fga-non-admin-test` passed safe-view access and raw/truth denial with `is_admin: false`; profile `fga` remains a recorded administrator negative control.
 
 ## Implemented slice
