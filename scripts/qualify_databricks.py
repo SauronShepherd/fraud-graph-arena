@@ -1,7 +1,16 @@
 from __future__ import annotations
 import argparse, json, re, subprocess, time
+import sys
 from pathlib import Path
+
+# Keep the documented `python scripts/qualify_databricks.py` invocation
+# usable from the repository root as well as from an installed package.
+SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
+if str(SRC_ROOT) not in sys.path:
+    sys.path.insert(0, str(SRC_ROOT))
+
 from fraud_graph_arena.canonical_persistence.registry import PHYSICAL_TARGETS, OPERATIONAL_TARGETS, ACTIVE_VIEW_TARGETS
+
 from fraud_graph_arena.canonical_persistence.operational_registry import columns, ddl, sql_types as operational_sql_types
 from fraud_graph_arena.case_data.registry import headers, sql_types
 OPERATIONAL_COLUMNS = {table: list(columns(table)) for table in OPERATIONAL_TARGETS}

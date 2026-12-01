@@ -1,0 +1,11 @@
+{
+  "profile": "fga-non-admin-test",
+  "principal_fingerprint": null,
+  "is_admin": null,
+  "active_view_select": "not_run",
+  "raw_safe_select": "not_run",
+  "truth_select": "not_run",
+  "status": "not_qualified",
+  "reason": "databricks_cli_unlaunchable",
+  "error_type": "CalledProcessError"
+}

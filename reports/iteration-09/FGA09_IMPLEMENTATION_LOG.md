@@ -1188,3 +1188,226 @@ Checks after the edit:
   rules, engine identity allowlist and the Zingg-default caveat.
 - Scope — no implementation, test, fixture or Databricks artifact changed in
   this editorial pass.
+
+## 2026-11-29 — Daily qualification refresh
+
+The previous `invalid_grant` receipt was retained as
+`databricks-fga09-entity-resolution-2026-11-26-invalid-grant.json` rather than
+being overwritten without context. A fresh read-only run through profile `fga`
+now passes both the identity-resolution and investigation-boundary checks.
+
+- Active publication: `ACADEMY_T02 / 3.0.0-canonical.1 / 2026.07.19.1`.
+- Boundary: 20 records, 21 relationships, zero dangling endpoints and no
+  forbidden player columns.
+- Identity: 2 candidate pairs, including the golden pair and hard negative; 5
+  exact association rows.
+- Provider boundary: `actual_zingg_run=false`; the SQL Warehouse remains an
+  inventory/publication witness, not a Zingg runtime.
+- Current receipts: `databricks-fga09-entity-resolution-current.json` and
+  `databricks-fga09-boundary-current.json`, both recorded at
+  `2026-11-29T05:35Z` against source commit `c9cc904`.
+
+## 2026-11-29 — Full-project verification
+
+The daily pass also reran the complete local regression and the article
+delivery checks after the editorial and receipt updates:
+
+- Python regression: `229 passed in 757.01s`.
+- Frontend typecheck: `npm run typecheck` passed.
+- Frontend regression: `23` test files and `63` tests passed; Node emitted only
+  its existing experimental `localStorage` warnings.
+- Article content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `219` static pages built; Pagefind indexed `229` pages and
+  `18,035` words.
+- Diff hygiene: `git diff --check` reported no whitespace errors; the only
+  output was Git's existing LF/CRLF normalization warning on user-edited files.
+
+## 2026-12-01 — Daily qualification refresh
+
+The read-only checks were rerun through profile `fga` against the same active
+publication after the daily editorial audit. Both receipts pass, and the
+historical 26 November credential failure remains preserved separately.
+
+- Active publication: `ACADEMY_T02 / 3.0.0-canonical.1 / 2026.07.19.1`.
+- Boundary receipt: `pass`, 20 records, 21 relationships, zero dangling
+  endpoints and no forbidden player columns at `2026-12-01T04:52:28.899725Z`.
+- Identity receipt: `pass`, 2 candidate pairs and 5 exact association rows at
+  `2026-12-01T04:52:35.739426Z`.
+- Provider boundary: `actual_zingg_run=false`; the SQL Warehouse remains an
+  inventory/publication witness, not a Zingg runtime. No mutation was attempted.
+- Source commit: `c9cc904`.
+- Non-admin security receipt: `fga09-non-admin-security-2026-12-01.json` is
+  `not_qualified` because `fga-non-admin-test` returned `Invalid Token` before
+  any allow/deny SQL probe ran; least privilege remains unproven.
+
+## 2026-12-01 — Daily delivery and regression check
+
+The article and project checks were rerun after the receipt refresh. The local
+content pipeline is green; the browser suite's configured `baseURL` remains the
+public site, so its result is not treated as a local build qualification.
+
+- Article content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `221` static pages built; Pagefind indexed `231` pages and
+  `18,318` words.
+- Full backend regression: `229 passed in 1023.11s` (`17:03`).
+- Focused backend regression: `30 passed in 27.03s`.
+- `npm run typecheck` and `npm test` are not scripts in the current article
+  `package.json`; they were not counted as failed application tests. The
+  available Playwright suite was started against its configured public
+  `https://angelic-articles.com` base URL, showed several environment/site
+  failures, and was stopped after the long-running quality worker did not
+  converge. It must be rerun against an explicitly provisioned local preview
+  when browser qualification is required.
+
+## 2026-12-01 — Second daily qualification refresh
+
+The Databricks receipts were refreshed again for this review pass. The active
+publication, read-only boundary and deterministic-provider caveat are unchanged.
+
+- Identity receipt: `pass`, 2 candidate pairs and 5 exact association rows at
+  `2026-12-01T11:44:31.429206Z`.
+- Boundary receipt: `pass`, 20 records, 21 relationships, zero dangling
+  endpoints and no forbidden player columns at `2026-12-01T11:44:32.069843Z`.
+- Source commit: `c9cc904`; profile `fga`; no mutation attempted;
+  `actual_zingg_run=false`.
+- Non-admin security receipt remains `not_qualified`: the configured profile
+  returned `Invalid Token` before any allow/deny SQL probe ran.
+
+## 2026-12-01 — Second daily delivery check
+
+The article pipeline and focused implementation checks were rerun after the
+second live qualification refresh. No implementation source changed since the
+full backend run recorded above, so that full result remains the applicable
+regression evidence for this state.
+
+- Article content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `221` static pages built; Pagefind indexed `231` pages and
+  `18,318` words.
+- Focused backend regression: `30 passed in 4.68s`.
+
+## 2026-12-01 — Local browser/content regression
+
+The local preview was rebuilt after the evidence pass found an orphaned
+Termontology asset revision. The article now uses the checked-in cover,
+infographic and game paths; content validation also understands nested local
+assets, including the historical `wtf` alias, while still checking ownership
+and file existence.
+
+- Article content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `221` static pages built; Pagefind indexed `231` pages and
+  `18,313` words.
+- Local evidence walk: `1 passed` (`tests/evidence.spec.mjs`).
+- Local focused browser regression: `6 passed` across reading-time, table and
+  article-view specs.
+- The static preview has no Worker APIs; API contract and mutation checks were
+  therefore skipped there and remain covered by the backend regression and
+  Databricks qualification receipts above.
+
+## 2026-12-01 — Third daily qualification and editorial refresh
+
+The `fga` profile was verified with the Databricks CLI identity endpoint and
+then used for another read-only qualification against the active T02
+publication. The article review also rechecked the full FGA source tree and
+the GitHub branch/file links referenced by the series.
+
+- Databricks identity: profile `fga` active; no credential material printed or
+  changed.
+- Identity receipt: `pass`, 2 candidate pairs and 5 exact association rows at
+  `2026-12-01T12:36:43.189656Z`.
+- Boundary receipt: `pass`, 20 records, 21 relationships, zero dangling
+  endpoints and no forbidden player columns at `2026-12-01T12:36:41.758705Z`.
+- Source commit: `c9cc904`; profile `fga`; read-only; `actual_zingg_run=false`.
+- Non-admin security remains `not_qualified`: `fga-non-admin-test` returned
+  `Invalid Token` before any SQL probe ran.
+- FGA editorial audit: 22 Markdown files, 12 reader-context maps, no stale
+  dates or draft markers. The two `Puppy is coming soon` references in FGA 01
+  were retained because the current catalogue contract still reports
+  `PUPPY: COMING_SOON`.
+- GitHub references: 23 unique FGA branch/file URLs checked; all returned
+  HTTP `200`.
+- Guarded frontend remediation: restored the canonical reader-control contrast
+  block in `src/styles/launch-fixes.css`; the follow-up check reported no
+  remaining guarded remediation.
+- Content/build: `130` canonical articles validated; `118` internal URLs passed;
+  `221` pages built; Pagefind indexed `231` pages and `18,313` words.
+- Tests: local evidence `1 passed`, focused browser regression `6 passed`, and
+  focused backend regression `30 passed in 6.81s`.
+- Evidence diagnosis after the final test correction: `0` issues, `0` errors
+  and `0` warnings; the intentionally off-screen skip link is now excluded
+  from the out-of-viewport heuristic and remains focus-reachable.
+
+## 2026-11-30 — Same-day Databricks recheck
+
+The qualification was rerun again after the daily editorial pass. The active
+publication and source revision are unchanged, and both SELECT-only checks
+still pass.
+
+- Identity receipt: `pass`, 2 candidate pairs and 5 exact association rows at
+  `2026-11-30T06:17:28Z`.
+- Boundary receipt: `pass`, 20 records, 21 relationships, zero dangling
+  endpoints and no forbidden player columns at `2026-11-30T06:17:30Z`.
+- Source: `c9cc904`; `actual_zingg_run=false`; no mutation attempted.
+
+## 2026-11-30 — Late daily recheck
+
+The qualification was run once more after the repeated editorial audit. The
+active publication, safe-column boundary and deterministic-provider caveat are
+unchanged.
+
+- Identity receipt: `pass`, 2 candidate pairs and 5 exact association rows at
+  `2026-11-30T18:56:02Z`.
+- Boundary receipt: `pass`, 20 records, 21 relationships, zero dangling
+  endpoints and no forbidden player columns at `2026-11-30T18:56:00Z`.
+- Source: `c9cc904`; profile `fga`; read-only; no mutation attempted.
+
+## 2026-11-30 — Late delivery check
+
+The article delivery checks were rerun after the late receipt refresh. The
+current generated site remains green; Pagefind's word count is recorded from
+this build rather than silently replacing the earlier daily measurement.
+
+- Content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `221` static pages built; Pagefind indexed `231` pages and
+  `18,316` words.
+- Focused backend regression: `30 passed`.
+
+## 2026-11-30 — Daily qualification refresh
+
+The read-only checks were rerun through profile `fga` against the same active
+publication. Both receipts pass again, so yesterday's result remains current
+without overwriting the historical credential failure.
+
+- Active publication: `ACADEMY_T02 / 3.0.0-canonical.1 / 2026.07.19.1`.
+- Boundary: 20 records, 21 relationships, zero dangling endpoints and no
+  forbidden player columns.
+- Identity: 2 candidate pairs, including the golden pair and hard negative; 5
+  exact association rows.
+- Provider boundary: `actual_zingg_run=false`; the SQL Warehouse remains an
+  inventory/publication witness, not a Zingg runtime.
+- Current receipts: `databricks-fga09-entity-resolution-current.json` at
+  `2026-11-30T04:42:31Z` and `databricks-fga09-boundary-current.json` at
+  `2026-11-30T04:42:18Z`, both against source commit `c9cc904`.
+- Non-admin security receipt: `fga09-non-admin-security-2026-11-30.json` is
+  `not_qualified` because `fga-non-admin-test` returned `Invalid Token` before
+  any allow/deny SQL probe ran; least privilege remains unproven.
+
+## 2026-11-30 — Full-project verification
+
+The editorial additions, FGA-10 provider-boundary clarification and FGA-20
+acceptance receipt were followed by a complete local regression:
+
+- Python regression: `229 passed in 1298.75s`.
+- Frontend typecheck: `npm run typecheck` passed.
+- Frontend regression: `23` test files and `63` tests passed; Node emitted only
+  its existing experimental `localStorage` warnings.
+- Article content: `130` canonical articles validated.
+- Internal links: `118` same-origin URLs checked with no failures.
+- Production build: `221` static pages built; Pagefind indexed `231` pages and
+  `18,311` words.
+- Diff hygiene: `git diff --check` reported no whitespace errors; the only
+  output was Git's existing LF/CRLF normalization warning on user-edited files.
