@@ -72,8 +72,8 @@ const slides = [
   },
   {
     title:"GraphFrames at the boundary", subtitle:"Choose the relationship type before looking for a pattern", question:"What does a graph query prove?", section:"09 · GRAPH", time:"14:00–15:45", image:"{{IMAGE_10}}", alt:"GraphFrames detective notebook showing pairs, components, neighbourhoods, paths, limits and receipts", layout:"left", dense:true,
-    badge:"DESIGN BOUNDARY · SPIP · BRING GRAPHFRAMES INTO APACHE SPARK · APPROVED UNANIMOUSLY",
-    body:"The current Academy exposes a deterministic published graph. The GraphFrames boundary describes how a qualified provider would answer bounded structural questions. The evaluator still needs evidence and roles.",
+    badge:"DESIGN BOUNDARY · GRAPHFRAMES SPIP · UNANIMOUSLY APPROVED",
+    body:"The Spark Project Improvement Proposal (SPIP) to bring GraphFrames into Apache Spark passed unanimously. The Academy exposes a deterministic graph. A qualified adapter would answer bounded structural questions. The evaluator still needs evidence and roles.",
     diagram:{kind:"compare",title:"Two patterns in the same case",left:{label:"Directed payments",text:"Alpha pays Beta. Beta pays Gamma. Gamma pays Alpha."},right:{label:"Shared infrastructure",text:"Gamma and Blue Bowl Bakery use the same registered office."}},
     bullets:["Connected Components group structure, not people","A path can reveal a payment cycle. A shared hub can stay benign","Depth, volume and runtime must be explicit"],
     callout:"Graph analytics is a measuring instrument, not a judge.",
