@@ -43,9 +43,66 @@
   .speaker-text strong{color:#fff0bf;font-weight:900}.speaker-text em{color:#f8cf70;font-style:italic}.speaker-text code{padding:2px 5px;border-radius:5px;background:rgba(245,189,46,.12);color:#ffdc7a;font-size:.92em}
   .speaker-text{font-size:clamp(17px,1.25vw,21px);line-height:1.55}.speaker-block h3{font-size:13px}.speaker-purpose{font-size:15px;line-height:1.5}.speaker-side-card p,.speaker-next{font-size:14px}
   .case-board{display:grid;gap:7px}.case-board-row{display:grid;grid-template-columns:58px 1fr;gap:7px;align-items:start;padding:5px 0;border-bottom:1px dotted rgba(245,189,46,.22)}.case-board-row:last-child{border-bottom:0}.case-board-label{color:var(--gold2);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding-top:4px}.case-board-items{display:flex;flex-wrap:wrap;gap:5px}.case-chip{padding:5px 7px;border-radius:7px;background:rgba(245,189,46,.1);border:1px solid rgba(245,189,46,.3);color:#ffe9bd;font-size:10px;line-height:1.15}.case-board-row:last-child .case-chip{border-color:rgba(227,100,76,.45);background:rgba(167,45,40,.14)}
-  .architecture-map{display:grid;gap:4px}.architecture-layer{position:relative;padding:6px 7px 7px;border:1px solid rgba(245,189,46,.28);border-radius:8px;background:rgba(245,189,46,.07)}.architecture-layer:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);z-index:2;color:var(--red2);font-weight:900;background:#120b06;padding:0 3px}.architecture-layer-title{color:var(--gold2);font-size:9px;font-weight:900;letter-spacing:.1em;margin-bottom:4px}.architecture-layer-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:5px}.architecture-node{padding:5px 6px;border-radius:6px;background:rgba(0,0,0,.2);border:1px solid rgba(245,189,46,.18)}.architecture-node b{display:block;color:#ffe9bd;font-size:10px;line-height:1.1}.architecture-node span{display:block;color:#cdb98d;font-size:9px;line-height:1.15;margin-top:3px}
-  @media(max-width:900px){.speaker-text{font-size:16px;line-height:1.52}.speaker-purpose{font-size:14px}.architecture-layer-items{grid-template-columns:1fr 1fr}}
-  .content-panel.dense .architecture-map{gap:2px}.content-panel.dense .architecture-layer{padding:4px 6px 5px}.content-panel.dense .architecture-layer-title{font-size:8px;margin-bottom:2px}.content-panel.dense .architecture-node{padding:3px 5px}.content-panel.dense .architecture-node b{font-size:9px}.content-panel.dense .architecture-node span{font-size:8px;margin-top:1px}
+  .content-panel.architecture-page{inset:20px auto 20px 20px;width:min(78%,1000px);max-height:none;display:flex;flex-direction:column;justify-content:center;text-align:left;background:#ecd9ae;color:#2b1c12;border-color:#97633b;box-shadow:0 12px 50px #100904b8;backdrop-filter:none;padding:clamp(15px,2.2vw,32px)}
+  .content-panel.architecture-page.compact{padding:14px 18px 12px}
+  .content-panel.architecture-page.compact .badge{margin-bottom:7px}
+  .architecture-page .eyebrow,.architecture-page h2{color:#684122}
+  .case-map{display:grid;gap:6px;margin-top:6px;font-size:clamp(14px,1.3vw,20px);line-height:1.26}
+  .map-steps{display:grid;gap:5px;width:min(100%,520px);margin-inline:auto;text-align:center}
+  .map-step,.map-lane{border:1px solid #9a7550;border-radius:8px;padding:8px 12px;background:#fff7e2a8}
+  .map-step b,.map-fact b{display:block;color:#422415}
+  .map-connector{text-align:center;color:#8a3525;font-weight:800;line-height:1}
+  .map-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .map-lane{display:grid;grid-template-rows:auto 1fr auto;gap:7px;min-width:0}
+  .map-lane:last-child{border-style:dashed;background:#f7ecdb}
+  .map-lane h3{margin:0;color:#7a2c20;font-size:1em}
+  .map-facts{display:grid;gap:6px}
+  .map-return{border-top:1px solid #b89a6d;padding-top:6px;color:#422415;font-weight:700}
+  .architecture-page .source-links a{color:#64381e;border-color:#64381e;font-size:12px}
+  .architecture-page .source-links a:hover{color:#321308;border-color:#321308}
+  .case-board-row{grid-template-columns:32px 1fr}.case-board-label{font-size:12px}.case-chip{font-size:clamp(13px,1.25vw,18px)}
+  .case-board-row:last-child .case-chip{border-color:rgba(245,189,46,.3);background:rgba(245,189,46,.1)}
+  .diagram-title{font-size:11px}
+  .diagram-step b,.diagram-row b,.compare-pane strong,.split-pane strong{font-size:12px}
+  .diagram-step span,.diagram-row span,.compare-pane span,.split-pane span,.matrix-row{font-size:clamp(11px,1vw,15px)}
+  .diagram-title + .matrix-row span{color:var(--gold2);font-weight:850}
+  .slide-card.infographic .slide-img{object-fit:contain;height:calc(100% - 48px);margin-top:42px}
+  .slide-card.infographic::after{display:none}
+  .infographic-caption{position:absolute;z-index:5;left:14px;top:14px;max-width:calc(100% - 28px);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#120a05;color:#fff4da;font-size:13px;font-weight:800;pointer-events:none}
+  [aria-pressed="true"]{border-color:var(--gold2);background:#503516}
+  html.presenter-root{height:auto;overflow:auto}
+  body.speaker-mode{overflow:visible}
+  .speaker-view{--speaker-font:22px;padding-top:0}
+  .speaker-header{height:auto;min-height:62px;position:sticky;top:0;z-index:5;background:#100b07;padding:10px 0}
+  .speaker-controls{gap:6px}
+  .speaker-main{margin-top:12px}
+  .speaker-grid{grid-template-columns:minmax(0,1fr) minmax(210px,25%)}
+  .speaker-side-panel{top:90px}
+  .speaker-image{object-fit:contain}
+  .speaker-script-title{font-size:clamp(25px,3vw,39px)}
+  .speaker-purpose{margin:0 0 15px}
+  .speaker-text{font-size:var(--speaker-font);line-height:1.45;overflow-wrap:break-word}
+  .speaker-text p{margin:0 0 .65em}
+  .speaker-text p:last-child{margin-bottom:0}
+  .speaker-block h3{font-size:13px}
+  @media(max-width:1000px){
+    .content-panel.architecture-page{inset:12px!important;max-height:none!important;padding:14px}
+    .speaker-header{align-items:center}
+  }
+  @media(max-width:900px){
+    .speaker-view{padding-top:0}
+    .speaker-grid{grid-template-columns:1fr}
+    .speaker-side-panel{order:0}
+  }
+  @media(max-width:620px){
+    .content-panel.architecture-page{display:block}
+    .map-lanes{grid-template-columns:1fr}
+    .speaker-controls select{flex:1;min-width:90px}
+  }
+  @media(max-height:760px){
+    .content-panel.architecture-page{padding:16px;justify-content:safe center}
+    .map-step,.map-lane{padding:6px 10px}
+  }
 </style>
 </head>
 <body>
@@ -56,17 +113,18 @@
     <div class="controls">
       <button id="prevBtn" title="Previous slide" aria-label="Previous slide">◀</button>
       <button id="nextBtn" title="Next slide" aria-label="Next slide">▶</button>
+      <button id="artBtn" type="button" aria-pressed="false" title="Toggle the full infographic (I)">Infographic</button>
       <button id="speakerBtn" title="Open speaker view (V)" aria-label="Open speaker view">Speaker</button>
       <button id="notesBtn" title="N" aria-label="Toggle speaker notes">Notes</button>
-      <button id="timerBtn" class="timer" title="Toggle timer" aria-label="Toggle presentation timer">30:00</button>
+      <button id="timerBtn" class="timer" title="Start countdown (T)" aria-label="Start presentation countdown">30:00</button>
       <button id="fullBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen">⛶</button>
       <button id="helpBtn" title="Help (?)" aria-label="Show keyboard help">?</button>
     </div>
   </header>
   <main class="stage">
-    <div class="slide-shell"><div class="slide-card" id="slideCard"><img id="mainImage" class="slide-img" alt="" draggable="false"/><div id="contentPanel" class="content-panel" tabindex="-1" aria-live="polite" aria-atomic="true" aria-labelledby="slideTitle"></div><div class="counter" id="counter" aria-live="polite"></div><div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-label="Presentation progress"></div></div></div>
+    <div class="slide-shell"><div class="slide-card" id="slideCard"><img id="mainImage" class="slide-img" alt="" draggable="false"/><div id="artCaption" class="infographic-caption" hidden></div><div id="contentPanel" class="content-panel" tabindex="-1" aria-live="polite" aria-atomic="true" aria-labelledby="slideTitle"></div><div class="counter" id="counter" aria-live="polite"></div><div class="progress" id="progress" role="progressbar" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-label="Presentation progress"></div></div></div>
     <aside class="notes" id="notes"></aside>
-    <div class="help" id="help"><b>Quick controls</b><br>← / → navigate · Space next · N notes · V speaker view · F fullscreen · T timer · Home/End first/last slide · ? help.<br><br>Move the pointer over the image to choose the zoom focus. Left click zooms in; right click zooms out. The miniatures appear when the pointer reaches the bottom edge.</div>
+    <div class="help" id="help"><b>Quick controls</b><br>← / → navigate · Space next · I infographic · N notes · V speaker view · F fullscreen · T timer · Home/End first/last slide · ? help.<br><br>Move the pointer over the image to choose the zoom focus. Left click zooms in and right click zooms out. Move to the bottom edge for thumbnails.</div>
   </main>
   <nav class="thumbs" id="thumbs" aria-label="Slide previews"></nav>
 </div>
@@ -74,13 +132,16 @@
   <header class="speaker-header">
     <div class="speaker-brand">
       <div class="mark">🐾</div>
-      <div><div class="speaker-kicker">FGA presenter desk</div><div class="speaker-window-title">The Graph Is Guilty · Speaker view</div><div class="speaker-window-subtitle">Your script, one case question and one honest route through the evidence.</div></div>
+      <div class="speaker-window-title">Speaker view</div>
     </div>
     <div class="speaker-controls" aria-label="Speaker view controls">
       <button id="speakerPrevBtn" type="button" title="Previous slide" aria-label="Previous slide">◀</button>
       <label class="speaker-kicker" for="speakerSlideSelect">Slide</label>
       <select id="speakerSlideSelect" aria-label="Choose slide"></select>
       <button id="speakerNextBtn" type="button" title="Next slide" aria-label="Next slide">▶</button>
+      <button id="speakerArtBtn" type="button" aria-pressed="false" title="Toggle infographic in the presentation (I)">Infographic</button>
+      <button id="speakerSmaller" type="button" aria-label="Decrease script text size">A−</button>
+      <button id="speakerLarger" type="button" aria-label="Increase script text size">A+</button>
       <button id="speakerDeckBtn" type="button" title="Focus the main deck" aria-label="Focus the main deck">Main deck</button>
     </div>
   </header>
@@ -89,8 +150,6 @@
       <article class="speaker-script-panel" aria-live="polite" aria-atomic="true" aria-labelledby="speakerScriptTitle">
         <div class="speaker-slide-kicker" id="speakerTime"></div>
         <h1 class="speaker-script-title" id="speakerScriptTitle"></h1>
-        <div class="speaker-script-subtitle" id="speakerSubtitle"></div>
-        <div class="speaker-question" id="speakerQuestion"></div>
         <div class="speaker-purpose" id="speakerPurpose"></div>
         <div id="speakerBlocks"></div>
       </article>
@@ -105,7 +164,6 @@
 </div>
 <script>
 {{SLIDES}}
-const speakerNotes = {{SPEAKER_NOTES}};
 const queryParams=new URLSearchParams(location.search);
 const suppressAutoSpeaker=queryParams.get('no-speaker')==='1';
 const isSpeakerView=location.hash==='#speaker'||queryParams.get('speaker')==='1';
@@ -134,8 +192,6 @@ const speakerSlideSelect=document.getElementById('speakerSlideSelect');
 const speakerDeckBtn=document.getElementById('speakerDeckBtn');
 const speakerTime=document.getElementById('speakerTime');
 const speakerScriptTitle=document.getElementById('speakerScriptTitle');
-const speakerSubtitle=document.getElementById('speakerSubtitle');
-const speakerQuestion=document.getElementById('speakerQuestion');
 const speakerPurpose=document.getElementById('speakerPurpose');
 const speakerBlocks=document.getElementById('speakerBlocks');
 const speakerImage=document.getElementById('speakerImage');
@@ -144,47 +200,228 @@ const speakerNextTitle=document.getElementById('speakerNextTitle');
 const speakerStatus=document.getElementById('speakerStatus');
 let speakerWindow=null;
 let zoomRaf=null,targetZoomX=50,targetZoomY=50,currentZoomX=50,currentZoomY=50,targetScale=1,currentScale=1;
-let timerStarted=false,timerStart=0,timerRaf=null;
+const talkDuration = 30 * 60 * 1000;
+let timerDeadline = null, timerRemaining = talkDuration, timerRaf = null;
 let imageRequest=0;
+const artBtn=document.getElementById('artBtn');
+const speakerArtBtn=document.getElementById('speakerArtBtn');
+const artCaption=document.getElementById('artCaption');
+const speakerSmaller=document.getElementById('speakerSmaller');
+const speakerLarger=document.getElementById('speakerLarger');
+let infographicOpen=false;
+let speakerFont=22;
 
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
 function renderSpeakerText(value){return escapeHtml(value||'').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\r?\n/g,'<br>')}
 function buildSpeakerSelector(){if(!speakerSlideSelect)return; speakerSlideSelect.innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${escapeHtml(s.title)}</option>`).join('')}
-function renderSpeaker(s){if(!isSpeakerView||!speakerView)return;const note=speakerNotes[index]||{time:s.time,purpose:'',question:s.question,blocks:[{label:'Notes',text:(s.notes||[]).join('\n\n')}]};speakerTime.textContent=`${s.time} · ${s.section}`;speakerScriptTitle.textContent=s.title;speakerSubtitle.textContent=s.subtitle;speakerQuestion.innerHTML=note.question?`<b>Case question</b>${escapeHtml(note.question)}`:'';speakerQuestion.hidden=!note.question;speakerPurpose.textContent=note.purpose||'';speakerPurpose.hidden=!note.purpose;speakerBlocks.innerHTML=(note.blocks||[]).map(block=>`<section class="speaker-block${block.label==='Transition'?' transition':''}"><h3>${escapeHtml(block.label)}</h3><div class="speaker-text">${renderSpeakerText(block.text)}</div></section>`).join('');speakerImage.src=s.image;speakerImage.alt=s.alt;speakerCounter.textContent=`Slide ${index+1} of ${slides.length} · ${s.time}`;speakerNextTitle.textContent=index<slides.length-1?`${index+2}. ${slides[index+1].title}`:'Case closed — thank the audience.';speakerSlideSelect.value=String(index);speakerPrevBtn.disabled=index===0;speakerNextBtn.disabled=index===slides.length-1}
-function notifySlideChange(){if(isSpeakerView){if(window.opener&&!window.opener.closed)window.opener.postMessage({type:'fga-speaker-go',index},'*')}else if(speakerWindow&&!speakerWindow.closed){speakerWindow.postMessage({type:'fga-slide',index},'*')}}
+function updateSpeakerCue() {
+  const { cue, art } = speakerNotes[index];
+  speakerPurpose.textContent = infographicOpen ? art : cue;
+}
+function renderSpeaker(s) {
+  const { say, backup } = speakerNotes[index];
+  speakerTime.textContent = `${s.time} · ${s.section}`;
+  speakerScriptTitle.textContent = s.title;
+  updateSpeakerCue();
+  speakerBlocks.innerHTML = `<section class="speaker-block"><h3>Say</h3><div class="speaker-text">${say.map(text => `<p>${renderSpeakerText(text)}</p>`).join('')}</div></section>`;
+  if (backup) {
+    speakerBlocks.insertAdjacentHTML('beforeend', `<section class="speaker-block"><h3>If the demo stalls</h3><div class="speaker-text"><p>${renderSpeakerText(backup)}</p></div></section>`);
+  }
+  speakerImage.src = s.image;
+  speakerImage.alt = s.alt;
+  speakerCounter.textContent = `Slide ${index + 1} of ${slides.length} · ${s.time}`;
+  speakerNextTitle.textContent = slides[index + 1]?.title || 'End of presentation';
+  speakerSlideSelect.value = String(index);
+  speakerPrevBtn.disabled = index === 0;
+  speakerNextBtn.disabled = index === slides.length - 1;
+  window.scrollTo(0, 0);
+}
+function resizeScript(change) {
+  speakerFont = Math.max(18, Math.min(32, speakerFont + change));
+  speakerView.style.setProperty('--speaker-font', `${speakerFont}px`);
+  speakerSmaller.disabled = speakerFont === 18;
+  speakerLarger.disabled = speakerFont === 32;
+}
+function showInfographic(open) {
+  infographicOpen = open;
+  artBtn.setAttribute('aria-pressed', String(open));
+  speakerArtBtn.setAttribute('aria-pressed', String(open));
+  if (isSpeakerView) {
+    updateSpeakerCue();
+    return;
+  }
+  card.classList.toggle('infographic', open);
+  panel.hidden = open;
+  artCaption.hidden = !open;
+  artCaption.textContent = `Series artwork · ${slides[index].title}`;
+  resetZoom();
+}
+function toggleInfographic(open = !infographicOpen) {
+  if (isSpeakerView && window.opener && !window.opener.closed) {
+    window.opener.postMessage({type:'fga-speaker-art', open}, '*');
+    return;
+  }
+  showInfographic(open);
+  if (!isSpeakerView) notifySlideChange();
+}
+function notifySlideChange() {
+  if (isSpeakerView) {
+    if (window.opener && !window.opener.closed) window.opener.postMessage({type:'fga-speaker-go', index}, '*');
+  } else if (speakerWindow && !speakerWindow.closed) {
+    speakerWindow.postMessage({type:'fga-slide', index, infographicOpen}, '*');
+  }
+}
 function openSpeakerView(){if(isSpeakerView)return;const base=location.href.split('#')[0];speakerWindow=window.open(`${base}#speaker`,'fga-speaker-view','popup=yes,width=1180,height=900,resizable=yes,scrollbars=yes');if(!speakerWindow){help.innerHTML='<b>Speaker view blocked</b><br>Allow pop-ups for this local file, then press Speaker again.';help.classList.add('show');return}speakerWindow.focus();setTimeout(()=>{if(speakerWindow&&!speakerWindow.closed)speakerWindow.postMessage({type:'fga-slide',index},'*')},300)}
-function focusMainDeck(){if(window.opener&&!window.opener.closed){window.opener.focus();if(speakerStatus)speakerStatus.textContent='Linked to the main deck · focus returned to the presentation'}else{location.href=location.href.split('#')[0]+'?no-speaker=1'}}
+function focusMainDeck(){if(window.opener&&!window.opener.closed){window.opener.focus();speakerStatus.textContent='Linked to the main deck'}else{const url=new URL(location.href);url.hash='';url.searchParams.delete('speaker');url.searchParams.set('no-speaker','1');location.href=url.href}}
 function ensureThumbImage(button){if(button.dataset.loaded==='1')return;button.style.backgroundImage=`url("${button.dataset.image}")`;button.dataset.loaded='1'}
 function buildThumbs(){const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){ensureThumbImage(entry.target);observer.unobserve(entry.target)}}),{root:thumbs,rootMargin:'80px'}):null;slides.forEach((s,i)=>{const b=document.createElement('button');b.className='thumb';b.type='button';b.title=s.title;b.dataset.image=s.image;b.setAttribute('aria-label',`Go to slide ${i+1}: ${s.title}`);b.innerHTML=`<span>${i+1}</span><em>${escapeHtml(s.title)}</em>`;b.addEventListener('click',()=>{ensureThumbImage(b);go(i)});thumbs.appendChild(b);if(observer)observer.observe(b);else ensureThumbImage(b)})}
 function resetZoom(){if(zoomRaf){cancelAnimationFrame(zoomRaf);zoomRaf=null}targetZoomX=currentZoomX=50;targetZoomY=currentZoomY=50;targetScale=currentScale=1;zoomLevel=1;img.style.transformOrigin='50% 50%';img.style.transform='scale(1)'}
 function applySmoothZoom(){currentZoomX+=(targetZoomX-currentZoomX)*.032;currentZoomY+=(targetZoomY-currentZoomY)*.032;currentScale+=(targetScale-currentScale)*.022;img.style.transformOrigin=`${currentZoomX}% ${currentZoomY}%`;img.style.transform=`scale(${currentScale})`;const moving=Math.abs(targetZoomX-currentZoomX)>.03||Math.abs(targetZoomY-currentZoomY)>.03||Math.abs(targetScale-currentScale)>.002;zoomRaf=moving?requestAnimationFrame(applySmoothZoom):null}
 function ensureZoomAnimation(){if(!zoomRaf)zoomRaf=requestAnimationFrame(applySmoothZoom)}
 function updateFocus(e){const r=img.getBoundingClientRect();if(!r.width||!r.height)return false;const within=e.clientY>=r.top&&e.clientY<=r.bottom;if(!within)return false;targetZoomX=Math.max(0,Math.min(100,((e.clientX-r.left)/r.width)*100));targetZoomY=Math.max(0,Math.min(100,((e.clientY-r.top)/r.height)*100));ensureZoomAnimation();return true}
-function renderDiagram(d){if(!d)return '';const title=d.title?`<div class="diagram-title">${escapeHtml(d.title)}</div>`:'';if(d.kind==='case-board'){return `<div class="diagram case-board-wrap">${title}<div class="case-board">${(d.rows||[]).map(r=>`<div class="case-board-row"><span class="case-board-label">${escapeHtml(r.label||'')}</span><div class="case-board-items">${(r.items||[]).map(x=>`<span class="case-chip">${escapeHtml(x)}</span>`).join('')}</div></div>`).join('')}</div></div>`}if(d.kind==='architecture'){return `<div class="diagram architecture-map-wrap">${title}<div class="architecture-map">${(d.layers||[]).map(layer=>`<section class="architecture-layer"><div class="architecture-layer-title">${escapeHtml(layer.label||'')}</div><div class="architecture-layer-items">${(layer.items||[]).map(x=>`<div class="architecture-node"><b>${escapeHtml(x.label||'')}</b><span>${escapeHtml(x.text||'')}</span></div>`).join('')}</div></section>`).join('')}</div></div>`}if(d.kind==='steps'){return `<div class="diagram diagram-steps-wrap">${title}<div class="diagram-steps">${d.items.map(x=>`<div class="diagram-step"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}if(d.kind==='matrix'){const head=d.headers||[];const header=head.length?`<div class="matrix-row">${head.map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div>`:'';const rows=d.rows.map(row=>{const parts=String(row).split('|');return `<div class="matrix-row">${parts.map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div>`}).join('');return `<div class="diagram diagram-matrix">${title}${header}${rows}</div>`}if(d.kind==='compare'||d.kind==='split'){const left=d.left||{},right=d.right||{};return `<div class="diagram diagram-${d.kind}">${title}<div class="${d.kind==='compare'?'diagram-compare':'diagram-split'}"><div class="${d.kind==='compare'?'compare-pane':'split-pane'}"><strong>${escapeHtml(left.label||'')}</strong><span>${escapeHtml(left.text||'')}</span></div><div class="${d.kind==='compare'?'compare-pane':'split-pane'}"><strong>${escapeHtml(right.label||'')}</strong><span>${escapeHtml(right.text||'')}</span></div></div></div>`}if(d.kind==='columns'){return `<div class="diagram diagram-columns-wrap">${title}<div class="diagram-columns">${d.items.map(x=>`<div class="diagram-step"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}if(['layers','stack','architecture','checklist','ledger'].includes(d.kind)){return `<div class="diagram diagram-list-wrap diagram-${d.kind}">${title}<div class="diagram-list">${d.items.map(x=>`<div class="diagram-row"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}return ''}
-function renderPanel(s){const panelClass=`content-panel ${s.layout==='left'?'panel-left':s.layout==='right'?'panel-right':s.layout==='top'?'panel-top':'panel-center'}${s.cover?' cover':''}${s.compact?' compact':''}${s.dense?' dense':''}`;let html=`<div class="eyebrow">${escapeHtml(s.time)} · ${escapeHtml(s.section)}</div><h1 id="slideTitle">${escapeHtml(s.title)}</h1><h2>${escapeHtml(s.subtitle)}</h2>`;if(s.question)html+=`<div class="case-question"><b>Case question</b><span>${escapeHtml(s.question)}</span></div>`;if(s.badge)html+=`<div class="badge">${escapeHtml(s.badge)}</div>`;if(s.body)html+=`<p>${escapeHtml(s.body)}</p>`;if(s.stats)html+=`<div class="stats">${s.stats.map(x=>`<div class="stat"><strong>${escapeHtml(x.value)}</strong><span>${escapeHtml(x.label)}</span></div>`).join('')}</div>`;if(s.diagram)html+=renderDiagram(s.diagram);if(s.bullets)html+=`<ul class="bullets">${s.bullets.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`;if(s.flow)html+=`<div class="flow">${s.flow.map((x,i)=>`${i?'<i>→</i>':''}<span>${escapeHtml(x)}</span>`).join('')}</div>`;if(s.callout)html+=`<div class="callout">${escapeHtml(s.callout)}</div>`;if(s.sources)html+=`<div class="source-links">${s.sources.map(x=>`<a href="${escapeHtml(x.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.label)} ↗</a>`).join('')}</div>`;panel.className=panelClass;panel.innerHTML=html;panel.setAttribute('aria-label',`Slide ${index+1}: ${s.title}`);panel.scrollTop=0}
-function renderNotes(s){notes.innerHTML=`<h2>${escapeHtml(s.title)}</h2><div class="note-time">${escapeHtml(s.time)} · ${escapeHtml(s.section)}</div><ol>${s.notes.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ol>${s.transition?`<div class="transition">${escapeHtml(s.transition)}</div>`:''}`}
+function renderArchitecture({entry, core, lanes}) {
+  const fact = ([title, description]) => `<div class="map-fact"><b>${escapeHtml(title)}</b><span>${escapeHtml(description)}</span></div>`;
+  return `<div class="case-map" aria-label="Game architecture">
+    <div class="map-steps">
+      <div class="map-step">${fact(entry)}</div>
+      <div class="map-connector" aria-hidden="true">↓</div>
+      <div class="map-step">${fact(core)}</div>
+    </div>
+    <div class="map-connector" aria-hidden="true">↙ &nbsp; ↘</div>
+    <div class="map-lanes">
+      ${lanes.map(({label, nodes, result}) => `<section class="map-lane"><h3>${escapeHtml(label)}</h3><div class="map-facts">${nodes.map(fact).join('')}</div><div class="map-return">${escapeHtml(result)}</div></section>`).join('')}
+    </div>
+  </div>`;
+}
+function renderDiagram(d){if(!d)return '';const title=d.title?`<div class="diagram-title">${escapeHtml(d.title)}</div>`:'';if(d.kind==='case-board'){return `<div class="diagram case-board-wrap">${title}<div class="case-board">${(d.rows||[]).map(r=>`<div class="case-board-row"><span class="case-board-label">${escapeHtml(r.label||'')}</span><div class="case-board-items">${(r.items||[]).map(x=>`<span class="case-chip">${escapeHtml(x)}</span>`).join('')}</div></div>`).join('')}</div></div>`}if(d.kind==='architecture')return renderArchitecture(d);if(d.kind==='steps'){return `<div class="diagram diagram-steps-wrap">${title}<div class="diagram-steps">${d.items.map(x=>`<div class="diagram-step"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}if(d.kind==='matrix'){const head=d.headers||[];const header=head.length?`<div class="matrix-row">${head.map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div>`:'';const rows=d.rows.map(row=>{const parts=String(row).split('|');return `<div class="matrix-row">${parts.map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div>`}).join('');return `<div class="diagram diagram-matrix">${title}${header}${rows}</div>`}if(d.kind==='compare'||d.kind==='split'){const left=d.left||{},right=d.right||{};return `<div class="diagram diagram-${d.kind}-wrap">${title}<div class="${d.kind==='compare'?'diagram-compare':'diagram-split'}"><div class="${d.kind==='compare'?'compare-pane':'split-pane'}"><strong>${escapeHtml(left.label||'')}</strong><span>${escapeHtml(left.text||'')}</span></div><div class="${d.kind==='compare'?'compare-pane':'split-pane'}"><strong>${escapeHtml(right.label||'')}</strong><span>${escapeHtml(right.text||'')}</span></div></div></div>`}if(d.kind==='columns'){return `<div class="diagram diagram-columns-wrap">${title}<div class="diagram-columns">${d.items.map(x=>`<div class="diagram-step"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}if(['layers','stack','architecture','checklist','ledger'].includes(d.kind)){return `<div class="diagram diagram-list-wrap diagram-${d.kind}">${title}<div class="diagram-list">${d.items.map(x=>`<div class="diagram-row"><b>${escapeHtml(x.label)}</b><span>${escapeHtml(x.text)}</span></div>`).join('')}</div></div>`}return ''}
+function renderPanel(s){const panelClass=`content-panel ${s.layout==='left'?'panel-left':s.layout==='right'?'panel-right':s.layout==='top'?'panel-top':'panel-center'}${s.cover?' cover':''}${s.compact?' compact':''}${s.dense?' dense':''}${s.diagram?.kind==='architecture'?' architecture-page':''}`;let html=`<div class="eyebrow">${escapeHtml(s.time)} · ${escapeHtml(s.section)}</div><h1 id="slideTitle">${escapeHtml(s.title)}</h1><h2>${escapeHtml(s.subtitle)}</h2>`;if(s.question)html+=`<div class="case-question"><b>Case question</b><span>${escapeHtml(s.question)}</span></div>`;if(s.badge)html+=`<div class="badge">${escapeHtml(s.badge)}</div>`;if(s.body)html+=`<p>${escapeHtml(s.body)}</p>`;if(s.stats)html+=`<div class="stats">${s.stats.map(x=>`<div class="stat"><strong>${escapeHtml(x.value)}</strong><span>${escapeHtml(x.label)}</span></div>`).join('')}</div>`;if(s.diagram)html+=renderDiagram(s.diagram);if(s.bullets)html+=`<ul class="bullets">${s.bullets.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`;if(s.flow)html+=`<div class="flow">${s.flow.map((x,i)=>`${i?'<i>→</i>':''}<span>${escapeHtml(x)}</span>`).join('')}</div>`;if(s.callout)html+=`<div class="callout">${escapeHtml(s.callout)}</div>`;if(s.sources)html+=`<div class="source-links">${s.sources.map(x=>`<a href="${escapeHtml(x.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(x.label)} ↗</a>`).join('')}</div>`;panel.className=panelClass;panel.innerHTML=html;panel.setAttribute('aria-label',`Slide ${index+1}: ${s.title}`);panel.scrollTop=0}
+function renderNotes(slide) {
+  const { cue, say } = speakerNotes[index];
+  notes.innerHTML = `<h2>${escapeHtml(slide.title)}</h2><div class="note-time">${escapeHtml(slide.time)}</div><p><strong>${escapeHtml(cue)}</strong></p>${say.map(text => `<p>${renderSpeakerText(text)}</p>`).join('')}`;
+}
 function updateNav(){const start=index===0,end=index===slides.length-1;prevBtn.disabled=start;nextBtn.disabled=end;prevBtn.title=start?'Already at the first slide':'Previous slide';nextBtn.title=end?'Already at the last slide':'Next slide'}
 function loadSlideImage(s){const request=++imageRequest;const preload=new Image();preload.onload=()=>{if(request!==imageRequest)return;img.src=s.image;img.alt=s.alt;img.style.opacity=1};preload.onerror=()=>{if(request!==imageRequest)return;img.src=s.image;img.alt=s.alt;img.style.opacity=1};preload.src=s.image}
-function render(){const s=slides[index];resetZoom();loadSlideImage(s);deckTitle.textContent='The Graph Is Guilty · Fraud Graph Arena';deckSubtitle.textContent=`${s.section} · ${s.time} · PyData Global 2026`;counter.textContent=`${index+1} / ${slides.length}`;progress.style.width=`${((index+1)/slides.length)*100}%`;progress.setAttribute('aria-valuenow',String(index+1));progress.setAttribute('aria-valuetext',`Slide ${index+1} of ${slides.length}`);renderPanel(s);renderNotes(s);renderSpeaker(s);[...thumbs.children].forEach((el,i)=>{el.classList.toggle('active',i===index);if(i===index){el.setAttribute('aria-current','true');ensureThumbImage(el)}else el.removeAttribute('aria-current')});const active=thumbs.children[index];if(active)active.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});updateNav()}
-function go(nextIndex,notify=true){const clamped=Math.max(0,Math.min(slides.length-1,nextIndex));if(clamped===index){updateNav();if(notify)notifySlideChange();return}index=clamped;render();if(notify)notifySlideChange()}
+function render() {
+  const slide = slides[index];
+  if (isSpeakerView) {
+    renderSpeaker(slide);
+    return;
+  }
+  showInfographic(infographicOpen);
+  loadSlideImage(slide);
+  deckTitle.textContent = 'The Graph Is Guilty · Fraud Graph Arena';
+  deckSubtitle.textContent = `${slide.section} · ${slide.time} · PyData Global 2026`;
+  counter.textContent = `${index + 1} / ${slides.length}`;
+  progress.style.width = `${(index + 1) / slides.length * 100}%`;
+  progress.setAttribute('aria-valuenow', String(index + 1));
+  progress.setAttribute('aria-valuetext', `Slide ${index + 1} of ${slides.length}`);
+  renderPanel(slide);
+  renderNotes(slide);
+  [...thumbs.children].forEach((thumb, position) => {
+    const active = position === index;
+    thumb.classList.toggle('active', active);
+    if (active) {
+      thumb.setAttribute('aria-current', 'true');
+      ensureThumbImage(thumb);
+    } else {
+      thumb.removeAttribute('aria-current');
+    }
+  });
+  thumbs.children[index]?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  updateNav();
+}
+function go(nextIndex,notify=true){if(!Number.isInteger(nextIndex))return;const clamped=Math.max(0,Math.min(slides.length-1,nextIndex));if(clamped===index){updateNav();if(notify)notifySlideChange();return}index=clamped;render();if(notify)notifySlideChange()}
 function next(){if(index<slides.length-1)go(index+1)} function prev(){if(index>0)go(index-1)}
 function toggleNotes(){notes.classList.toggle('open');help.classList.remove('show')}
 function toggleHelp(){help.classList.toggle('show');notes.classList.remove('open')}
 function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
-function formatTimer(ms){const total=Math.max(0,Math.floor(ms/1000));const min=String(Math.floor(total/60)).padStart(2,'0');const sec=String(total%60).padStart(2,'0');return `${min}:${sec}`}
-function updateTimer(){if(!timerStarted){timerBtn.textContent='30:00';return}timerBtn.textContent=formatTimer(performance.now()-timerStart);timerRaf=requestAnimationFrame(updateTimer)}
-function toggleTimer(){if(!timerStarted){timerStarted=true;timerStart=performance.now();updateTimer()}else{timerStarted=false;if(timerRaf)cancelAnimationFrame(timerRaf);timerBtn.textContent='PAUSED'}}
+function paintTimer(action) {
+  const seconds = Math.max(0, Math.ceil(timerRemaining / 1000));
+  timerBtn.textContent = `${String(Math.floor(seconds / 60)).padStart(2,'0')}:${String(seconds % 60).padStart(2,'0')}`;
+  timerBtn.title = `${action} countdown (T)`;
+  timerBtn.setAttribute('aria-label', `${action} presentation countdown · ${timerBtn.textContent} remaining`);
+}
+function updateTimer() {
+  timerRemaining = Math.max(0, timerDeadline - performance.now());
+  if (timerRemaining === 0) timerDeadline = null;
+  paintTimer(timerDeadline === null ? 'Restart' : 'Pause');
+  if (timerDeadline !== null) timerRaf = requestAnimationFrame(updateTimer);
+}
+function toggleTimer() {
+  if (timerDeadline !== null) {
+    timerRemaining = Math.max(0, timerDeadline - performance.now());
+    timerDeadline = null;
+    cancelAnimationFrame(timerRaf);
+    paintTimer('Resume');
+    return;
+  }
+  if (timerRemaining === 0) timerRemaining = talkDuration;
+  timerDeadline = performance.now() + timerRemaining;
+  updateTimer();
+}
 card.addEventListener('mousemove',updateFocus);
 card.addEventListener('mousedown',e=>{if(e.button!==0&&e.button!==2)return;if(!updateFocus(e))return;e.preventDefault();zoomLevel=e.button===0?Math.min(MAX_ZOOM,zoomLevel+ZOOM_STEP):Math.max(MIN_ZOOM,zoomLevel-ZOOM_STEP);targetScale=zoomLevel;ensureZoomAnimation()});
 card.addEventListener('contextmenu',e=>e.preventDefault());
 prevBtn.addEventListener('click',prev);nextBtn.addEventListener('click',next);speakerBtn.addEventListener('click',openSpeakerView);document.getElementById('notesBtn').addEventListener('click',toggleNotes);document.getElementById('helpBtn').addEventListener('click',toggleHelp);document.getElementById('fullBtn').addEventListener('click',toggleFullscreen);timerBtn.addEventListener('click',toggleTimer);speakerPrevBtn.addEventListener('click',prev);speakerNextBtn.addEventListener('click',next);speakerSlideSelect.addEventListener('change',e=>go(Number(e.target.value)));speakerDeckBtn.addEventListener('click',focusMainDeck);
 document.addEventListener('fullscreenchange',()=>document.getElementById('fullBtn').textContent=document.fullscreenElement?'⛶':'⛶');
-window.addEventListener('message',e=>{const message=e.data||{};if(message.type==='fga-speaker-ready'&&!isSpeakerView&&e.source===speakerWindow&&speakerWindow&&!speakerWindow.closed){speakerWindow.postMessage({type:'fga-slide',index},'*')}else if(message.type==='fga-speaker-go'&&!isSpeakerView&&e.source===speakerWindow){go(Number(message.index))}else if(message.type==='fga-slide'&&isSpeakerView&&e.source===window.opener){go(Number(message.index),false)}});
-document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;const k=e.key.toLowerCase();if(k==='arrowright'||k===' '){e.preventDefault();next()}else if(k==='arrowleft'){e.preventDefault();prev()}else if(k==='home'){e.preventDefault();go(0)}else if(k==='end'){e.preventDefault();go(slides.length-1)}else if(k==='n'){e.preventDefault();toggleNotes()}else if(k==='v'){e.preventDefault();openSpeakerView()}else if(k==='f'){e.preventDefault();toggleFullscreen()}else if(k==='t'){e.preventDefault();toggleTimer()}else if(k==='?'){e.preventDefault();toggleHelp()}else if(k==='escape'){notes.classList.remove('open');help.classList.remove('show')}});
+window.addEventListener('message', event => {
+  const message = event.data || {};
+  if (isSpeakerView && event.source === window.opener && message.type === 'fga-slide') {
+    showInfographic(message.infographicOpen === true);
+    go(message.index, false);
+  }
+  if (isSpeakerView || !speakerWindow || event.source !== speakerWindow) return;
+  if (message.type === 'fga-speaker-ready') notifySlideChange();
+  if (message.type === 'fga-speaker-go') go(message.index);
+  if (message.type === 'fga-speaker-art' && typeof message.open === 'boolean') toggleInfographic(message.open);
+});
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+  const key = event.key.toLowerCase();
+  if (key === ' ' && document.activeElement?.matches('button, a')) return;
+  const commands = { arrowright:next, ' ':next, arrowleft:prev, home:() => go(0), end:() => go(slides.length - 1), i:() => toggleInfographic() };
+  if (!isSpeakerView) Object.assign(commands, { n:toggleNotes, v:openSpeakerView, f:toggleFullscreen, t:toggleTimer, '?':toggleHelp });
+  if (key === 'escape') {
+    notes.classList.remove('open');
+    help.classList.remove('show');
+    if (infographicOpen) toggleInfographic(false);
+    return;
+  }
+  if (Object.hasOwn(commands, key)) {
+    event.preventDefault();
+    commands[key]();
+  }
+});
 let thumbTimer=null;document.addEventListener('mousemove',e=>{if(e.clientY>window.innerHeight-120){thumbs.classList.add('show');clearTimeout(thumbTimer);thumbTimer=setTimeout(()=>thumbs.classList.remove('show'),2400)}});thumbs.addEventListener('mouseenter',()=>clearTimeout(thumbTimer));thumbs.addEventListener('mouseleave',()=>{thumbTimer=setTimeout(()=>thumbs.classList.remove('show'),900)});
-function initializeSpeakerView(){if(!isSpeakerView)return;document.body.classList.add('speaker-mode');speakerView.hidden=false;document.title='Speaker view — The Graph Is Guilty';if(window.opener&&!window.opener.closed){speakerStatus.textContent='Linked to the main deck · use ← / → or the controls above';window.opener.postMessage({type:'fga-speaker-ready'},'*')}else{speakerStatus.textContent='Standalone speaker view · open it from the main deck to sync windows'}}
+function initializeSpeakerView() {
+  document.documentElement.classList.add('presenter-root');
+  document.body.classList.add('speaker-mode');
+  speakerView.hidden = false;
+  document.title = 'Speaker view — The Graph Is Guilty';
+  if (window.opener && !window.opener.closed) {
+    speakerStatus.textContent = 'Linked to the main deck';
+    window.opener.postMessage({type:'fga-speaker-ready'}, '*');
+  } else {
+    speakerStatus.textContent = 'Open Speaker from the presentation to link both windows';
+  }
+}
 function autoOpenSpeakerView(){if(isSpeakerView||suppressAutoSpeaker)return;setTimeout(()=>{if(!speakerWindow||speakerWindow.closed)openSpeakerView()},450)}
-buildThumbs();buildSpeakerSelector();initializeSpeakerView();render();window.addEventListener('load',()=>{setTimeout(()=>loader.classList.add('done'),260);autoOpenSpeakerView()});setTimeout(()=>loader.classList.add('done'),1500);
+artBtn.addEventListener('click', () => toggleInfographic());
+speakerArtBtn.addEventListener('click', () => toggleInfographic());
+speakerSmaller.addEventListener('click', () => resizeScript(-2));
+speakerLarger.addEventListener('click', () => resizeScript(2));
+if (isSpeakerView) {
+  buildSpeakerSelector();
+  initializeSpeakerView();
+} else {
+  buildThumbs();
+  window.addEventListener('load', () => {
+    setTimeout(() => loader.classList.add('done'), 260);
+    autoOpenSpeakerView();
+  });
+  setTimeout(() => loader.classList.add('done'), 1500);
+}
+render();
 </script>
 </body>
 </html>
