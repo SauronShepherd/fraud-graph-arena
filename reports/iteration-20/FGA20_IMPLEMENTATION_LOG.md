@@ -2,7 +2,7 @@
 
 ## Scope and authority
 
-- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`.
+- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current legacy-media import and visual-audit commit: `89bcc99894ed4e027f36ce17a599b686e0937adb`.
 - Article branch: `FGA-20` in the `angelic-articles` checkout. Article commit: `b8ff2a9ab46bb7cc850a182c54fe234c405f5e8d`.
 - Assets branch: `FGA-20` in the `angelic-assets` checkout. Artwork commit: `eb7b295d7c573679594f0b95d5efa17b34bb4673`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.

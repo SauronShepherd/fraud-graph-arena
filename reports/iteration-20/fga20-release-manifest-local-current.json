@@ -62,10 +62,10 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-12-04T12:13:31.326737+00:00",
-  "release_id": "fga20-local.3",
+  "generated_at_utc": "2026-12-04T12:20:56.412556+00:00",
+  "release_id": "fga20-local.4",
   "schema_version": "fga19-release-v1",
-  "source_revision": "fb634189c4ad5b6b7a9220e36df2fd256ab77f2a",
+  "source_revision": "89bcc99894ed4e027f36ce17a599b686e0937adb",
   "units": [
     {
       "digest": "sha256:11480952dccbd6458a438be38fa5f856dabcd5a76041be5ce43cf3e9d63f06e7",
