@@ -62,13 +62,13 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-11-27T04:58:29.810345+00:00",
+  "generated_at_utc": "2026-12-04T05:42:55.500829+00:00",
   "release_id": "fga19-mvp.1",
   "schema_version": "fga19-release-v1",
-  "source_revision": "9d2469ad08f977a3be5bd699906b9b97a983c9fd",
+  "source_revision": "8283e44ab6a91b293fa4e5c1d0cf9e1e2a9333f4",
   "units": [
     {
-      "digest": "sha256:69f4538c60a8e59e3f9a1b459241a48e0c5e53fc1ab7c4684331193216755406",
+      "digest": "sha256:8b2ef518bb29ace254820781956283f82a60730e14c058f9c5a809f07b9215e4",
       "digest_algorithm": "sha256-tree-v1",
       "id": "frontend",
       "immutable": true,
@@ -77,7 +77,7 @@
       "version": "fga19-web-v1"
     },
     {
-      "digest": "sha256:aa786da449390362fd8ee1da6ece43980462cc361f167489089469b5335df1e7",
+      "digest": "sha256:6643e8c5dc66810a169fa96b112363614a332fbac4cb5e7e9b037eaaf31bb40b",
       "digest_algorithm": "sha256-tree-v1",
       "id": "python_backend",
       "immutable": true,
