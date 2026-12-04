@@ -3,7 +3,7 @@
 ## Scope and authority
 
 - Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current implementation/media and visual-audit commit: `c5e207d`.
-- Article branch: `main` in the `angelic-articles` checkout. Current full-series editorial commit: `20a7d42`.
+- Article branch: `main` in the `angelic-articles` checkout. Current full-series editorial/publication commit: `ca8c525`.
 - Assets branch: `main` in the `angelic-assets` checkout. Current publicly reachable FGA-12–20 artwork commit: `46dcfa56d67b92bba3c6faf8c54bc93d09c83427`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
 - FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the complete legacy media inventory, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
@@ -71,6 +71,7 @@
 - Final structural comparison: `4` separators, `12` level-two section headings, `30` level-three subsection headings and `0` fenced code blocks. The opening remains three short italic paragraphs, matching the established series rhythm.
 - The article uses inline backticks for code identifiers, keeps the noir detective narration and dry canine humour, and reserves technical claims for the implementation/evidence matrix.
 - The direct route is `/fga/20-nothing-compares-2-mvp/`; the article is unlisted from the homepage catalogue, as with the preceding release-by-release articles.
+- The publication gate keeps FGA 11–20 out of the homepage catalogue and sitemap while retaining direct routes. The rebuilt static site asserted that all ten direct routes exist and none appears in either index.
 
 ### Artwork and asset verification
 
