@@ -1,9 +1,9 @@
 {
   "schema_version": "fga20-mvp-acceptance-v1",
   "status": "pass",
-  "source_revision": "158394c0e02939643dd56fc84400cebfe722e9ee",
+  "source_revision": "6fae57003c1889dda23e130dd29806ec758d2f50",
   "release_id": "fga19-mvp.1",
-  "generated_at_utc": "2026-12-04T06:12:42.431692+00:00",
+  "generated_at_utc": "2026-12-04T06:21:22.569925+00:00",
   "plan_vs_reality": [
     {
       "id": "player-loop",
@@ -242,7 +242,7 @@
         "idempotent_replay": true,
         "errors": []
       },
-      "qualification_duration_ms": 64550.63,
+      "qualification_duration_ms": 59192.59,
       "method": "AcademyValidationRunner: component scenarios plus real public API contract, published-case regression and SQLite restart probe"
     },
     "previous_academy_receipt": {
@@ -276,6 +276,16 @@
         "count": 18,
         "status": "pass",
         "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"
+      },
+      "canonical_package_api_loops": {
+        "count": 13,
+        "status": "pass",
+        "source": "tests/iteration_13/test_cross_path_playability.py"
+      },
+      "canonical_package_browser_loops": {
+        "count": 13,
+        "status": "pass",
+        "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"
       }
     },
     "deployment_evidence": {
@@ -292,7 +302,7 @@
       "reader usability and content breadth beyond the qualified case set",
       "production retention, alerting and operational staffing cost"
     ],
-    "academy_duration_ms": 64550.63,
+    "academy_duration_ms": 59192.59,
     "methods": {
       "case_counts": "Databricks public active-publication and snapshot summaries",
       "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
