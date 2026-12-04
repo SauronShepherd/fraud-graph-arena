@@ -98,7 +98,7 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
             "id": "player-loop",
             "planned_iteration": "FGA 00, FGA 08, FGA 16",
             "delivered": "The Academy path and all 13 canonical packages across Academy, Puppy, Adult Dog and Senior Dog enter a case, investigate, submit and receive a deterministic public resolution in the local API and browser loops.",
-            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "18 historical browser E2E tests", "313 historical backend tests"],
+            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "31 current browser E2E tests", "313 historical backend tests"],
             "status": "delivered",
         },
         {
@@ -204,10 +204,11 @@ def build_report(
                 "backend_focused": {"count": 20, "status": "pass", "source": "reports/iteration-20/FGA20_IMPLEMENTATION_LOG.md"},
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
                 "frontend_unit": {"count": 74, "files": 27, "status": "pass", "source": "apps/web (current Vitest run)"},
-                "browser_e2e": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts (current run)"},
+                "browser_e2e": {"count": 31, "status": "pass", "source": "apps/web (current Playwright run)"},
                 "historical_browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "canonical_package_api_loops": {"count": 13, "status": "pass", "source": "tests/iteration_13/test_cross_path_playability.py"},
                 "canonical_package_browser_loops": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"},
+                "academy_browser_journeys": {"count": 2, "status": "pass", "source": "apps/web/e2e/academy-complete-loop.spec.ts; apps/web/e2e/walking-skeleton.spec.ts"},
             },
             "deployment_evidence": {
                 "manifest": "pass",
