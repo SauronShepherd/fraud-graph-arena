@@ -1,43 +1,43 @@
 # Fraud Graph Arena
 
-This repository contains the FGA 03–06 implementation on top of the qualified Iteration 00 governance baseline. The Academy journey uses a frontend-owned declarative screen system; the canonical case-data and candidate-aware persistence subsystems are implemented behind explicit contract and security boundaries. FGA-06 adds a renderer-neutral graph investigation lab, a visible graph auto-test suite and current live qualification evidence from the `fga` Databricks profile. The historical FGA05 immutable closure record and a local Astra publication target remain explicit limitations.
+This repository contains the Fraud Graph Arena implementation built across FGA 00–20. The final FGA-20 line is a playable, versioned and testable MVP: a modular Python application, a React frontend, declarative case packages, bounded graph and identity analysis, a player-visible Academy, release bindings, observability and reproducible qualification evidence. The Databricks profile `fga` qualifies the published player-safe boundary in read-only mode; it is not presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
-`launch → select Detective Academy → select training case → create/start round → opening comic → enter board → retain context`
+`launch → choose a path → choose a published case → create/start round → opening comic → investigate → pay for bounded analysis → submit → resolve → restart`
 
-Every production screen is resolved through the versioned screen set, closed registries, semantic action boundary, deterministic machine, route codec, shared lifecycle host, and centralized transition effect. `CASE_RESOLUTION` is registered as an internal reusable family but remains unreachable in I03.
+Every production screen is resolved through the versioned screen set, closed registries, semantic action boundary, deterministic machine, route codec, shared lifecycle host and centralized transition effect. The same game engine serves the Academy, Puppy, Adult and Senior package families; package manifests, not per-case branches, define the case-specific content.
 
-The Academy board is intentionally almost empty. The route, comic contract, state ownership, persistence boundary, composition root and tests are real.
+The player-safe projection is deliberately separate from protected truth. The route, comic contract, state ownership, persistence boundary, composition root, tests and release receipts are real; the deterministic local adapters are labelled as fallbacks where a cloud engine is not qualified.
 
-## Why the Academy comes first
+## Case catalogue and qualification boundary
 
-Iteration 01 does not open a ranked case. Detective Academy is the public development laboratory where the real mechanics can be built, explained, screenshotted and tested without revealing anthology names, clues, suspects, fraud structures or endings.
+The package catalogue contains fourteen manifests: the empty Academy shell plus thirteen canonical cases distributed across three Academy, three Puppy, four Adult and three Senior packages. The four paths are represented in the catalogue and share one engine. A package is playable only when its own publication and compatibility checks make it available; a path label is not permission to expose protected truth.
 
-The ranked paths remain visible because their canonical identities are part of the product contract, but their availability is server-owned:
+The authority boundary is explicit:
 
-- `DETECTIVE_ACADEMY` — `OPEN`;
-- `PUPPY` — `COMING_SOON`;
-- `ADULT_DOG` — `LOCKED`;
-- `SENIOR_DOG` — `LOCKED`.
+- the frontend renders state and sends commands;
+- the backend owns path availability, case publication, credits, evidence disclosure and resolution;
+- case packages own declarative content, schema, profile, narrative and asset references;
+- the evaluator reads protected truth only on the server;
+- the Databricks qualifier reads the active public projection and never mutates it.
 
-The only playable file is the spoiler-free `ACADEMY_001 — The Case of the Empty Evidence Board`.
+The final acceptance receipt keeps delivered behaviour, deferred scope and unqualified claims separate.
 
 ## What is implemented
 
 - React/TypeScript presentation under `apps/web`;
 - FastAPI/Python backend under `src/fraud_graph_arena`;
-- modular-monolith boundaries between catalogue, narrative, round/game state, persistence adapters, analytics boundary and web presentation;
+- modular-monolith boundaries between catalogue, narrative, rounds, case packages, identity resolution, graph analytics, economy, case resolution, observability, persistence and web presentation;
 - canonical path IDs, availability and access messages supplied by the catalogue API;
-- one Academy training case and no published ranked-case details;
-- a generic opening/closing comic-sequence domain contract;
-- two accessible opening comic pages with narration, alt text, URL-addressable page position and image fallback;
-- a registered Academy closing sequence reserved for the later submission/evaluation flow;
+- fourteen versioned case manifests with three Academy, three Puppy, four Adult and three Senior canonical packages plus the empty Academy shell;
+- package-driven opening and closing comic sequences with narration, alt text, URL-addressable page position and image fallback;
+- bounded graph projection, entity-resolution candidates, graph analysis, credits, immutable submissions and protected evaluator truth;
 - an enforced round lifecycle: `CREATED → INTRO_PENDING → ACTIVE`;
 - board access blocked until the opening comic is completed or skipped;
 - server-authoritative round state with memory and SQLite adapters;
 - refresh-safe comic and board recovery from URL plus backend state;
-- versioned `/api/v1` health, catalogue, round, opening and workspace contracts;
+- versioned `/api/v1` health, catalogue, round, opening, workspace, analysis and resolution contracts;
 - explicit mapping between domain, API, persistence and presentation models;
 - RFC 9457-style `application/problem+json` failures with correlation IDs;
 - typed environment configuration and explicit dependency composition;
@@ -82,31 +82,24 @@ npm run dev
 
 Vite proxies `/api` to the backend on port `8000`.
 
-## Run the tests
+## Run the verification gates
 
 ```text
-python -m pytest -v
+python -m pytest -q
 
 cd apps/web
 npm run typecheck
 npm run test
 npm run test:e2e
+npm run build
 
+cd ..
 python scripts/validate_screen_definitions.py
-python scripts/run_iteration_03_gate.py --report reports/iteration-03/gate.json
+python scripts/validate_all_canonical_packages.py
+python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
 ```
 
-The Playwright test proves that Hercule can enter Detective Academy, select `ACADEMY_001`, read multiple opening pages, refresh on page two, enter the empty board, refresh again and recover the same training case from authoritative state. It also proves that Puppy is not selectable yet.
-
-## Run the Iteration 01 gate
-
-After Python and frontend dependencies are installed:
-
-```text
-python scripts/run_iteration_01_gate.py --report reports/iteration-01/gate.json
-```
-
-The gate runs Python tests, frontend typechecking, component tests and Playwright. The iteration is not formally closed until every reported check has status `passed`.
+The FGA-20 receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the FGA-19 release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
 ## Run the FGA-17 container workflows
 
@@ -237,16 +230,14 @@ The generated contract is written to `contracts/openapi-v1.json`.
 - **Case content** owns canonical path and spoiler-free Academy metadata.
 - **Narrative** owns versioned opening and closing comic sequences, page order, transcript text and alt text.
 - **Persistence** implements the round repository port; it does not invent game rules.
-- **Analytics** has a port but no implementation or authority in I01.
+- **Analytics** is an application-owned boundary with deterministic local providers; a cloud provider may be qualified separately but cannot gain authority over player state or protected truth.
 
 ## Deliberate non-goals
 
-There is no real ranked case content or player-facing evaluator behaviour. The graph gallery remains a safe presentation/interaction lab and does not authorize investigation or mutate canonical evidence. The `fga` Databricks evidence covers the current sandbox qualification, while the administrator identity cannot prove non-admin denial.
+The MVP does not claim collaboration, an external authentication provider, a visual case-authoring UI, community case publication, production-scale operations, a qualified non-admin Databricks authorization test or a cloud GraphFrames/Zingg execution. The graph and identity fallbacks are deterministic and useful for the player contract, but their receipts retain `actual_engine_run=false` when no named external engine ran.
 
 ## Release status
 
-The current FGA-06 release line is qualified locally and tagged through the release evidence workflow. Strict delivery status remains 24/25 in-scope obligations (96%) because the historical FGA05 immutable closure cannot be reconstructed from the current identity; Astra is not claimed because no local target or registered tooling exists.
+The FGA-20 release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
 
-Iteration 01 proves architectural continuity without spending any real-case spoilers.
-
-The skeleton walks into class. It still solves nothing.
+The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.
