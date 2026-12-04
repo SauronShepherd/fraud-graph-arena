@@ -52,7 +52,8 @@ describe("InvestigationActions", () => {
       revealed_record_ids: [],
       created_at: "2026-11-14T00:00:00Z",
     });
-    render(<InvestigationActions workspace={workspace} graph={graph} />);
+    const onMutation = vi.fn();
+    render(<InvestigationActions workspace={workspace} graph={graph} onMutation={onMutation} />);
 
     fireEvent.change(screen.getByLabelText("From"), { target: { value: "P1" } });
     fireEvent.change(screen.getByLabelText("To"), { target: { value: "O1" } });
@@ -61,6 +62,7 @@ describe("InvestigationActions", () => {
     await waitFor(() => expect(api.submitManualHypothesis).toHaveBeenCalledOnce());
     expect(await screen.findByText(/no credits were charged and no evidence was revealed/i)).toBeVisible();
     expect(screen.getByText(/P1 → O1/)).toBeVisible();
+    expect(onMutation).not.toHaveBeenCalled();
   });
 
   it("offers the selected graph node as a subject shortcut", async () => {

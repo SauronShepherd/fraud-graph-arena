@@ -172,7 +172,6 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
         ? current
         : [...current, result]);
       retryKey.current = null;
-      onMutation?.();
       setFeedback(result.replayed
         ? "The same hypothesis was already recorded. No credits were charged and no evidence was revealed."
         : "Hypothesis recorded. No credits were charged and no evidence was revealed.");

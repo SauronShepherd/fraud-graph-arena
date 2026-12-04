@@ -38,8 +38,11 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
 
   const hypothesisForm = page.locator(".hypothesis-form");
   if (await hypothesisForm.count()) {
-    await page.locator("#hypothesis-source").selectOption({ index: 0 });
+    // Index 0 is the empty placeholder; choose two actual graph records so
+    // the form exercises the same distinct-record rule as the API contract.
+    await page.locator("#hypothesis-source").selectOption({ index: 1 });
     await page.locator("#hypothesis-target").selectOption({ index: 1 });
+    await expect(page.getByRole("button", { name: "Record hypothesis" })).toBeEnabled();
     await page.getByRole("button", { name: "Record hypothesis" }).click();
     await expect(page.getByText(/Hypothesis recorded\./)).toBeVisible();
   }
