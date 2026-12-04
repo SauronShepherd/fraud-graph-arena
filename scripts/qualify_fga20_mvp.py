@@ -97,8 +97,8 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
         {
             "id": "player-loop",
             "planned_iteration": "FGA 00, FGA 08, FGA 16",
-            "delivered": "The qualified Academy path enters a case, investigates, spends a credit, submits and receives a deterministic public resolution.",
-            "evidence": ["academy-complete-game-loop", "18 browser E2E tests", "313 backend tests"],
+            "delivered": "The Academy path and all 13 canonical packages across Academy, Puppy, Adult Dog and Senior Dog enter a case, investigate, submit and receive a deterministic public resolution in the local API and browser loops.",
+            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "18 historical browser E2E tests", "313 historical backend tests"],
             "status": "delivered",
         },
         {
@@ -203,8 +203,9 @@ def build_report(
                 "backend_full": {"count": 313, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "backend_focused": {"count": 20, "status": "pass", "source": "reports/iteration-20/FGA20_IMPLEMENTATION_LOG.md"},
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
-                "frontend_unit": {"count": 71, "files": 27, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
-                "browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
+                "frontend_unit": {"count": 74, "files": 27, "status": "pass", "source": "apps/web (current Vitest run)"},
+                "browser_e2e": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts (current run)"},
+                "historical_browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "canonical_package_api_loops": {"count": 13, "status": "pass", "source": "tests/iteration_13/test_cross_path_playability.py"},
                 "canonical_package_browser_loops": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"},
             },
@@ -226,7 +227,7 @@ def build_report(
             "methods": {
                 "case_counts": "Databricks public active-publication and snapshot summaries",
                 "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
-                "test_counts": "FGA-19 inherited regression receipts plus the FGA-20 focused acceptance receipt; not inferred from source-file counts",
+                "test_counts": "FGA-19 inherited regression receipts plus FGA-20 focused acceptance and current canonical package-loop receipts; not inferred from source-file counts",
             },
         },
         "exclusions": [
@@ -248,7 +249,7 @@ def build_report(
         "verdict": {
             "game_loop": "GAME_FOR_QUALIFIED_CASE_SET" if academy["status"] == "PASS" else "FAIL",
             "proven": [
-                "A player can enter, investigate, spend bounded resources, submit evidence and receive a deterministic public resolution for the qualified Academy path.",
+                "A player can enter, investigate, submit evidence and receive a deterministic public resolution for all 13 canonical packages across the four difficulty paths in the current local API and browser loops; the Academy receipt additionally verifies paid actions and persistence.",
                 "Published case packages, release binding, migrations, tests, container startup and read-only Databricks qualification have explicit evidence.",
                 "Protected truth remains outside the player-facing publication and acceptance receipts.",
             ],
