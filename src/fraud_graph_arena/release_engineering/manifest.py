@@ -21,6 +21,8 @@ UNIT_DEFINITIONS: tuple[tuple[str, str, str, str], ...] = (
     ("database_migrations", "fga19-rounds-migration-v2", "src/fraud_graph_arena/release_engineering/migration.py", "migration"),
     ("case_packages", "fga13-package-v1", "case-packages", "case-content"),
     ("graph_assets", "fga02-board-assets-v1", "apps/web/public/assets/board/v1/manifest.json", "assets"),
+    ("narrative_registry", "fga20-narrative-registry-v1", "config/narrative/legacy-media.v1.json", "narrative"),
+    ("narrative_media", "fga20-narrative-media-v1", "apps/web/public/assets/legacy", "assets"),
     ("analytics_jobs", "fga10-analytics-v1", "src/fraud_graph_arena/graph_analytics/service.py", "analytics"),
 )
 

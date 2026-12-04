@@ -22,6 +22,16 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
   const caseCard = page.locator(".case-card").filter({ hasText: path.caseId });
   await expect(caseCard).toBeVisible();
   await caseCard.getByRole("button", { name: path.open }).click();
+
+  // Legacy case media can contain more than one opening panel. A real player
+  // must reach the final panel before the board-entry action is available.
+  const openingProgress = page.locator(".comic-progress");
+  await expect(openingProgress).toBeVisible();
+  const progressText = await openingProgress.textContent();
+  const openingPages = Number(progressText?.match(/of\s+(\d+)/i)?.[1] ?? 1);
+  for (let pageIndex = 1; pageIndex < openingPages; pageIndex += 1) {
+    await page.getByRole("button", { name: "Next page" }).click();
+  }
   await page.getByRole("button", { name: /enter the (academy|case board)/i }).click();
   await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
 

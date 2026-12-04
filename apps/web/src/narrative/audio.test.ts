@@ -42,6 +42,23 @@ describe("FGA-15 optional audio layer", () => {
     expect(events).toContain("PLAYBACK_SUPPRESSED");
   });
 
+  it("allows an explicit player action to start optional audio even when autoplay is disabled", async () => {
+    const originalAudio = globalThis.Audio;
+    class FakeAudio {
+      volume = 0;
+      constructor(public readonly src: string) {}
+      addEventListener() {}
+      play() { return Promise.resolve(); }
+    }
+    Object.defineProperty(globalThis, "Audio", { configurable: true, value: FakeAudio });
+    try {
+      const manager = new AudioManager(storage());
+      await expect(manager.play({ id: "legacy-theme", src: "/legacy-theme.mp3", bus: "music" }, { userInitiated: true })).resolves.toBe("PLAYING");
+    } finally {
+      Object.defineProperty(globalThis, "Audio", { configurable: true, value: originalAudio });
+    }
+  });
+
   it("suppresses stacked effects at their declared concurrency limit", async () => {
     const events: string[] = [];
     const manager = new AudioManager(storage());

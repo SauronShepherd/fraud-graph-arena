@@ -8,6 +8,7 @@ import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 import { AudioControls, useAudioManager, useAudioPreferences } from "../narrative/AudioControls";
 import { recordTranscriptOpen } from "../narrative/transcript";
+import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
 
 export function OpeningComicPage() {
   const { context: routeContext } = useScreenLocation();
@@ -116,6 +117,7 @@ export function OpeningComicPage() {
         ) : null}
       </div>
       <p className="comic-fictionalization">{opening.sequence.fictionalization_statement}</p>
+      <OptionalAudioCue assetIds={opening.sequence.audio_asset_ids} manager={audioManager} />
       <AudioControls manager={audioManager} />
     </main>
   );

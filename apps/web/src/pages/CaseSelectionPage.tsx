@@ -6,6 +6,7 @@ import { ScreenLink } from "../screen-system/ScreenLink";
 import { apiProblem, useScreenData } from "../screen-system/useScreenData";
 import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
+import { LEGACY_SELECTION_ART } from "../narrative/legacyAssets";
 
 export function CaseSelectionPage() {
   const { context: routeContext } = useScreenLocation();
@@ -29,12 +30,17 @@ export function CaseSelectionPage() {
 
   if (problem || loadProblem) return <ProblemPanel problem={problem ?? loadProblem!} onRetry={loadProblem ? retry : undefined} />;
   if (!section) return <Loading message="Opening the catalogue…" />;
+  const selectionArt = LEGACY_SELECTION_ART.cases[section.path.id as keyof typeof LEGACY_SELECTION_ART.cases];
 
   return (
     <main className="panel">
       <p className="eyebrow">Step 2 of 4 · {section.path.name}</p>
       <h1>{section.path.ranked ? "Choose a case file" : "Choose a training file"}</h1>
       <p>{section.path.ranked ? "Open a published investigation and carry its declared difficulty, evidence and economy into the shared engine." : "Academy content teaches the real mechanics without exposing the ranked mysteries."}</p>
+      {selectionArt ? <figure className="selection-art-frame">
+        <img src={selectionArt} alt={`Historical case catalogue for ${section.path.name}.`} />
+        <figcaption>Historical case catalogue reviewed from the legacy game build.</figcaption>
+      </figure> : null}
       {section.academy_curriculum && <section className="academy-curriculum" aria-labelledby="academy-curriculum-title">
         <div className="academy-curriculum__header">
           <div><p className="eyebrow">FGA-16 · machine-checked field manual</p><h2 id="academy-curriculum-title">Academy qualification track</h2></div>

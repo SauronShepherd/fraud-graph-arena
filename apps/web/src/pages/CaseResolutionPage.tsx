@@ -8,6 +8,7 @@ import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 import { AudioControls, useAudioManager, useAudioPreferences } from "../narrative/AudioControls";
 import type { AudioManager } from "../narrative/audio";
 import { recordTranscriptOpen } from "../narrative/transcript";
+import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
 
 interface ClosingNarrativeProps {
   pages: ComicPage[];
@@ -71,6 +72,7 @@ export function CaseResolutionPage() {
     <section className="resolution-verdict"><p>{model.submission.ending_narrative}</p><dl><div><dt>Evidence quality</dt><dd>{model.submission.dimensions.evidence_quality}</dd></div><div><dt>Relationship reading</dt><dd>{model.submission.dimensions.relationship_interpretation}</dd></div><div><dt>Protected actors</dt><dd>{model.submission.dimensions.protected_actor_discipline}</dd></div><div><dt>Efficiency</dt><dd>{model.submission.dimensions.efficiency}</dd></div><div><dt>Credits left</dt><dd>{model.submission.credits_remaining}</dd></div></dl></section>
     {sequence && closing.length > 0 && <ClosingNarrative pages={closing} sequence={sequence} variant={closureVariant} audioManager={audioManager} />}
     {sequence?.fictionalization_statement && <p className="comic-fictionalization">{sequence.fictionalization_statement}</p>}
+    {sequence ? <OptionalAudioCue assetIds={sequence.audio_asset_ids} manager={audioManager} /> : null}
     <AudioControls manager={audioManager} />
     <section className="resolution-ledger" aria-labelledby="ledger-title"><h2 id="ledger-title">Investigation ledger</h2><ol>{model.ledger.entries.map((entry) => <li key={entry.entry_id}>{entry.action.replaceAll("_", " ")} · {entry.entry_type.toLowerCase()} {entry.amount} · {entry.status.toLowerCase()} · {entry.balance_after} left</li>)}</ol></section>
     <button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to {catalogueName}</button>
