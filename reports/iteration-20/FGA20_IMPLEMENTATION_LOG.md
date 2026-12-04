@@ -42,7 +42,7 @@
 
 - The first report was generated against the FGA-20 functional revision and validated as `pass`.
 - The first report pointed at the inherited FGA-19 Databricks receipt. FGA-20 keeps that receipt under its evidence path but labels it as inherited baseline evidence; the report never treats it as a fresh FGA-20 cloud run.
-- The release manifest and acceptance report intentionally seal the implementation/media commit `89bcc99894ed4e027f36ce17a599b686e0937adb`; the later receipt-only commit `ffb74b3` stores those generated reports without changing the sealed implementation inputs.
+- The regenerated local release pair is `fga20-local.5`: its manifest and acceptance report seal source revision `d3e38f3fd96b3ceb0023c93860f01f9ca8f42576`, which contains the implementation/media revision `10ada711be6f53ffa966773aebc7c2cfa7acde21` plus the final evidence-reference documentation.
 - The report deliberately separates local player-journey evidence from the remote public data boundary. `actual_engine_run=false`, `truth_source_queried=false` and `databricks_read_only=true` remain explicit.
 - The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current run took `72.31 seconds`; the article uses a deliberately rounded description rather than presenting that duration as an SLO.
 
@@ -52,7 +52,7 @@
 
   `python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-19/fga19-release-manifest-current.json --report reports/iteration-20/databricks-fga20-public-boundary-current.json`
 
-- Result: `PASS`; profile authentication succeeded; thirteen canonical packages passed active-publication, snapshot, count, endpoint and safe-column checks; the query policy remained `SELECT`-only; no protected truth was queried; no mutation was performed; no real graph-engine execution was claimed.
+- Inherited receipt result: `PASS`; profile authentication succeeded; thirteen canonical packages passed active-publication, snapshot, count, endpoint and safe-column checks; the query policy remained `SELECT`-only; no protected truth was queried; no mutation was performed; no real graph-engine execution was claimed. The daily 2026-12-04 renewal attempt failed before any query because the `fga` refresh token is invalid; its receipt records `truth_source_queried=false`, `actual_engine_run=false` and `package_count=0`.
 - The remote receipt reports `35,874` public-boundary records and `80,349` relationships across the thirteen qualified packages. The smallest case has ten records/fourteen relationships; the largest has `9,537` records/`25,112` relationships.
 - The FGA-20 acceptance report consumes this receipt and cross-checks its status, profile, read-only boundary, forbidden columns and package results.
 

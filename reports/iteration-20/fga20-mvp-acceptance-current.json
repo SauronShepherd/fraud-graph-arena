@@ -1,9 +1,9 @@
 {
   "schema_version": "fga20-mvp-acceptance-v1",
   "status": "pass",
-  "source_revision": "89bcc99894ed4e027f36ce17a599b686e0937adb",
-  "release_id": "fga20-local.4",
-  "generated_at_utc": "2026-12-04T12:23:22.981341+00:00",
+  "source_revision": "d3e38f3fd96b3ceb0023c93860f01f9ca8f42576",
+  "release_id": "fga20-local.5",
+  "generated_at_utc": "2026-12-04T14:00:39.208394+00:00",
   "plan_vs_reality": [
     {
       "id": "player-loop",
@@ -25,7 +25,7 @@
       "planned_iteration": "FGA 04–05, FGA 12–14",
       "delivered": "One canonical package contract serves 13 published Databricks public boundaries; package validation remains separate from protected truth.",
       "evidence": [
-        "FGA-20 Databricks receipt",
+        "inherited FGA-19 read-only Databricks receipt",
         "Academy published-case regression"
       ],
       "status": "delivered"
@@ -246,7 +246,7 @@
         "idempotent_replay": true,
         "errors": []
       },
-      "qualification_duration_ms": 59712.1,
+      "qualification_duration_ms": 122096.23,
       "method": "AcademyValidationRunner: component scenarios plus real public API contract, published-case regression and SQLite restart probe"
     },
     "previous_academy_receipt": {
@@ -259,6 +259,8 @@
       "manifest": "config\\narrative\\legacy-media.v2.json",
       "images": 174,
       "audio": 60,
+      "audio_aliases": 5,
+      "physical_audio_files": 65,
       "branch_assets": 83,
       "method": "Browser image decode/contact sheet plus HTTP serving checks for every imported MP3"
     },
@@ -339,7 +341,7 @@
       "reader usability and content breadth beyond the qualified case set",
       "production retention, alerting and operational staffing cost"
     ],
-    "academy_duration_ms": 59712.1,
+    "academy_duration_ms": 122096.23,
     "methods": {
       "case_counts": "Databricks public active-publication and snapshot summaries",
       "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
