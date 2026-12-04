@@ -44,7 +44,7 @@
 - The first report pointed at the inherited FGA-19 Databricks receipt. FGA-20 keeps that receipt under its evidence path but labels it as inherited baseline evidence; the report never treats it as a fresh FGA-20 cloud run.
 - The regenerated local release pair is `fga20-local.5`: its manifest and acceptance report seal source revision `d3e38f3fd96b3ceb0023c93860f01f9ca8f42576`, which contains the implementation/media revision `10ada711be6f53ffa966773aebc7c2cfa7acde21` plus the final evidence-reference documentation.
 - The report deliberately separates local player-journey evidence from the remote public data boundary. `actual_engine_run=false`, `truth_source_queried=false` and `databricks_read_only=true` remain explicit.
-- The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current receipt records `122096.23 ms` (`122.10 seconds`); the article rounds that to roughly two minutes rather than presenting it as an SLO.
+- The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current receipt records `28368.65 ms`; execution time is environment-dependent and is not presented as an SLO or a player-facing latency claim.
 
 ### Databricks qualification
 

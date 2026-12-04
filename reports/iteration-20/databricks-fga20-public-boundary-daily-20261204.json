@@ -1,8 +1,8 @@
 {
   "status": "fail",
   "iteration": "FGA20",
-  "run_at_utc": "2026-12-04T17:09:14.827759+00:00",
-  "source_commit": "09654f40162a8c3acc764a01522073fad859b8af",
+  "run_at_utc": "2026-12-04T17:12:00.376031+00:00",
+  "source_commit": "f3d799ef05c6601f2e95a1267e174557d721924a",
   "profile": "fga",
   "catalog": "sda_dev",
   "schema": "sandbox",
@@ -13,7 +13,7 @@
   "release_manifest": {
     "status": "pass",
     "release_id": "fga20-local.5",
-    "source_revision": "d3e38f3fd96b3ceb0023c93860f01f9ca8f42576",
+    "source_revision": "f3d799ef05c6601f2e95a1267e174557d721924a",
     "unit_count": 8,
     "errors": []
   },
