@@ -18,7 +18,7 @@
 | Databricks qualification uses the requested profile honestly | `qualify_fga19_release.py` executed from the FGA-20 worktree with `--profile fga` | Inherited receipt: `PASS`, 13 packages, read-only `SELECT`; today's renewal is explicitly blocked by the invalid refresh token | Part VII, Release Receipt |
 | Test numbers distinguish inherited evidence from the FGA-20 delta | `test_receipts` in the acceptance report and deterministic focused command | 313 inherited backend tests; 20 focused checks; 3 new acceptance tests | Part VII, Release Receipt |
 | The article keeps the established FGA reading shape and budget | FGA-20 Markdown follows the prior headings, separators and image slots | 4 separators, 12 H2 headings, 30 H3 headings, no fences, 17-minute frontmatter; content/build/link checks | Source Code |
-| The visual story has a newspaper cover and final case-file infographic | `angelic-assets` FGA-20 `1.png`/`2.png`, pinned to commit `9dfa42fe22e98211a7fb3deb5a574be472dee54d` | Both asset URLs returned HTTP 200 `image/png` | Cover, final infographic |
+| The visual story has a newspaper cover and final case-file infographic | `angelic-assets` publicly reachable FGA-20 artwork `1.png`/`2.png`, pinned to commit `9dfa42fe22e98211a7fb3deb5a574be472dee54d` | Both asset URLs returned HTTP 200 `image/png` | Cover, final infographic |
 
 ## Deliberate non-claims
 

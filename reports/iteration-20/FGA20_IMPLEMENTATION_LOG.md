@@ -2,9 +2,9 @@
 
 ## Scope and authority
 
-- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current legacy-media import and visual-audit commit: `89bcc99894ed4e027f36ce17a599b686e0937adb`.
-- Article branch: `main` in the `angelic-articles` checkout. Current article commit: `859b3c1`.
-- Assets branch: `main` in the `angelic-assets` checkout. Current artwork commit: `9dfa42fe22e98211a7fb3deb5a574be472dee54d`.
+- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current implementation/media and visual-audit commit: `10ada711be6f53ffa966773aebc7c2cfa7acde21`.
+- Article branch: `main` in the `angelic-articles` checkout. Current article commit: `4e79695`.
+- Assets branch: `main` in the `angelic-assets` checkout. Current publicly reachable FGA-20 artwork commit: `9dfa42fe22e98211a7fb3deb5a574be472dee54d`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
 - FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the complete legacy media inventory, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
 - The article claims only behaviour represented in this branch or in a stored test/qualification receipt. The FGA-20 delta is the acceptance contract, reproducible report, media integration, focused tests and article evidence trail.
@@ -76,7 +76,7 @@
 
 - The newspaper cover is `images/articles/fga/20-nothing-compares-2-mvp/1.png`; the final infographic is `.../2.png`.
 - Both images use the established dark sepia/charcoal newspaper and case-file visual language, restrained brightness, the Spanish Water Dog detective and the FGA-20 acceptance theme.
-- Both jsDelivr URLs pinned to `9dfa42fe22e98211a7fb3deb5a574be472dee54d` returned HTTP `200` with `image/png`. An earlier guessed short/incorrect revision returned `404`; the article was corrected to the exact full asset commit.
+- Both jsDelivr URLs pinned to `9dfa42fe22e98211a7fb3deb5a574be472dee54d` returned HTTP `200` with `image/png`. An earlier local-only artwork revision returned `404` from the public CDN; the article was corrected to the reachable full asset commit and the published `2.png` filename.
 
 ### Daily review — 2026-12-04: complete legacy media and novice play
 
