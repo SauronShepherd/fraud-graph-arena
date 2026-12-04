@@ -2154,73 +2154,24 @@ Esta iteración contrastó `ending_rules.csv`, `scoring_rules.csv`, `claims.csv`
 
 No se ejecutó una revisión con un modelo inferior porque el entorno no ofrece selección o delegación verificable de capacidad inferior.
 
----
+### Quinta iteración completa
 
-## 41. Guion canónico visible de los tutoriales Academy
+Esta iteración contrastó los diálogos de apertura y cierre, los 46 pasos de tutorial Academy y las reglas de pantalla, audio y accesibilidad. Se añadieron los anexos de guion visible y traducción jugable. La verificación final de esta versión se hará sobre las secciones 0–42.
 
-Los tres paquetes Academy contienen un tutorial guiado. Esta sección traduce su contenido jugable a español y conserva la secuencia, la acción esperada y la condición de avance. Los nombres de controles internos se omiten: el jugador ve la intención de la acción, no su identificador técnico.
+| Pasada | Perspectiva | Resultado |
+|---:|---|---|
+| 1 | Estructura 0–42 y tablas | Limpia |
+| 2 | Guion de pantallas y transiciones | Limpia |
+| 3 | Tutorial T1, T2 y T3 | Limpia |
+| 4 | Diálogo Academy y localización | Limpia |
+| 5 | Audio, efectos y feedback alternativo | Limpia |
+| 6 | Accesibilidad, teclado, transcript y lista | Limpia |
+| 7 | Estados de ronda, pausa, recuperación y cierre | Limpia |
+| 8 | Coherencia con fuentes canónicas y límites | Limpia |
+| 9 | Separación entre funcionalidad observable e implementación | Limpia |
+| 10 | Lectura integral de jugador y revisión editorial | Limpia |
 
-### 41.1 T1 — The Missing 120: tutorial paso a paso
-
-| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
-|---:|---|---|---|
-| 1 | Bienvenido al tablero: identifica cabecera, grafo, papel de consulta, expediente y envío. GraphFrames y Zingg están bloqueados hasta T2 | Reconocer y continuar | Tutorial aceptado; el grafo es el espacio principal |
-| 2 | Selecciona a Buster Bulldog | Abrir el nodo de Buster | Se abre el detalle; los nodos pueden ser personas, organizaciones, cuentas, eventos o documentos |
-| 3 | Lee la procedencia | Revisar fuente y atributos seguros de Buster | Procedencia vista; un registro solo vale por su fuente y campos |
-| 4 | Lee una flecha | Seleccionar `ASSIGNED_TO` de Buster a Register 2 | Relación seleccionada; se lee de origen a destino |
-| 5 | Formula una pregunta precisa | Cotizar “Muestra los registros conectados al faltante de 120 BSC” | La cotización muestra el precio antes de ejecutar |
-| 6 | Revela registros relacionados | Confirmar la consulta guiada | Se añaden eventos y documentos; la consulta no decide culpabilidad |
-| 7 | Sigue la cadena | Trazar acceso → acción → pérdida y admisión → pérdida | Se revisan las relaciones de la ruta completa |
-| 8 | Fija evidencia | Añadir login, apertura manual, faltante y admisión al expediente | Claim completo; seleccionar un sospechoso no basta |
-| 9 | Protege a la reportera | Revisar el informe de Nell y marcarla como protegida | Nell queda protegida, no sospechosa |
-| 10 | Envía el caso | Seleccionar a Buster como sospechoso y enviar | La entrega se vuelve inmutable |
-| 11 | Lee el resultado | Abrir desglose de score y seis finales Academy | Paso no bloqueante; se explican exactitud, evidencia, relaciones, protección y eficiencia |
-
-### 41.2 T2 — The Circular Collar: tutorial paso a paso
-
-| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
-|---:|---|---|---|
-| 1 | Bienvenido al laboratorio de conexiones: Genie queda bloqueado hasta T3 | Reconocer el tablero | Aceptar; relaciones directas, candidatos y exactas tienen distinto significado |
-| 2 | Lee la procedencia de las conexiones | Abrir la leyenda | Comparar fuente directa con conexiones generadas |
-| 3 | Cotiza Zingg | Solicitar la cotización | La cotización es gratuita; ejecutar cuesta 3 créditos |
-| 4 | Ejecuta Zingg | Confirmar la coincidencia | Aparecen candidatos difusos; no se fusionan automáticamente |
-| 5 | Revisa el candidato fuerte | Inspeccionar Cipher Corgi y C. Corgi | Email y teléfono verificados coinciden; el nombre abreviado no invalida por sí solo |
-| 6 | Acepta la fusión correcta | Fusionar ambas fuentes en una identidad | Las fuentes siguen siendo trazables después de consolidar |
-| 7 | Revisa el nombre parecido | Inspeccionar Cipher Corgi y Cypher Corgi | Los identificadores verificados discrepan |
-| 8 | Rechaza la fusión falsa | Mantener Cypher como identidad separada protegida | Rechazar una coincidencia falsa es una acción correcta |
-| 9 | Sigue el ciclo dirigido | Expandir el componente y recorrer Alpha → Beta → Gamma → Alpha | No invertir flechas; el triángulo debe ser dirigido |
-| 10 | Cotiza GraphFrames | Solicitar la cotización | La ejecución deja 3 créditos |
-| 11 | Ejecuta GraphFrames | Confirmar la búsqueda de coincidencias exactas | Aparecen relaciones de dispositivo, IP y dirección |
-| 12 | Clasifica coincidencias | Marcar GF001–003 como relevantes y GF004–005 como infraestructura compartida | Una igualdad exacta puede ser verdadera y benigna |
-| 13 | Compara procedencias | Filtrar y contrastar pagos directos con coincidencias derivadas | El banco establece quién pagó a quién; GraphFrames aporta estructura |
-| 14 | Protege candidato y tenant | Proteger Cypher Corgi y Blue Bowl Bakery | Nombre parecido e infraestructura compartida no son culpabilidad |
-| 15 | Fija evidencia de conexión | Añadir identidad, ciclo, clúster administrativo e infraestructura compartida | El expediente explica conexiones relevantes y benignas |
-| 16 | Envía al controlador | Presentar la identidad fusionada de Cipher | La entrega se vuelve inmutable |
-| 17 | Lee el resultado | Abrir el score de conexiones | Se revisan fusión, dirección, procedencia y protección |
-
-### 41.3 T3 — The Ghost Invoice: tutorial paso a paso
-
-| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
-|---:|---|---|---|
-| 1 | Bienvenido a la investigación Genie: el grafo inicial es deliberadamente escaso y hay 15 créditos | Reconocer el caso | El objetivo es pedir el claim que falta, no un veredicto |
-| 2 | Lee el contrato de consulta | Abrir la consola y revisar alcance, coste, clases y saldo | Cotizar es gratis; ejecutar requiere confirmación |
-| 3 | Cotiza control | Preguntar quién controla al receptor de 4.800 BSC | La consulta ataca un único claim |
-| 4 | Revela control y límites KYC | Ejecutar la consulta | Corporate Registry identifica a Vera; el KYC nulo es una fuente incompleta |
-| 5 | Interpreta el nulo | Clasificar el propietario nulo como “desconocido en la fuente”, no “sin propietario” | Un valor ausente no es un hecho negativo |
-| 6 | Cotiza cronología | Pedir una consulta que normalice ambas facturas | Comparar una zona horaria legítima evita generalizar |
-| 7 | Construye la línea temporal | Ejecutar y abrir la cronología normalizada | GI-401 es válido; GI-404 se crea después del pago y aprobación |
-| 8 | Clasifica cronologías | Marcar GI-401 como cruce horario válido y GI-404 como cronología imposible | La creación del repositorio pesa más que una fecha escrita |
-| 9 | Cotiza cobertura | Pedir contrato, productos de trabajo y cobertura del archivo | Hay que pedir también los límites de la búsqueda |
-| 10 | Revela evidencia parcial | Ejecutar la consulta de cobertura | Evidencia no disponible o parcial aumenta incertidumbre; no prueba inexistencia |
-| 11 | Registra limitaciones | Anotar contrato no disponible y archivo parcial sin afirmar que nunca hubo servicio | Se declara lo que la fuente puede sostener |
-| 12 | Cotiza conflicto | Comparar declaraciones y registros de acceso | Se buscan contradicciones y huecos, no un nombre culpable |
-| 13 | Compara fuentes | Ejecutar y revisar procedencia | El relato de Milo entra en conflicto con controles de acceso y sesión administrativa |
-| 14 | Protege y conserva incertidumbre | Proteger Tara, fijar confianza alta y registrar conversación/cámara no disponibles | Una conclusión fuerte no exige fingir certeza total |
-| 15 | Revisa la consulta ineficiente | Cotizar la pregunta amplia “encuentra cualquier otra cosa sospechosa” y rechazarla | La consulta cuesta 6; la precisión protege presupuesto y razonamiento |
-| 16 | Fija el expediente completo | Añadir control, cronología, procedencia, limitaciones y actor protegido | El expediente explica lo probado y lo desconocido |
-| 17 | Envía conclusión cualificada | Vera como principal, Moonlit como vehículo, Tara protegida, incertidumbre residual | La entrega es gratuita e inmutable |
-| 18 | Lee eficiencia | Abrir desglose de score | La ruta óptima usa cuatro consultas precisas y conserva 3 créditos |
-
+No se ejecutó una revisión con un modelo inferior porque el entorno no ofrece un selector verificable ni delegación con capacidad inferior identificable.
 
 ---
 
@@ -2645,7 +2596,7 @@ El debrief debe señalar el primer movimiento que llevó a la rama equivocada, n
 
 ## 38. Cierre de esta iteración
 
-Después de los anexos 37, 39 y 40, el manual contiene el recorrido completo desde el lanzamiento hasta el debrief y, para cada familia de dificultad, una ruta de resolución, una ruta de fallo, las trampas, la protección de actores, la economía, la evidencia y el estado de certificación.
+Después de los anexos 37, 39, 40, 41 y 42, el manual contiene el recorrido completo desde el lanzamiento hasta el debrief y, para cada familia de dificultad, una ruta de resolución, una ruta de fallo, las trampas, la protección de actores, la economía, la evidencia y el estado de certificación.
 
 El documento puede usarse como:
 
@@ -2775,6 +2726,199 @@ Antes de enviar, revisa en este orden:
 5. ¿El score cruza el umbral del final que queda?
 
 Una falsa acusación no es solo una penalización numérica: puede activar una prioridad específica. Del mismo modo, un caso con score alto pero sin incertidumbre registrada en T3 no cumple el final limpio. El debrief debe mostrar qué regla ganó y qué regla quedó sin cumplir.
+---
 
+## 41. Guion canónico visible de los tutoriales Academy
+
+Los tres paquetes Academy contienen un tutorial guiado. Esta sección traduce su contenido jugable a español y conserva la secuencia, la acción esperada y la condición de avance. Los nombres de controles internos se omiten: el jugador ve la intención de la acción, no su identificador técnico.
+
+### 41.1 T1 — The Missing 120: tutorial paso a paso
+
+| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
+|---:|---|---|---|
+| 1 | Bienvenido al tablero: identifica cabecera, grafo, papel de consulta, expediente y envío. GraphFrames y Zingg están bloqueados hasta T2 | Reconocer y continuar | Tutorial aceptado; el grafo es el espacio principal |
+| 2 | Selecciona a Buster Bulldog | Abrir el nodo de Buster | Se abre el detalle; los nodos pueden ser personas, organizaciones, cuentas, eventos o documentos |
+| 3 | Lee la procedencia | Revisar fuente y atributos seguros de Buster | Procedencia vista; un registro solo vale por su fuente y campos |
+| 4 | Lee una flecha | Seleccionar `ASSIGNED_TO` de Buster a Register 2 | Relación seleccionada; se lee de origen a destino |
+| 5 | Formula una pregunta precisa | Cotizar “Muestra los registros conectados al faltante de 120 BSC” | La cotización muestra el precio antes de ejecutar |
+| 6 | Revela registros relacionados | Confirmar la consulta guiada | Se añaden eventos y documentos; la consulta no decide culpabilidad |
+| 7 | Sigue la cadena | Trazar acceso → acción → pérdida y admisión → pérdida | Se revisan las relaciones de la ruta completa |
+| 8 | Fija evidencia | Añadir login, apertura manual, faltante y admisión al expediente | Claim completo; seleccionar un sospechoso no basta |
+| 9 | Protege a la reportera | Revisar el informe de Nell y marcarla como protegida | Nell queda protegida, no sospechosa |
+| 10 | Envía el caso | Seleccionar a Buster como sospechoso y enviar | La entrega se vuelve inmutable |
+| 11 | Lee el resultado | Abrir desglose de score y seis finales Academy | Paso no bloqueante; se explican exactitud, evidencia, relaciones, protección y eficiencia |
+
+### 41.2 T2 — The Circular Collar: tutorial paso a paso
+
+| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
+|---:|---|---|---|
+| 1 | Bienvenido al laboratorio de conexiones: Genie queda bloqueado hasta T3 | Reconocer el tablero | Aceptar; relaciones directas, candidatos y exactas tienen distinto significado |
+| 2 | Lee la procedencia de las conexiones | Abrir la leyenda | Comparar fuente directa con conexiones generadas |
+| 3 | Cotiza Zingg | Solicitar la cotización | La cotización es gratuita; ejecutar cuesta 3 créditos |
+| 4 | Ejecuta Zingg | Confirmar la coincidencia | Aparecen candidatos difusos; no se fusionan automáticamente |
+| 5 | Revisa el candidato fuerte | Inspeccionar Cipher Corgi y C. Corgi | Email y teléfono verificados coinciden; el nombre abreviado no invalida por sí solo |
+| 6 | Acepta la fusión correcta | Fusionar ambas fuentes en una identidad | Las fuentes siguen siendo trazables después de consolidar |
+| 7 | Revisa el nombre parecido | Inspeccionar Cipher Corgi y Cypher Corgi | Los identificadores verificados discrepan |
+| 8 | Rechaza la fusión falsa | Mantener Cypher como identidad separada protegida | Rechazar una coincidencia falsa es una acción correcta |
+| 9 | Sigue el ciclo dirigido | Expandir el componente y recorrer Alpha → Beta → Gamma → Alpha | No invertir flechas; el triángulo debe ser dirigido |
+| 10 | Cotiza GraphFrames | Solicitar la cotización | La ejecución deja 3 créditos |
+| 11 | Ejecuta GraphFrames | Confirmar la búsqueda de coincidencias exactas | Aparecen relaciones de dispositivo, IP y dirección |
+| 12 | Clasifica coincidencias | Marcar GF001–003 como relevantes y GF004–005 como infraestructura compartida | Una igualdad exacta puede ser verdadera y benigna |
+| 13 | Compara procedencias | Filtrar y contrastar pagos directos con coincidencias derivadas | El banco establece quién pagó a quién; GraphFrames aporta estructura |
+| 14 | Protege candidato y tenant | Proteger Cypher Corgi y Blue Bowl Bakery | Nombre parecido e infraestructura compartida no son culpabilidad |
+| 15 | Fija evidencia de conexión | Añadir identidad, ciclo, clúster administrativo e infraestructura compartida | El expediente explica conexiones relevantes y benignas |
+| 16 | Envía al controlador | Presentar la identidad fusionada de Cipher | La entrega se vuelve inmutable |
+| 17 | Lee el resultado | Abrir el score de conexiones | Se revisan fusión, dirección, procedencia y protección |
+
+### 41.3 T3 — The Ghost Invoice: tutorial paso a paso
+
+| Paso | Texto y objetivo visible | Acción del jugador | Condición de avance / pista |
+|---:|---|---|---|
+| 1 | Bienvenido a la investigación Genie: el grafo inicial es deliberadamente escaso y hay 15 créditos | Reconocer el caso | El objetivo es pedir el claim que falta, no un veredicto |
+| 2 | Lee el contrato de consulta | Abrir la consola y revisar alcance, coste, clases y saldo | Cotizar es gratis; ejecutar requiere confirmación |
+| 3 | Cotiza control | Preguntar quién controla al receptor de 4.800 BSC | La consulta ataca un único claim |
+| 4 | Revela control y límites KYC | Ejecutar la consulta | Corporate Registry identifica a Vera; el KYC nulo es una fuente incompleta |
+| 5 | Interpreta el nulo | Clasificar el propietario nulo como “desconocido en la fuente”, no “sin propietario” | Un valor ausente no es un hecho negativo |
+| 6 | Cotiza cronología | Pedir una consulta que normalice ambas facturas | Comparar una zona horaria legítima evita generalizar |
+| 7 | Construye la línea temporal | Ejecutar y abrir la cronología normalizada | GI-401 es válido; GI-404 se crea después del pago y aprobación |
+| 8 | Clasifica cronologías | Marcar GI-401 como cruce horario válido y GI-404 como cronología imposible | La creación del repositorio pesa más que una fecha escrita |
+| 9 | Cotiza cobertura | Pedir contrato, productos de trabajo y cobertura del archivo | Hay que pedir también los límites de la búsqueda |
+| 10 | Revela evidencia parcial | Ejecutar la consulta de cobertura | Evidencia no disponible o parcial aumenta incertidumbre; no prueba inexistencia |
+| 11 | Registra limitaciones | Anotar contrato no disponible y archivo parcial sin afirmar que nunca hubo servicio | Se declara lo que la fuente puede sostener |
+| 12 | Cotiza conflicto | Comparar declaraciones y registros de acceso | Se buscan contradicciones y huecos, no un nombre culpable |
+| 13 | Compara fuentes | Ejecutar y revisar procedencia | El relato de Milo entra en conflicto con controles de acceso y sesión administrativa |
+| 14 | Protege y conserva incertidumbre | Proteger Tara, fijar confianza alta y registrar conversación/cámara no disponibles | Una conclusión fuerte no exige fingir certeza total |
+| 15 | Revisa la consulta ineficiente | Cotizar la pregunta amplia “encuentra cualquier otra cosa sospechosa” y rechazarla | La consulta cuesta 6; la precisión protege presupuesto y razonamiento |
+| 16 | Fija el expediente completo | Añadir control, cronología, procedencia, limitaciones y actor protegido | El expediente explica lo probado y lo desconocido |
+| 17 | Envía conclusión cualificada | Vera como principal, Moonlit como vehículo, Tara protegida, incertidumbre residual | La entrega es gratuita e inmutable |
+| 18 | Lee eficiencia | Abrir desglose de score | La ruta óptima usa cuatro consultas precisas y conserva 3 créditos |
+
+---
+
+## 42. Guion de diálogo Academy en español
+
+Las siguientes líneas son la traducción jugable del diálogo canónico de apertura y cierre de T1–T3. El texto de apertura enseña el problema; el cierre demuestra cómo una conclusión defendible se construye con el expediente y protege a quien no corresponde acusar.
+
+### 42.1 T1 — Apertura
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Nell | Detective, al Registro 2 le faltan 120 BSC. |
+| 2 | Detective | ¿Quién estaba asignado? |
+| 3 | Nell | Buster Bulldog. Trabajó en el turno de tarde. |
+| 4 | Detective | ¿Qué registros están disponibles? |
+| 5 | Nell | La plantilla, la auditoría del registro, la conciliación de cierre y mi informe del incidente ya están cargados en el caso. |
+| 6 | Detective | Bien. Empezaré por los nodos que ya están visibles en el tablero. |
+| 7 | Nell | ¿Y si no explican el faltante? |
+| 8 | Detective | Haré una consulta precisa y añadiré al grafo los registros devueltos. |
+| 9 | Nell | ¿Qué vas a seguir? |
+| 10 | Detective | Las flechas, su dirección y la fuente que hay detrás de cada relación. |
+| 11 | Nell | Solo quiero que identifiques a la persona responsable. |
+| 12 | Detective | Y que todos los demás queden protegidos de una suposición. Es parte del mismo trabajo. |
+
+### 42.2 T1 — Cierre
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Buster | Has encontrado un faltante. Eso no demuestra que yo lo tomara. |
+| 2 | Detective | Tu asignación de turno te vincula con el Registro 2. |
+| 3 | Buster | Trabajé allí toda la tarde. |
+| 4 | Detective | La auditoría del POS registra una apertura manual sin venta bajo tu sesión activa a las 21:14. |
+| 5 | Buster | Un cajón puede abrirse por muchos motivos. |
+| 6 | Detective | Después, la conciliación de cierre registra exactamente 120 BSC desaparecidos. |
+| 7 | Buster | Eso todavía no identifica adónde fue el dinero. |
+| 8 | Detective | Tu mensaje sí. Admitiste tomar los mismos 120 BSC y ofreciste devolverlos. |
+| 9 | Buster | Fue un error. |
+| 10 | Detective | El grafo establece acceso, acción, pérdida y admisión. |
+| 11 | Buster | ¿Y Nell? |
+| 12 | Detective | Presentó el informe y pidió la investigación. Ninguna evidencia la conecta con la pérdida. |
+| 13 | Buster | Entonces todos los caminos relevantes terminan en mi nodo. |
+| 14 | Detective | Buster Bulldog: principal culpable. Nell Newf: reportera protegida. Caso cerrado. |
+
+### 42.3 T2 — Apertura
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Analista | Tres empresas hicieron pagos en una cadena cerrada la misma mañana. |
+| 2 | Detective | ¿Quién parece controlarlas? |
+| 3 | Analista | El Registro Corporativo sitúa a Cipher Corgi sobre Alpha y Beta. El portal de Gamma muestra a un administrador llamado C. Corgi. |
+| 4 | Detective | Dos fuentes que podrían describir a una misma persona. |
+| 5 | Analista | Zingg también propuso a Cypher Corgi, contable de Blue Bowl Bakery. |
+| 6 | Detective | Un nombre parecido crea un candidato, no una identidad. |
+| 7 | Analista | Después de revisar la identidad, GraphFrames puede comparar dispositivos, IP y direcciones exactas. |
+| 8 | Detective | Las coincidencias exactas también necesitan contexto. |
+| 9 | Analista | Gamma y la panadería comparten una sede registrada y un quiosco público de trámites. |
+| 10 | Detective | La infraestructura compartida puede explicar una conexión sin crear culpabilidad. |
+| 11 | Analista | ¿Y los tres pagos? |
+| 12 | Detective | Son relaciones bancarias directas. Seguiré sus flechas en orden. |
+| 13 | Analista | Genie sigue bloqueado en esta lección. |
+| 14 | Detective | Mejor. Hoy aprenderemos qué significan las conexiones antes de pedir más conexiones. |
+
+### 42.4 T2 — Cierre
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Cipher | C. Corgi es solo un usuario abreviado del portal. No puedes asumir que ese registro sea mío. |
+| 2 | Detective | No lo asumí. Zingg propuso el candidato y el email y teléfono verificados confirmaron la fusión. |
+| 3 | Cipher | Entonces quizá Cypher Corgi sea otra versión de la misma identidad. |
+| 4 | Detective | No. Cypher tiene identificador, email, teléfono y empleador distintos. Rechazamos ese candidato. |
+| 5 | Cipher | Los nombres no son fiables. ¿Qué ocurre con las empresas? |
+| 6 | Detective | Alpha pagó a Beta. Beta pagó a Gamma. Gamma pagó a Alpha. El ciclo dirigido devuelve los fondos a la empresa de partida. |
+| 7 | Cipher | Un círculo comercial no demuestra una administración común. |
+| 8 | Detective | GraphFrames conectó los tres portales mediante el mismo dispositivo administrativo y la misma IP. |
+| 9 | Cipher | Gamma también comparte dirección y dispositivo con Blue Bowl Bakery. |
+| 10 | Detective | Una sede registrada y un quiosco público. Coincidencias exactas, pero infraestructura compartida benigna. |
+| 11 | Cipher | Así que dejaste a la panadería y a Cypher fuera de la acusación. |
+| 12 | Detective | Sí. Sus conexiones explican proximidad, no participación. |
+| 13 | Cipher | ¿Y la identidad fusionada entre Alpha, Beta y Gamma? |
+| 14 | Detective | Un controlador representado por dos registros de origen. |
+| 15 | Cipher | Entonces toda conexión relevante converge en mí. |
+| 16 | Detective | Fusión correcta. Fusión falsa evitada. Ciclo dirigido establecido. Cipher Corgi: controlador principal. Caso cerrado. |
+
+### 42.5 T3 — Apertura
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Tara | Detective, City Kennels pagó 4.800 BSC por la factura GI-404. |
+| 2 | Detective | Y el archivo de la factura apareció en el repositorio dos días después del pago. |
+| 3 | Tara | Eso dice la alerta. También tenemos otra factura cuya fecha local parece un día anterior a su recepción UTC. |
+| 4 | Detective | Entonces una advertencia puede ser un problema de zona horaria y la otra una cronología imposible. |
+| 5 | Tara | Un representante de Moonlit dice que yo pedí antedatar GI-404. |
+| 6 | Detective | Una declaración registra una afirmación. No convierte la afirmación en un hecho verificado. |
+| 7 | Tara | El grafo sigue escaso. ¿Cómo encontrarás lo que falta? |
+| 8 | Detective | Con consultas Genie precisas: quién controla al receptor, qué muestra la cronología normalizada, qué documentos existen y qué fuentes entran en conflicto. |
+| 9 | Tara | La Academia te dio quince créditos. |
+| 10 | Detective | Suficientes para cuatro buenas preguntas y una decisión de no formular una mala. |
+| 11 | Tara | ¿Y si una búsqueda no devuelve nada? |
+| 12 | Detective | La ejecución sigue costando créditos. Un resultado vacío es información, no un reembolso. |
+| 13 | Tara | Entonces sigue las fuentes, no la acusación. |
+| 14 | Detective | Y registra lo que sigue siendo desconocido en lugar de rellenarlo con una suposición. |
+
+### 42.6 T3 — Cierre
+
+| Secuencia | Voz | Línea |
+|---:|---|---|
+| 1 | Vera | Tu extracto KYC no nombra a ningún beneficiario efectivo. |
+| 2 | Detective | Contiene un campo nulo en un registro antiguo e incompleto. El Registro Corporativo te identifica como directora única de Moonlit. |
+| 3 | Vera | El pago fue a la empresa, no a mí personalmente. |
+| 4 | Detective | Moonlit es propietaria de la cuenta receptora y tú controlas Moonlit. |
+| 5 | Vera | La factura está fechada antes del pago. |
+| 6 | Detective | La fecha escrita en la factura es una afirmación. El repositorio creó el archivo el seis de abril, más de dos días después del pago. |
+| 7 | Vera | Aun así hubo una aprobación. |
+| 8 | Detective | Creada a las 18:10 después de tu acceso de administradora de proveedores desde tu portátil asignado. |
+| 9 | Vera | Milo dice que Tara pidió antedatarla. |
+| 10 | Detective | Tara había salido de la oficina antes de ese acceso. Los registros independientes no respaldan la acusación de Milo. |
+| 11 | Vera | La cámara podría haberlo aclarado. |
+| 12 | Detective | No está disponible. Esa incertidumbre queda registrada. |
+| 13 | Vera | Y no encontraste contrato ni producto de trabajo. |
+| 14 | Detective | El contrato no está disponible y el archivo es parcial. No afirmaré que nunca existió el servicio. |
+| 15 | Vera | Y aun así me nombras. |
+| 16 | Detective | Con confianza alta, no con certeza inventada: control del receptor, pago anterior a la creación del archivo y aprobación creada desde tu sesión de proveedor. |
+| 17 | Vera | Entonces los registros ausentes no borran los registros que sí existen. |
+| 18 | Detective | Exacto. Vera Vizsla: principal culpable. Tara Terrier: empleada protegida. Incertidumbre residual conservada. Caso cerrado. |
+
+### 42.7 Regla de localización
+
+El texto visible puede traducirse, pero no debe perder cuatro ideas: una fuente puede limitar una conclusión; una consulta no decide culpabilidad; la protección es parte del trabajo; y una conclusión de alta confianza no es certeza inventada. Las líneas de diálogo deben poder saltarse, leerse en transcript y escucharse con audio opcional.
 
 
