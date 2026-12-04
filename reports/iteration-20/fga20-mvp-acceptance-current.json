@@ -1,9 +1,9 @@
 {
   "schema_version": "fga20-mvp-acceptance-v1",
   "status": "pass",
-  "source_revision": "693fbf6065a76588e3fcc921ae7477cb05fb3c1b",
+  "source_revision": "0dc60a1266a99b63d613e8c6d683addb2742e275",
   "release_id": "fga19-mvp.1",
-  "generated_at_utc": "2026-12-04T07:26:47.745076+00:00",
+  "generated_at_utc": "2026-12-04T07:34:05.108887+00:00",
   "plan_vs_reality": [
     {
       "id": "player-loop",
@@ -13,7 +13,7 @@
         "academy-complete-game-loop",
         "13 canonical API loops",
         "13 canonical browser loops",
-        "18 historical browser E2E tests",
+        "31 current browser E2E tests",
         "313 historical backend tests"
       ],
       "status": "delivered"
@@ -244,7 +244,7 @@
         "idempotent_replay": true,
         "errors": []
       },
-      "qualification_duration_ms": 66770.81,
+      "qualification_duration_ms": 62414.0,
       "method": "AcademyValidationRunner: component scenarios plus real public API contract, published-case regression and SQLite restart probe"
     },
     "previous_academy_receipt": {
@@ -275,9 +275,9 @@
         "source": "apps/web (current Vitest run)"
       },
       "browser_e2e": {
-        "count": 13,
+        "count": 31,
         "status": "pass",
-        "source": "apps/web/e2e/all-paths-complete-loop.spec.ts (current run)"
+        "source": "apps/web (current Playwright run)"
       },
       "historical_browser_e2e": {
         "count": 18,
@@ -293,6 +293,11 @@
         "count": 13,
         "status": "pass",
         "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"
+      },
+      "academy_browser_journeys": {
+        "count": 2,
+        "status": "pass",
+        "source": "apps/web/e2e/academy-complete-loop.spec.ts; apps/web/e2e/walking-skeleton.spec.ts"
       }
     },
     "deployment_evidence": {
@@ -309,7 +314,7 @@
       "reader usability and content breadth beyond the qualified case set",
       "production retention, alerting and operational staffing cost"
     ],
-    "academy_duration_ms": 66770.81,
+    "academy_duration_ms": 62414.0,
     "methods": {
       "case_counts": "Databricks public active-publication and snapshot summaries",
       "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
