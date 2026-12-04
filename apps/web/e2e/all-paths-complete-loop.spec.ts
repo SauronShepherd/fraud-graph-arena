@@ -1,10 +1,19 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const paths = [
+  { name: /detective academy/i, caseId: "ACADEMY_T01", open: /open training case/i },
   { name: /detective academy/i, caseId: "ACADEMY_T02", open: /open training case/i },
+  { name: /detective academy/i, caseId: "ACADEMY_T03", open: /open training case/i },
+  { name: /puppy/i, caseId: "BISCUIT_RELIEF", open: /open case file/i },
+  { name: /puppy/i, caseId: "CEO_BARKED_TWICE", open: /open case file/i },
   { name: /puppy/i, caseId: "MADDOG", open: /open case file/i },
   { name: /adult dog/i, caseId: "BONE_LEDGER", open: /open case file/i },
+  { name: /adult dog/i, caseId: "DOWNLINE", open: /open case file/i },
+  { name: /adult dog/i, caseId: "GOLDEN_HYDRANT", open: /open case file/i },
+  { name: /adult dog/i, caseId: "PHANTOM_VET", open: /open case file/i },
+  { name: /senior dog/i, caseId: "CRYPTO_KENNEL_LONG_CON", open: /open case file/i },
   { name: /senior dog/i, caseId: "LOVE_LEASHES_OFFSHORE", open: /open case file/i },
+  { name: /senior dog/i, caseId: "PANAMA_PAWPERS", open: /open case file/i },
 ];
 
 async function completePath(page: Page, path: (typeof paths)[number]) {
