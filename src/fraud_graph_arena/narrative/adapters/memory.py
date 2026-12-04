@@ -13,7 +13,7 @@ from fraud_graph_arena.paths import project_root
 def _legacy_media() -> dict[str, Any]:
     """Load the reviewed historical media registry without making it authoritative truth."""
 
-    path = project_root() / "config" / "narrative" / "legacy-media.v1.json"
+    path = project_root() / "config" / "narrative" / "legacy-media.v2.json"
     if not path.is_file():
         return {}
     value = json.loads(path.read_text(encoding="utf-8"))

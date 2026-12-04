@@ -39,12 +39,17 @@ test("a high-intelligence novice recovers from wrong turns and still closes a ca
   const next = page.getByRole("button", { name: "Next page" });
   if (await next.count()) {
     await next.click();
-    await expect(page.getByRole("button", { name: /enter the case board/i })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("button", { name: /enter the case board/i })).toBeVisible();
+    await expect(progress).toHaveText(/Page 2 of \d+/i);
     await page.getByRole("button", { name: "Previous page" }).click();
-    await expect(progress).toHaveText(/Page 1 of 2/i);
-    await page.getByRole("button", { name: "Next page" }).click();
+    await expect(progress).toHaveText(/Page 1 of \d+/i);
+    let pagesAdvanced = 0;
+    while (await page.getByRole("button", { name: "Next page" }).count()) {
+      await page.getByRole("button", { name: "Next page" }).click();
+      pagesAdvanced += 1;
+      if (pagesAdvanced > 20) throw new Error("novice exploration exceeded the opening page guard");
+    }
+    await expect(page.getByRole("button", { name: /enter the case board/i })).toBeVisible();
   }
   const audioButton = page.getByRole("button", { name: /play optional soundtrack/i });
   if (await audioButton.count()) await audioButton.click();

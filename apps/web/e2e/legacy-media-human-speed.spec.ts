@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const HUMAN_STEP_MS = 220;
@@ -160,6 +162,68 @@ test.describe("legacy visual catalogue", () => {
       await page.goto("/paths");
       await humanPause(page);
     }
+  });
+
+  test("decodes the complete imported legacy visual library and serves its audio archive", async ({ page }) => {
+    test.setTimeout(180_000);
+    const registryPath = path.resolve(process.cwd(), "../../config/narrative/legacy-media.v2.json");
+    const media = JSON.parse(await readFile(registryPath, "utf8")) as {
+      visual_library: Array<{ path: string }>;
+      audio_archive: Array<{ path: string }>;
+    };
+    await page.goto("/paths");
+    await expect(page.locator(".selection-art-frame img")).toHaveAttribute("src", /SELECT_PATH\.png$/);
+
+    const imageUrls = media.visual_library.map((item) => `/assets/${item.path}`);
+    const imageResult = await page.evaluate(async (urls) => {
+      const grid = document.createElement("section");
+      grid.setAttribute("data-testid", "legacy-visual-audit-grid");
+      grid.setAttribute("aria-label", "Complete legacy visual asset audit");
+      Object.assign(grid.style, {
+        display: "grid",
+        gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
+        gap: "8px",
+        marginTop: "24px",
+        padding: "16px",
+        background: "#15120f",
+      });
+      document.body.appendChild(grid);
+      const images = urls.map((url) => {
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = `Legacy visual audit ${url}`;
+        image.width = 160;
+        image.height = 92;
+        image.style.width = "100%";
+        image.style.height = "92px";
+        image.style.objectFit = "cover";
+        image.style.background = "#2b241d";
+        grid.appendChild(image);
+        return image;
+      });
+      const failures: string[] = [];
+      await Promise.all(images.map((image) => new Promise<void>((resolve) => {
+        const finish = () => {
+          if (!image.complete || image.naturalWidth === 0) failures.push(image.src);
+          resolve();
+        };
+        if (image.complete) finish();
+        else {
+          image.addEventListener("load", finish, { once: true });
+          image.addEventListener("error", finish, { once: true });
+        }
+      })));
+      return { count: images.length, failures };
+    }, imageUrls);
+    expect(imageResult.count).toBe(174);
+    expect(imageResult.failures, "every imported legacy image must decode in a real browser").toEqual([]);
+    await captureVisual(page, "complete-legacy-visual-library");
+
+    const audioFailures = await Promise.all(media.audio_archive.map(async (item) => {
+      const response = await page.request.get(new URL(`/assets/${item.path}`, page.url()).toString());
+      return response.ok() ? null : `${item.path} (${response.status()})`;
+    }));
+    expect(audioFailures.filter(Boolean), "every imported legacy audio file must be served").toEqual([]);
   });
 });
 

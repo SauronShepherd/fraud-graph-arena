@@ -9,7 +9,7 @@ from fraud_graph_arena.paths import project_root
 
 
 def _media() -> dict:
-    return json.loads((project_root() / "config/narrative/legacy-media.v1.json").read_text(encoding="utf-8"))
+    return json.loads((project_root() / "config/narrative/legacy-media.v2.json").read_text(encoding="utf-8"))
 
 
 def _specs(value: object) -> list[dict]:
@@ -27,6 +27,41 @@ def test_legacy_selection_and_audio_assets_are_shipped() -> None:
     audio_paths = [item["source"] for item in media["audio"].values()]
     for relative_path in [*selection_paths, *audio_paths]:
         assert (assets_root / relative_path).is_file(), relative_path
+
+
+def test_complete_old_repository_inventory_is_shipped_and_hashed() -> None:
+    media = _media()
+    assets_root = project_root() / "apps/web/public/assets"
+
+    assert media["source"]["source_image_count"] == 174
+    assert media["source"]["source_audio_count"] == 60
+    assert media["source"]["served_image_count"] == 174
+    assert media["source"]["served_audio_count"] == 60
+
+    visual_library = media["visual_library"]
+    assert len(visual_library) == 174
+    assert len({item["path"] for item in visual_library}) == 174
+    for item in visual_library:
+        path = assets_root / str(item["path"])
+        assert path.is_file(), item["path"]
+        assert path.stat().st_size == item["bytes"], item["path"]
+        assert item["sha256"] and len(item["sha256"]) == 64
+
+    audio_library = media["audio_archive"]
+    assert len(audio_library) == 60
+    assert len({item["path"] for item in audio_library}) == 60
+    for item in audio_library:
+        path = assets_root / str(item["path"])
+        assert path.is_file(), item["path"]
+        assert path.stat().st_size == item["bytes"], item["path"]
+        assert item["sha256"] and len(item["sha256"]) == 64
+
+
+def test_old_academy_placeholders_are_not_silently_claimed_as_playable() -> None:
+    media = _media()
+    boundary = media["legacy_planned_cases"]["DETECTIVE_ACADEMY"]
+    assert boundary["playable_current_packages"] == ["ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03"]
+    assert boundary["not_migrated_without_case_data"] == [f"ACADEMY_T{i:02d}" for i in range(4, 13)]
 
 
 def test_each_canonical_case_has_a_reviewed_visual_route_and_audio_fallback() -> None:

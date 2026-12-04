@@ -62,10 +62,10 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-12-04T11:00:09.824636+00:00",
-  "release_id": "fga20-local.1",
+  "generated_at_utc": "2026-12-04T12:13:31.326737+00:00",
+  "release_id": "fga20-local.3",
   "schema_version": "fga19-release-v1",
-  "source_revision": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+  "source_revision": "fb634189c4ad5b6b7a9220e36df2fd256ab77f2a",
   "units": [
     {
       "digest": "sha256:11480952dccbd6458a438be38fa5f856dabcd5a76041be5ce43cf3e9d63f06e7",
@@ -77,7 +77,7 @@
       "version": "fga19-web-v1"
     },
     {
-      "digest": "sha256:58091ec4385d24a7243b9266a961a932e453c7379d08656e6d1d2c25af12a54d",
+      "digest": "sha256:bbb69e29ad5740689838be2fae4e0b7d5fa8a7ac2b52b2e79fff0c3922a12908",
       "digest_algorithm": "sha256-tree-v1",
       "id": "python_backend",
       "immutable": true,
@@ -113,16 +113,16 @@
       "version": "fga02-board-assets-v1"
     },
     {
-      "digest": "sha256:dc19c4d62fb243eae2f9a543dba2f6c82083898d15b6f3d5efd3e0a235d8b056",
+      "digest": "sha256:4e501b948942c1856cccb16ed064c1b770bc14f58cadaf64abced0828945536d",
       "digest_algorithm": "sha256-tree-v1",
       "id": "narrative_registry",
       "immutable": true,
       "kind": "narrative",
-      "path": "config/narrative/legacy-media.v1.json",
-      "version": "fga20-narrative-registry-v1"
+      "path": "config/narrative/legacy-media.v2.json",
+      "version": "fga20-narrative-registry-v2"
     },
     {
-      "digest": "sha256:9423a8653016f656c73ffcd44a1cfcf6962b0ee484fc8ea53d7db1ab62c1fb64",
+      "digest": "sha256:01ec7b3eb66f62e6e3945618694b989de0a5254fa0272b1807b3d1f14b101fbb",
       "digest_algorithm": "sha256-tree-v1",
       "id": "narrative_media",
       "immutable": true,

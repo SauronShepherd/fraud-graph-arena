@@ -1,8 +1,8 @@
 {
   "status": "fail",
   "iteration": "FGA19",
-  "run_at_utc": "2026-12-04T11:00:16.476283+00:00",
-  "source_commit": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+  "run_at_utc": "2026-12-04T12:17:16.197785+00:00",
+  "source_commit": "fb634189c4ad5b6b7a9220e36df2fd256ab77f2a",
   "profile": "fga",
   "catalog": "sda_dev",
   "schema": "sandbox",
@@ -12,8 +12,8 @@
   "actual_engine_run": false,
   "release_manifest": {
     "status": "pass",
-    "release_id": "fga20-local.1",
-    "source_revision": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+    "release_id": "fga20-local.3",
+    "source_revision": "fb634189c4ad5b6b7a9220e36df2fd256ab77f2a",
     "unit_count": 8,
     "errors": []
   },

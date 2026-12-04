@@ -1,0 +1,3651 @@
+{
+  "schema_version": "fga20-legacy-media-v2",
+  "source": {
+    "repository": "fraud-graph-arena-old",
+    "asset_directory": "images",
+    "audio_directory": "audios/songs",
+    "rights_status": "PROJECT_OWNED_OR_LICENSED",
+    "license_record_id": "fga-jazz-development-fixture",
+    "approval_status": "APPROVED_FOR_DEVELOPMENT",
+    "coverage_note": "The complete legacy images/ and audios/songs/ inventory is shipped and hashed. Active narrative panels use reviewed case-specific material where it exists; remaining branch, debrief and generic scene art is catalogued explicitly and never treated as evidence. T4-T12 remain historical catalogue declarations without current case packages, so they are not silently presented as playable cases.",
+    "source_image_count": 174,
+    "source_audio_count": 60,
+    "served_image_count": 174,
+    "served_audio_count": 60,
+    "import_policy": "COPY_WITH_TRIMMED_WHITESPACE_AND_SHA256_RECEIPT"
+  },
+  "selection": {
+    "path": "legacy/selection/SELECT_PATH.png",
+    "cases": {
+      "DETECTIVE_ACADEMY": "legacy/selection/SELECT_CASE_ACADEMY.png",
+      "PUPPY": "legacy/selection/SELECT_CASE_PUPPY.png",
+      "ADULT_DOG": "legacy/selection/SELECT_CASE_ADULT.png",
+      "SENIOR_DOG": "legacy/selection/SELECT_CASE_SENIOR.png"
+    }
+  },
+  "audio": {
+    "legacy-navigation-theme": {
+      "source": "legacy/audio/legacy-navigation-theme.mp3",
+      "bus": "music",
+      "purpose": "Optional navigation and shared case ambience"
+    },
+    "legacy-p1-opening": {
+      "source": "legacy/audio/legacy-p1-opening.mp3",
+      "bus": "music",
+      "purpose": "Optional P1 opening music"
+    },
+    "legacy-p1-closing": {
+      "source": "legacy/audio/legacy-p1-closing.mp3",
+      "bus": "music",
+      "purpose": "Optional P1 closing music"
+    },
+    "legacy-p2-opening": {
+      "source": "legacy/audio/legacy-p2-opening.mp3",
+      "bus": "music",
+      "purpose": "Optional P2 opening music"
+    },
+    "legacy-p2-closing": {
+      "source": "legacy/audio/legacy-p2-closing.mp3",
+      "bus": "music",
+      "purpose": "Optional P2 closing music"
+    }
+  },
+  "cases": {
+    "ACADEMY_T01": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/T1_OPEN_1.png",
+          "title": "The first lesson",
+          "caption": "The academy opens with a small file: observe the board, read the links and resist the urge to name a culprit before the records agree.",
+          "alt_text": "Legacy Academy comic panel for T1: the first lesson begins."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/T1_CLOSE_1.png",
+            "title": "A bounded conclusion",
+            "caption": "The first lesson closes with a conclusion that says exactly what the visible evidence can support.",
+            "alt_text": "Legacy Academy comic panel for T1: a bounded conclusion."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/T1_CLOSE_1.png",
+            "title": "A useful lead",
+            "caption": "The first lesson leaves a useful lead on the board, while the unresolved edge remains visible.",
+            "alt_text": "Legacy Academy comic panel for T1: a useful lead remains."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/T1_CLOSE_1.png",
+            "title": "The lesson continues",
+            "caption": "The first lesson records the failed conclusion without changing the evidence or hiding the next question.",
+            "alt_text": "Legacy Academy comic panel for T1: the lesson continues after a failed conclusion."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "ACADEMY_T02": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/T2_OPEN_1.png",
+          "title": "Connections lab",
+          "caption": "The second lesson asks the player to distinguish a useful connection from a tempting coincidence before spending a credit.",
+          "alt_text": "Legacy Academy comic panel for T2: the connections lab begins."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/T2_CLOSE_1.png",
+            "title": "The cycle is readable",
+            "caption": "The connection cycle closes with the supported relationship separated from the false one.",
+            "alt_text": "Legacy Academy comic panel for T2: the supported cycle is readable."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/T2_CLOSE_1.png",
+            "title": "The cycle is incomplete",
+            "caption": "The connection cycle points in the right direction, but one relationship still needs review.",
+            "alt_text": "Legacy Academy comic panel for T2: the cycle remains incomplete."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/T2_CLOSE_1.png",
+            "title": "Return to the links",
+            "caption": "The connection cycle is left for another pass; the board preserves the evidence and the player can try again.",
+            "alt_text": "Legacy Academy comic panel for T2: return to the links."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "ACADEMY_T03": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/T3_OPEN_1.png",
+          "title": "The query desk",
+          "caption": "The third lesson turns the case into a precise question: compare records, respect chronology and keep the budget visible.",
+          "alt_text": "Legacy Academy comic panel for T3: the query desk opens."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/T3_CLOSE_1.png",
+            "title": "The query holds",
+            "caption": "The query desk closes with a reproducible path from the visible records to the final receipt.",
+            "alt_text": "Legacy Academy comic panel for T3: the query holds."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/T3_CLOSE_1.png",
+            "title": "The query needs one more pass",
+            "caption": "The query found a direction, but its final claim remains narrower than the first impression.",
+            "alt_text": "Legacy Academy comic panel for T3: the query needs another pass."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/T3_CLOSE_1.png",
+            "title": "The query is returned",
+            "caption": "The query is returned to the desk with its evidence intact and its unsupported leap marked for review.",
+            "alt_text": "Legacy Academy comic panel for T3: the query is returned."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "BISCUIT_RELIEF": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/P3-BUDGET-01.png",
+          "title": "The relief file arrives",
+          "caption": "The relief file arrives with an emotional story and a practical question: follow the money without confusing sympathy with proof.",
+          "alt_text": "Legacy Puppy scene for the Biscuit Relief case: the file arrives."
+        },
+        {
+          "asset": "legacy/cases/P3-BUDGET-02.png",
+          "title": "The Great Biscuit Relief Fund — budget-exhaustion branch",
+          "caption": "The Great Biscuit Relief Fund: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Great Biscuit Relief Fund."
+        },
+        {
+          "asset": "legacy/cases/P3-BUDGET-03.png",
+          "title": "The Great Biscuit Relief Fund — budget-exhaustion branch",
+          "caption": "The Great Biscuit Relief Fund: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Great Biscuit Relief Fund."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/P3-PARTIAL-01.png",
+            "title": "The relief file is bounded",
+            "caption": "The relief file closes with a supported mechanism and no larger accusation than the evidence can carry.",
+            "alt_text": "Legacy Puppy scene for the Biscuit Relief case: a bounded receipt."
+          },
+          {
+            "asset": "legacy/cases/P3-PARTIAL-02.png",
+            "title": "The Great Biscuit Relief Fund — excellent ending scene",
+            "caption": "The Great Biscuit Relief Fund · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Great Biscuit Relief Fund."
+          },
+          {
+            "asset": "legacy/cases/P3-PARTIAL-03.png",
+            "title": "The Great Biscuit Relief Fund — excellent ending scene",
+            "caption": "The Great Biscuit Relief Fund · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Great Biscuit Relief Fund."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/P3-PARTIAL-01.png",
+            "title": "The relief file is partial",
+            "caption": "The relief file has a credible direction, but an unresolved edge remains on the board.",
+            "alt_text": "Legacy Puppy scene for the Biscuit Relief case: a partial receipt."
+          },
+          {
+            "asset": "legacy/cases/P3-PARTIAL-02.png",
+            "title": "The Great Biscuit Relief Fund — partial ending scene",
+            "caption": "The Great Biscuit Relief Fund · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Great Biscuit Relief Fund."
+          },
+          {
+            "asset": "legacy/cases/P3-PARTIAL-03.png",
+            "title": "The Great Biscuit Relief Fund — partial ending scene",
+            "caption": "The Great Biscuit Relief Fund · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Great Biscuit Relief Fund."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/P3-COLD-01.png",
+            "title": "The relief file goes cold",
+            "caption": "The relief file records a cold conclusion while preserving the visible evidence for a new attempt.",
+            "alt_text": "Legacy Puppy scene for the Biscuit Relief case: the file goes cold."
+          },
+          {
+            "asset": "legacy/cases/P3-COLD-02.png",
+            "title": "The Great Biscuit Relief Fund — failed ending scene",
+            "caption": "The Great Biscuit Relief Fund · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Great Biscuit Relief Fund."
+          },
+          {
+            "asset": "legacy/cases/P3-COLD-03.png",
+            "title": "The Great Biscuit Relief Fund — failed ending scene",
+            "caption": "The Great Biscuit Relief Fund · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Great Biscuit Relief Fund."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/P3-DEBRIEF-EVIDENCE-PATHS.png",
+          "title": "The Great Biscuit Relief Fund — debrief evidence scene",
+          "caption": "The Great Biscuit Relief Fund: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Great Biscuit Relief Fund.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P3-DEBRIEF-IDENTITY-ASSOCIATION.png",
+          "title": "The Great Biscuit Relief Fund — debrief evidence scene",
+          "caption": "The Great Biscuit Relief Fund: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Great Biscuit Relief Fund.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P3-DEBRIEF-MECHANISM.png",
+          "title": "The Great Biscuit Relief Fund — debrief evidence scene",
+          "caption": "The Great Biscuit Relief Fund: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Great Biscuit Relief Fund.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P3-DEBRIEF-WARNINGS.png",
+          "title": "The Great Biscuit Relief Fund — debrief evidence scene",
+          "caption": "The Great Biscuit Relief Fund: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Great Biscuit Relief Fund.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P3-SQUIRREL-01.png",
+          "title": "The Great Biscuit Relief Fund — red-herring branch",
+          "caption": "The Great Biscuit Relief Fund: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P3-SQUIRREL-02.png",
+          "title": "The Great Biscuit Relief Fund — red-herring branch",
+          "caption": "The Great Biscuit Relief Fund: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P3-SQUIRREL-03.png",
+          "title": "The Great Biscuit Relief Fund — red-herring branch",
+          "caption": "The Great Biscuit Relief Fund: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P3-WRONG-TREE-01.png",
+          "title": "The Great Biscuit Relief Fund — wrong-lead branch",
+          "caption": "The Great Biscuit Relief Fund: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/P3-WRONG-TREE-02.png",
+          "title": "The Great Biscuit Relief Fund — wrong-lead branch",
+          "caption": "The Great Biscuit Relief Fund: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/P3-WRONG-TREE-03.png",
+          "title": "The Great Biscuit Relief Fund — wrong-lead branch",
+          "caption": "The Great Biscuit Relief Fund: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Great Biscuit Relief Fund.",
+          "branch": "branch.wrong_lead"
+        }
+      ]
+    },
+    "CEO_BARKED_TWICE": {
+      "opening_audio": [
+        "legacy-p2-opening"
+      ],
+      "closing_audio": [
+        "legacy-p2-closing"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/P2_OPEN_1.png",
+          "title": "The second bark",
+          "caption": "The CEO file arrives with a duplicated voice and a trail of invoices that must be separated before the story becomes a conclusion.",
+          "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: the file opens."
+        },
+        {
+          "asset": "legacy/cases/P2-OPEN-01.png",
+          "title": "The CEO Who Barked Twice — opening scene",
+          "caption": "The CEO Who Barked Twice: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The CEO Who Barked Twice."
+        },
+        {
+          "asset": "legacy/cases/P2-OPEN-02.png",
+          "title": "The CEO Who Barked Twice — opening scene",
+          "caption": "The CEO Who Barked Twice: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The CEO Who Barked Twice."
+        },
+        {
+          "asset": "legacy/cases/P2-OPEN-03.png",
+          "title": "The CEO Who Barked Twice — opening scene",
+          "caption": "The CEO Who Barked Twice: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The CEO Who Barked Twice."
+        },
+        {
+          "asset": "legacy/cases/P2-OPEN-04.png",
+          "title": "The CEO Who Barked Twice — opening scene",
+          "caption": "The CEO Who Barked Twice: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The CEO Who Barked Twice."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/P2_CLOSE_1.png",
+            "title": "The voice is bounded",
+            "caption": "The duplicated voice is placed in context and the supported mechanism is kept separate from speculation.",
+            "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: a bounded conclusion."
+          },
+          {
+            "asset": "legacy/cases/P2-CLEAN-01.png",
+            "title": "The CEO Who Barked Twice — excellent ending scene",
+            "caption": "The CEO Who Barked Twice · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The CEO Who Barked Twice."
+          },
+          {
+            "asset": "legacy/cases/P2-CLEAN-02.png",
+            "title": "The CEO Who Barked Twice — excellent ending scene",
+            "caption": "The CEO Who Barked Twice · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The CEO Who Barked Twice."
+          },
+          {
+            "asset": "legacy/cases/P2-CLEAN-03.png",
+            "title": "The CEO Who Barked Twice — excellent ending scene",
+            "caption": "The CEO Who Barked Twice · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The CEO Who Barked Twice."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/P2_CLOSE_1.png",
+            "title": "The voice is a lead",
+            "caption": "The duplicated voice is a useful lead, but the invoice trail still needs one more check.",
+            "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: a partial conclusion."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/P2_CLOSE_1.png",
+            "title": "The voice remains unconfirmed",
+            "caption": "The duplicated voice remains unconfirmed; the player can reopen the board without rewriting the case.",
+            "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: an unconfirmed conclusion."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/P2-CAST-01.png",
+          "title": "The CEO Who Barked Twice — debrief cast scene",
+          "caption": "The CEO Who Barked Twice: this debrief cast scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief cast scene for The CEO Who Barked Twice.",
+          "branch": "debrief.cast"
+        },
+        {
+          "asset": "legacy/cases/P2-COVER.png",
+          "title": "The CEO Who Barked Twice — case cover",
+          "caption": "The CEO Who Barked Twice: this case cover frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena case cover for The CEO Who Barked Twice.",
+          "branch": "catalogue.cover"
+        },
+        {
+          "asset": "legacy/cases/P2-ENV-ACCOUNTS-PAYABLE.png",
+          "title": "The CEO Who Barked Twice — environment scene",
+          "caption": "The CEO Who Barked Twice: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The CEO Who Barked Twice.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P2-ENV-CORPORATE-OFFICE.png",
+          "title": "The CEO Who Barked Twice — environment scene",
+          "caption": "The CEO Who Barked Twice: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The CEO Who Barked Twice.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P2-ENV-MAIL-SERVER-ROOM.png",
+          "title": "The CEO Who Barked Twice — environment scene",
+          "caption": "The CEO Who Barked Twice: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The CEO Who Barked Twice.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P2-ENV-VENDOR-OFFICE.png",
+          "title": "The CEO Who Barked Twice — environment scene",
+          "caption": "The CEO Who Barked Twice: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The CEO Who Barked Twice.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P2-PROPS.png",
+          "title": "The CEO Who Barked Twice — debrief props scene",
+          "caption": "The CEO Who Barked Twice: this debrief props scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief props scene for The CEO Who Barked Twice.",
+          "branch": "debrief.props"
+        }
+      ]
+    },
+    "MADDOG": {
+      "opening_audio": [
+        "legacy-p1-opening"
+      ],
+      "closing_audio": [
+        "legacy-p1-closing"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/P1_OPEN_1.png",
+          "title": "The kennel opens",
+          "caption": "The Maddog Investment Kennel arrives as a polished opportunity. The first job is to notice what the folder promises and what it leaves unstated.",
+          "alt_text": "Legacy Puppy comic panel for Maddog: the investment kennel opens."
+        },
+        {
+          "asset": "legacy/cases/P1_OPEN_2.png",
+          "title": "Follow the deposits",
+          "caption": "The second panel moves the question from the promise of returns to the relationships and transactions that could support them.",
+          "alt_text": "Legacy Puppy comic panel for Maddog: the player follows the deposits."
+        },
+        {
+          "asset": "legacy/cases/P1-OPEN-01.png",
+          "title": "The Maddog Investment Kennel — opening scene",
+          "caption": "The Maddog Investment Kennel: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Maddog Investment Kennel."
+        },
+        {
+          "asset": "legacy/cases/P1-OPEN-02.png",
+          "title": "The Maddog Investment Kennel — opening scene",
+          "caption": "The Maddog Investment Kennel: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Maddog Investment Kennel."
+        },
+        {
+          "asset": "legacy/cases/P1-OPEN-03.png",
+          "title": "The Maddog Investment Kennel — opening scene",
+          "caption": "The Maddog Investment Kennel: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Maddog Investment Kennel."
+        },
+        {
+          "asset": "legacy/cases/P1-OPEN-04.png",
+          "title": "The Maddog Investment Kennel — opening scene",
+          "caption": "The Maddog Investment Kennel: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Maddog Investment Kennel."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/P1_CLOSE_1.png",
+            "title": "The kennel is mapped",
+            "caption": "The kennel closes with the supported mechanism mapped and the conclusion kept within the evidence boundary.",
+            "alt_text": "Legacy Puppy comic panel for Maddog: the supported mechanism is mapped."
+          },
+          {
+            "asset": "legacy/cases/P1_CLOSE_2.png",
+            "title": "The file is stamped",
+            "caption": "The final panel records a defensible receipt: clear about the pattern, careful about the people it names.",
+            "alt_text": "Legacy Puppy comic panel for Maddog: the file receives a defensible stamp."
+          },
+          {
+            "asset": "legacy/cases/P1-CLEAN-01.png",
+            "title": "The Maddog Investment Kennel — excellent ending scene",
+            "caption": "The Maddog Investment Kennel · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-CLEAN-02.png",
+            "title": "The Maddog Investment Kennel — excellent ending scene",
+            "caption": "The Maddog Investment Kennel · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-CLEAN-03.png",
+            "title": "The Maddog Investment Kennel — excellent ending scene",
+            "caption": "The Maddog Investment Kennel · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Maddog Investment Kennel."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/P1_CLOSE_2.png",
+            "title": "The kennel remains open",
+            "caption": "The file has a useful direction, but its remaining uncertainty is deliberately left visible.",
+            "alt_text": "Legacy Puppy comic panel for Maddog: uncertainty remains visible."
+          },
+          {
+            "asset": "legacy/cases/P1-PARTIAL-01.png",
+            "title": "The Maddog Investment Kennel — partial ending scene",
+            "caption": "The Maddog Investment Kennel · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-PARTIAL-02.png",
+            "title": "The Maddog Investment Kennel — partial ending scene",
+            "caption": "The Maddog Investment Kennel · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-PARTIAL-03.png",
+            "title": "The Maddog Investment Kennel — partial ending scene",
+            "caption": "The Maddog Investment Kennel · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Maddog Investment Kennel."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/P1_CLOSE_2.png",
+            "title": "The kennel goes quiet",
+            "caption": "The conclusion is recorded as failed without deleting the evidence or turning a suspicion into a fact.",
+            "alt_text": "Legacy Puppy comic panel for Maddog: the failed conclusion is recorded."
+          },
+          {
+            "asset": "legacy/cases/P1-COLD-01.png",
+            "title": "The Maddog Investment Kennel — failed ending scene",
+            "caption": "The Maddog Investment Kennel · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-COLD-02.png",
+            "title": "The Maddog Investment Kennel — failed ending scene",
+            "caption": "The Maddog Investment Kennel · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Maddog Investment Kennel."
+          },
+          {
+            "asset": "legacy/cases/P1-COLD-03.png",
+            "title": "The Maddog Investment Kennel — failed ending scene",
+            "caption": "The Maddog Investment Kennel · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Maddog Investment Kennel."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/P1-BUDGET-01.png",
+          "title": "The Maddog Investment Kennel — budget-exhaustion branch",
+          "caption": "The Maddog Investment Kennel: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Maddog Investment Kennel.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/P1-BUDGET-02.png",
+          "title": "The Maddog Investment Kennel — budget-exhaustion branch",
+          "caption": "The Maddog Investment Kennel: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Maddog Investment Kennel.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/P1-BUDGET-03.png",
+          "title": "The Maddog Investment Kennel — budget-exhaustion branch",
+          "caption": "The Maddog Investment Kennel: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Maddog Investment Kennel.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/P1-CAST-01.png",
+          "title": "The Maddog Investment Kennel — debrief cast scene",
+          "caption": "The Maddog Investment Kennel: this debrief cast scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief cast scene for The Maddog Investment Kennel.",
+          "branch": "debrief.cast"
+        },
+        {
+          "asset": "legacy/cases/P1-COVER.png",
+          "title": "The Maddog Investment Kennel — case cover",
+          "caption": "The Maddog Investment Kennel: this case cover frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena case cover for The Maddog Investment Kennel.",
+          "branch": "catalogue.cover"
+        },
+        {
+          "asset": "legacy/cases/P1-DEBRIEF-EVIDENCE-PATHS.png",
+          "title": "The Maddog Investment Kennel — debrief evidence scene",
+          "caption": "The Maddog Investment Kennel: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Maddog Investment Kennel.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P1-DEBRIEF-IDENTITY-ASSOCIATION.png",
+          "title": "The Maddog Investment Kennel — debrief evidence scene",
+          "caption": "The Maddog Investment Kennel: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Maddog Investment Kennel.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P1-DEBRIEF-MECHANISM.png",
+          "title": "The Maddog Investment Kennel — debrief evidence scene",
+          "caption": "The Maddog Investment Kennel: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Maddog Investment Kennel.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P1-DEBRIEF-WARNINGS.png",
+          "title": "The Maddog Investment Kennel — debrief evidence scene",
+          "caption": "The Maddog Investment Kennel: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Maddog Investment Kennel.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/P1-ENV-AFFINITY-HALL.png",
+          "title": "The Maddog Investment Kennel — environment scene",
+          "caption": "The Maddog Investment Kennel: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Maddog Investment Kennel.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P1-ENV-FUND-OFFICE.png",
+          "title": "The Maddog Investment Kennel — environment scene",
+          "caption": "The Maddog Investment Kennel: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Maddog Investment Kennel.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P1-ENV-INVESTMENT-CLUB.png",
+          "title": "The Maddog Investment Kennel — environment scene",
+          "caption": "The Maddog Investment Kennel: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Maddog Investment Kennel.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P1-ENV-PAYMENT-ARCHIVE.png",
+          "title": "The Maddog Investment Kennel — environment scene",
+          "caption": "The Maddog Investment Kennel: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Maddog Investment Kennel.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/P1-SQUIRREL-01.png",
+          "title": "The Maddog Investment Kennel — red-herring branch",
+          "caption": "The Maddog Investment Kennel: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Maddog Investment Kennel.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P1-SQUIRREL-02.png",
+          "title": "The Maddog Investment Kennel — red-herring branch",
+          "caption": "The Maddog Investment Kennel: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Maddog Investment Kennel.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P1-SQUIRREL-03.png",
+          "title": "The Maddog Investment Kennel — red-herring branch",
+          "caption": "The Maddog Investment Kennel: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Maddog Investment Kennel.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/P1-WRONG-TREE-01.png",
+          "title": "The Maddog Investment Kennel — wrong-lead branch",
+          "caption": "The Maddog Investment Kennel: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Maddog Investment Kennel.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/P1-WRONG-TREE-02.png",
+          "title": "The Maddog Investment Kennel — wrong-lead branch",
+          "caption": "The Maddog Investment Kennel: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Maddog Investment Kennel.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/P1-WRONG-TREE-03.png",
+          "title": "The Maddog Investment Kennel — wrong-lead branch",
+          "caption": "The Maddog Investment Kennel: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Maddog Investment Kennel.",
+          "branch": "branch.wrong_lead"
+        }
+      ]
+    },
+    "BONE_LEDGER": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/A1_OPEN_1.png",
+          "title": "The ledger opens",
+          "caption": "The Bone Ledger case starts with a tidy set of books and a less tidy set of relationships behind them.",
+          "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: the ledger opens."
+        },
+        {
+          "asset": "legacy/cases/A1-OPEN-01.png",
+          "title": "The Bone Ledger — opening scene",
+          "caption": "The Bone Ledger: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Bone Ledger."
+        },
+        {
+          "asset": "legacy/cases/A1-OPEN-02.png",
+          "title": "The Bone Ledger — opening scene",
+          "caption": "The Bone Ledger: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Bone Ledger."
+        },
+        {
+          "asset": "legacy/cases/A1-OPEN-03.png",
+          "title": "The Bone Ledger — opening scene",
+          "caption": "The Bone Ledger: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Bone Ledger."
+        },
+        {
+          "asset": "legacy/cases/A1-OPEN-04.png",
+          "title": "The Bone Ledger — opening scene",
+          "caption": "The Bone Ledger: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Bone Ledger."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/A1_CLOSE_1.png",
+            "title": "The ledger reconciles",
+            "caption": "The ledger closes with the supported accounting mechanism separated from the names the evidence cannot establish.",
+            "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: the ledger reconciles."
+          },
+          {
+            "asset": "legacy/cases/A1-CLEAN-01.png",
+            "title": "The Bone Ledger — excellent ending scene",
+            "caption": "The Bone Ledger · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-CLEAN-02.png",
+            "title": "The Bone Ledger — excellent ending scene",
+            "caption": "The Bone Ledger · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-CLEAN-03.png",
+            "title": "The Bone Ledger — excellent ending scene",
+            "caption": "The Bone Ledger · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Bone Ledger."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/A1_CLOSE_1.png",
+            "title": "The ledger has an open edge",
+            "caption": "The ledger shows a credible pattern, but one liability remains an open question rather than a verdict.",
+            "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: an open edge remains."
+          },
+          {
+            "asset": "legacy/cases/A1-PARTIAL-01.png",
+            "title": "The Bone Ledger — partial ending scene",
+            "caption": "The Bone Ledger · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-PARTIAL-02.png",
+            "title": "The Bone Ledger — partial ending scene",
+            "caption": "The Bone Ledger · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-PARTIAL-03.png",
+            "title": "The Bone Ledger — partial ending scene",
+            "caption": "The Bone Ledger · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Bone Ledger."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/A1_CLOSE_1.png",
+            "title": "The ledger is returned",
+            "caption": "The ledger is returned for another review with its evidence safe and its unsupported leap visible.",
+            "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: the ledger is returned."
+          },
+          {
+            "asset": "legacy/cases/A1-COLD-01.png",
+            "title": "The Bone Ledger — failed ending scene",
+            "caption": "The Bone Ledger · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-COLD-02.png",
+            "title": "The Bone Ledger — failed ending scene",
+            "caption": "The Bone Ledger · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Bone Ledger."
+          },
+          {
+            "asset": "legacy/cases/A1-COLD-03.png",
+            "title": "The Bone Ledger — failed ending scene",
+            "caption": "The Bone Ledger · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for The Bone Ledger."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/A1-BUDGET-01.png",
+          "title": "The Bone Ledger — budget-exhaustion branch",
+          "caption": "The Bone Ledger: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Bone Ledger.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A1-BUDGET-02.png",
+          "title": "The Bone Ledger — budget-exhaustion branch",
+          "caption": "The Bone Ledger: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Bone Ledger.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A1-BUDGET-03.png",
+          "title": "The Bone Ledger — budget-exhaustion branch",
+          "caption": "The Bone Ledger: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for The Bone Ledger.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A1-CAST-01.png",
+          "title": "The Bone Ledger — debrief cast scene",
+          "caption": "The Bone Ledger: this debrief cast scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief cast scene for The Bone Ledger.",
+          "branch": "debrief.cast"
+        },
+        {
+          "asset": "legacy/cases/A1-COVER.png",
+          "title": "The Bone Ledger — case cover",
+          "caption": "The Bone Ledger: this case cover frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena case cover for The Bone Ledger.",
+          "branch": "catalogue.cover"
+        },
+        {
+          "asset": "legacy/cases/A1-DEBRIEF-EVIDENCE-PATHS.png",
+          "title": "The Bone Ledger — debrief evidence scene",
+          "caption": "The Bone Ledger: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Bone Ledger.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A1-DEBRIEF-IDENTITY-ASSOCIATION.png",
+          "title": "The Bone Ledger — debrief evidence scene",
+          "caption": "The Bone Ledger: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Bone Ledger.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A1-DEBRIEF-MECHANISM.png",
+          "title": "The Bone Ledger — debrief evidence scene",
+          "caption": "The Bone Ledger: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Bone Ledger.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A1-DEBRIEF-WARNINGS.png",
+          "title": "The Bone Ledger — debrief evidence scene",
+          "caption": "The Bone Ledger: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for The Bone Ledger.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A1-ENV-AUDIT-OFFICE.png",
+          "title": "The Bone Ledger — environment scene",
+          "caption": "The Bone Ledger: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Bone Ledger.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A1-ENV-BOARDROOM.png",
+          "title": "The Bone Ledger — environment scene",
+          "caption": "The Bone Ledger: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Bone Ledger.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A1-ENV-LEDGER-ARCHIVE.png",
+          "title": "The Bone Ledger — environment scene",
+          "caption": "The Bone Ledger: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Bone Ledger.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A1-ENV-SUBSIDIARY-FILE-ROOM.png",
+          "title": "The Bone Ledger — environment scene",
+          "caption": "The Bone Ledger: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Bone Ledger.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A1-PROPS.png",
+          "title": "The Bone Ledger — debrief props scene",
+          "caption": "The Bone Ledger: this debrief props scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief props scene for The Bone Ledger.",
+          "branch": "debrief.props"
+        },
+        {
+          "asset": "legacy/cases/A1-SQUIRREL-01.png",
+          "title": "The Bone Ledger — red-herring branch",
+          "caption": "The Bone Ledger: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Bone Ledger.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A1-SQUIRREL-02.png",
+          "title": "The Bone Ledger — red-herring branch",
+          "caption": "The Bone Ledger: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Bone Ledger.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A1-SQUIRREL-03.png",
+          "title": "The Bone Ledger — red-herring branch",
+          "caption": "The Bone Ledger: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for The Bone Ledger.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A1-WRONG-TREE-01.png",
+          "title": "The Bone Ledger — wrong-lead branch",
+          "caption": "The Bone Ledger: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Bone Ledger.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/A1-WRONG-TREE-02.png",
+          "title": "The Bone Ledger — wrong-lead branch",
+          "caption": "The Bone Ledger: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Bone Ledger.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/A1-WRONG-TREE-03.png",
+          "title": "The Bone Ledger — wrong-lead branch",
+          "caption": "The Bone Ledger: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for The Bone Ledger.",
+          "branch": "branch.wrong_lead"
+        }
+      ]
+    },
+    "DOWNLINE": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/A2-OPEN-01.png",
+          "title": "The downline opens",
+          "caption": "The downline case begins with a busy social surface. The investigation must distinguish activity from recruitment and association from proof.",
+          "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: the case opens."
+        },
+        {
+          "asset": "legacy/cases/A2-OPEN-02.png",
+          "title": "Every Dog Gets a Downline — opening scene",
+          "caption": "Every Dog Gets a Downline: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for Every Dog Gets a Downline."
+        },
+        {
+          "asset": "legacy/cases/A2-OPEN-03.png",
+          "title": "Every Dog Gets a Downline — opening scene",
+          "caption": "Every Dog Gets a Downline: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for Every Dog Gets a Downline."
+        },
+        {
+          "asset": "legacy/cases/A2-OPEN-04.png",
+          "title": "Every Dog Gets a Downline — opening scene",
+          "caption": "Every Dog Gets a Downline: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for Every Dog Gets a Downline."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/A2-CLEAN-01.png",
+            "title": "The downline is separated",
+            "caption": "The supported recruitment pattern is separated from ordinary sales activity and the receipt stays bounded.",
+            "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: the pattern is separated."
+          },
+          {
+            "asset": "legacy/cases/A2-CLEAN-02.png",
+            "title": "Every Dog Gets a Downline — excellent ending scene",
+            "caption": "Every Dog Gets a Downline · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for Every Dog Gets a Downline."
+          },
+          {
+            "asset": "legacy/cases/A2-CLEAN-03.png",
+            "title": "Every Dog Gets a Downline — excellent ending scene",
+            "caption": "Every Dog Gets a Downline · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for Every Dog Gets a Downline."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/A2-PARTIAL-01.png",
+            "title": "The downline is partial",
+            "caption": "The investigation identifies a useful pattern, but the boundary between activity and recruitment still needs work.",
+            "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: a partial pattern."
+          },
+          {
+            "asset": "legacy/cases/A2-PARTIAL-02.png",
+            "title": "Every Dog Gets a Downline — partial ending scene",
+            "caption": "Every Dog Gets a Downline · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for Every Dog Gets a Downline."
+          },
+          {
+            "asset": "legacy/cases/A2-PARTIAL-03.png",
+            "title": "Every Dog Gets a Downline — partial ending scene",
+            "caption": "Every Dog Gets a Downline · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for Every Dog Gets a Downline."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/A2-COLD-01.png",
+            "title": "The downline goes cold",
+            "caption": "The board records a cold conclusion without converting a busy network into an accusation.",
+            "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: the conclusion goes cold."
+          },
+          {
+            "asset": "legacy/cases/A2-COLD-02.png",
+            "title": "Every Dog Gets a Downline — failed ending scene",
+            "caption": "Every Dog Gets a Downline · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for Every Dog Gets a Downline."
+          },
+          {
+            "asset": "legacy/cases/A2-COLD-03.png",
+            "title": "Every Dog Gets a Downline — failed ending scene",
+            "caption": "Every Dog Gets a Downline · failed: this failed ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena failed ending scene for Every Dog Gets a Downline."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/A2-BUDGET-01.png",
+          "title": "Every Dog Gets a Downline — budget-exhaustion branch",
+          "caption": "Every Dog Gets a Downline: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for Every Dog Gets a Downline.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A2-BUDGET-02.png",
+          "title": "Every Dog Gets a Downline — budget-exhaustion branch",
+          "caption": "Every Dog Gets a Downline: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for Every Dog Gets a Downline.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A2-BUDGET-03.png",
+          "title": "Every Dog Gets a Downline — budget-exhaustion branch",
+          "caption": "Every Dog Gets a Downline: this budget-exhaustion branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena budget-exhaustion branch for Every Dog Gets a Downline.",
+          "branch": "branch.budget"
+        },
+        {
+          "asset": "legacy/cases/A2-CAST-01.png",
+          "title": "Every Dog Gets a Downline — debrief cast scene",
+          "caption": "Every Dog Gets a Downline: this debrief cast scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief cast scene for Every Dog Gets a Downline.",
+          "branch": "debrief.cast"
+        },
+        {
+          "asset": "legacy/cases/A2-COVER.png",
+          "title": "Every Dog Gets a Downline — case cover",
+          "caption": "Every Dog Gets a Downline: this case cover frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena case cover for Every Dog Gets a Downline.",
+          "branch": "catalogue.cover"
+        },
+        {
+          "asset": "legacy/cases/A2-DEBRIEF-EVIDENCE-PATHS.png",
+          "title": "Every Dog Gets a Downline — debrief evidence scene",
+          "caption": "Every Dog Gets a Downline: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for Every Dog Gets a Downline.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A2-DEBRIEF-IDENTITY-ASSOCIATION.png",
+          "title": "Every Dog Gets a Downline — debrief evidence scene",
+          "caption": "Every Dog Gets a Downline: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for Every Dog Gets a Downline.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A2-DEBRIEF-MECHANISM.png",
+          "title": "Every Dog Gets a Downline — debrief evidence scene",
+          "caption": "Every Dog Gets a Downline: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for Every Dog Gets a Downline.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A2-DEBRIEF-WARNINGS.png",
+          "title": "Every Dog Gets a Downline — debrief evidence scene",
+          "caption": "Every Dog Gets a Downline: this debrief evidence scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief evidence scene for Every Dog Gets a Downline.",
+          "branch": "debrief"
+        },
+        {
+          "asset": "legacy/cases/A2-ENV-FULFILLMENT-ROOM.png",
+          "title": "Every Dog Gets a Downline — environment scene",
+          "caption": "Every Dog Gets a Downline: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for Every Dog Gets a Downline.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A2-ENV-HOME-PARTY.png",
+          "title": "Every Dog Gets a Downline — environment scene",
+          "caption": "Every Dog Gets a Downline: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for Every Dog Gets a Downline.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A2-ENV-MOTIVATIONAL-CONVENTION.png",
+          "title": "Every Dog Gets a Downline — environment scene",
+          "caption": "Every Dog Gets a Downline: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for Every Dog Gets a Downline.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A2-ENV-RECRUITER-LOUNGE.png",
+          "title": "Every Dog Gets a Downline — environment scene",
+          "caption": "Every Dog Gets a Downline: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for Every Dog Gets a Downline.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A2-PROPS.png",
+          "title": "Every Dog Gets a Downline — debrief props scene",
+          "caption": "Every Dog Gets a Downline: this debrief props scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief props scene for Every Dog Gets a Downline.",
+          "branch": "debrief.props"
+        },
+        {
+          "asset": "legacy/cases/A2-SQUIRREL-01.png",
+          "title": "Every Dog Gets a Downline — red-herring branch",
+          "caption": "Every Dog Gets a Downline: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for Every Dog Gets a Downline.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A2-SQUIRREL-02.png",
+          "title": "Every Dog Gets a Downline — red-herring branch",
+          "caption": "Every Dog Gets a Downline: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for Every Dog Gets a Downline.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A2-SQUIRREL-03.png",
+          "title": "Every Dog Gets a Downline — red-herring branch",
+          "caption": "Every Dog Gets a Downline: this red-herring branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena red-herring branch for Every Dog Gets a Downline.",
+          "branch": "branch.red_herring"
+        },
+        {
+          "asset": "legacy/cases/A2-WRONG-TREE-01.png",
+          "title": "Every Dog Gets a Downline — wrong-lead branch",
+          "caption": "Every Dog Gets a Downline: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for Every Dog Gets a Downline.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/A2-WRONG-TREE-02.png",
+          "title": "Every Dog Gets a Downline — wrong-lead branch",
+          "caption": "Every Dog Gets a Downline: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for Every Dog Gets a Downline.",
+          "branch": "branch.wrong_lead"
+        },
+        {
+          "asset": "legacy/cases/A2-WRONG-TREE-03.png",
+          "title": "Every Dog Gets a Downline — wrong-lead branch",
+          "caption": "Every Dog Gets a Downline: this wrong-lead branch frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena wrong-lead branch for Every Dog Gets a Downline.",
+          "branch": "branch.wrong_lead"
+        }
+      ]
+    },
+    "PHANTOM_VET": {
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/A3-OPEN-01.png",
+          "title": "The clinic opens",
+          "caption": "The Phantom Veterinary Clinic case starts with claims that look ordinary until provider identity, ownership and timing are placed on one board.",
+          "alt_text": "Legacy Adult Dog scene for the Phantom Veterinary Clinic case: the file opens."
+        },
+        {
+          "asset": "legacy/cases/A3-OPEN-02.png",
+          "title": "The Phantom Veterinary Clinic — opening scene",
+          "caption": "The Phantom Veterinary Clinic: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Phantom Veterinary Clinic."
+        },
+        {
+          "asset": "legacy/cases/A3-OPEN-03.png",
+          "title": "The Phantom Veterinary Clinic — opening scene",
+          "caption": "The Phantom Veterinary Clinic: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Phantom Veterinary Clinic."
+        },
+        {
+          "asset": "legacy/cases/A3-OPEN-04.png",
+          "title": "The Phantom Veterinary Clinic — opening scene",
+          "caption": "The Phantom Veterinary Clinic: this opening scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena opening scene for The Phantom Veterinary Clinic."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/A3-CLEAN-01.png",
+            "title": "The clinic is bounded",
+            "caption": "The supported provider pattern is documented without treating every connected actor as responsible.",
+            "alt_text": "Legacy Adult Dog scene for the Phantom Veterinary Clinic case: the pattern is bounded."
+          },
+          {
+            "asset": "legacy/cases/A3-CLEAN-02.png",
+            "title": "The Phantom Veterinary Clinic — excellent ending scene",
+            "caption": "The Phantom Veterinary Clinic · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Phantom Veterinary Clinic."
+          },
+          {
+            "asset": "legacy/cases/A3-CLEAN-03.png",
+            "title": "The Phantom Veterinary Clinic — excellent ending scene",
+            "caption": "The Phantom Veterinary Clinic · excellent: this excellent ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena excellent ending scene for The Phantom Veterinary Clinic."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/A3-PARTIAL-01.png",
+            "title": "The clinic needs review",
+            "caption": "The provider pattern is promising, but the claim remains narrower than the first suspicion.",
+            "alt_text": "Legacy Adult Dog scene for the Phantom Veterinary Clinic case: review remains."
+          },
+          {
+            "asset": "legacy/cases/A3-PARTIAL-02.png",
+            "title": "The Phantom Veterinary Clinic — partial ending scene",
+            "caption": "The Phantom Veterinary Clinic · partial: this partial ending scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+            "alt_text": "Historical Fraud Graph Arena partial ending scene for The Phantom Veterinary Clinic."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/ENV-CLOSURE-ROOM.png",
+            "title": "The clinic file is returned",
+            "caption": "The clinic file is returned with its evidence intact and its unsupported conclusion clearly marked.",
+            "alt_text": "Legacy shared closure scene for the Phantom Veterinary Clinic case."
+          }
+        ]
+      },
+      "branches": [
+        {
+          "asset": "legacy/cases/A3-CAST-01.png",
+          "title": "The Phantom Veterinary Clinic — debrief cast scene",
+          "caption": "The Phantom Veterinary Clinic: this debrief cast scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief cast scene for The Phantom Veterinary Clinic.",
+          "branch": "debrief.cast"
+        },
+        {
+          "asset": "legacy/cases/A3-COVER.png",
+          "title": "The Phantom Veterinary Clinic — case cover",
+          "caption": "The Phantom Veterinary Clinic: this case cover frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena case cover for The Phantom Veterinary Clinic.",
+          "branch": "catalogue.cover"
+        },
+        {
+          "asset": "legacy/cases/A3-ENV-CLAIMS-OFFICE.png",
+          "title": "The Phantom Veterinary Clinic — environment scene",
+          "caption": "The Phantom Veterinary Clinic: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Phantom Veterinary Clinic.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A3-ENV-MEDICAL-COMPLEX.png",
+          "title": "The Phantom Veterinary Clinic — environment scene",
+          "caption": "The Phantom Veterinary Clinic: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Phantom Veterinary Clinic.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A3-ENV-OWNERSHIP-OFFICE.png",
+          "title": "The Phantom Veterinary Clinic — environment scene",
+          "caption": "The Phantom Veterinary Clinic: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Phantom Veterinary Clinic.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A3-ENV-VETERINARY-CLINIC.png",
+          "title": "The Phantom Veterinary Clinic — environment scene",
+          "caption": "The Phantom Veterinary Clinic: this environment scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena environment scene for The Phantom Veterinary Clinic.",
+          "branch": "scene.environment"
+        },
+        {
+          "asset": "legacy/cases/A3-PROPS.png",
+          "title": "The Phantom Veterinary Clinic — debrief props scene",
+          "caption": "The Phantom Veterinary Clinic: this debrief props scene frames the investigation. It is a visual cue, not proof; the playable board and its published records remain authoritative.",
+          "alt_text": "Historical Fraud Graph Arena debrief props scene for The Phantom Veterinary Clinic.",
+          "branch": "debrief.props"
+        }
+      ]
+    },
+    "GOLDEN_HYDRANT": {
+      "shared_scene_library": true,
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/ENV-NEON-TRADING.png",
+          "title": "The contract opens",
+          "caption": "The Golden Fire Hydrant contract enters through the shared historical scene library; the board now carries the procurement question into the playable case.",
+          "alt_text": "Legacy shared scene used for the Golden Fire Hydrant contract opening."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/ENV-CLOSURE-ROOM.png",
+            "title": "The contract is bounded",
+            "caption": "The contract closes with the supported procurement mechanism separated from unsupported attribution.",
+            "alt_text": "Legacy shared closure scene used for the Golden Fire Hydrant contract."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/ENV-LONELY-APARTMENT.png",
+            "title": "The contract remains partial",
+            "caption": "The contract has a credible direction, but the final attribution remains open.",
+            "alt_text": "Legacy shared scene used for a partial Golden Fire Hydrant contract receipt."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png",
+            "title": "The contract goes cold",
+            "caption": "The contract records a cold conclusion and leaves the visible evidence ready for another pass.",
+            "alt_text": "Legacy shared scene used for a failed Golden Fire Hydrant contract receipt."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "CRYPTO_KENNEL_LONG_CON": {
+      "shared_scene_library": true,
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/ENV-NEON-TRADING.png",
+          "title": "The long con opens",
+          "caption": "The Crypto Kennel file starts in the shared historical scene library; the investigation must turn a persuasive surface into a bounded graph.",
+          "alt_text": "Legacy shared scene used for the Crypto Kennel Long Con opening."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/ENV-CLOSURE-ROOM.png",
+            "title": "The long con is bounded",
+            "caption": "The long con closes with the supported mechanism documented and the conclusion kept inside the visible records.",
+            "alt_text": "Legacy shared closure scene used for the Crypto Kennel Long Con."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/ENV-LONELY-APARTMENT.png",
+            "title": "The long con is partial",
+            "caption": "The investigation found a useful structure, but one important edge remains unresolved.",
+            "alt_text": "Legacy shared scene used for a partial Crypto Kennel Long Con receipt."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png",
+            "title": "The long con goes cold",
+            "caption": "The long con records a cold conclusion without turning proximity into proof.",
+            "alt_text": "Legacy shared scene used for a failed Crypto Kennel Long Con receipt."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "LOVE_LEASHES_OFFSHORE": {
+      "shared_scene_library": true,
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png",
+          "title": "The offshore file opens",
+          "caption": "The offshore file enters through the shared historical scene library; the board separates distance, ownership and control.",
+          "alt_text": "Legacy shared scene used for the Love Leashes Offshore Transfers opening."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/ENV-OVERSEAS-PORT.png",
+            "title": "The offshore path is bounded",
+            "caption": "The supported path is documented without treating every cross-border connection as a conclusion.",
+            "alt_text": "Legacy shared overseas port scene used for the Love Leashes Offshore Transfers receipt."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/ENV-CLOSURE-ROOM.png",
+            "title": "The offshore path is partial",
+            "caption": "The path is credible, but the remaining ownership question stays open.",
+            "alt_text": "Legacy shared closure scene used for a partial Love Leashes Offshore Transfers receipt."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/ENV-LONELY-APARTMENT.png",
+            "title": "The offshore path goes cold",
+            "caption": "The file records a cold conclusion and preserves the evidence for a more careful return.",
+            "alt_text": "Legacy shared scene used for a failed Love Leashes Offshore Transfers receipt."
+          }
+        ]
+      },
+      "branches": []
+    },
+    "PANAMA_PAWPERS": {
+      "shared_scene_library": true,
+      "opening_audio": [
+        "legacy-navigation-theme"
+      ],
+      "closing_audio": [
+        "legacy-navigation-theme"
+      ],
+      "opening": [
+        {
+          "asset": "legacy/cases/ENV-OVERSEAS-PORT.png",
+          "title": "The Panama file opens",
+          "caption": "The Panama file opens in the shared historical scene library; the investigation begins by linking records, not by guessing at a destination.",
+          "alt_text": "Legacy shared overseas port scene used for the Panama Pawpers opening."
+        }
+      ],
+      "closing": {
+        "EXCELLENT": [
+          {
+            "asset": "legacy/cases/ENV-CLOSURE-ROOM.png",
+            "title": "The Panama path is bounded",
+            "caption": "The Panama path closes with the supported mechanism separated from the people and places the evidence does not establish.",
+            "alt_text": "Legacy shared closure scene used for the Panama Pawpers receipt."
+          }
+        ],
+        "PARTIAL": [
+          {
+            "asset": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png",
+            "title": "The Panama path is partial",
+            "caption": "The path remains useful, but the last connection is a lead rather than a final claim.",
+            "alt_text": "Legacy shared offshore archive scene used for a partial Panama Pawpers receipt."
+          }
+        ],
+        "FAILED": [
+          {
+            "asset": "legacy/cases/ENV-NEON-TRADING.png",
+            "title": "The Panama path goes cold",
+            "caption": "The file records a cold conclusion without making the map stand in for proof.",
+            "alt_text": "Legacy shared trading scene used for a failed Panama Pawpers receipt."
+          }
+        ]
+      },
+      "branches": []
+    }
+  },
+  "visual_library": [
+    {
+      "source_file": "A1-BUDGET-01.png",
+      "path": "legacy/cases/A1-BUDGET-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.budget",
+      "bytes": 2690715,
+      "sha256": "712985fe17f563b9c889f4354f86543bcbc677426269f23850352c2a6374e578"
+    },
+    {
+      "source_file": "A1-BUDGET-02.png",
+      "path": "legacy/cases/A1-BUDGET-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.budget",
+      "bytes": 2561137,
+      "sha256": "d405f6ebc3fbf1cedd970876cc9b4696cbc520f50625ae2db819604ed93eb699"
+    },
+    {
+      "source_file": "A1-BUDGET-03.png",
+      "path": "legacy/cases/A1-BUDGET-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.budget",
+      "bytes": 2567889,
+      "sha256": "070b951b9ec7fbe350b8d91df3e2bf89adb157e68fbec3ab4a93b891eae039f6"
+    },
+    {
+      "source_file": "A1-CAST-01.png",
+      "path": "legacy/cases/A1-CAST-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief.cast",
+      "bytes": 2860084,
+      "sha256": "d7a5649983a8d56a02116fb9da9272ba33d764f1ad02031328444713ab0767f2"
+    },
+    {
+      "source_file": "A1-CLEAN-01.png",
+      "path": "legacy/cases/A1-CLEAN-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.excellent",
+      "bytes": 2477012,
+      "sha256": "49b96c61d0104728ef06ac5b552f47a92b0a20013703942ea4777266a89dced0"
+    },
+    {
+      "source_file": "A1-CLEAN-02.png",
+      "path": "legacy/cases/A1-CLEAN-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.excellent",
+      "bytes": 2796914,
+      "sha256": "10f9eb69b26f59bfa2aa6765662e5dc645103a1435be6037f0ceb4a9d5cc8e12"
+    },
+    {
+      "source_file": "A1-CLEAN-03.png",
+      "path": "legacy/cases/A1-CLEAN-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.excellent",
+      "bytes": 2603340,
+      "sha256": "9cceaaa84a8a9333e1e88b3f28ad405e6cd96d9b5ab23b26b0a4db7a3ced8646"
+    },
+    {
+      "source_file": "A1-COLD-01.png",
+      "path": "legacy/cases/A1-COLD-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.failed",
+      "bytes": 2620062,
+      "sha256": "7ef99f4db519740b746e1eb3e2ff8f722eba92f655e625c69a2324815404e834"
+    },
+    {
+      "source_file": "A1-COLD-02.png",
+      "path": "legacy/cases/A1-COLD-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.failed",
+      "bytes": 2345040,
+      "sha256": "6519c6692b961602688e734b9ddc57a6e4251babe6bd6872a66b4e9c56a41cd2"
+    },
+    {
+      "source_file": "A1-COLD-03.png",
+      "path": "legacy/cases/A1-COLD-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.failed",
+      "bytes": 2546862,
+      "sha256": "17a4cc6501070bd0a661b89171ec5348fa54eb096e717d5c36b045ddb94708ba"
+    },
+    {
+      "source_file": "A1-COVER.png",
+      "path": "legacy/cases/A1-COVER.png",
+      "case_id": "BONE_LEDGER",
+      "role": "catalogue.cover",
+      "bytes": 2313249,
+      "sha256": "fa6dac2b5bb95fbb522671f730692a4aaf0747af5755fdc5b2ee51144b60cf86"
+    },
+    {
+      "source_file": "A1-DEBRIEF-EVIDENCE-PATHS.png",
+      "path": "legacy/cases/A1-DEBRIEF-EVIDENCE-PATHS.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief",
+      "bytes": 2589211,
+      "sha256": "0c9143986a714556056ab1d25a005e6a41c99b2c19b48a207a8d5c92bc84928f"
+    },
+    {
+      "source_file": "A1-DEBRIEF-IDENTITY-ASSOCIATION .png",
+      "path": "legacy/cases/A1-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief",
+      "bytes": 2691770,
+      "sha256": "447c8480b3e3eed2953e325de5e8816bc2d5001b570cbc33d1d3669ac488b57e"
+    },
+    {
+      "source_file": "A1-DEBRIEF-MECHANISM.png",
+      "path": "legacy/cases/A1-DEBRIEF-MECHANISM.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief",
+      "bytes": 2607495,
+      "sha256": "832ddaffed4e83704e6086d6f103815b741310845d8fb7572bd46b42a7974072"
+    },
+    {
+      "source_file": "A1-DEBRIEF-WARNINGS.png",
+      "path": "legacy/cases/A1-DEBRIEF-WARNINGS.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief",
+      "bytes": 2673764,
+      "sha256": "06d6001b3f09cd353fcd0eb5f71d22c7669a3cc0fc2396c151d00b55d3910144"
+    },
+    {
+      "source_file": "A1-ENV-AUDIT-OFFICE .png",
+      "path": "legacy/cases/A1-ENV-AUDIT-OFFICE.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.environment",
+      "bytes": 2238501,
+      "sha256": "62cc30f8913488e457fef110712d9c1c6ed50f559feaa972611934adba272efb"
+    },
+    {
+      "source_file": "A1-ENV-BOARDROOM.png",
+      "path": "legacy/cases/A1-ENV-BOARDROOM.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.environment",
+      "bytes": 2321077,
+      "sha256": "3ed1364496ae5ffec288285e5734551bdca41826a056016c360176c77fbd61a7"
+    },
+    {
+      "source_file": "A1-ENV-LEDGER-ARCHIVE.png",
+      "path": "legacy/cases/A1-ENV-LEDGER-ARCHIVE.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.environment",
+      "bytes": 2395626,
+      "sha256": "40d62faa272f9417e6746c7f861833842a6c395b86dad28e0c56ee19e4b9f502"
+    },
+    {
+      "source_file": "A1-ENV-SUBSIDIARY-FILE-ROOM.png",
+      "path": "legacy/cases/A1-ENV-SUBSIDIARY-FILE-ROOM.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.environment",
+      "bytes": 2144189,
+      "sha256": "692d2fa7335f2df395a3d282691de7d08b396c6dc52a339d8b1380557cde5649"
+    },
+    {
+      "source_file": "A1-OPEN-01.png",
+      "path": "legacy/cases/A1-OPEN-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.opening",
+      "bytes": 2653107,
+      "sha256": "33fe60ff3bff2dd9493be5afd7ed55e1b5585f6501b3a87cc17f2d60c9c02a4b"
+    },
+    {
+      "source_file": "A1-OPEN-02.png",
+      "path": "legacy/cases/A1-OPEN-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.opening",
+      "bytes": 2727394,
+      "sha256": "baeb8dcbc915d88960c74f6c3bfa8ac681d548dc8e7bc91d623f30716d5f1679"
+    },
+    {
+      "source_file": "A1-OPEN-03.png",
+      "path": "legacy/cases/A1-OPEN-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.opening",
+      "bytes": 2479265,
+      "sha256": "b53de3848304888484673c91af70aba89c496aa4b1fc8ef225b515ff5b38f05e"
+    },
+    {
+      "source_file": "A1-OPEN-04.png",
+      "path": "legacy/cases/A1-OPEN-04.png",
+      "case_id": "BONE_LEDGER",
+      "role": "scene.opening",
+      "bytes": 2579759,
+      "sha256": "f0029ddcb9d0a3cb882c4422e9fefc3cf19077db719f296f92ad6de1c73e062a"
+    },
+    {
+      "source_file": "A1-PARTIAL-01.png",
+      "path": "legacy/cases/A1-PARTIAL-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.partial",
+      "bytes": 2888193,
+      "sha256": "6d8d5bcc93431be7e019eddda335010499e9396a287f5ba5e618f6a9ec807629"
+    },
+    {
+      "source_file": "A1-PARTIAL-02.png",
+      "path": "legacy/cases/A1-PARTIAL-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.partial",
+      "bytes": 2745548,
+      "sha256": "22511be4aefc30675745466237228bac20dfee33c0c4b90f0dbef8061f6af634"
+    },
+    {
+      "source_file": "A1-PARTIAL-03.png",
+      "path": "legacy/cases/A1-PARTIAL-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "ending.partial",
+      "bytes": 2542375,
+      "sha256": "26fba510c65fd08f2e826aa9c236c6543bcf5621402a5edc9089d8f05663a7a3"
+    },
+    {
+      "source_file": "A1-PROPS.png",
+      "path": "legacy/cases/A1-PROPS.png",
+      "case_id": "BONE_LEDGER",
+      "role": "debrief.props",
+      "bytes": 2186295,
+      "sha256": "6ca062f68e21c7bb814e7e3bab6e7d2ebccff8e4a362c2274b8f90e24e847b85"
+    },
+    {
+      "source_file": "A1-SQUIRREL-01.png",
+      "path": "legacy/cases/A1-SQUIRREL-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.red_herring",
+      "bytes": 2603133,
+      "sha256": "b7602cf9e48df87c5c30d3f3ecab96711be474e14d136b980025b2b5ac1efb56"
+    },
+    {
+      "source_file": "A1-SQUIRREL-02.png",
+      "path": "legacy/cases/A1-SQUIRREL-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.red_herring",
+      "bytes": 2594683,
+      "sha256": "dc2e67e071090dd501d0644d4d81d00557ee3e8aa6fe6d260504b4bf6c154221"
+    },
+    {
+      "source_file": "A1-SQUIRREL-03.png",
+      "path": "legacy/cases/A1-SQUIRREL-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.red_herring",
+      "bytes": 2690985,
+      "sha256": "dfde571c194e7b37d5bdc179ad61ee42da9b28ff8d1896d296cdc6bfd578d032"
+    },
+    {
+      "source_file": "A1-WRONG-TREE-01.png",
+      "path": "legacy/cases/A1-WRONG-TREE-01.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.wrong_lead",
+      "bytes": 2656061,
+      "sha256": "dc5286275fcb9daa0bd7023ab8b19271d5a327ab2c72bd4b88942c9e16a362ee"
+    },
+    {
+      "source_file": "A1-WRONG-TREE-02.png",
+      "path": "legacy/cases/A1-WRONG-TREE-02.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.wrong_lead",
+      "bytes": 2767763,
+      "sha256": "59da5a06cd18653bb13c251bfb56ec830beb2f6edc9df99971ffbc593466271d"
+    },
+    {
+      "source_file": "A1-WRONG-TREE-03.png",
+      "path": "legacy/cases/A1-WRONG-TREE-03.png",
+      "case_id": "BONE_LEDGER",
+      "role": "branch.wrong_lead",
+      "bytes": 2731321,
+      "sha256": "739d1c865eb25d693e55a6dd084636a5013de89a8ab977294d8a573770fbabaf"
+    },
+    {
+      "source_file": "A1_CLOSE_1.png",
+      "path": "legacy/cases/A1_CLOSE_1.png",
+      "case_id": "BONE_LEDGER",
+      "role": "comic.closing",
+      "bytes": 3396646,
+      "sha256": "5823d2ef362d7bb79048410540a84998fe2df127fb422e80f48ef35ad00f126d"
+    },
+    {
+      "source_file": "A1_OPEN_1.png",
+      "path": "legacy/cases/A1_OPEN_1.png",
+      "case_id": "BONE_LEDGER",
+      "role": "comic.opening",
+      "bytes": 3497584,
+      "sha256": "d0beaad4dd2afe97f6bacb3539bb8bed62c5b5a9cd46436be475f8b2dfbee63d"
+    },
+    {
+      "source_file": "A2-BUDGET-01.png",
+      "path": "legacy/cases/A2-BUDGET-01.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.budget",
+      "bytes": 2617630,
+      "sha256": "bf32563786e8f354ab3925ca3b45769a065003bc9203e0292f2ebb590bc4ead9"
+    },
+    {
+      "source_file": "A2-BUDGET-02.png",
+      "path": "legacy/cases/A2-BUDGET-02.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.budget",
+      "bytes": 2411221,
+      "sha256": "a84d57253b47c2a3d371455981c74ea7896f2f84c283019957a3f5ec4a432046"
+    },
+    {
+      "source_file": "A2-BUDGET-03.png",
+      "path": "legacy/cases/A2-BUDGET-03.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.budget",
+      "bytes": 2210604,
+      "sha256": "d87d445171a69c98c033eb32880a0512902a0a01c9dbb51a32725ae42a3872ac"
+    },
+    {
+      "source_file": "A2-CAST-01.png",
+      "path": "legacy/cases/A2-CAST-01.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief.cast",
+      "bytes": 2934986,
+      "sha256": "fedc2fb10a9acc102cda0462751745235d21439d9366cbfb4d3f042eaadaf1b7"
+    },
+    {
+      "source_file": "A2-CLEAN-01.png",
+      "path": "legacy/cases/A2-CLEAN-01.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.excellent",
+      "bytes": 2781248,
+      "sha256": "e4f89f6c7faf007b9971956fd26e5ef90ae4ee8517400b428c2d334a7296200d"
+    },
+    {
+      "source_file": "A2-CLEAN-02.png",
+      "path": "legacy/cases/A2-CLEAN-02.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.excellent",
+      "bytes": 2624658,
+      "sha256": "b69f5a9beb4e3927b9d454822f30a458ca1c98d12796211b453b0aff276bc538"
+    },
+    {
+      "source_file": "A2-CLEAN-03.png",
+      "path": "legacy/cases/A2-CLEAN-03.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.excellent",
+      "bytes": 2497363,
+      "sha256": "b2d92f76b60161de712604df9447d1ad6f622162c729d2f9183dc2f4f34e0f93"
+    },
+    {
+      "source_file": "A2-COLD-01.png",
+      "path": "legacy/cases/A2-COLD-01.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.failed",
+      "bytes": 2575555,
+      "sha256": "9e9487d22ba7e919d68bb17664f1cd38c9b50e98de7f10a45fa5f7bc3c16e65c"
+    },
+    {
+      "source_file": "A2-COLD-02.png",
+      "path": "legacy/cases/A2-COLD-02.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.failed",
+      "bytes": 2280607,
+      "sha256": "2f19a3bd7f8e80f3a00f4b8657cd401f2dc0bca043dbc7a629d7500ff6a4a933"
+    },
+    {
+      "source_file": "A2-COLD-03.png",
+      "path": "legacy/cases/A2-COLD-03.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.failed",
+      "bytes": 2635397,
+      "sha256": "99e075f87a325dc99df693de663a97434de0e23523f5777459efc93b885310f2"
+    },
+    {
+      "source_file": "A2-COVER.png",
+      "path": "legacy/cases/A2-COVER.png",
+      "case_id": "DOWNLINE",
+      "role": "catalogue.cover",
+      "bytes": 2413187,
+      "sha256": "ee567a23c89ec6a6be74860b2614e3bdcfb85b57ff4ab5879a79ca86127b7b3a"
+    },
+    {
+      "source_file": "A2-DEBRIEF-EVIDENCE-PATHS.png",
+      "path": "legacy/cases/A2-DEBRIEF-EVIDENCE-PATHS.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief",
+      "bytes": 2577458,
+      "sha256": "96e7279bfdca47d49b20a15383590f4d56718d7d7feb9e360c0ae4e35ca240d2"
+    },
+    {
+      "source_file": "A2-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "path": "legacy/cases/A2-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief",
+      "bytes": 2873383,
+      "sha256": "b18d8e7e953e81adbb9c5eb9694d20defbae0510c62cbed206c7b80353d9e35c"
+    },
+    {
+      "source_file": "A2-DEBRIEF-MECHANISM.png",
+      "path": "legacy/cases/A2-DEBRIEF-MECHANISM.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief",
+      "bytes": 2705306,
+      "sha256": "0ec2aba0132cf90b0f4ba8b29e849205d5703b94dd2b966cc8abdd557c4f1990"
+    },
+    {
+      "source_file": "A2-DEBRIEF-WARNINGS.png",
+      "path": "legacy/cases/A2-DEBRIEF-WARNINGS.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief",
+      "bytes": 2639606,
+      "sha256": "ae3c54471d5ed00a05c76863f4aedfcdbb0f0c5f04598a11d4702ab213d2146f"
+    },
+    {
+      "source_file": "A2-ENV-FULFILLMENT-ROOM.png",
+      "path": "legacy/cases/A2-ENV-FULFILLMENT-ROOM.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.environment",
+      "bytes": 586701,
+      "sha256": "bd216e62433bae270a0fc0874411a8c1ac69736b46deafc1238949b480f77bf7"
+    },
+    {
+      "source_file": "A2-ENV-HOME-PARTY.png",
+      "path": "legacy/cases/A2-ENV-HOME-PARTY.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.environment",
+      "bytes": 595598,
+      "sha256": "085bd933b18080785ae96fb24f8273023898209f249c67bb9e862739d3ff2bd3"
+    },
+    {
+      "source_file": "A2-ENV-MOTIVATIONAL-CONVENTION.png",
+      "path": "legacy/cases/A2-ENV-MOTIVATIONAL-CONVENTION.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.environment",
+      "bytes": 530791,
+      "sha256": "e4256e51c88949f59e3a041dbe8ee625ebc329cb93f26a7a76d59830bd5513cc"
+    },
+    {
+      "source_file": "A2-ENV-RECRUITER-LOUNGE.png",
+      "path": "legacy/cases/A2-ENV-RECRUITER-LOUNGE.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.environment",
+      "bytes": 557780,
+      "sha256": "56847e159161eaee1bc985a9223dc8365190cc472ed2a5ac53c5eb33ca77a032"
+    },
+    {
+      "source_file": "A2-OPEN-01.png",
+      "path": "legacy/cases/A2-OPEN-01.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.opening",
+      "bytes": 2182383,
+      "sha256": "1de46fbfde6dc3a60550f0bc07fdfbe847135b7470e5289f80b2767e4b9f0f67"
+    },
+    {
+      "source_file": "A2-OPEN-02.png",
+      "path": "legacy/cases/A2-OPEN-02.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.opening",
+      "bytes": 2338983,
+      "sha256": "f15724a795b07996f0c9682c6af4b4e913cd994f2e267a59877ecc8892967399"
+    },
+    {
+      "source_file": "A2-OPEN-03.png",
+      "path": "legacy/cases/A2-OPEN-03.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.opening",
+      "bytes": 2179552,
+      "sha256": "780ec61c559ed511bec62f9da3ff3f30742cd7ce80f9bb707b6d796575d38b8d"
+    },
+    {
+      "source_file": "A2-OPEN-04.png",
+      "path": "legacy/cases/A2-OPEN-04.png",
+      "case_id": "DOWNLINE",
+      "role": "scene.opening",
+      "bytes": 2520392,
+      "sha256": "7bedacc2c4020dac47681556029b9c7abb7a9b8a24524111f947cea52d80c855"
+    },
+    {
+      "source_file": "A2-PARTIAL-01.png",
+      "path": "legacy/cases/A2-PARTIAL-01.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.partial",
+      "bytes": 2614001,
+      "sha256": "885a643d6f898befdcad52583ada1508783f673fb8a2eec448761992272b61cd"
+    },
+    {
+      "source_file": "A2-PARTIAL-02.png",
+      "path": "legacy/cases/A2-PARTIAL-02.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.partial",
+      "bytes": 2614563,
+      "sha256": "33279698d6f583e62a6a49534d778dd9ab70e6277aad60f95586e26e956efa97"
+    },
+    {
+      "source_file": "A2-PARTIAL-03.png",
+      "path": "legacy/cases/A2-PARTIAL-03.png",
+      "case_id": "DOWNLINE",
+      "role": "ending.partial",
+      "bytes": 2507336,
+      "sha256": "8c99eee1e4282486ba6a137cfbded4da5f2566d32872e978d7dc671c1d2f1536"
+    },
+    {
+      "source_file": "A2-PROPS.png",
+      "path": "legacy/cases/A2-PROPS.png",
+      "case_id": "DOWNLINE",
+      "role": "debrief.props",
+      "bytes": 2147904,
+      "sha256": "906184b278cb503826b40089fb2c893ddd21184d2345b339de0274262c4d2e34"
+    },
+    {
+      "source_file": "A2-SQUIRREL-01.png",
+      "path": "legacy/cases/A2-SQUIRREL-01.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.red_herring",
+      "bytes": 2606441,
+      "sha256": "375da28e6ce90611b28f9db6cddc805a88d993e2e107dfddbfbbe0b76dad7309"
+    },
+    {
+      "source_file": "A2-SQUIRREL-02.png",
+      "path": "legacy/cases/A2-SQUIRREL-02.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.red_herring",
+      "bytes": 2562627,
+      "sha256": "40d9cca27d1bcfef13f62a3c6212620226b93f9bab41fdd26a81cb4b241346ae"
+    },
+    {
+      "source_file": "A2-SQUIRREL-03.png",
+      "path": "legacy/cases/A2-SQUIRREL-03.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.red_herring",
+      "bytes": 3070651,
+      "sha256": "9d54c9414987edf674c3f6debd1f261cb2380b1d4510419fd11a0715811ca461"
+    },
+    {
+      "source_file": "A2-WRONG-TREE-01.png",
+      "path": "legacy/cases/A2-WRONG-TREE-01.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.wrong_lead",
+      "bytes": 2719806,
+      "sha256": "510d97e56137a5dbc1ac64e2b625e4be527607d07c3bfbd0740f3edf63989a6f"
+    },
+    {
+      "source_file": "A2-WRONG-TREE-02.png",
+      "path": "legacy/cases/A2-WRONG-TREE-02.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.wrong_lead",
+      "bytes": 2668172,
+      "sha256": "408f40ce3860f2fe2aadab876f271040b4b09150174e557e88614fc85e369a64"
+    },
+    {
+      "source_file": "A2-WRONG-TREE-03.png",
+      "path": "legacy/cases/A2-WRONG-TREE-03.png",
+      "case_id": "DOWNLINE",
+      "role": "branch.wrong_lead",
+      "bytes": 2631402,
+      "sha256": "f2a076a3b87d11c504d32587cfd641091d28fef6360d2af741725fb435578b75"
+    },
+    {
+      "source_file": "A3-CAST-01.png",
+      "path": "legacy/cases/A3-CAST-01.png",
+      "case_id": "PHANTOM_VET",
+      "role": "debrief.cast",
+      "bytes": 2864802,
+      "sha256": "e53f26bdfef5f62d45386990b673080bc9cb90c08341bc184ac66d014b631428"
+    },
+    {
+      "source_file": "A3-CLEAN-01.png",
+      "path": "legacy/cases/A3-CLEAN-01.png",
+      "case_id": "PHANTOM_VET",
+      "role": "ending.excellent",
+      "bytes": 2607761,
+      "sha256": "19063e3f2542e07e95ad2ac5b58b9e76cde7b3e789526187d2cb2a202c8313ec"
+    },
+    {
+      "source_file": "A3-CLEAN-02.png",
+      "path": "legacy/cases/A3-CLEAN-02.png",
+      "case_id": "PHANTOM_VET",
+      "role": "ending.excellent",
+      "bytes": 2530897,
+      "sha256": "24cf5a89d1b2e870364e97c00d474ce826859470952b71512f5401ec58e8d414"
+    },
+    {
+      "source_file": "A3-CLEAN-03.png",
+      "path": "legacy/cases/A3-CLEAN-03.png",
+      "case_id": "PHANTOM_VET",
+      "role": "ending.excellent",
+      "bytes": 2650325,
+      "sha256": "4f5030d11832c5aba124c0bb13e1a82c9ce7fb9a200626386cb7c090ecebb053"
+    },
+    {
+      "source_file": "A3-COVER.png",
+      "path": "legacy/cases/A3-COVER.png",
+      "case_id": "PHANTOM_VET",
+      "role": "catalogue.cover",
+      "bytes": 2439560,
+      "sha256": "06ef8e2e357c2e367f1a6906fb5c1cebd05c3d92c848f4dc4034d24d55f66e1f"
+    },
+    {
+      "source_file": "A3-ENV-CLAIMS-OFFICE.png",
+      "path": "legacy/cases/A3-ENV-CLAIMS-OFFICE.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.environment",
+      "bytes": 2092546,
+      "sha256": "59377373422500ea7cac05d022dd5b7f78cadbe50dea4fe43fcab51015b5d573"
+    },
+    {
+      "source_file": "A3-ENV-MEDICAL-COMPLEX .png",
+      "path": "legacy/cases/A3-ENV-MEDICAL-COMPLEX.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.environment",
+      "bytes": 2140120,
+      "sha256": "aa6e067f74b7706ab91ddcd5e862fd377a2251403288a8e56ce41035a838829a"
+    },
+    {
+      "source_file": "A3-ENV-OWNERSHIP-OFFICE.png",
+      "path": "legacy/cases/A3-ENV-OWNERSHIP-OFFICE.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.environment",
+      "bytes": 2073568,
+      "sha256": "dd8906861014536e699ed1c8f0884a31d73ae2660e3a01247f33ece835ae5a42"
+    },
+    {
+      "source_file": "A3-ENV-VETERINARY-CLINIC.png",
+      "path": "legacy/cases/A3-ENV-VETERINARY-CLINIC.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.environment",
+      "bytes": 1813706,
+      "sha256": "0f40f84bcf5e12c2468de8f637491ed9a9d6f8879f3585cc19d92cffc5147988"
+    },
+    {
+      "source_file": "A3-OPEN-01.png",
+      "path": "legacy/cases/A3-OPEN-01.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.opening",
+      "bytes": 2630285,
+      "sha256": "6a762b302df3cbb780a4d56115e7f05f10cbda8afabee93fa36740533f223fc1"
+    },
+    {
+      "source_file": "A3-OPEN-02.png",
+      "path": "legacy/cases/A3-OPEN-02.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.opening",
+      "bytes": 2593593,
+      "sha256": "e47ca462c76c2d720d02efd143a1b3e01c4d0d91c78a1469cbdb29d2a63e5304"
+    },
+    {
+      "source_file": "A3-OPEN-03.png",
+      "path": "legacy/cases/A3-OPEN-03.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.opening",
+      "bytes": 2586003,
+      "sha256": "e1413c3f0c7289dc030c23e03521bfe1c852670e1841674871bdfd24a351b25d"
+    },
+    {
+      "source_file": "A3-OPEN-04.png",
+      "path": "legacy/cases/A3-OPEN-04.png",
+      "case_id": "PHANTOM_VET",
+      "role": "scene.opening",
+      "bytes": 2514435,
+      "sha256": "d5a0e737ea59fb7f3e0868f916f4b02d825c53268381293c47c3109d58a67ecd"
+    },
+    {
+      "source_file": "A3-PARTIAL-01.png",
+      "path": "legacy/cases/A3-PARTIAL-01.png",
+      "case_id": "PHANTOM_VET",
+      "role": "ending.partial",
+      "bytes": 2475117,
+      "sha256": "6b264f2791f256721b1f3d8f4211051b68cdd6af6137145ae420325dee5a966b"
+    },
+    {
+      "source_file": "A3-PARTIAL-02.png",
+      "path": "legacy/cases/A3-PARTIAL-02.png",
+      "case_id": "PHANTOM_VET",
+      "role": "ending.partial",
+      "bytes": 2658613,
+      "sha256": "b5ec151137e07237d27fcb2977b07a2f4628dba47a5d62ce9f62f4f4e19077e9"
+    },
+    {
+      "source_file": "A3-PROPS.png",
+      "path": "legacy/cases/A3-PROPS.png",
+      "case_id": "PHANTOM_VET",
+      "role": "debrief.props",
+      "bytes": 2224191,
+      "sha256": "a7d72735d0e8051f65ebcd50f62768f1ea10e46bb0d80b06e4f2c3b06b73334a"
+    },
+    {
+      "source_file": "board.png",
+      "path": "legacy/cases/board.png",
+      "case_id": null,
+      "role": "shared.board",
+      "bytes": 2174653,
+      "sha256": "a7794a31973fc6ee7270846a50f57c9004b17efd30257bcb781a211302b0f6f1"
+    },
+    {
+      "source_file": "ENV-CLOSURE-ROOM.png",
+      "path": "legacy/cases/ENV-CLOSURE-ROOM.png",
+      "case_id": null,
+      "role": "scene.environment",
+      "bytes": 2350936,
+      "sha256": "183929c787aa1f24a3a8f957b242d73d38714a633434d612c5cf7ab77f65efaa"
+    },
+    {
+      "source_file": "ENV-LONELY-APARTMENT.png",
+      "path": "legacy/cases/ENV-LONELY-APARTMENT.png",
+      "case_id": null,
+      "role": "scene.environment",
+      "bytes": 1984637,
+      "sha256": "62e90b86b30c261b7eba173c05dcc18bc4ca96afdbf5eb386ed4cd6970cc9f99"
+    },
+    {
+      "source_file": "ENV-NEON-TRADING.png",
+      "path": "legacy/cases/ENV-NEON-TRADING.png",
+      "case_id": null,
+      "role": "scene.environment",
+      "bytes": 2021352,
+      "sha256": "2976d709f971449fb837ca845853316744dda3a2d0664765af3c85138e1550cd"
+    },
+    {
+      "source_file": "ENV-OFFSHORE-ARCHIVE.png",
+      "path": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png",
+      "case_id": null,
+      "role": "scene.environment",
+      "bytes": 1983513,
+      "sha256": "a0f4f6608ceb3ddd662bcfc6c3b1e32a1876b95fc5c64d2589229b95ddcc26e1"
+    },
+    {
+      "source_file": "ENV-OVERSEAS-PORT.png",
+      "path": "legacy/cases/ENV-OVERSEAS-PORT.png",
+      "case_id": null,
+      "role": "scene.environment",
+      "bytes": 2386201,
+      "sha256": "4a892c3bcbfc54067a8cf0c9514f72cc890d091b191b89a405714eadbf9088f1"
+    },
+    {
+      "source_file": "LOGIN.png",
+      "path": "legacy/cases/LOGIN.png",
+      "case_id": null,
+      "role": "shared.login",
+      "bytes": 2654133,
+      "sha256": "2ea5d4cae03e52762921fc7c5be4ed4b075a9a6e8b61b9e0456802cd947ec867"
+    },
+    {
+      "source_file": "P1-BUDGET-01.png",
+      "path": "legacy/cases/P1-BUDGET-01.png",
+      "case_id": "MADDOG",
+      "role": "branch.budget",
+      "bytes": 2125261,
+      "sha256": "b376b3fead294030170acf4d863ef2390aff028d9694f58cc2d49da9b87995d8"
+    },
+    {
+      "source_file": "P1-BUDGET-02.png",
+      "path": "legacy/cases/P1-BUDGET-02.png",
+      "case_id": "MADDOG",
+      "role": "branch.budget",
+      "bytes": 2182787,
+      "sha256": "d5cbd1c0ab637d456d43f664eabadcbc314ffea34d139a0cb12b12894fae3efd"
+    },
+    {
+      "source_file": "P1-BUDGET-03.png",
+      "path": "legacy/cases/P1-BUDGET-03.png",
+      "case_id": "MADDOG",
+      "role": "branch.budget",
+      "bytes": 2177404,
+      "sha256": "6409809f58e5982239a1e5c7d0f4ae5d6387ac3f6fef3b1374795d1225413dbc"
+    },
+    {
+      "source_file": "P1-CAST-01.png",
+      "path": "legacy/cases/P1-CAST-01.png",
+      "case_id": "MADDOG",
+      "role": "debrief.cast",
+      "bytes": 2830431,
+      "sha256": "03a8a3a19730cf99f91aea2353f8aafa0a83f3d65f6d227d4ad5b89f7c8f177b"
+    },
+    {
+      "source_file": "P1-CLEAN-01.png",
+      "path": "legacy/cases/P1-CLEAN-01.png",
+      "case_id": "MADDOG",
+      "role": "ending.excellent",
+      "bytes": 2899917,
+      "sha256": "19f64ddb76290279876fa5624ec525fc0578882ae20e7671365c90b047d94628"
+    },
+    {
+      "source_file": "P1-CLEAN-02.png",
+      "path": "legacy/cases/P1-CLEAN-02.png",
+      "case_id": "MADDOG",
+      "role": "ending.excellent",
+      "bytes": 2310548,
+      "sha256": "f7e2af6a9aab1b2e1b0cb271a0f3441d9abac635c71bae2dd64deb1a0b82eb6b"
+    },
+    {
+      "source_file": "P1-CLEAN-03.png",
+      "path": "legacy/cases/P1-CLEAN-03.png",
+      "case_id": "MADDOG",
+      "role": "ending.excellent",
+      "bytes": 2377752,
+      "sha256": "aa5f004f8a0d9379f201823801c28a6e5ce767a8646113e5a8e951a294ae6e54"
+    },
+    {
+      "source_file": "P1-COLD-01.png",
+      "path": "legacy/cases/P1-COLD-01.png",
+      "case_id": "MADDOG",
+      "role": "ending.failed",
+      "bytes": 2662165,
+      "sha256": "8fec79ea9c44f782c74de8337525851cde3c1231e6f9eaf64d9cdd03600e65e5"
+    },
+    {
+      "source_file": "P1-COLD-02.png",
+      "path": "legacy/cases/P1-COLD-02.png",
+      "case_id": "MADDOG",
+      "role": "ending.failed",
+      "bytes": 2494030,
+      "sha256": "dddd46ec69fe6559108994fa26c8f8ad42267abca9e7393894e34260a82c2513"
+    },
+    {
+      "source_file": "P1-COLD-03.png",
+      "path": "legacy/cases/P1-COLD-03.png",
+      "case_id": "MADDOG",
+      "role": "ending.failed",
+      "bytes": 2777344,
+      "sha256": "0686273d66022449f621770308c21576341b0b899fddab1d5f537c55b76182b0"
+    },
+    {
+      "source_file": "P1-COVER.png",
+      "path": "legacy/cases/P1-COVER.png",
+      "case_id": "MADDOG",
+      "role": "catalogue.cover",
+      "bytes": 2589603,
+      "sha256": "e73cf5da8bd99d5c23a6c6fccd73dac516d7c83f144d5c0c1a10ad0c45d8d352"
+    },
+    {
+      "source_file": "P1-DEBRIEF-EVIDENCE-PATHS.png",
+      "path": "legacy/cases/P1-DEBRIEF-EVIDENCE-PATHS.png",
+      "case_id": "MADDOG",
+      "role": "debrief",
+      "bytes": 2709993,
+      "sha256": "743c2646e4596988e369924ab6adc0db301a63c3da2d58ccfa5e9012343c6fd7"
+    },
+    {
+      "source_file": "P1-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "path": "legacy/cases/P1-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "case_id": "MADDOG",
+      "role": "debrief",
+      "bytes": 2511547,
+      "sha256": "79c23ad1243da8fd69101299139e1781119d2b8f1b6d17c70e06e1077538427b"
+    },
+    {
+      "source_file": "P1-DEBRIEF-MECHANISM.png",
+      "path": "legacy/cases/P1-DEBRIEF-MECHANISM.png",
+      "case_id": "MADDOG",
+      "role": "debrief",
+      "bytes": 2718560,
+      "sha256": "f221b007163c1a4492c122bb76e61101dfda1efa759fbbd2eed3349b2f801cb7"
+    },
+    {
+      "source_file": "P1-DEBRIEF-WARNINGS.png",
+      "path": "legacy/cases/P1-DEBRIEF-WARNINGS.png",
+      "case_id": "MADDOG",
+      "role": "debrief",
+      "bytes": 2605603,
+      "sha256": "581e9fea3fb03d7b41337e008cdb99811bf74f13796975312521cda8d7d3f941"
+    },
+    {
+      "source_file": "P1-ENV-AFFINITY-HALL.png",
+      "path": "legacy/cases/P1-ENV-AFFINITY-HALL.png",
+      "case_id": "MADDOG",
+      "role": "scene.environment",
+      "bytes": 2732614,
+      "sha256": "9a45324da2fae7544180f855c6c0529526da264acfd1fc810581f2ec911fdf8f"
+    },
+    {
+      "source_file": "P1-ENV-FUND-OFFICE.png",
+      "path": "legacy/cases/P1-ENV-FUND-OFFICE.png",
+      "case_id": "MADDOG",
+      "role": "scene.environment",
+      "bytes": 1922460,
+      "sha256": "9fbe1a64d93965d97d503dc5250c2565999ef0547e22195368bdd4902c45642a"
+    },
+    {
+      "source_file": "P1-ENV-INVESTMENT-CLUB.png",
+      "path": "legacy/cases/P1-ENV-INVESTMENT-CLUB.png",
+      "case_id": "MADDOG",
+      "role": "scene.environment",
+      "bytes": 2169459,
+      "sha256": "97c60ca467685e43c92e10b0412288ef481881ed65c40b96d68532e917dcc359"
+    },
+    {
+      "source_file": "P1-ENV-PAYMENT-ARCHIVE.png",
+      "path": "legacy/cases/P1-ENV-PAYMENT-ARCHIVE.png",
+      "case_id": "MADDOG",
+      "role": "scene.environment",
+      "bytes": 2619529,
+      "sha256": "16fb2e925795a0ff2d08d55bed1ebda7ac463396dd4171990e4c034d7590c080"
+    },
+    {
+      "source_file": "P1-OPEN-01.png",
+      "path": "legacy/cases/P1-OPEN-01.png",
+      "case_id": "MADDOG",
+      "role": "scene.opening",
+      "bytes": 2334801,
+      "sha256": "9b4589324986945a8c6cc724c08fe8152f784b5481ba7004da9d3f3af4ada816"
+    },
+    {
+      "source_file": "P1-OPEN-02.png",
+      "path": "legacy/cases/P1-OPEN-02.png",
+      "case_id": "MADDOG",
+      "role": "scene.opening",
+      "bytes": 2646533,
+      "sha256": "5b9aa201de177442354d43f35a788e22c7383185f2ba1b23a1e9adace52846d3"
+    },
+    {
+      "source_file": "P1-OPEN-03.png",
+      "path": "legacy/cases/P1-OPEN-03.png",
+      "case_id": "MADDOG",
+      "role": "scene.opening",
+      "bytes": 2794265,
+      "sha256": "85b9fdcb5e7aa8575ac37b1b2972e6da8e2622e6df63d4e450026523884aae46"
+    },
+    {
+      "source_file": "P1-OPEN-04.png",
+      "path": "legacy/cases/P1-OPEN-04.png",
+      "case_id": "MADDOG",
+      "role": "scene.opening",
+      "bytes": 2489699,
+      "sha256": "884384a237f31b924d2527663b99289daa9fb85366f0db012ff85e981745d12e"
+    },
+    {
+      "source_file": "P1-PARTIAL-01.png",
+      "path": "legacy/cases/P1-PARTIAL-01.png",
+      "case_id": "MADDOG",
+      "role": "ending.partial",
+      "bytes": 3075838,
+      "sha256": "c13fa3f8ba3f3bbf731aacde1c116abfe4cb47e3ee68d9f53960586a72f94b14"
+    },
+    {
+      "source_file": "P1-PARTIAL-02.png",
+      "path": "legacy/cases/P1-PARTIAL-02.png",
+      "case_id": "MADDOG",
+      "role": "ending.partial",
+      "bytes": 2676692,
+      "sha256": "000338717979696cb6565d16736d83bbdfa0c62e2e34036aa6664749d072c2b6"
+    },
+    {
+      "source_file": "P1-PARTIAL-03.png",
+      "path": "legacy/cases/P1-PARTIAL-03.png",
+      "case_id": "MADDOG",
+      "role": "ending.partial",
+      "bytes": 2772924,
+      "sha256": "93da55cff848805a209582cbee29573c5c05969a90219b3d38f55a15ddfcbfd7"
+    },
+    {
+      "source_file": "P1-SQUIRREL-01.png",
+      "path": "legacy/cases/P1-SQUIRREL-01.png",
+      "case_id": "MADDOG",
+      "role": "branch.red_herring",
+      "bytes": 2928982,
+      "sha256": "e3b8975ae9899b2011c3e42421227b37328b77f7dff7e11adffaf389e83321f9"
+    },
+    {
+      "source_file": "P1-SQUIRREL-02.png",
+      "path": "legacy/cases/P1-SQUIRREL-02.png",
+      "case_id": "MADDOG",
+      "role": "branch.red_herring",
+      "bytes": 2275235,
+      "sha256": "0ef8ad5425f1e2a7fe8ef5f84fdfbbfeb946b0dc6dfccdc9bc5ca35ddb7cffee"
+    },
+    {
+      "source_file": "P1-SQUIRREL-03.png",
+      "path": "legacy/cases/P1-SQUIRREL-03.png",
+      "case_id": "MADDOG",
+      "role": "branch.red_herring",
+      "bytes": 2883215,
+      "sha256": "e1053821d763cf5e676c55a57fa3b7f57c8efda73cafe1859f826b947c72d74e"
+    },
+    {
+      "source_file": "P1-WRONG-TREE-01.png",
+      "path": "legacy/cases/P1-WRONG-TREE-01.png",
+      "case_id": "MADDOG",
+      "role": "branch.wrong_lead",
+      "bytes": 2752169,
+      "sha256": "8351cf841b1f0be9e40dc27a4ad1e92e7bd48d6a6275e4e8a5b0a00731096ac2"
+    },
+    {
+      "source_file": "P1-WRONG-TREE-02.png",
+      "path": "legacy/cases/P1-WRONG-TREE-02.png",
+      "case_id": "MADDOG",
+      "role": "branch.wrong_lead",
+      "bytes": 2439148,
+      "sha256": "dbe91d59c19698ca343a1d69dc340c8f87157b6fe1c2099703915a4b4aeaba3f"
+    },
+    {
+      "source_file": "P1-WRONG-TREE-03.png",
+      "path": "legacy/cases/P1-WRONG-TREE-03.png",
+      "case_id": "MADDOG",
+      "role": "branch.wrong_lead",
+      "bytes": 2878534,
+      "sha256": "468e67a65d49b7b073ceb6edfad474cf6bf3a45f4be64500c6e14a601606e0fd"
+    },
+    {
+      "source_file": "P1_CLOSE_1.png",
+      "path": "legacy/cases/P1_CLOSE_1.png",
+      "case_id": "MADDOG",
+      "role": "comic.closing",
+      "bytes": 3016720,
+      "sha256": "8ff579ab65595aaa72e2601dd9b25e4fc43d75cfc0a45dcb0fcb9e96db3b0326"
+    },
+    {
+      "source_file": "P1_CLOSE_2.png",
+      "path": "legacy/cases/P1_CLOSE_2.png",
+      "case_id": "MADDOG",
+      "role": "comic.closing",
+      "bytes": 3113959,
+      "sha256": "9addab2058e9e21f3f85afd66741e242c28d2baf973fdb132ac9f8756e2112e9"
+    },
+    {
+      "source_file": "P1_OPEN_1.png",
+      "path": "legacy/cases/P1_OPEN_1.png",
+      "case_id": "MADDOG",
+      "role": "comic.opening",
+      "bytes": 3086329,
+      "sha256": "770c8d2b5534126acadc4903f73adf5887a96dc3e2886f2b3fad303fc3cb24ce"
+    },
+    {
+      "source_file": "P1_OPEN_2.png",
+      "path": "legacy/cases/P1_OPEN_2.png",
+      "case_id": "MADDOG",
+      "role": "comic.opening",
+      "bytes": 3044770,
+      "sha256": "e861446790a7389b6c8cc9f427716fc68b0c11537ed31b420b86fd4eadb1b014"
+    },
+    {
+      "source_file": "P2-CAST-01 .png",
+      "path": "legacy/cases/P2-CAST-01.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "debrief.cast",
+      "bytes": 2866551,
+      "sha256": "e6e2931f513beee026ab82f6f1a962e118054d8c390fd57aebb9dd9fe24ec680"
+    },
+    {
+      "source_file": "P2-CLEAN-01.png",
+      "path": "legacy/cases/P2-CLEAN-01.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "ending.excellent",
+      "bytes": 2558555,
+      "sha256": "534a8ab29d49de19986af869a76fa25eae03fec93e457578463fd8959b9805d4"
+    },
+    {
+      "source_file": "P2-CLEAN-02.png",
+      "path": "legacy/cases/P2-CLEAN-02.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "ending.excellent",
+      "bytes": 2891207,
+      "sha256": "f29bed6a8632ffd7a70ab9b3ad080ba9d09aa493541f440a556067fde56e72ae"
+    },
+    {
+      "source_file": "P2-CLEAN-03.png",
+      "path": "legacy/cases/P2-CLEAN-03.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "ending.excellent",
+      "bytes": 2775490,
+      "sha256": "0100c3c291097fa6f3ba7f416bcbd8abd740e1868dca4db43c9d9af7ecabce7d"
+    },
+    {
+      "source_file": "P2-COVER.png",
+      "path": "legacy/cases/P2-COVER.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "catalogue.cover",
+      "bytes": 2113865,
+      "sha256": "5056726b37d04231a2854a0789a53659cc532115b852203c557749d2370cc1ef"
+    },
+    {
+      "source_file": "P2-ENV-ACCOUNTS-PAYABLE.png",
+      "path": "legacy/cases/P2-ENV-ACCOUNTS-PAYABLE.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.environment",
+      "bytes": 1957228,
+      "sha256": "515ac556c074b370c11e891639dc1d55c355d67bf579a55b4c3859c3df09d25e"
+    },
+    {
+      "source_file": "P2-ENV-CORPORATE-OFFICE.png",
+      "path": "legacy/cases/P2-ENV-CORPORATE-OFFICE.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.environment",
+      "bytes": 2103790,
+      "sha256": "92f1001ee9ab9a59a83455121a24170008ca0a1e4618bce9af7951aa50991f4d"
+    },
+    {
+      "source_file": "P2-ENV-MAIL-SERVER-ROOM .png",
+      "path": "legacy/cases/P2-ENV-MAIL-SERVER-ROOM.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.environment",
+      "bytes": 2238955,
+      "sha256": "e3d4f610ee1a303dd45ad6defd6a32bc17e5c1d292d84edf3438d06e0f3529bb"
+    },
+    {
+      "source_file": "P2-ENV-VENDOR-OFFICE.png",
+      "path": "legacy/cases/P2-ENV-VENDOR-OFFICE.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.environment",
+      "bytes": 2137028,
+      "sha256": "aa5b828c495b3af08c039d4e53dcfcb468d4ae4bdafcdbad5418b9d2f4e00853"
+    },
+    {
+      "source_file": "P2-OPEN-01.png",
+      "path": "legacy/cases/P2-OPEN-01.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.opening",
+      "bytes": 2346326,
+      "sha256": "c0923dadaabdd2191d652cefc1c9ff2af5cce861d4537270790541448ae2c51e"
+    },
+    {
+      "source_file": "P2-OPEN-02.png",
+      "path": "legacy/cases/P2-OPEN-02.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.opening",
+      "bytes": 2455397,
+      "sha256": "192584a9613bb67e946270be0a15ea61f81719f0ed7396e60ea6ed0885b20a47"
+    },
+    {
+      "source_file": "P2-OPEN-03.png",
+      "path": "legacy/cases/P2-OPEN-03.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.opening",
+      "bytes": 2118119,
+      "sha256": "b52ae0a364c5542de41bc891a1ca52c9a9975def6e8e24738b883d996dcfb849"
+    },
+    {
+      "source_file": "P2-OPEN-04.png",
+      "path": "legacy/cases/P2-OPEN-04.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "scene.opening",
+      "bytes": 2329028,
+      "sha256": "57dc3d55051d5c5e90471767112c18381489d89b4cdb63db44ee9859e000fa17"
+    },
+    {
+      "source_file": "P2-PROPS.png",
+      "path": "legacy/cases/P2-PROPS.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "debrief.props",
+      "bytes": 2122378,
+      "sha256": "2d730a85fa9be47f52ca798a3a785cc0b949e716fc732a3e7b6deec490de0c0f"
+    },
+    {
+      "source_file": "P2_CLOSE_1.png",
+      "path": "legacy/cases/P2_CLOSE_1.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "comic.closing",
+      "bytes": 2987466,
+      "sha256": "def52d5563cc095b0c5fee655c3d56c98eae34292312cb6e09e3ab94b933ed73"
+    },
+    {
+      "source_file": "P2_OPEN_1.png",
+      "path": "legacy/cases/P2_OPEN_1.png",
+      "case_id": "CEO_BARKED_TWICE",
+      "role": "comic.opening",
+      "bytes": 2987686,
+      "sha256": "16498a420f6a28b7bd58ae30091017e8fb3bd0718c14b46b5390a191f0e12978"
+    },
+    {
+      "source_file": "P3-BUDGET-01.png",
+      "path": "legacy/cases/P3-BUDGET-01.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.budget",
+      "bytes": 2719619,
+      "sha256": "1344ee829bdbca1ec9595febb9c17f48a4b47d81feaa03a4df234f9c3e4d2c7d"
+    },
+    {
+      "source_file": "P3-BUDGET-02.png",
+      "path": "legacy/cases/P3-BUDGET-02.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.budget",
+      "bytes": 2693119,
+      "sha256": "b512994b132f3a2a34df4ca98612949be462ed3ed31136b6e3fb035066e0c46c"
+    },
+    {
+      "source_file": "P3-BUDGET-03.png",
+      "path": "legacy/cases/P3-BUDGET-03.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.budget",
+      "bytes": 2667506,
+      "sha256": "1d5e5ae3b2007fff20c4450a26a720a01bfb0680fe698068c205685e51b1f83e"
+    },
+    {
+      "source_file": "P3-COLD-01.png",
+      "path": "legacy/cases/P3-COLD-01.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.failed",
+      "bytes": 2559839,
+      "sha256": "03ccf8c903851ced5d5767ce9f4038f3d127381c048df3f897de7fffbc692679"
+    },
+    {
+      "source_file": "P3-COLD-02.png",
+      "path": "legacy/cases/P3-COLD-02.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.failed",
+      "bytes": 2466125,
+      "sha256": "9661189c861f76f87aa1eacc2a777bf5f1d9e67ad348d2c4730eb229f4d4c0fb"
+    },
+    {
+      "source_file": "P3-COLD-03.png",
+      "path": "legacy/cases/P3-COLD-03.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.failed",
+      "bytes": 2547392,
+      "sha256": "8c98c17709960c6c316903f0cd78178a75c50d53bfe7dfd56b0532c2131673e6"
+    },
+    {
+      "source_file": "P3-DEBRIEF-EVIDENCE-PATHS.png",
+      "path": "legacy/cases/P3-DEBRIEF-EVIDENCE-PATHS.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "debrief",
+      "bytes": 2917501,
+      "sha256": "8eb3b86d87093c4619493d28374a5d2b990e510b75222624b3de2860f22ac552"
+    },
+    {
+      "source_file": "P3-DEBRIEF-IDENTITY-ASSOCIATION .png",
+      "path": "legacy/cases/P3-DEBRIEF-IDENTITY-ASSOCIATION.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "debrief",
+      "bytes": 2634440,
+      "sha256": "6f61affdea2e781f37e1174755be8a47cf09db1fdb1598e094100a948c33f64c"
+    },
+    {
+      "source_file": "P3-DEBRIEF-MECHANISM.png",
+      "path": "legacy/cases/P3-DEBRIEF-MECHANISM.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "debrief",
+      "bytes": 2795146,
+      "sha256": "eca1c07d504f06afaa5d41ae85df8fe84b02c9499bd80b571e4b7a90c62462b9"
+    },
+    {
+      "source_file": "P3-DEBRIEF-WARNINGS.png",
+      "path": "legacy/cases/P3-DEBRIEF-WARNINGS.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "debrief",
+      "bytes": 2181610,
+      "sha256": "b4517acb9e67ed6448639d9b95eb81fa775e7d5a2b1a7c2ef1c4cfe6a4fe08e6"
+    },
+    {
+      "source_file": "P3-PARTIAL-01.png",
+      "path": "legacy/cases/P3-PARTIAL-01.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.partial",
+      "bytes": 2499469,
+      "sha256": "0ed48d55d9e39275c42361ef7d1c0c1e8ca86f14ddab6f8120157f02291eb4da"
+    },
+    {
+      "source_file": "P3-PARTIAL-02.png",
+      "path": "legacy/cases/P3-PARTIAL-02.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.partial",
+      "bytes": 2718603,
+      "sha256": "85a08cfc9c0783ba44a3d6b8ba5156fe75f2c36be0ad461322d1d2d3158b0534"
+    },
+    {
+      "source_file": "P3-PARTIAL-03.png",
+      "path": "legacy/cases/P3-PARTIAL-03.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "ending.partial",
+      "bytes": 2468717,
+      "sha256": "3a92702d0ee705629bf4c4e8d73057de9a6eaa91943a5be3c56eccc35f7180ab"
+    },
+    {
+      "source_file": "P3-SQUIRREL-01.png",
+      "path": "legacy/cases/P3-SQUIRREL-01.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.red_herring",
+      "bytes": 2753427,
+      "sha256": "907f9d6e4a7e221901e1a6f4c66e53dbfe3faefbe40699537aa8bb6dccd4c2dd"
+    },
+    {
+      "source_file": "P3-SQUIRREL-02.png",
+      "path": "legacy/cases/P3-SQUIRREL-02.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.red_herring",
+      "bytes": 2468222,
+      "sha256": "c6bb6e5389809f17662fa663ff4c62218b9196ebdc76edae892bb5fc2891b6a9"
+    },
+    {
+      "source_file": "P3-SQUIRREL-03.png",
+      "path": "legacy/cases/P3-SQUIRREL-03.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.red_herring",
+      "bytes": 2629513,
+      "sha256": "1c0516b9599f137cfcb61bc25887e4a71ba8b1e763eb10f200dd7fea20cfc043"
+    },
+    {
+      "source_file": "P3-WRONG-TREE-01.png",
+      "path": "legacy/cases/P3-WRONG-TREE-01.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.wrong_lead",
+      "bytes": 2524212,
+      "sha256": "0b37c4bf7632d2099528ba524f72e68d26044d4e1bbb13536a3d2a28003087b3"
+    },
+    {
+      "source_file": "P3-WRONG-TREE-02.png",
+      "path": "legacy/cases/P3-WRONG-TREE-02.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.wrong_lead",
+      "bytes": 2498649,
+      "sha256": "310716dd685485ed0ebaac61793070218c946f4f1caf13d3c85a4e25a35d4e2a"
+    },
+    {
+      "source_file": "P3-WRONG-TREE-03.png",
+      "path": "legacy/cases/P3-WRONG-TREE-03.png",
+      "case_id": "BISCUIT_RELIEF",
+      "role": "branch.wrong_lead",
+      "bytes": 2672040,
+      "sha256": "ea92bfb176e5de4ac72ee60e1b2d4bcdb432f1abe36c24560ce8721e615373f7"
+    },
+    {
+      "source_file": "PROP-CASE-FOLDER.png",
+      "path": "legacy/cases/PROP-CASE-FOLDER.png",
+      "case_id": null,
+      "role": "shared.prop",
+      "bytes": 2210534,
+      "sha256": "4c7562237bbdc0058eaaf10db277250dd29c5526da1050255aec7c01b3944d81"
+    },
+    {
+      "source_file": "SELECT_CASE_ACADEMY.png",
+      "path": "legacy/selection/SELECT_CASE_ACADEMY.png",
+      "case_id": null,
+      "role": "selection",
+      "bytes": 2779239,
+      "sha256": "ff6ab9f37c58ea1895e4a00aa4695613e0175a25e9bfe48e2d22d114794a040d"
+    },
+    {
+      "source_file": "SELECT_CASE_ADULT.png",
+      "path": "legacy/selection/SELECT_CASE_ADULT.png",
+      "case_id": null,
+      "role": "selection",
+      "bytes": 2854760,
+      "sha256": "31d853f2de2e8e8cd623510a771b550f244007e338acd0fd36c500479df5674c"
+    },
+    {
+      "source_file": "SELECT_CASE_PUPPY.png",
+      "path": "legacy/selection/SELECT_CASE_PUPPY.png",
+      "case_id": null,
+      "role": "selection",
+      "bytes": 2738824,
+      "sha256": "16c5a3ca2464a47f71a332a73527ff63b6529111e8622a55c9deac67aa5d5b2c"
+    },
+    {
+      "source_file": "SELECT_CASE_SENIOR.png",
+      "path": "legacy/selection/SELECT_CASE_SENIOR.png",
+      "case_id": null,
+      "role": "selection",
+      "bytes": 2895487,
+      "sha256": "e8ac9e4df7b438f68c703ec18abb697bec62c6019bbacb6439dc089463fa6e2b"
+    },
+    {
+      "source_file": "SELECT_PATH.png",
+      "path": "legacy/selection/SELECT_PATH.png",
+      "case_id": null,
+      "role": "selection",
+      "bytes": 2727681,
+      "sha256": "824430e0e5c72fe8c94e29256e45644c4dd966bd32abffa49b4005b6b7405858"
+    },
+    {
+      "source_file": "T1_CLOSE_1.png",
+      "path": "legacy/cases/T1_CLOSE_1.png",
+      "case_id": "ACADEMY_T01",
+      "role": "comic.closing",
+      "bytes": 3554881,
+      "sha256": "cc49163e5a8007201acd8b33c583d3c6cdb2388518278497e9d6b0185c9a1165"
+    },
+    {
+      "source_file": "T1_OPEN_1.png",
+      "path": "legacy/cases/T1_OPEN_1.png",
+      "case_id": "ACADEMY_T01",
+      "role": "comic.opening",
+      "bytes": 3564173,
+      "sha256": "a2af1f3cdf5086f4d336f50da9c1be63d2ae146110688c0404a1ff6e16a2e667"
+    },
+    {
+      "source_file": "T2_CLOSE_1.png",
+      "path": "legacy/cases/T2_CLOSE_1.png",
+      "case_id": "ACADEMY_T02",
+      "role": "comic.closing",
+      "bytes": 3254526,
+      "sha256": "e4e53fc0f35f6007f9058440b95b26fa48acb142fd0f8946e37a8e05bc5d8413"
+    },
+    {
+      "source_file": "T2_OPEN_1.png",
+      "path": "legacy/cases/T2_OPEN_1.png",
+      "case_id": "ACADEMY_T02",
+      "role": "comic.opening",
+      "bytes": 3451142,
+      "sha256": "81e9439ca2189f0dfa1c897e91e152e431091295b3fa34a69626094464177277"
+    },
+    {
+      "source_file": "T3_CLOSE_1.png",
+      "path": "legacy/cases/T3_CLOSE_1.png",
+      "case_id": "ACADEMY_T03",
+      "role": "comic.closing",
+      "bytes": 3058645,
+      "sha256": "5c8fa8a54cdf9be7c5265433275055782002e2487e7fc25b86c44663614a1f90"
+    },
+    {
+      "source_file": "T3_OPEN_1.png",
+      "path": "legacy/cases/T3_OPEN_1.png",
+      "case_id": "ACADEMY_T03",
+      "role": "comic.opening",
+      "bytes": 2991093,
+      "sha256": "4f6e2740714b3d766802d95846b08fed7ea50f821a2f586586ff733bf2b5e68a"
+    }
+  ],
+  "audio_archive": [
+    {
+      "id": "legacy_audio_1f25d8f19e4b95541e4d",
+      "source_file": "00_.mp3",
+      "path": "legacy/audio/archive/00_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2700407,
+      "sha256": "1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_4b339da715029837461e",
+      "source_file": "01_.mp3",
+      "path": "legacy/audio/archive/01_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1860311,
+      "sha256": "4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_fcbe83fbbdf1e8233ece",
+      "source_file": "02_.mp3",
+      "path": "legacy/audio/archive/02_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2789687,
+      "sha256": "fcbe83fbbdf1e8233ece383d2f69ef7cae869f47965b1e15c5954505fdda131d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_b9625734ccec345bb4a4",
+      "source_file": "03_.mp3",
+      "path": "legacy/audio/archive/03_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1848754,
+      "sha256": "b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_20b4946bf84e2a35642b",
+      "source_file": "04_.mp3",
+      "path": "legacy/audio/archive/04_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1833527,
+      "sha256": "20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_ac1eb77acea583ac42c0",
+      "source_file": "05_.mp3",
+      "path": "legacy/audio/archive/05_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2100215,
+      "sha256": "ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_21b2c83e0c4bc0e3a615",
+      "source_file": "06_.mp3",
+      "path": "legacy/audio/archive/06_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 827703,
+      "sha256": "21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_431e1e290131e8c8eec5",
+      "source_file": "07_.mp3",
+      "path": "legacy/audio/archive/07_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1030007,
+      "sha256": "431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_15fb1cdab2d9b4f27c7f",
+      "source_file": "08_.mp3",
+      "path": "legacy/audio/archive/08_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2487575,
+      "sha256": "15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d5712d7a0a21acd287a8",
+      "source_file": "09_.mp3",
+      "path": "legacy/audio/archive/09_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2716535,
+      "sha256": "d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_f2d0bc36c2515474364c",
+      "source_file": "10_.mp3",
+      "path": "legacy/audio/archive/10_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1987895,
+      "sha256": "f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_69ff452795e1f433926a",
+      "source_file": "11_.mp3",
+      "path": "legacy/audio/archive/11_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1731250,
+      "sha256": "69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_fb5012c08fb229953419",
+      "source_file": "12_.mp3",
+      "path": "legacy/audio/archive/12_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2637335,
+      "sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_7e0ef4f7a7867ccf1a55",
+      "source_file": "13_.mp3",
+      "path": "legacy/audio/archive/13_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3389591,
+      "sha256": "7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_7ae5dd906ae7253b8556",
+      "source_file": "14_.mp3",
+      "path": "legacy/audio/archive/14_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2383607,
+      "sha256": "7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_6e077f3dbb15d051b356",
+      "source_file": "15.mp3",
+      "path": "legacy/audio/archive/15.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1874135,
+      "sha256": "6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d125c990542d0fa557ea",
+      "source_file": "16_.mp3",
+      "path": "legacy/audio/archive/16_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2430551,
+      "sha256": "d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_bb1d80a8c0caa04c28c6",
+      "source_file": "17_.mp3",
+      "path": "legacy/audio/archive/17_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3323927,
+      "sha256": "bb1d80a8c0caa04c28c6eadbffbcc43f408ad032855169a6e31eca4cd3a97748",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_54fcf4ba03691cfd84be",
+      "source_file": "18_.mp3",
+      "path": "legacy/audio/archive/18_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2179127,
+      "sha256": "54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_3c0a6f9565558d419c6b",
+      "source_file": "19_.mp3",
+      "path": "legacy/audio/archive/19_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2981207,
+      "sha256": "3c0a6f9565558d419c6b2baf380d89fa5673310d4a6ace16835d19a0d30cf842",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_c4084fb1778fdcec0c81",
+      "source_file": "20.mp3",
+      "path": "legacy/audio/archive/20.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1957367,
+      "sha256": "c4084fb1778fdcec0c81a5e586554cea2b4e63562afdc66507451341b6e5466d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_671885aac6c687cd1395",
+      "source_file": "21_.mp3",
+      "path": "legacy/audio/archive/21_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2640791,
+      "sha256": "671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_386cc2059ee24f34411f",
+      "source_file": "22_.mp3",
+      "path": "legacy/audio/archive/22_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2263474,
+      "sha256": "386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_5c3b1a1cd8eb35151811",
+      "source_file": "24_.mp3",
+      "path": "legacy/audio/archive/24_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2427095,
+      "sha256": "5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
+      "source_file": "25_.mp3",
+      "path": "legacy/audio/archive/25_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2020114,
+      "sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_17a8055858eb26c8abd7",
+      "source_file": "26_.mp3",
+      "path": "legacy/audio/archive/26_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1733554,
+      "sha256": "17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_7924a5d6780fcf785008",
+      "source_file": "27_.mp3",
+      "path": "legacy/audio/archive/27_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2075410,
+      "sha256": "7924a5d6780fcf785008ab400835826c0342282997c22c271566a6b1f94205c7",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_849bcc699c4eac01d288",
+      "source_file": "28_.mp3",
+      "path": "legacy/audio/archive/28_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2820754,
+      "sha256": "849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_9db38e3f2350689512e5",
+      "source_file": "29_.mp3",
+      "path": "legacy/audio/archive/29_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2624914,
+      "sha256": "9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_60f1561e052769bab76e",
+      "source_file": "30_.mp3",
+      "path": "legacy/audio/archive/30_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2017810,
+      "sha256": "60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_fe6add842d4d9cf942fc",
+      "source_file": "31_.mp3",
+      "path": "legacy/audio/archive/31_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2346130,
+      "sha256": "fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d2fec3b6970f44a982c9",
+      "source_file": "32_.mp3",
+      "path": "legacy/audio/archive/32_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1652050,
+      "sha256": "d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_ad04da8c9cb9fe177e78",
+      "source_file": "33_.mp3",
+      "path": "legacy/audio/archive/33_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2094994,
+      "sha256": "ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_c5361efd33a44237d10d",
+      "source_file": "34_.mp3",
+      "path": "legacy/audio/archive/34_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1559314,
+      "sha256": "c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_e6d1d6e50a32134297e9",
+      "source_file": "35_.mp3",
+      "path": "legacy/audio/archive/35_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1673074,
+      "sha256": "e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_269b910e0d8aaaf57258",
+      "source_file": "36_.mp3",
+      "path": "legacy/audio/archive/36_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1680274,
+      "sha256": "269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_96dace29b7f313fa78fe",
+      "source_file": "37_.mp3",
+      "path": "legacy/audio/archive/37_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 2700370,
+      "sha256": "96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_b274902a2a370b872086",
+      "source_file": "38_.mp3",
+      "path": "legacy/audio/archive/38_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1808434,
+      "sha256": "b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d4f012622a8e9cf9498a",
+      "source_file": "39_.mp3",
+      "path": "legacy/audio/archive/39_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 1178578,
+      "sha256": "d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_ccd663526d640d8b331b",
+      "source_file": "Baton Under Neon (1).mp3",
+      "path": "legacy/audio/archive/Baton_Under_Neon__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 4435032,
+      "sha256": "ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_033393de09e84fbb33b1",
+      "source_file": "Baton Under Neon.mp3",
+      "path": "legacy/audio/archive/Baton_Under_Neon.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 4190648,
+      "sha256": "033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d7ca3a9851fb7eb2ce0c",
+      "source_file": "Case of the Kipper (1).mp3",
+      "path": "legacy/audio/archive/Case_of_the_Kipper__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 6656395,
+      "sha256": "d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_08f86a135d454eca4c8c",
+      "source_file": "Case of the Kipper.mp3",
+      "path": "legacy/audio/archive/Case_of_the_Kipper.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 5894630,
+      "sha256": "08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_831137f8889af579e22e",
+      "source_file": "Case of the Missing Cat (1).mp3",
+      "path": "legacy/audio/archive/Case_of_the_Missing_Cat__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 5074499,
+      "sha256": "831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_bfd075962dd8143abf5c",
+      "source_file": "Case of the Missing Cat.mp3",
+      "path": "legacy/audio/archive/Case_of_the_Missing_Cat.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 4044250,
+      "sha256": "bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_d87577c90b952d3f948c",
+      "source_file": "Inkblot Case (1).mp3",
+      "path": "legacy/audio/archive/Inkblot_Case__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 4873695,
+      "sha256": "d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_b81bc0c531eb29ca41b0",
+      "source_file": "Inkblot Case.mp3",
+      "path": "legacy/audio/archive/Inkblot_Case.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3779188,
+      "sha256": "b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_0d196331ac3e55f9e761",
+      "source_file": "Midnight Gumshoe (1).mp3",
+      "path": "legacy/audio/archive/Midnight_Gumshoe__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3932943,
+      "sha256": "0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_9b862685fc309554a6fb",
+      "source_file": "Midnight Gumshoe.mp3",
+      "path": "legacy/audio/archive/Midnight_Gumshoe.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 5228388,
+      "sha256": "9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_bc1031a81f1a4e25ca0c",
+      "source_file": "Midnight in the Rain (1).mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain__1_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3134556,
+      "sha256": "bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_2c9f859af66d80879e0a",
+      "source_file": "Midnight in the Rain (4).mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain__4_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3535624,
+      "sha256": "2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_225f25cd399ba4087924",
+      "source_file": "Midnight in the Rain (5).mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain__5_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 4050663,
+      "sha256": "225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_70c70fa6f1f7bb0f4188",
+      "source_file": "Midnight in the Rain (6).mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain__6_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3680852,
+      "sha256": "70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_3349fd2ea3927c37de6c",
+      "source_file": "Midnight in the Rain (7).mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain__7_.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3781489,
+      "sha256": "3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_a43e15bcad9da7507d27",
+      "source_file": "Midnight in the Rain.mp3",
+      "path": "legacy/audio/archive/Midnight_in_the_Rain.mp3",
+      "purpose": "legacy radio archive",
+      "case_ids": [],
+      "bytes": 3061635,
+      "sha256": "a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_cd33e580b55542c0da1d",
+      "source_file": "SONG-INITIAL-NAVIGATION.mp3",
+      "path": "legacy/audio/archive/SONG-INITIAL-NAVIGATION.mp3",
+      "purpose": "navigation",
+      "case_ids": [],
+      "bytes": 5159921,
+      "sha256": "cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_64fb3dbf690dc8eaa378",
+      "source_file": "SONG-P1-CONCLUSION.mp3",
+      "path": "legacy/audio/archive/SONG-P1-CONCLUSION.mp3",
+      "purpose": "MADDOG soundtrack",
+      "case_ids": [
+        "MADDOG"
+      ],
+      "bytes": 5295975,
+      "sha256": "64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_44f059cedba33bfcec95",
+      "source_file": "SONG-P1-PRESENTATION .mp3",
+      "path": "legacy/audio/archive/SONG-P1-PRESENTATION.mp3",
+      "purpose": "MADDOG soundtrack",
+      "case_ids": [
+        "MADDOG"
+      ],
+      "bytes": 6875640,
+      "sha256": "44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_76f9db1307ca4bc7f568",
+      "source_file": "SONG-P2-CONCLUSION.mp3",
+      "path": "legacy/audio/archive/SONG-P2-CONCLUSION.mp3",
+      "purpose": "CEO Who Barked Twice soundtrack",
+      "case_ids": [
+        "CEO_BARKED_TWICE"
+      ],
+      "bytes": 4375417,
+      "sha256": "76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    },
+    {
+      "id": "legacy_audio_ac7654b191aaaeaf6443",
+      "source_file": "SONG-P2-PRESENTATION.mp3",
+      "path": "legacy/audio/archive/SONG-P2-PRESENTATION.mp3",
+      "purpose": "CEO Who Barked Twice soundtrack",
+      "case_ids": [
+        "CEO_BARKED_TWICE"
+      ],
+      "bytes": 5265665,
+      "sha256": "ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27",
+      "license_record_id": "fga-jazz-development-fixture",
+      "approval_status": "APPROVED_FOR_DEVELOPMENT"
+    }
+  ],
+  "legacy_planned_cases": {
+    "DETECTIVE_ACADEMY": {
+      "declared_by_old_catalogue": [
+        "ACADEMY_T01",
+        "ACADEMY_T02",
+        "ACADEMY_T03",
+        "ACADEMY_T04",
+        "ACADEMY_T05",
+        "ACADEMY_T06",
+        "ACADEMY_T07",
+        "ACADEMY_T08",
+        "ACADEMY_T09",
+        "ACADEMY_T10",
+        "ACADEMY_T11",
+        "ACADEMY_T12"
+      ],
+      "playable_current_packages": [
+        "ACADEMY_T01",
+        "ACADEMY_T02",
+        "ACADEMY_T03"
+      ],
+      "not_migrated_without_case_data": [
+        "ACADEMY_T04",
+        "ACADEMY_T05",
+        "ACADEMY_T06",
+        "ACADEMY_T07",
+        "ACADEMY_T08",
+        "ACADEMY_T09",
+        "ACADEMY_T10",
+        "ACADEMY_T11",
+        "ACADEMY_T12"
+      ]
+    }
+  }
+}
