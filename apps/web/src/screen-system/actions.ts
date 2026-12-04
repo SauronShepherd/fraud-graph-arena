@@ -1,4 +1,4 @@
-import { completeOpening, createAndStartRound } from "../api/client";
+import { completeOpening, createAndStartRound, getWorkspace } from "../api/client";
 import { recalledRound, rememberRound } from "../state/session";
 import type { ActionId, MachineEvent, ScreenContext } from "./contracts";
 export interface ActionInput { context: ScreenContext; payload?: Record<string, string | number>; }
@@ -23,6 +23,14 @@ export const actions: Record<ActionId, (input: ActionInput) => Promise<ActionRes
   CHANGE_INTRO_PAGE: async ({ payload }) => ({ event: { type: "INTRO_PAGE_CHANGED", context: { page: Number(payload?.page ?? 1) } } }),
   COMPLETE_INTRO: async ({ context }) => { const round = await completeOpening(String(context.roundId)); return { event: { type: "INTRODUCTION_COMPLETED", context: { roundId: round.id } } }; },
   SKIP_INTRO: async ({ context }) => { const round = await completeOpening(String(context.roundId), "SKIPPED"); return { event: { type: "INTRODUCTION_SKIPPED", context: { roundId: round.id } } }; },
-  RETURN_TO_CATALOGUE: async ({ context }) => ({ event: { type: "RETURNED_TO_CATALOGUE", context }, context }),
-  OPEN_RESOLUTION: async ({ context }) => ({ event: { type: "CASE_SUBMITTED", context: { roundId: String(context.roundId) } }, context: { roundId: String(context.roundId) } }),
+  RETURN_TO_CATALOGUE: async ({ context }) => {
+    const pathId = typeof context.pathId === "string" && context.pathId
+      ? context.pathId
+      : typeof context.roundId === "string" && context.roundId
+        ? (await getWorkspace(context.roundId)).round.path_id
+        : "";
+    const nextContext = { ...context, pathId };
+    return { event: { type: "RETURNED_TO_CATALOGUE", context: nextContext }, context: nextContext };
+  },
+  OPEN_RESOLUTION: async ({ context }) => ({ event: { type: "CASE_SUBMITTED", context: { ...context, roundId: String(context.roundId) } }, context: { ...context, roundId: String(context.roundId) } }),
 };

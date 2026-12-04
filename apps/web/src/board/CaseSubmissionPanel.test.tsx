@@ -8,6 +8,10 @@ vi.mock("../api/client", () => api);
 
 const workspace = {
   round: { id: "round-11", status: "ACTIVE", credits_remaining: 3 },
+  action_costs: { COMPARE_IDENTITIES: 3, RUN_GRAPH_ANALYSIS: 3 },
+  claim_options: [
+    { claim_id: "IDENTITY_MERGE", label: "The matching contact pair supports one identity.", claim_type: "IDENTITY", required: true },
+  ],
 } as unknown as Workspace;
 const graph = { nodes: [{ record_id: "P1", label: "Cipher" }, { record_id: "P2", label: "Alias" }] } as unknown as Graph;
 
@@ -25,5 +29,17 @@ describe("CaseSubmissionPanel", () => {
     expect(api.submitCase.mock.calls[0][1].suspect_record_ids).toEqual(["P1"]);
     expect(api.submitCase.mock.calls[0][1].evidence_claim_ids).toEqual(["IDENTITY_MERGE"]);
     expect(api.submitCase.mock.calls[0][1].idempotency_key).toBeTruthy();
+  });
+
+  it("renders the package-owned cost instead of a hard-coded Academy price", () => {
+    const packageWorkspace = {
+      ...workspace,
+      round: { id: "round-12", status: "ACTIVE", credits_remaining: 80 },
+      action_costs: { COMPARE_IDENTITIES: 6, RUN_GRAPH_ANALYSIS: 5 },
+      claim_options: [{ claim_id: "CLAIM-CHEST", label: "Chester controls the reporting network.", claim_type: "ROLE", required: true }],
+    } as unknown as Workspace;
+    render(<CaseSubmissionPanel workspace={packageWorkspace} graph={graph} />);
+    expect(screen.getByText(/identity comparison costs 6 credits; graph analysis costs 5 credits/i)).toBeVisible();
+    expect(screen.getByLabelText(/Chester controls/i)).toBeVisible();
   });
 });

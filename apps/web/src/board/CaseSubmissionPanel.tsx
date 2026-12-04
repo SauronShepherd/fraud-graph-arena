@@ -3,14 +3,6 @@ import { submitCase } from "../api/client";
 import type { Graph, Workspace } from "../api/contracts";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
-const claims = [
-  ["IDENTITY_MERGE", "The matching contact pair supports one identity."],
-  ["FALSE_MERGE_REJECTION", "The similar candidate stays separate."],
-  ["DIRECTED_PAYMENT_CYCLE", "The payment relationships keep their direction."],
-  ["COORDINATED_ADMINISTRATION", "Exact device and IP relationships support coordination."],
-  ["BENIGN_SHARED_INFRASTRUCTURE", "Shared address and kiosk are not guilt by association."],
-] as const;
-
 function newKey(): string {
   return globalThis.crypto?.randomUUID?.() ?? `submission-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
@@ -23,6 +15,14 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
   const [feedback, setFeedback] = useState("");
   const retryKey = useRef<string | null>(null);
   const submitted = workspace.round.status === "SUBMITTED";
+  const claims = workspace.claim_options ?? [];
+  const actionCosts = workspace.action_costs ?? {};
+  const identityCost = actionCosts.COMPARE_IDENTITIES;
+  const graphCost = actionCosts.RUN_GRAPH_ANALYSIS;
+  const paidActions = [
+    identityCost !== undefined ? `identity comparison costs ${identityCost} credits` : "",
+    graphCost !== undefined ? `graph analysis costs ${graphCost} credits` : "",
+  ].filter(Boolean).join("; ");
 
   const toggle = (value: string, values: string[], setValues: (next: string[]) => void) => {
     setValues(values.includes(value) ? values.filter((item) => item !== value) : [...values, value]);
@@ -49,7 +49,7 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
   return (
     <fieldset className="case-submission-form" aria-labelledby="submission-title">
       <legend id="submission-title">Submit the case</legend>
-      <p className="economy-receipt"><strong>{workspace.round.credits_remaining} credits left.</strong> Navigation and hypotheses are free. Identity comparison and graph analysis cost 3 credits each.</p>
+      <p className="economy-receipt"><strong>{workspace.round.credits_remaining} credits left.</strong> Navigation and hypotheses are free{paidActions ? `; ${paidActions}.` : "."}</p>
       <p>Choose the records you are prepared to name. Similarity is a lead; the receipt is a conclusion.</p>
       <div className="submission-checklist">
         <h3>Suspects and actors</h3>
@@ -57,7 +57,7 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
       </div>
       <div className="submission-checklist">
         <h3>Evidence claims</h3>
-        {claims.map(([id, label]) => <label key={id}><input type="checkbox" checked={selectedClaims.includes(id)} disabled={busy || submitted} onChange={() => toggle(id, selectedClaims, setSelectedClaims)} /> {label}</label>)}
+        {claims.length > 0 ? claims.map((claim) => <label key={claim.claim_id}><input type="checkbox" checked={selectedClaims.includes(claim.claim_id)} disabled={busy || submitted} onChange={() => toggle(claim.claim_id, selectedClaims, setSelectedClaims)} /> {claim.label} <small>{claim.required ? "Required" : "Optional"}</small></label>) : <p>No player-facing evidence declarations are available for this package.</p>}
       </div>
       <p className="submission-warning">The submission is immutable. The board will score the evidence quality, relationship reading, protected-actor discipline and credit use.</p>
       <button type="button" disabled={busy || submitted || transitionLocked} onClick={() => void submit()}>{busy ? "Filing receipt…" : submitted ? "Case submitted" : "Submit investigation"}</button>

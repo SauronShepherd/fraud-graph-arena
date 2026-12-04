@@ -1,0 +1,53 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const paths = [
+  { name: /detective academy/i, caseId: "ACADEMY_T02", open: /open training case/i },
+  { name: /puppy/i, caseId: "MADDOG", open: /open case file/i },
+  { name: /adult dog/i, caseId: "BONE_LEDGER", open: /open case file/i },
+  { name: /senior dog/i, caseId: "LOVE_LEASHES_OFFSHORE", open: /open case file/i },
+];
+
+async function completePath(page: Page, path: (typeof paths)[number]) {
+  await page.goto("/paths");
+  await page.getByRole("button", { name: path.name }).click();
+  const caseCard = page.locator(".case-card").filter({ hasText: path.caseId });
+  await expect(caseCard).toBeVisible();
+  await caseCard.getByRole("button", { name: path.open }).click();
+  await page.getByRole("button", { name: /enter the (academy|case board)/i }).click();
+  await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
+
+  const identityButton = page.getByRole("button", { name: "Run identity analysis" });
+  if (await identityButton.count()) {
+    await identityButton.click();
+    await expect(page.getByText(/Analysis:/).first()).toBeVisible();
+  }
+  const graphButton = page.getByRole("button", { name: "Run graph analysis", exact: true });
+  if (await graphButton.count()) {
+    await graphButton.click();
+    await expect(page.locator(".graph-analytics-results")).toBeVisible();
+  }
+
+  const claims = page.locator('fieldset.case-submission-form > div:nth-of-type(2) input[type="checkbox"]');
+  await expect(claims.first()).toBeVisible();
+  const claimCount = await claims.count();
+  expect(claimCount).toBeGreaterThan(0);
+  for (let claimIndex = 0; claimIndex < claimCount; claimIndex += 1) {
+    await claims.nth(claimIndex).check();
+  }
+  await page.getByRole("button", { name: "Submit investigation" }).click();
+  await expect(page.locator("#resolution-title")).toBeVisible();
+  await expect(page.locator("#resolution-title")).not.toHaveText("");
+  await expect(page.getByRole("heading", { name: "Investigation ledger" })).toBeVisible();
+
+  const back = page.getByRole("button", { name: /Back to (Academy catalogue|case catalogue)/i });
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect(page).toHaveURL(/\/paths\/[^/]+\/cases$/);
+}
+
+for (const path of paths) {
+  test(`${path.caseId} completes its browser game loop`, async ({ page }) => {
+    test.setTimeout(180_000);
+    await completePath(page, path);
+  });
+}

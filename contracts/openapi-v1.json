@@ -770,6 +770,35 @@
         "title": "EthicalAssessmentResponse",
         "type": "object"
       },
+      "EvidenceClaimOption": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "claim_type": {
+            "title": "Claim Type",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "claim_id",
+          "label",
+          "claim_type",
+          "required"
+        ],
+        "title": "EvidenceClaimOption",
+        "type": "object"
+      },
       "EvidenceStatementResponse": {
         "additionalProperties": false,
         "properties": {
@@ -2135,14 +2164,6 @@
       "RoundResponse": {
         "additionalProperties": false,
         "properties": {
-          "case_id": {
-            "title": "Case Id",
-            "type": "string"
-          },
-          "case_version": {
-            "title": "Case Version",
-            "type": "string"
-          },
           "analytics_version": {
             "default": "legacy-analytics",
             "title": "Analytics Version",
@@ -2151,6 +2172,14 @@
           "api_contract_version": {
             "default": "v1",
             "title": "Api Contract Version",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "case_version": {
+            "title": "Case Version",
             "type": "string"
           },
           "created_at": {
@@ -2562,6 +2591,13 @@
       "WorkspaceResponse": {
         "additionalProperties": false,
         "properties": {
+          "action_costs": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Action Costs",
+            "type": "object"
+          },
           "actions": {
             "items": {
               "$ref": "#/components/schemas/ActionAvailability"
@@ -2575,6 +2611,13 @@
           },
           "case": {
             "$ref": "#/components/schemas/CaseResponse"
+          },
+          "claim_options": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceClaimOption"
+            },
+            "title": "Claim Options",
+            "type": "array"
           },
           "empty_state_code": {
             "title": "Empty State Code",
@@ -2608,6 +2651,8 @@
           "path_name",
           "empty_state_code",
           "actions",
+          "action_costs",
+          "claim_options",
           "graph"
         ],
         "title": "WorkspaceResponse",

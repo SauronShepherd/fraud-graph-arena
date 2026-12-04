@@ -48,7 +48,7 @@ export function BoardPage() {
   useEffect(() => { setGraph(workspace?.graph ?? null); }, [workspace?.graph]);
 
   if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={() => { setAttempt((n) => n + 1); retry(); }} />;
-  if (!workspace) return <Loading message="Recovering the training file from authoritative state…" />;
+  if (!workspace) return <Loading message="Recovering the case file from authoritative state…" />;
   const handleExpand = (nodeId: string) => {
     if (!graph) return;
     setGraphError("");
@@ -70,7 +70,7 @@ export function BoardPage() {
         </div>
       </div>
       <div data-region="TYPEWRITER_CONTROLS"><InvestigationActions workspace={workspace} graph={graph ?? workspace.graph} selectedNodeId={selectedNodeId} onMutation={() => setAttempt((value) => value + 1)} /><CaseSubmissionPanel workspace={workspace} graph={graph ?? workspace.graph} /></div>
-      <footer className="board-footer"><p><strong>Training round:</strong> {workspace.round.id} · Future capabilities explain themselves when unavailable.</p><button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to Academy catalogue</button></footer>
+      <footer className="board-footer"><p><strong>Investigation round:</strong> {workspace.round.id} · Future capabilities explain themselves when unavailable.</p><button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to {workspace.path_name} catalogue</button></footer>
     </section>
     <DebugOverlay mode={compact ? "COMPACT" : "FULL"} />
   </main>;

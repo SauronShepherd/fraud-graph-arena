@@ -33,8 +33,8 @@ export function CaseSelectionPage() {
   return (
     <main className="panel">
       <p className="eyebrow">Step 2 of 4 · {section.path.name}</p>
-      <h1>Choose a training file</h1>
-      <p>Academy content teaches the real mechanics without exposing the real mysteries.</p>
+      <h1>{section.path.ranked ? "Choose a case file" : "Choose a training file"}</h1>
+      <p>{section.path.ranked ? "Open a published investigation and carry its declared difficulty, evidence and economy into the shared engine." : "Academy content teaches the real mechanics without exposing the ranked mysteries."}</p>
       {section.academy_curriculum && <section className="academy-curriculum" aria-labelledby="academy-curriculum-title">
         <div className="academy-curriculum__header">
           <div><p className="eyebrow">FGA-16 · machine-checked field manual</p><h2 id="academy-curriculum-title">Academy qualification track</h2></div>
@@ -69,7 +69,7 @@ export function CaseSelectionPage() {
                 disabled={caseItem.status !== "OPEN" || openingCase !== null || transitionLocked}
                 onClick={() => void openCase(caseItem.id)}
               >
-                {openingCase === caseItem.id ? "Carrying the training file…" : "Open training case"}
+                {openingCase === caseItem.id ? "Carrying the case file…" : section.path.ranked ? "Open case file" : "Open training case"}
               </button>
             </article>
           ))}
