@@ -98,7 +98,7 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
             "id": "player-loop",
             "planned_iteration": "FGA 00, FGA 08, FGA 16",
             "delivered": "The Academy path and all 13 canonical packages across Academy, Puppy, Adult Dog and Senior Dog enter a case, investigate, submit and receive a deterministic public resolution in the local API and browser loops.",
-            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "31 current browser E2E tests", "313 historical backend tests"],
+            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "31 current browser E2E tests", "322 current backend tests"],
             "status": "delivered",
         },
         {
@@ -200,7 +200,8 @@ def build_report(
                 "source_commit": previous_academy.get("source_commit"),
             },
             "test_receipts": {
-                "backend_full": {"count": 313, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
+                "backend_full": {"count": 322, "status": "pass", "source": "python -m pytest -q (current run)"},
+                "historical_backend_full": {"count": 313, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "backend_focused": {"count": 20, "status": "pass", "source": "reports/iteration-20/FGA20_IMPLEMENTATION_LOG.md"},
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
                 "frontend_unit": {"count": 74, "files": 27, "status": "pass", "source": "apps/web (current Vitest run)"},
