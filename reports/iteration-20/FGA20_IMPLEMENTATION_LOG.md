@@ -2,9 +2,9 @@
 
 ## Scope and authority
 
-- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current implementation/media and visual-audit commit: `10ada711be6f53ffa966773aebc7c2cfa7acde21`.
-- Article branch: `main` in the `angelic-articles` checkout. Current article commit: `4e79695`.
-- Assets branch: `main` in the `angelic-assets` checkout. Current publicly reachable FGA-20 artwork commit: `9dfa42fe22e98211a7fb3deb5a574be472dee54d`.
+- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current implementation/media and visual-audit commit: `c5e207d`.
+- Article branch: `main` in the `angelic-articles` checkout. Current full-series editorial commit: `20a7d42`.
+- Assets branch: `main` in the `angelic-assets` checkout. Current publicly reachable FGA-12–20 artwork commit: `46dcfa56d67b92bba3c6faf8c54bc93d09c83427`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
 - FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the complete legacy media inventory, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
 - The article claims only behaviour represented in this branch or in a stored test/qualification receipt. The FGA-20 delta is the acceptance contract, reproducible report, media integration, focused tests and article evidence trail.
@@ -36,7 +36,7 @@
 
 - The previous FGA-19 release was inspected before branching. Its final receipts remain the inherited baseline: `313 passed` in the full Python regression, `27` frontend files/`71` tests, `18` browser E2E tests, container startup smoke and the read-only Databricks qualification.
 - FGA-20 branches were created and pushed in all three repositories before implementation. No previous branch was renamed, reused or overwritten.
-- The structure comparison against FGA-16 through FGA-19 established the article invariant: three short italic opening paragraphs; Parts I–VIII; `The Arrest`; `Case Closed?`; `Next in the Series`; one separator; `Source Code`; a release receipt; one separator; final infographic and caption.
+- The full-series editorial pass preserves the established noir opening, Parts I–VIII, `Next in the Series`, `Source Code` and the numbered image pair. It removes implementation-only release receipts, arrest/case-closure boilerplate and branch references from the published narrative; those facts remain in this log and the machine-readable reports. FGA-20 itself retains four separators, twelve H2 headings, thirty H3 headings and no fenced snippets.
 
 ### Acceptance implementation
 
@@ -74,9 +74,9 @@
 
 ### Artwork and asset verification
 
-- The newspaper cover is `images/articles/fga/20-nothing-compares-2-mvp/1.png`; the final infographic is `.../2.png`.
+- The newspaper cover is `images/articles/fga/20-nothing-compares-2-mvp/1-v3.png`; the final infographic is `.../2-v2.png`.
 - Both images use the established dark sepia/charcoal newspaper and case-file visual language, restrained brightness, the Spanish Water Dog detective and the FGA-20 acceptance theme.
-- Both jsDelivr URLs pinned to `9dfa42fe22e98211a7fb3deb5a574be472dee54d` returned HTTP `200` with `image/png`. An earlier local-only artwork revision returned `404` from the public CDN; the article was corrected to the reachable full asset commit and the published `2.png` filename.
+- The FGA-20 raw GitHub URLs pinned to `46dcfa56d67b92bba3c6faf8c54bc93d09c83427` returned HTTP `200` with `image/png`. The full article sweep found 45 unique angelic-assets URLs and no failing asset URL. An earlier local-only artwork revision returned `404`; all FGA-12–20 article image references now use the public pinned revision.
 
 ### Daily review — 2026-12-04: complete legacy media and novice play
 

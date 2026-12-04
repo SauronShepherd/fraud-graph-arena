@@ -15,10 +15,10 @@
 | Decisions that aged well are named | Case packages, public/protected projection, deterministic fallback, observability boundary and release passport | Local package regression, Databricks boundary and release receipts | Part V |
 | Temporary shortcuts and debt are named as limits | Acceptance report `not_measured`, exclusions and next-season fields | FGA-20 schema/tests require explicit unproven questions and hypotheses | Parts V, VIII |
 | The case-library numbers are measured, not invented | `_case_shape()` derived from the inherited Databricks receipt | `databricks-fga20-public-boundary-current.json`: 13 packages, 35,874 records, 80,349 relationships; retained as an FGA-19 baseline | Part VII |
-| Databricks qualification uses the requested profile honestly | `qualify_fga19_release.py` executed from the FGA-20 worktree with `--profile fga` | Inherited receipt: `PASS`, 13 packages, read-only `SELECT`; today's renewal is explicitly blocked by the invalid refresh token | Part VII, Release Receipt |
-| Test numbers distinguish inherited evidence from the FGA-20 delta | `test_receipts` in the acceptance report and deterministic focused command | 313 inherited backend tests; 20 focused checks; 3 new acceptance tests | Part VII, Release Receipt |
+| Databricks qualification uses the requested profile honestly | `qualify_fga19_release.py` executed from the FGA-20 worktree with `--profile fga` | Inherited receipt: `PASS`, 13 packages, read-only `SELECT`; today's renewal is explicitly blocked by the invalid refresh token | Part VII, Source Code |
+| Test numbers distinguish inherited evidence from the FGA-20 delta | `test_receipts` in the acceptance report and deterministic focused command | 313 inherited backend tests; 20 focused checks; 3 new acceptance tests | Part VII, Source Code |
 | The article keeps the established FGA reading shape and budget | FGA-20 Markdown follows the prior headings, separators and image slots | 4 separators, 12 H2 headings, 30 H3 headings, no fences, 17-minute frontmatter; content/build/link checks | Source Code |
-| The visual story has a newspaper cover and final case-file infographic | `angelic-assets` publicly reachable FGA-20 artwork `1.png`/`2.png`, pinned to commit `9dfa42fe22e98211a7fb3deb5a574be472dee54d` | Both asset URLs returned HTTP 200 `image/png` | Cover, final infographic |
+| The visual story has a newspaper cover and final case-file infographic | `angelic-assets` publicly reachable FGA-20 artwork `1-v3.png`/`2-v2.png`, pinned to commit `46dcfa56d67b92bba3c6faf8c54bc93d09c83427` | Both asset URLs returned HTTP 200 `image/png`; full article sweep found 45 reachable asset URLs | Cover, final infographic |
 
 ## Deliberate non-claims
 
