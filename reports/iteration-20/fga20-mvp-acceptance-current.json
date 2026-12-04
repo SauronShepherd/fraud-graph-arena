@@ -1,9 +1,9 @@
 {
   "schema_version": "fga20-mvp-acceptance-v1",
   "status": "pass",
-  "source_revision": "6fae57003c1889dda23e130dd29806ec758d2f50",
+  "source_revision": "771724871c109307f5badb93fd56fce2f7ab58fa",
   "release_id": "fga19-mvp.1",
-  "generated_at_utc": "2026-12-04T06:21:22.569925+00:00",
+  "generated_at_utc": "2026-12-04T06:23:39.442160+00:00",
   "plan_vs_reality": [
     {
       "id": "player-loop",
@@ -242,7 +242,7 @@
         "idempotent_replay": true,
         "errors": []
       },
-      "qualification_duration_ms": 59192.59,
+      "qualification_duration_ms": 62256.72,
       "method": "AcademyValidationRunner: component scenarios plus real public API contract, published-case regression and SQLite restart probe"
     },
     "previous_academy_receipt": {
@@ -302,7 +302,7 @@
       "reader usability and content breadth beyond the qualified case set",
       "production retention, alerting and operational staffing cost"
     ],
-    "academy_duration_ms": 59192.59,
+    "academy_duration_ms": 62256.72,
     "methods": {
       "case_counts": "Databricks public active-publication and snapshot summaries",
       "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
