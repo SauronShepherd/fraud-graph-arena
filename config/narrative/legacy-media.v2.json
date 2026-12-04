@@ -12,6 +12,8 @@
     "source_audio_count": 60,
     "served_image_count": 174,
     "served_audio_count": 60,
+    "legacy_alias_audio_count": 5,
+    "physical_audio_file_count": 65,
     "import_policy": "COPY_WITH_TRIMMED_WHITESPACE_AND_SHA256_RECEIPT"
   },
   "selection": {
@@ -3078,13 +3080,13 @@
       "approval_status": "APPROVED_FOR_DEVELOPMENT"
     },
     {
-      "id": "legacy_audio_fb5012c08fb229953419",
+      "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
       "source_file": "12_.mp3",
       "path": "legacy/audio/archive/12_.mp3",
       "purpose": "legacy radio archive",
       "case_ids": [],
-      "bytes": 2637335,
-      "sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
+      "bytes": 2020114,
+      "sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
       "license_record_id": "fga-jazz-development-fixture",
       "approval_status": "APPROVED_FOR_DEVELOPMENT"
     },
@@ -3210,13 +3212,13 @@
       "approval_status": "APPROVED_FOR_DEVELOPMENT"
     },
     {
-      "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
+      "id": "legacy_audio_fb5012c08fb229953419",
       "source_file": "25_.mp3",
       "path": "legacy/audio/archive/25_.mp3",
       "purpose": "legacy radio archive",
       "case_ids": [],
-      "bytes": 2020114,
-      "sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
+      "bytes": 2637335,
+      "sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
       "license_record_id": "fga-jazz-development-fixture",
       "approval_status": "APPROVED_FOR_DEVELOPMENT"
     },

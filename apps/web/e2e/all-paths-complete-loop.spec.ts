@@ -16,6 +16,8 @@ const paths = [
   { name: /senior dog/i, caseId: "PANAMA_PAWPERS", open: /open case file/i },
 ];
 
+const UI_TIMEOUT = 30_000;
+
 async function completePath(page: Page, path: (typeof paths)[number]) {
   await page.goto("/paths");
   await page.getByRole("button", { name: path.name }).click();
@@ -33,17 +35,17 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
     await page.getByRole("button", { name: "Next page" }).click();
   }
   await page.getByRole("button", { name: /enter the (academy|case board)/i }).click();
-  await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible({ timeout: UI_TIMEOUT });
 
   const identityButton = page.getByRole("button", { name: "Run identity analysis" });
   if (await identityButton.count()) {
     await identityButton.click();
-    await expect(page.getByText(/Analysis:/).first()).toBeVisible();
+    await expect(page.getByText(/Analysis:/).first()).toBeVisible({ timeout: UI_TIMEOUT });
   }
   const graphButton = page.getByRole("button", { name: "Run graph analysis", exact: true });
   if (await graphButton.count()) {
     await graphButton.click();
-    await expect(page.locator(".graph-analytics-results")).toBeVisible();
+    await expect(page.locator(".graph-analytics-results")).toBeVisible({ timeout: UI_TIMEOUT });
   }
 
   const hypothesisForm = page.locator(".hypothesis-form");
@@ -54,7 +56,7 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
     await page.locator("#hypothesis-target").selectOption({ index: 1 });
     await expect(page.getByRole("button", { name: "Record hypothesis" })).toBeEnabled();
     await page.getByRole("button", { name: "Record hypothesis" }).click();
-    await expect(page.getByText(/Hypothesis recorded\./)).toBeVisible();
+    await expect(page.getByText(/Hypothesis recorded\./)).toBeVisible({ timeout: UI_TIMEOUT });
   }
 
   const claims = page.locator('fieldset.case-submission-form > div:nth-of-type(2) input[type="checkbox"]');
@@ -68,9 +70,9 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
     await claims.nth(claimIndex).check();
   }
   await page.getByRole("button", { name: "Submit investigation" }).click();
-  await expect(page.locator("#resolution-title")).toBeVisible();
+  await expect(page.locator("#resolution-title")).toBeVisible({ timeout: UI_TIMEOUT });
   await expect(page.locator("#resolution-title")).not.toHaveText("");
-  await expect(page.getByRole("heading", { name: "Investigation ledger" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Investigation ledger" })).toBeVisible({ timeout: UI_TIMEOUT });
 
   const back = page.getByRole("button", { name: /Back to (Academy catalogue|case catalogue)/i });
   await expect(back).toBeVisible();

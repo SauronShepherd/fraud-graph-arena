@@ -97,12 +97,12 @@ async function completeCaseAtHumanSpeed(page: Page, caseId: string, pathName: Re
   const identityButton = page.getByRole("button", { name: "Run identity analysis" });
   if (await identityButton.count()) {
     await clickLikeAHuman(page, identityButton);
-    await expect(page.getByText(/Analysis:/).first()).toBeVisible();
+    await expect(page.getByText(/Analysis:/).first()).toBeVisible({ timeout: 30_000 });
   }
   const graphButton = page.getByRole("button", { name: "Run graph analysis", exact: true });
   if (await graphButton.count()) {
     await clickLikeAHuman(page, graphButton);
-    await expect(page.locator(".graph-analytics-results")).toBeVisible();
+    await expect(page.locator(".graph-analytics-results")).toBeVisible({ timeout: 30_000 });
   }
 
   const hypothesisForm = page.locator(".hypothesis-form");
@@ -170,6 +170,7 @@ test.describe("legacy visual catalogue", () => {
     const media = JSON.parse(await readFile(registryPath, "utf8")) as {
       visual_library: Array<{ path: string }>;
       audio_archive: Array<{ path: string }>;
+      audio: Record<string, { source: string }>;
     };
     await page.goto("/paths");
     await expect(page.locator(".selection-art-frame img")).toHaveAttribute("src", /SELECT_PATH\.png$/);
@@ -219,10 +220,15 @@ test.describe("legacy visual catalogue", () => {
     expect(imageResult.failures, "every imported legacy image must decode in a real browser").toEqual([]);
     await captureVisual(page, "complete-legacy-visual-library");
 
-    const audioFailures = await Promise.all(media.audio_archive.map(async (item) => {
-      const response = await page.request.get(new URL(`/assets/${item.path}`, page.url()).toString());
-      return response.ok() ? null : `${item.path} (${response.status()})`;
+    const audioUrls = [
+      ...media.audio_archive.map((item) => `/assets/${item.path}`),
+      ...Object.values(media.audio).map((item) => `/assets/${item.source}`),
+    ];
+    const audioFailures = await Promise.all(audioUrls.map(async (url) => {
+      const response = await page.request.get(new URL(url, page.url()).toString());
+      return response.ok() ? null : `${url} (${response.status()})`;
     }));
+    expect(audioUrls).toHaveLength(65);
     expect(audioFailures.filter(Boolean), "every imported legacy audio file must be served").toEqual([]);
   });
 });

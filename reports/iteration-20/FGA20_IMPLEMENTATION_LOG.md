@@ -3,8 +3,8 @@
 ## Scope and authority
 
 - Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current legacy-media import and visual-audit commit: `89bcc99894ed4e027f36ce17a599b686e0937adb`.
-- Article branch: `FGA-20` in the `angelic-articles` checkout. Article commit: `b8ff2a9ab46bb7cc850a182c54fe234c405f5e8d`.
-- Assets branch: `FGA-20` in the `angelic-assets` checkout. Artwork commit: `eb7b295d7c573679594f0b95d5efa17b34bb4673`.
+- Article branch: `main` in the `angelic-articles` checkout. Current article commit: `859b3c1`.
+- Assets branch: `main` in the `angelic-assets` checkout. Current artwork commit: `9dfa42fe22e98211a7fb3deb5a574be472dee54d`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
 - FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the complete legacy media inventory, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
 - The article claims only behaviour represented in this branch or in a stored test/qualification receipt. The FGA-20 delta is the acceptance contract, reproducible report, media integration, focused tests and article evidence trail.
@@ -41,8 +41,8 @@
 ### Acceptance implementation
 
 - The first report was generated against the FGA-20 functional revision and validated as `pass`.
-- The first report still pointed at the inherited FGA-19 Databricks receipt. The report builder was corrected to consume the FGA-20-named remote receipt, and the report was regenerated with source revision `8afe50ca12ec574b7a539370b0987610a7870402`.
-- The final checked-in script content is identical to the working tree that produced the passing report. After the script/report commit (`3a2baef`), the report's `source_revision` was aligned to that published branch HEAD and rechecked through the strict report schema and focused acceptance tests.
+- The first report pointed at the inherited FGA-19 Databricks receipt. FGA-20 keeps that receipt under its evidence path but labels it as inherited baseline evidence; the report never treats it as a fresh FGA-20 cloud run.
+- The release manifest and acceptance report intentionally seal the implementation/media commit `89bcc99894ed4e027f36ce17a599b686e0937adb`; the later receipt-only commit `ffb74b3` stores those generated reports without changing the sealed implementation inputs.
 - The report deliberately separates local player-journey evidence from the remote public data boundary. `actual_engine_run=false`, `truth_source_queried=false` and `databricks_read_only=true` remain explicit.
 - The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current run took `72.31 seconds`; the article uses a deliberately rounded description rather than presenting that duration as an SLO.
 
@@ -76,23 +76,23 @@
 
 - The newspaper cover is `images/articles/fga/20-nothing-compares-2-mvp/1.png`; the final infographic is `.../2.png`.
 - Both images use the established dark sepia/charcoal newspaper and case-file visual language, restrained brightness, the Spanish Water Dog detective and the FGA-20 acceptance theme.
-- Both jsDelivr URLs pinned to `eb7b295d7c573679594f0b95d5efa17b34bb4673` returned HTTP `200` with `image/png`. An earlier guessed short/incorrect revision returned `404`; the article was corrected to the exact full asset commit.
+- Both jsDelivr URLs pinned to `9dfa42fe22e98211a7fb3deb5a574be472dee54d` returned HTTP `200` with `image/png`. An earlier guessed short/incorrect revision returned `404`; the article was corrected to the exact full asset commit.
 
 ### Daily review — 2026-12-04: complete legacy media and novice play
 
-- The legacy repository was inspected without modifying it: `images` contains 174 PNG files and `audios/songs` contains 60 MP3 files plus the licence record. The current build imports all 174 PNGs and all 60 MP3s, with trimmed URL-safe names, SHA-256 receipts and explicit case/branch roles in `config/narrative/legacy-media.v2.json`.
+- The legacy repository was inspected without modifying it: `images` contains 174 PNG files and `audios/songs` contains 60 MP3 files plus the licence record. The current build imports all 174 PNGs and all 60 source MP3s, with trimmed URL-safe names, SHA-256 receipts and explicit case/branch roles in `config/narrative/legacy-media.v2.json`; five pre-existing aliases remain in the UI tree, making 65 physical MP3 files.
 - The visual pass checked the path selector, all four case selectors, opening and closing images, transcripts, optional audio reachability, board entry, evidence selection, analysis, submission, resolution and return-to-catalogue for all thirteen canonical cases. It ran at a 220 ms human-action pause, attached screenshots to every journey and decoded every imported image in a browser contact sheet; every archived MP3 was fetched successfully.
 - The exploratory pass deliberately used a malformed route, disabled navigation, transcript/audio toggles, reloads, backtracking, repeated graph actions, an invalid hypothesis state and an empty accusation. It still reached a public receipt with no browser exceptions.
 - The first full browser regression exposed a test defect: `MADDOG` had two opening panels after the media import, while the inherited test tried to enter from page one. The test now waits for the rendered progress indicator and advances every opening panel before entering the board.
 - The first full backend regression exposed a governance defect introduced by the new registry: the narrative registry had no owner/reviewer assignment. `config/governance/owners.yaml` now covers `config/narrative/**`, including `legacy-media.v2.json`.
-- The release manifest now seals both the v2 narrative registry and the complete 174-image/60-audio legacy media tree. The current local manifest has eight immutable units and validates successfully.
+- The release manifest now seals both the v2 narrative registry and the complete 174-image/60-source-audio legacy media tree plus five aliases. The current local manifest has eight immutable units and validates successfully.
 - Current local receipts after those repairs: `326 passed` Python tests, `75 passed` frontend unit tests in 27 files, `47 passed` Playwright tests, typecheck pass and production build pass. The focused release/media check is `13 passed`.
 
 ### Daily Databricks attempt — 2026-12-04
 
 - Command: `python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-20/fga20-release-manifest-local-current.json --report reports/iteration-20/databricks-fga20-public-boundary-daily-20261204.json`.
 - The local eight-unit manifest passed. The `fga` profile did not authenticate: its refresh token is invalid and the CLI requested `databricks auth login --profile fga`. Consequently `truth_source_queried=false`, `actual_engine_run=false`, `package_count=0`, and no cloud query or mutation was performed.
-- The stored FGA-20 read-only receipt remains historical evidence for the unchanged public boundary. It is not relabelled as today's run; the daily cloud boundary is explicitly blocked until the profile is re-authenticated.
+- The inherited FGA-19 read-only receipt remains historical evidence for the unchanged public boundary. It is not relabelled as today's FGA-20 run; the daily cloud boundary is explicitly blocked until the profile is re-authenticated.
 
 ## Final receipts
 
@@ -101,10 +101,10 @@
 | FGA-20 acceptance tests | `20 passed` in deterministic focused run; the three new FGA-20 tests pass independently |
 | Current backend regression | `326 passed` in `python -m pytest -q` |
 | Local Academy | `PASS`; 12 scenarios, complete loop, 14 package smoke journeys, persistence and idempotent replay |
-| Databricks | Stored receipt: profile `fga`, `PASS`, 13 packages, read-only `SELECT` boundary; daily renewal blocked by invalid refresh token |
+| Databricks | Inherited FGA-19 receipt: profile `fga`, `PASS`, 13 packages, read-only `SELECT` boundary; daily renewal blocked by invalid refresh token |
 | Case shape | 35,874 records and 80,349 relationships in the qualified public boundary |
 | Current frontend/runtime | 27 files/75 unit tests, 47 browser E2E tests, 15 human-speed media journeys, 1 novice exploration, typecheck and build pass |
-| Legacy media | 174 PNGs and 60 MP3s shipped, hashed and covered by an eight-unit local release manifest |
+| Legacy media | 174 PNGs and 60 imported MP3s plus 5 existing aliases (65 physical files), hashed/served and covered by an eight-unit local release manifest |
 | Article | 17-minute frontmatter, 4 separators, 12 H2 headings, 30 H3 headings, no fenced snippets |
 | Artwork | `1.png` and `2.png` available from the pinned FGA-20 asset commit |
 

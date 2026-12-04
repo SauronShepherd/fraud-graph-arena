@@ -37,6 +37,8 @@ def test_complete_old_repository_inventory_is_shipped_and_hashed() -> None:
     assert media["source"]["source_audio_count"] == 60
     assert media["source"]["served_image_count"] == 174
     assert media["source"]["served_audio_count"] == 60
+    assert media["source"]["legacy_alias_audio_count"] == 5
+    assert media["source"]["physical_audio_file_count"] == 65
 
     visual_library = media["visual_library"]
     assert len(visual_library) == 174
@@ -55,6 +57,12 @@ def test_complete_old_repository_inventory_is_shipped_and_hashed() -> None:
         assert path.is_file(), item["path"]
         assert path.stat().st_size == item["bytes"], item["path"]
         assert item["sha256"] and len(item["sha256"]) == 64
+
+    alias_paths = [item["source"] for item in media["audio"].values()]
+    assert len(alias_paths) == 5
+    assert len({str(path) for path in alias_paths}) == 5
+    for relative_path in alias_paths:
+        assert (assets_root / relative_path).is_file(), relative_path
 
 
 def test_old_academy_placeholders_are_not_silently_claimed_as_playable() -> None:

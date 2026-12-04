@@ -322,6 +322,8 @@ def main() -> int:
     base["source"]["source_audio_count"] = len(audio_files)
     base["source"]["served_image_count"] = len(copied_images)
     base["source"]["served_audio_count"] = len(copied_audio)
+    base["source"]["legacy_alias_audio_count"] = len(base.get("audio", {}))
+    base["source"]["physical_audio_file_count"] = len(copied_audio) + len(base.get("audio", {}))
     base["source"]["import_policy"] = "COPY_WITH_TRIMMED_WHITESPACE_AND_SHA256_RECEIPT"
     base["visual_library"] = copied_images
     base["audio_archive"] = copied_audio

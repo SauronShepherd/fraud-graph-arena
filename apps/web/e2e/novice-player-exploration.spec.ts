@@ -39,6 +39,7 @@ test("a high-intelligence novice recovers from wrong turns and still closes a ca
   const next = page.getByRole("button", { name: "Next page" });
   if (await next.count()) {
     await next.click();
+    await expect(progress).toHaveText(/Page 2 of \d+/i);
     await page.reload();
     await expect(progress).toHaveText(/Page 2 of \d+/i);
     await page.getByRole("button", { name: "Previous page" }).click();

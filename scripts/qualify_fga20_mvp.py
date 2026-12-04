@@ -98,14 +98,18 @@ def _legacy_media_evidence() -> dict[str, Any]:
     source = media.get("source", {})
     images = int(source.get("served_image_count", 0))
     audio = int(source.get("served_audio_count", 0))
+    audio_aliases = int(source.get("legacy_alias_audio_count", 0))
+    physical_audio_files = int(source.get("physical_audio_file_count", 0))
     visual_library = media.get("visual_library", [])
     audio_archive = media.get("audio_archive", [])
-    status = "PASS" if images == 174 and audio == 60 and len(visual_library) == 174 and len(audio_archive) == 60 else "FAIL"
+    status = "PASS" if images == 174 and audio == 60 and audio_aliases == 5 and physical_audio_files == 65 and len(visual_library) == 174 and len(audio_archive) == 60 else "FAIL"
     return {
         "status": status,
         "manifest": str(LEGACY_MEDIA_MANIFEST),
         "images": images,
         "audio": audio,
+        "audio_aliases": audio_aliases,
+        "physical_audio_files": physical_audio_files,
         "branch_assets": sum(len(item.get("branches", [])) for item in media.get("cases", {}).values()),
         "method": "Browser image decode/contact sheet plus HTTP serving checks for every imported MP3",
     }
@@ -124,7 +128,7 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
             "id": "canonical-cases",
             "planned_iteration": "FGA 04–05, FGA 12–14",
             "delivered": "One canonical package contract serves 13 published Databricks public boundaries; package validation remains separate from protected truth.",
-            "evidence": ["FGA-20 Databricks receipt", "Academy published-case regression"],
+                "evidence": ["inherited FGA-19 read-only Databricks receipt", "Academy published-case regression"],
             "status": "delivered",
         },
         {
