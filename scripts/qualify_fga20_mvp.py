@@ -205,6 +205,8 @@ def build_report(
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
                 "frontend_unit": {"count": 71, "files": 27, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
+                "canonical_package_api_loops": {"count": 13, "status": "pass", "source": "tests/iteration_13/test_cross_path_playability.py"},
+                "canonical_package_browser_loops": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"},
             },
             "deployment_evidence": {
                 "manifest": "pass",
