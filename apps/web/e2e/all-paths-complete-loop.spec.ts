@@ -27,10 +27,21 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
     await expect(page.locator(".graph-analytics-results")).toBeVisible();
   }
 
+  const hypothesisForm = page.locator(".hypothesis-form");
+  if (await hypothesisForm.count()) {
+    await page.locator("#hypothesis-source").selectOption({ index: 0 });
+    await page.locator("#hypothesis-target").selectOption({ index: 1 });
+    await page.getByRole("button", { name: "Record hypothesis" }).click();
+    await expect(page.getByText(/Hypothesis recorded\./)).toBeVisible();
+  }
+
   const claims = page.locator('fieldset.case-submission-form > div:nth-of-type(2) input[type="checkbox"]');
   await expect(claims.first()).toBeVisible();
   const claimCount = await claims.count();
   expect(claimCount).toBeGreaterThan(0);
+  const suspect = page.locator('fieldset.case-submission-form > div:nth-of-type(1) input[type="checkbox"]').first();
+  await expect(suspect).toBeVisible();
+  await suspect.check();
   for (let claimIndex = 0; claimIndex < claimCount; claimIndex += 1) {
     await claims.nth(claimIndex).check();
   }
