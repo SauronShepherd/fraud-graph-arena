@@ -1,0 +1,33 @@
+{
+  "status": "fail",
+  "iteration": "FGA19",
+  "run_at_utc": "2026-12-04T11:00:16.476283+00:00",
+  "source_commit": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+  "profile": "fga",
+  "catalog": "sda_dev",
+  "schema": "sandbox",
+  "warehouse_id": "eded42c9d0a69b84",
+  "read_only": true,
+  "truth_source_queried": false,
+  "actual_engine_run": false,
+  "release_manifest": {
+    "status": "pass",
+    "release_id": "fga20-local.1",
+    "source_revision": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+    "unit_count": 8,
+    "errors": []
+  },
+  "profile_identity": {
+    "status": "fail",
+    "profile": "fga",
+    "error": "Error: A new access token could not be retrieved because the refresh token is invalid. To reauthenticate, run the following command:\n  $ databricks auth login --profile fga"
+  },
+  "docker_execution_on_databricks": false,
+  "databricks_public_boundary": {
+    "status": "fail",
+    "package_count": 0,
+    "checks": "SELECT-only active publication, snapshot, count, endpoint and safe-column checks for every canonical case"
+  },
+  "cases": [],
+  "rollback_boundary": "local immutable application pointer drill; no Databricks publication mutation"
+}

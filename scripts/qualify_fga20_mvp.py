@@ -98,7 +98,7 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
             "id": "player-loop",
             "planned_iteration": "FGA 00, FGA 08, FGA 16",
             "delivered": "The Academy path and all 13 canonical packages across Academy, Puppy, Adult Dog and Senior Dog enter a case, investigate, submit and receive a deterministic public resolution in the local API and browser loops.",
-            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "31 current browser E2E tests", "322 current backend tests"],
+            "evidence": ["academy-complete-game-loop", "13 canonical API loops", "13 canonical browser loops", "46 current browser E2E tests", "324 current backend tests", "14 human-speed media journeys", "1 novice exploratory journey"],
             "status": "delivered",
         },
         {
@@ -119,7 +119,7 @@ def _plan_vs_reality() -> list[dict[str, Any]]:
             "id": "release-discipline",
             "planned_iteration": "FGA 17–19",
             "delivered": "A versioned release manifest, bound round, migration, blocking gates, container smoke and application-only rollback are reproducible.",
-            "evidence": ["fga19-release-manifest-current.json", "fga19_release_smoke.py", "container startup smoke"],
+            "evidence": ["fga20-release-manifest-local-current.json", "fga19_release_smoke.py", "container startup smoke"],
             "status": "delivered",
         },
         {
@@ -200,12 +200,14 @@ def build_report(
                 "source_commit": previous_academy.get("source_commit"),
             },
             "test_receipts": {
-                "backend_full": {"count": 322, "status": "pass", "source": "python -m pytest -q (current run)"},
+                "backend_full": {"count": 324, "status": "pass", "source": "python -m pytest -q (current run)"},
                 "historical_backend_full": {"count": 313, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "backend_focused": {"count": 20, "status": "pass", "source": "reports/iteration-20/FGA20_IMPLEMENTATION_LOG.md"},
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
-                "frontend_unit": {"count": 74, "files": 27, "status": "pass", "source": "apps/web (current Vitest run)"},
-                "browser_e2e": {"count": 31, "status": "pass", "source": "apps/web (current Playwright run)"},
+                "frontend_unit": {"count": 75, "files": 27, "status": "pass", "source": "apps/web (current Vitest run)"},
+                "browser_e2e": {"count": 46, "status": "pass", "source": "apps/web (current Playwright run)"},
+                "legacy_media_visual": {"count": 14, "status": "pass", "source": "apps/web/e2e/legacy-media-human-speed.spec.ts"},
+                "novice_exploration": {"count": 1, "status": "pass", "source": "apps/web/e2e/novice-player-exploration.spec.ts"},
                 "historical_browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "canonical_package_api_loops": {"count": 13, "status": "pass", "source": "tests/iteration_13/test_cross_path_playability.py"},
                 "canonical_package_browser_loops": {"count": 13, "status": "pass", "source": "apps/web/e2e/all-paths-complete-loop.spec.ts"},
@@ -229,7 +231,7 @@ def build_report(
             "methods": {
                 "case_counts": "Databricks public active-publication and snapshot summaries",
                 "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
-                "test_counts": "FGA-19 inherited regression receipts plus FGA-20 focused acceptance and current canonical package-loop receipts; not inferred from source-file counts",
+                "test_counts": "Current command receipts plus inherited FGA-19 baselines; visual coverage is explicit and not inferred from source-file counts",
             },
         },
         "exclusions": [

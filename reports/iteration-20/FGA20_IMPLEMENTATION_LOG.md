@@ -2,12 +2,12 @@
 
 ## Scope and authority
 
-- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `8afe50ca12ec574b7a539370b0987610a7870402`.
+- Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`.
 - Article branch: `FGA-20` in the `angelic-articles` checkout. Article commit: `b8ff2a9ab46bb7cc850a182c54fe234c405f5e8d`.
 - Assets branch: `FGA-20` in the `angelic-assets` checkout. Artwork commit: `eb7b295d7c573679594f0b95d5efa17b34bb4673`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
-- FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report; it does not invent another product feature or claim that the existing Databricks boundary executed a graph engine.
-- The article claims only behaviour represented in this branch or in a stored test/qualification receipt. The release implementation remains inherited from FGA-19; the new FGA-20 delta is the acceptance contract, reproducible report, focused tests and article evidence trail.
+- FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the selected legacy game media, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
+- The article claims only behaviour represented in this branch or in a stored test/qualification receipt. The FGA-20 delta is the acceptance contract, reproducible report, media integration, focused tests and article evidence trail.
 
 ## Branches created before implementation
 
@@ -26,6 +26,9 @@
 5. Added the article ↔ implementation matrix and this implementation log so every material article claim points to code and evidence.
 6. Added the newspaper cover and final case-file infographic in the assets branch, pinned to the exact artwork commit from the article.
 7. Added the direct, unlisted article route and kept the series publication conventions intact.
+8. Imported 42 reviewed legacy files from `fraud-graph-arena-old`: 36 PNG images, five MP3 tracks and the approved development license record. The registry records where A4 and V1–V3 use the shared historical scene library because case-specific comics do not exist in the old repository.
+9. Added optional, player-triggered audio controls and release-manifest units for both the narrative registry and all shipped legacy media. No soundtrack starts without an explicit player action.
+10. Added a 14-test human-speed visual suite and a novice exploratory journey covering invalid-route recovery, transcript/audio controls, reload/backtracking, unavailable tools, invalid hypothesis state, repeated graph analysis and an empty submission.
 
 ## Iteration and failure ledger
 
@@ -59,7 +62,7 @@
 - The inherited FGA-19/FGA-18/OpenAPI focused set passed with the FGA-20 tests when the third-party `pytest-randomly` plugin was disabled: `20 passed in 2.37s` on the final run. The default randomized combined invocation exited without a failure summary after thirteen dots; the tests themselves passed independently and in the deterministic focused invocation. This is recorded as a runner/plugin interaction, not hidden as a product failure.
 - A default full backend run collected `316` tests but terminated while the inherited narrative-package validator was validating the large case packages. The process ended with exit code `-1` and no assertion traceback. `faulthandler` snapshots showed the existing validator inside CSV receipt counting, SQL lexical validation and safe-projection scanning; no FGA-20 assertion failed.
 - A detached per-package diagnostic confirmed zero validation errors for every package reached, including `senior-crypto-kennel-long-con` and `senior-love-leashes-offshore`. The FGA-20 acceptance runner subsequently completed the complete fourteen-package local regression with `status=PASS`, `errors=[]` and a passing persistence probe.
-- The inherited full regression receipt remains valid because FGA-20 does not modify the application, case-data validator, frontend or release runtime. The new branch delta is independently covered by the deterministic `20 passed` focused receipt and the acceptance runner.
+- The historical focused receipt remains useful as a baseline, but the current branch delta is now covered by the complete `324 passed` backend run, the current frontend/visual suites and the acceptance runner. The legacy media and release-manifest changes are therefore not being justified solely by an inherited receipt.
 
 ### Article worktree and editorial corrections
 
@@ -75,16 +78,33 @@
 - Both images use the established dark sepia/charcoal newspaper and case-file visual language, restrained brightness, the Spanish Water Dog detective and the FGA-20 acceptance theme.
 - Both jsDelivr URLs pinned to `eb7b295d7c573679594f0b95d5efa17b34bb4673` returned HTTP `200` with `image/png`. An earlier guessed short/incorrect revision returned `404`; the article was corrected to the exact full asset commit.
 
+### Daily review — 2026-12-04: legacy media and novice play
+
+- The legacy repository was inspected without modifying it: `images` contains 174 files and `audios` contains 61 files. The current build imports 42 reviewed files: 36 PNG images, five MP3 tracks and the approved development license record (126,731,518 bytes).
+- The visual pass checked the path selector, all four case selectors, opening and closing images, transcripts, optional audio reachability, board entry, evidence selection, analysis, submission, resolution and return-to-catalogue for all thirteen canonical cases. It ran at a 220 ms human-action pause and attached screenshots to every journey.
+- The exploratory pass deliberately used a malformed route, disabled navigation, transcript/audio toggles, reloads, backtracking, repeated graph actions, an invalid hypothesis state and an empty accusation. It still reached a public receipt with no browser exceptions.
+- The first full browser regression exposed a test defect: `MADDOG` had two opening panels after the media import, while the inherited test tried to enter from page one. The test now waits for the rendered progress indicator and advances every opening panel before entering the board.
+- The first full backend regression exposed a governance defect introduced by the new registry: `config/narrative/legacy-media.v1.json` had no owner/reviewer assignment. `config/governance/owners.yaml` now covers `config/narrative/**`.
+- The release manifest now seals both the narrative registry and the 42 shipped legacy media files. The current local manifest has eight immutable units and validates successfully.
+- Current local receipts after those repairs: `324 passed` Python tests, `75 passed` frontend unit tests in 27 files, `46 passed` Playwright tests, typecheck pass and production build pass. The focused release/media check is `11 passed`.
+
+### Daily Databricks attempt — 2026-12-04
+
+- Command: `python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-20/fga20-release-manifest-local-current.json --report reports/iteration-20/databricks-fga20-public-boundary-daily-20261204.json`.
+- The local eight-unit manifest passed. The `fga` profile did not authenticate: its refresh token is invalid and the CLI requested `databricks auth login --profile fga`. Consequently `truth_source_queried=false`, `actual_engine_run=false`, `package_count=0`, and no cloud query or mutation was performed.
+- The stored FGA-20 read-only receipt remains historical evidence for the unchanged public boundary. It is not relabelled as today's run; the daily cloud boundary is explicitly blocked until the profile is re-authenticated.
+
 ## Final receipts
 
 | Area | Receipt |
 | --- | --- |
 | FGA-20 acceptance tests | `20 passed` in deterministic focused run; the three new FGA-20 tests pass independently |
-| Inherited backend regression | `313 passed` on the final FGA-19 runtime baseline |
+| Current backend regression | `324 passed` in `python -m pytest -q` |
 | Local Academy | `PASS`; 12 scenarios, complete loop, 14 package smoke journeys, persistence and idempotent replay |
-| Databricks | profile `fga`; `PASS`; 13 packages; read-only `SELECT` boundary; no truth source; no mutation |
+| Databricks | Stored receipt: profile `fga`, `PASS`, 13 packages, read-only `SELECT` boundary; daily renewal blocked by invalid refresh token |
 | Case shape | 35,874 records and 80,349 relationships in the qualified public boundary |
-| Frontend/runtime inheritance | 27 files/71 unit tests, 18 browser E2E tests, build and container startup smoke pass from FGA-19 |
+| Current frontend/runtime | 27 files/75 unit tests, 46 browser E2E tests, 14 human-speed media journeys, 1 novice exploration, typecheck and build pass |
+| Legacy media | 42 reviewed files shipped and covered by an eight-unit local release manifest |
 | Article | 17-minute frontmatter, 4 separators, 12 H2 headings, 30 H3 headings, no fenced snippets |
 | Artwork | `1.png` and `2.png` available from the pinned FGA-20 asset commit |
 

@@ -1,9 +1,9 @@
 {
   "schema_version": "fga20-mvp-acceptance-v1",
   "status": "pass",
-  "source_revision": "78bfaf73f0e73023f68e4449c3694f41a16a282b",
-  "release_id": "fga19-mvp.1",
-  "generated_at_utc": "2026-12-04T07:54:44.747182+00:00",
+  "source_revision": "7ee240d0149ac0983c8113068e7efbbdc8415c18",
+  "release_id": "fga20-local.1",
+  "generated_at_utc": "2026-12-04T11:02:06.382791+00:00",
   "plan_vs_reality": [
     {
       "id": "player-loop",
@@ -13,8 +13,10 @@
         "academy-complete-game-loop",
         "13 canonical API loops",
         "13 canonical browser loops",
-        "31 current browser E2E tests",
-        "322 current backend tests"
+        "46 current browser E2E tests",
+        "324 current backend tests",
+        "14 human-speed media journeys",
+        "1 novice exploratory journey"
       ],
       "status": "delivered"
     },
@@ -44,7 +46,7 @@
       "planned_iteration": "FGA 17–19",
       "delivered": "A versioned release manifest, bound round, migration, blocking gates, container smoke and application-only rollback are reproducible.",
       "evidence": [
-        "fga19-release-manifest-current.json",
+        "fga20-release-manifest-local-current.json",
         "fga19_release_smoke.py",
         "container startup smoke"
       ],
@@ -244,7 +246,7 @@
         "idempotent_replay": true,
         "errors": []
       },
-      "qualification_duration_ms": 28828.68,
+      "qualification_duration_ms": 35843.87,
       "method": "AcademyValidationRunner: component scenarios plus real public API contract, published-case regression and SQLite restart probe"
     },
     "previous_academy_receipt": {
@@ -254,7 +256,7 @@
     },
     "test_receipts": {
       "backend_full": {
-        "count": 322,
+        "count": 324,
         "status": "pass",
         "source": "python -m pytest -q (current run)"
       },
@@ -274,15 +276,25 @@
         "source": "tests/iteration_20/test_mvp_acceptance.py"
       },
       "frontend_unit": {
-        "count": 74,
+        "count": 75,
         "files": 27,
         "status": "pass",
         "source": "apps/web (current Vitest run)"
       },
       "browser_e2e": {
-        "count": 31,
+        "count": 46,
         "status": "pass",
         "source": "apps/web (current Playwright run)"
+      },
+      "legacy_media_visual": {
+        "count": 14,
+        "status": "pass",
+        "source": "apps/web/e2e/legacy-media-human-speed.spec.ts"
+      },
+      "novice_exploration": {
+        "count": 1,
+        "status": "pass",
+        "source": "apps/web/e2e/novice-player-exploration.spec.ts"
       },
       "historical_browser_e2e": {
         "count": 18,
@@ -319,11 +331,11 @@
       "reader usability and content breadth beyond the qualified case set",
       "production retention, alerting and operational staffing cost"
     ],
-    "academy_duration_ms": 28828.68,
+    "academy_duration_ms": 35843.87,
     "methods": {
       "case_counts": "Databricks public active-publication and snapshot summaries",
       "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
-      "test_counts": "FGA-19 inherited regression receipts plus FGA-20 focused acceptance and current canonical package-loop receipts; not inferred from source-file counts"
+      "test_counts": "Current command receipts plus inherited FGA-19 baselines; visual coverage is explicit and not inferred from source-file counts"
     }
   },
   "exclusions": [
