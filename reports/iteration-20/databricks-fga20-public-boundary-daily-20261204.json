@@ -1,8 +1,8 @@
 {
   "status": "fail",
-  "iteration": "FGA19",
-  "run_at_utc": "2026-12-04T13:55:57.758478+00:00",
-  "source_commit": "d3e38f3fd96b3ceb0023c93860f01f9ca8f42576",
+  "iteration": "FGA20",
+  "run_at_utc": "2026-12-04T17:09:14.827759+00:00",
+  "source_commit": "09654f40162a8c3acc764a01522073fad859b8af",
   "profile": "fga",
   "catalog": "sda_dev",
   "schema": "sandbox",

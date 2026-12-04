@@ -3,7 +3,7 @@
 ## Scope and authority
 
 - Implementation branch: `FGA-20`, based on the final FGA-19 implementation branch. Functional implementation commit: `7ee240d0149ac0983c8113068e7efbbdc8415c18`; current implementation/media and visual-audit commit: `c5e207d`.
-- Article branch: `main` in the `angelic-articles` checkout. Current full-series editorial/publication commit: `ca8c525`.
+- Article branch: `main` in the `angelic-articles` checkout. Current full-series editorial/publication commit: `431debf`.
 - Assets branch: `main` in the `angelic-assets` checkout. Current publicly reachable FGA-12–20 artwork commit: `46dcfa56d67b92bba3c6faf8c54bc93d09c83427`.
 - The Master Series Outline is authoritative and names this retrospective FGA-20. The older Development outline labels the same retrospective block FGA-19; the discrepancy is recorded rather than silently renumbering the series.
 - FGA-20 is a retrospective and acceptance article. It adds a release-level evidence contract and report, integrates the complete legacy media inventory, and adds visual/exploratory coverage; it does not claim that the Databricks boundary executed a graph engine.
@@ -44,7 +44,7 @@
 - The first report pointed at the inherited FGA-19 Databricks receipt. FGA-20 keeps that receipt under its evidence path but labels it as inherited baseline evidence; the report never treats it as a fresh FGA-20 cloud run.
 - The regenerated local release pair is `fga20-local.5`: its manifest and acceptance report seal source revision `d3e38f3fd96b3ceb0023c93860f01f9ca8f42576`, which contains the implementation/media revision `10ada711be6f53ffa966773aebc7c2cfa7acde21` plus the final evidence-reference documentation.
 - The report deliberately separates local player-journey evidence from the remote public data boundary. `actual_engine_run=false`, `truth_source_queried=false` and `databricks_read_only=true` remain explicit.
-- The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current run took `72.31 seconds`; the article uses a deliberately rounded description rather than presenting that duration as an SLO.
+- The latest local Academy qualification returned `PASS`, twelve scenarios, a passing complete game loop, fourteen local package smoke journeys, persistence recovery and idempotent replay. The current receipt records `122096.23 ms` (`122.10 seconds`); the article rounds that to roughly two minutes rather than presenting it as an SLO.
 
 ### Databricks qualification
 
@@ -91,7 +91,7 @@
 
 ### Daily Databricks attempt — 2026-12-04
 
-- Command: `python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-20/fga20-release-manifest-local-current.json --report reports/iteration-20/databricks-fga20-public-boundary-daily-20261204.json`.
+- Command: `python scripts/qualify_fga19_release.py --iteration FGA20 --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-20/fga20-release-manifest-local-current.json --report reports/iteration-20/databricks-fga20-public-boundary-daily-20261204.json`.
 - The local eight-unit manifest passed. The `fga` profile did not authenticate: its refresh token is invalid and the CLI requested `databricks auth login --profile fga`. Consequently `truth_source_queried=false`, `actual_engine_run=false`, `package_count=0`, and no cloud query or mutation was performed.
 - The inherited FGA-19 read-only receipt remains historical evidence for the unchanged public boundary. It is not relabelled as today's FGA-20 run; the daily cloud boundary is explicitly blocked until the profile is re-authenticated.
 
