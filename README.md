@@ -1,38 +1,29 @@
 # Fraud Graph Arena
 
-This repository contains the FGA 03–06 implementation on top of the qualified Iteration 00 governance baseline. The Academy journey uses a frontend-owned declarative screen system; the canonical case-data and candidate-aware persistence subsystems are implemented behind explicit contract and security boundaries. FGA-06 adds a renderer-neutral graph investigation lab, a visible graph auto-test suite and current live qualification evidence from the `fga` Databricks profile. The historical FGA05 immutable closure record and a local Astra publication target remain explicit limitations.
+This repository is the historical `FGA-07` snapshot of Fraud Graph Arena. The code, tests and receipts in this checkout are authoritative only for this milestone. The complete package-driven MVP is maintained on `FGA-20`; later release claims must not be back-projected here.
 
 ## Playable result
 
-`launch → select Detective Academy → select training case → create/start round → opening comic → enter board → retain context`
+This branch's playable surface is milestone-specific. Reproduce it from the code, tests and receipts in this checkout; later FGA packages and the final cross-path release claims do not apply here.
 
-Every production screen is resolved through the versioned screen set, closed registries, semantic action boundary, deterministic machine, route codec, shared lifecycle host, and centralized transition effect. `CASE_RESOLUTION` is registered as an internal reusable family but remains unreachable in I03.
+The current full-game result is documented on FGA-20, not by this historical branch.
 
-The Academy board is intentionally almost empty. The route, comic contract, state ownership, persistence boundary, composition root and tests are real.
+## Why this snapshot is separate
 
-## Why the Academy comes first
-
-Iteration 01 does not open a ranked case. Detective Academy is the public development laboratory where the real mechanics can be built, explained, screenshotted and tested without revealing anthology names, clues, suspects, fraud structures or endings.
-
-The ranked paths remain visible because their canonical identities are part of the product contract, but their availability is server-owned:
-
-- `DETECTIVE_ACADEMY` — `OPEN`;
-- `PUPPY` — `COMING_SOON`;
-- `ADULT_DOG` — `LOCKED`;
-- `SENIOR_DOG` — `LOCKED`.
-
-The only playable file is the spoiler-free `ACADEMY_001 — The Case of the Empty Evidence Board`.
+Each FGA branch freezes one point in the series. Catalogue availability, narrative scope, package count and Databricks receipts must be read from this branch's own contracts and reports. A later branch may extend the same modules without making that later capability part of this snapshot.
 
 ## What is implemented
+
+> The inventory below describes code present in this checkout. Run the listed tests and inspect the branch receipts before attributing a later FGA capability to this snapshot.
 
 - React/TypeScript presentation under `apps/web`;
 - FastAPI/Python backend under `src/fraud_graph_arena`;
 - modular-monolith boundaries between catalogue, narrative, round/game state, persistence adapters, analytics boundary and web presentation;
 - canonical path IDs, availability and access messages supplied by the catalogue API;
-- one Academy training case and no published ranked-case details;
+- case and catalogue content available at this milestone, governed by this branch's contracts and tests;
 - a generic opening/closing comic-sequence domain contract;
 - two accessible opening comic pages with narration, alt text, URL-addressable page position and image fallback;
-- a registered Academy closing sequence reserved for the later submission/evaluation flow;
+- narrative and closing-sequence scope available at this milestone;
 - an enforced round lifecycle: `CREATED → INTRO_PENDING → ACTIVE`;
 - board access blocked until the opening comic is completed or skipped;
 - server-authoritative round state with memory and SQLite adapters;
@@ -90,7 +81,7 @@ python scripts/validate_screen_definitions.py
 python scripts/run_iteration_03_gate.py --report reports/iteration-03/gate.json
 ```
 
-The Playwright test proves that Hercule can enter Detective Academy, select `ACADEMY_001`, read multiple opening pages, refresh on page two, enter the empty board, refresh again and recover the same training case from authoritative state. It also proves that Puppy is not selectable yet.
+The Playwright tests define the UI scope for this historical snapshot. Later branch capabilities are not inferred from this checkout.
 
 ## Run the Iteration 01 gate
 
@@ -138,3 +129,4 @@ The current FGA-06 release line is qualified locally and tagged through the rele
 Iteration 01 proves architectural continuity without spending any real-case spoilers.
 
 The skeleton walks into class. It still solves nothing.
+

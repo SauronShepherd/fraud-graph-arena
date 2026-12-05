@@ -62,10 +62,10 @@
       "sha256": "1d9048901f7f85f12cebd75302b08eec60edb226bcc1571e0162411bf31924d7"
     },
     {
-      "bytes": 4116364,
+      "bytes": 4138554,
       "path": "authoring/relationships.csv",
       "rows": 15227,
-      "sha256": "8caa4f87e0fcc441bddd46ca1b4175dbb38404a487b22dcccb9c4bd65f7bef77"
+      "sha256": "3f71f2684b846f13a064a5c8b1a8e53f73a9a93a1ac671db27ea4da63039c3a3"
     },
     {
       "bytes": 52071,
@@ -86,28 +86,28 @@
       "sha256": "4eaae59d85bfda8eb20e1d90626edb3707f3db853080d17483e09a416df11568"
     },
     {
-      "bytes": 1142099,
+      "bytes": 1133045,
       "path": "published/records.csv",
       "rows": 3018,
-      "sha256": "ad0fe764d6cf70ba37dc2f8da7af85071e1051d626cf88fdfb2c94c4f9493ee9"
+      "sha256": "5131535a2b07d82ad9e9e302ba204419646f352b3783b9330004d2804ca42ee9"
     },
     {
-      "bytes": 1555911,
+      "bytes": 1555769,
       "path": "published/relationships.csv",
       "rows": 7444,
-      "sha256": "3d2cde857cd2e48556747a54873344c7bb4cbaf933421de32e5ddbb57a46961b"
+      "sha256": "aa9e6baa20cdbd3f22ba6ca2d04dcfa73b83d5abfcd6d3ce0f4426bca38124fc"
     },
     {
-      "bytes": 35549,
+      "bytes": 35177,
       "path": "published/entity_resolution_candidates.csv",
       "rows": 124,
-      "sha256": "210b3fa139d56f32cfd5a729ab57687842a247e01e07cff925b35de71ad35d67"
+      "sha256": "dfb8cf158c4c48af43f93157158f21ebca968facd8b1550b1b1a83c363ef25ad"
     },
     {
-      "bytes": 88398,
+      "bytes": 87546,
       "path": "published/exact_matches.csv",
       "rows": 284,
-      "sha256": "f5e1083036e422fcd6bd0134570435f5a29c94573e51fe4b34df2590319ea3b0"
+      "sha256": "ef6ab83bfbf685fd341b76e161058608df6924fc09bd1969c2d6cb760a628a04"
     },
     {
       "bytes": 1260955,
@@ -208,6 +208,7 @@
   "snapshot_version": "2026.07.18.1",
   "source_archive": "A4_GOLDEN_HYDRANT_ADULT_case_datasets_v1(1).zip",
   "source_dialect": "adult-flat-csv-v1",
+  "source_inputs": [],
   "title": "The Golden Fire Hydrant Contract",
   "validation_status": "PASS"
 }

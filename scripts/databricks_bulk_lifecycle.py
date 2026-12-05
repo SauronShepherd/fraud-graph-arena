@@ -62,7 +62,6 @@ def transfer_package(package: Path, *, root: Path, profile: str, catalog: str, s
         else:
             raise RuntimeError(f"failed to transfer {relative} after {TRANSFER_RETRIES} attempts: {last_error[-1000:]}")
 
-
 def run_package(package: Path, *, root: Path, profile: str, catalog: str, schema: str, warehouse: str) -> dict:
     run_id = "dbx_run_" + uuid.uuid4().hex
     preflight = CanonicalPackage.read(package)
@@ -74,11 +73,6 @@ def run_package(package: Path, *, root: Path, profile: str, catalog: str, schema
     existing_rows = existing.get("result", {}).get("data_array", [])
     if existing_rows and existing_rows[0][0] in {"ACTIVE", "PUBLISHED", "VALIDATED"}:
         return {"package": package.name, "run_id": run_id, "statements": 0, "lifecycle": {"status": "REUSED", "publication_id": candidate_id, "existing_status": existing_rows[0][0]}}
-    if existing_rows and existing_rows[0][0] == "CANDIDATE":
-        # A previous attempt may have staged rows but never activated the pointer.
-        # Treat that state as recoverable, not as a successful reuse.
-        client.cleanup_candidate(candidate_id)
-        client.execute(f"DELETE FROM {publications} WHERE publication_id = '{candidate_id}' AND status = 'CANDIDATE'")
     if existing_rows and existing_rows[0][0] == "REJECTED":
         client.execute(f"DELETE FROM {publications} WHERE publication_id = '{candidate_id}' AND status = 'REJECTED'")
     transfer_package(package, root=root, profile=profile, catalog=catalog, schema=schema)

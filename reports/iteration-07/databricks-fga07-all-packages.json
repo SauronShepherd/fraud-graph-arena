@@ -1,0 +1,150 @@
+{
+  "status": "pass",
+  "package_count": 13,
+  "package_workers": 2,
+  "results": [
+    {
+      "status": "pass",
+      "package": "A1_BONE_LEDGER_canonical_case_data_v2",
+      "run_id": "dbx_run_11811f5acb614829a5287b5541c9d698",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_bf440c469287cb6c896d5391e9526a5eb66dde8f6b490fbc87a3305648265ec8",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "A2_DOWNLINE_canonical_case_data_v2",
+      "run_id": "dbx_run_3291406a3b474985ba6279d2473c78df",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_4b30216ec15033cfa83d040f2f0a95bac672a2fdd771a8421b15f6a5cb9f16b7",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "A3_PHANTOM_VET_canonical_case_data_v2",
+      "run_id": "dbx_run_6dea6433214549f4b84e3400c9defa84",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_cbaba135bf311b21ec78263902cad7e61886387732f35ba39be020297befbe7f",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "A4_GOLDEN_HYDRANT_canonical_case_data_v2",
+      "run_id": "dbx_run_bb9637776faa4332b50aadf1fe424267",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_bdf25af1d1349c1efaf33ac495c8a084f9777bca200e2b1a3663f37cc596b681",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "P1_MADDOG_canonical_case_data_v2",
+      "run_id": "dbx_run_197ab802740c47799f37844cc4ad5b9e",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_d914400f78e7e6da2b4fd0259fc65d5cef65cd6191040ce62312f2de9291384d",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "P2_CEO_BARKED_TWICE_canonical_case_data_v2",
+      "run_id": "dbx_run_3549e45c1a0742bb8bed5ef0da33ede9",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_a602cf0488ac7d9a2e81b4cdc4c63fa29d5756719ce2868ea565b5e897a39175",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "P3_BISCUIT_RELIEF_canonical_case_data_v2",
+      "run_id": "dbx_run_4f0d49074f8f4f76a761b2e3c6917c3f",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_ca210bab827d8a88cc5eb7ec3bee4f76e915882ea7dc6e7806ed124128039b8c",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "S1_LOVE_LEASHES_OFFSHORE_canonical_case_data_v2",
+      "run_id": "dbx_run_b59597f6919a49ec82d4f5bbbd58dcf6",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_f0b2108cbd09717be29dbb7d094ff264f5120651023ae10f48fd4b0736db087b",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "S2_CRYPTO_KENNEL_LONG_CON_canonical_case_data_v2",
+      "run_id": "dbx_run_5ae9b2bba9f84f6ba9212af3f7e68054",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_6421540510fb69ded502b6dd938b0efdf973ce67eecff44a082d89c61dafe7d2",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "S3_PANAMA_PAWPERS_canonical_case_data_v2",
+      "run_id": "dbx_run_4f02d63e55544448a90be0fe2ec100e7",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_2261b43ecba61c2b0777aeb336399a39016fb51b4a30ebc2148d903a84dad996",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "T1_THE_MISSING_120_canonical_case_data_v3",
+      "run_id": "dbx_run_c1de00bff46943599e2b49275d9c2b9a",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_3911e3340d32cfec0c30939698a4164f9d1aa60aec9dabdc8ce5da6ca27b1411",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "T2_THE_CIRCULAR_COLLAR_canonical_case_data_v3",
+      "run_id": "dbx_run_fbf0acfb131e4f3a9f4f4c3e500a849c",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_9f6284edb76878d369d2f64dbb9ecc26f15781b99d70f83d00ae1280755b8cfd",
+        "existing_status": "ACTIVE"
+      }
+    },
+    {
+      "status": "pass",
+      "package": "T3_THE_GHOST_INVOICE_canonical_case_data_v3",
+      "run_id": "dbx_run_32709490267345c08b8c32f8218a2387",
+      "statements": 0,
+      "lifecycle": {
+        "status": "REUSED",
+        "publication_id": "pub_af2999b83d277eeba170e2e57477e00eb7e3bc6749343a5b27e33dc62571f9b6",
+        "existing_status": "ACTIVE"
+      }
+    }
+  ]
+}

@@ -13,12 +13,12 @@ export interface RouteDefinition { mode: RouteMode; pattern: string | null; }
 export interface TransitionDefinition { event: EventId; target: ScreenId; effect: EffectId; history: HistoryPolicy; guard?: GuardId; }
 export interface ActionDefinition { id: ActionId; handler: ActionId; }
 export interface ScreenDefinition {
-  schema_version: "1.0"; document_version: string; minimum_runtime_version: string; id: ScreenId; component: ComponentId; route: RouteDefinition;
+  schema_version: "1.0"; id: ScreenId; component: ComponentId; route: RouteDefinition;
   data_source: DataSourceId; onLoad: LifecycleHookId[]; onEnter: LifecycleHookId[]; onExit: LifecycleHookId[];
   actions: ActionDefinition[]; transitions: TransitionDefinition[]; effects: { default: EffectId };
   validation: { required_context: string[] };
 }
-export interface ScreenSetManifest { schema_version: "1.0"; document_version: string; minimum_runtime_version: string; screen_set_id: string; screen_set_version: string; initial_screen: ScreenId; screens: ScreenDefinition[]; }
+export interface ScreenSetManifest { schema_version: "1.0"; screen_set_id: string; screen_set_version: string; initial_screen: ScreenId; screens: ScreenDefinition[]; }
 export type ScreenContext = Readonly<Record<string, string | number | undefined>>;
 export interface MachineEvent { type: EventId; context?: ScreenContext; }
 export interface TransitionPlan { source: ScreenId; target: ScreenId; context: ScreenContext; effect: EffectId; history: HistoryPolicy; event: EventId; }

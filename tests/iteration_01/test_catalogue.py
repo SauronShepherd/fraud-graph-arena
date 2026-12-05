@@ -50,7 +50,7 @@ def test_academy_catalogue_contains_only_spoiler_free_training_case(client: Test
             "name": "The Circular Collar",
             "description": "A spoiler-free graph lesson about records, organizations, and directed source relationships.",
             "status": "OPEN",
-        },
+        }
     ]
 
 

@@ -92,29 +92,29 @@ class ActionAvailability(ApiModel):
     reason: str
 
 class GraphNodeResponse(ApiModel):
-    record_id: str
-    record_type: str
-    label: str
-    safe_summary: str
-    record_subtype: str
-    source_system_id: str
-    provenance_ref: str
+    record_id: str = Field(max_length=128)
+    record_type: str = Field(max_length=64)
+    label: str = Field(max_length=256)
+    safe_summary: str = Field(max_length=2048)
+    record_subtype: str = Field(max_length=128)
+    source_system_id: str = Field(max_length=128)
+    provenance_ref: str = Field(max_length=512)
 
 class GraphEdgeResponse(ApiModel):
-    relationship_id: str
-    source_record_id: str
-    target_record_id: str
-    relationship_family: str
-    relationship_type: str
+    relationship_id: str = Field(max_length=128)
+    source_record_id: str = Field(max_length=128)
+    target_record_id: str = Field(max_length=128)
+    relationship_family: str = Field(max_length=128)
+    relationship_type: str = Field(max_length=128)
     directed: bool
-    provenance: str
-    player_safe_summary: str
-    event_time: str
+    provenance: str = Field(max_length=512)
+    player_safe_summary: str = Field(max_length=2048)
+    event_time: str = Field(max_length=64)
 
 class GraphResponse(ApiModel):
     projection_version: str
-    nodes: list[GraphNodeResponse]
-    edges: list[GraphEdgeResponse]
+    nodes: list[GraphNodeResponse] = Field(max_length=300)
+    edges: list[GraphEdgeResponse] = Field(max_length=700)
     node_count: int
     edge_count: int
     partial: bool = False
@@ -124,7 +124,20 @@ class GraphResponse(ApiModel):
 
 class GraphViewRequest(ApiModel):
     seeds: list[str] = Field(default_factory=list, max_length=100)
-    limit: int = Field(default=100, ge=1, le=1000)
+    limit: int = Field(default=150, ge=1, le=300)
+    edge_limit: int = Field(default=300, ge=1, le=700)
+
+class GraphExpandRequest(ApiModel):
+    visible: GraphResponse
+    node_id: str = Field(min_length=1, max_length=128)
+    depth: int = Field(default=1, ge=1, le=1)
+    limit: int = Field(default=300, ge=1, le=300)
+    edge_limit: int = Field(default=700, ge=1, le=700)
+
+class GraphFilterRequest(ApiModel):
+    visible: GraphResponse
+    families: list[str] = Field(default_factory=list, max_length=32)
+
 
 class WorkspaceResponse(ApiModel):
     round: RoundResponse

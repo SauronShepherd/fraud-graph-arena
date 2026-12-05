@@ -16,7 +16,7 @@ export function PathSelectionPage() {
   return (
     <main className="panel">
       <p className="eyebrow">Step 1 of 4</p>
-      <h1 tabIndex={-1}>Choose your trench coat</h1>
+      <h1>Choose your trench coat</h1>
       <p>The Academy is the public laboratory. Ranked case files remain sealed and spoiler-free.</p>
       <div className="card-grid" aria-label="Investigation paths">
         {paths.map((path) => {

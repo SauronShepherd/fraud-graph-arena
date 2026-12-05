@@ -41,7 +41,7 @@ export function OpeningComicPage() {
     }
   }
 
-  if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={canRetry ? retry : undefined} />;
+  if (problem || loadProblem) return <ProblemPanel problem={problem ?? loadProblem!} onRetry={loadProblem ? retry : undefined} />;
   if (!opening) return <Loading message="Projecting the Academy briefing…" />;
 
   const page = opening.sequence.pages[currentIndex];
@@ -51,7 +51,7 @@ export function OpeningComicPage() {
   return (
     <main className="panel comic-shell">
       <p className="eyebrow">Step 3 of 4 · Opening comic</p>
-      <h1 tabIndex={-1}>{opening.case.name}</h1>
+      <h1>{opening.case.name}</h1>
       <p className="comic-progress" aria-live="polite">
         Page {currentIndex + 1} of {opening.sequence.pages.length}
       </p>
