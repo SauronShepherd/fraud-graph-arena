@@ -36,6 +36,31 @@ def test_centrality_response_is_bounded_player_safe_and_cacheable(client: TestCl
     assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 7
 
 
+def test_graphframes_evidence_is_available_before_zingg_and_review_edges_after_it(client: TestClient) -> None:
+    round_id = active_t02(client)
+    path = f"/api/v1/rounds/{round_id}/investigations/graph-analytics"
+    graph_first = client.post(path, json={"algorithm": "CONNECTED_COMPONENTS", "directed": False, "result_limit": 20})
+    assert graph_first.status_code == 200, graph_first.text
+    assert graph_first.json()["input_edge_count"] == 26
+    assert any("T2-GF-" in relationship_id for component in graph_first.json()["components"] for relationship_id in component["relationship_ids"])
+
+    identity = client.post(f"/api/v1/rounds/{round_id}/investigations/entity-resolution", json={"idempotency_key": "analysis-graph-bridge"})
+    candidate = next(item for item in identity.json()["candidates"] if item["right_record_id"] == "T2-P-CYPHER" and item["left_record_id"] == "T2-P-CIPHER-A")
+    review = client.post(
+        f"/api/v1/rounds/{round_id}/investigations/entity-resolution/{candidate['candidate_id']}/review",
+        json={"idempotency_key": "review-graph-bridge", "outcome": "ACCEPTED"},
+    )
+    assert review.status_code == 200, review.text
+    graph_after = client.post(path, json={"algorithm": "CONNECTED_COMPONENTS", "directed": False, "result_limit": 20})
+    assert graph_after.status_code == 200, graph_after.text
+    assert graph_after.json()["input_edge_count"] == 27
+    assert any(
+        relationship_id.startswith("ER-REVIEW-")
+        for component in graph_after.json()["components"]
+        for relationship_id in component["relationship_ids"]
+    )
+
+
 def test_path_and_cycle_results_expose_supporting_relationships(client: TestClient) -> None:
     round_id = active_t02(client)
     path = f"/api/v1/rounds/{round_id}/investigations/graph-analytics"

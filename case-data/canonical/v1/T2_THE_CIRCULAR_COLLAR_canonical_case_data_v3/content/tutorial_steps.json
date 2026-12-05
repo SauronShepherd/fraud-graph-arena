@@ -79,7 +79,7 @@
     "focus_testid": "academy-action-zingg",
     "required_action": "quote:ZINGG",
     "completion_condition": "quote_displayed:ZINGG:4",
-    "hint_text": "The quote is free; the identity run costs 4 credits because it compares uncertain records.",
+    "hint_text": "The quote is free; the identity run costs 5 credits because it compares uncertain records.",
     "blocking": "true",
     "case_id": "ACADEMY_T02"
   },

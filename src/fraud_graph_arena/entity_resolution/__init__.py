@@ -5,6 +5,7 @@ from .engine import (
     IDENTIFIER_VALIDATION_VERSION,
     IDENTITY_FEATURE_FIELDS,
     EntityResolutionEngine,
+    load_t02_identity_candidates,
     load_t02_identity_records,
 )
 from .models import (
@@ -35,4 +36,5 @@ __all__ = [
     "IDENTIFIER_VALIDATION_VERSION",
     "IDENTITY_FEATURE_FIELDS",
     "load_t02_identity_records",
+    "load_t02_identity_candidates",
 ]

@@ -166,6 +166,8 @@ export interface IdentityCandidate {
   actual_engine_run: boolean;
   review_required: boolean;
   snapshot_version: string;
+  selection_rank?: number;
+  pareto_frontier?: boolean;
 }
 
 export interface ExactIdentityMatch {
@@ -197,6 +199,7 @@ export interface EntityResolutionAnalysis {
   actual_engine_run: boolean;
   exact_matches: ExactIdentityMatch[];
   candidates: IdentityCandidate[];
+  selection_policy_version?: string;
   replayed?: boolean;
 }
 

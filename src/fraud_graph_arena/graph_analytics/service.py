@@ -69,7 +69,17 @@ class GraphAnalyticsService:
             )
         normalised_request = self._normalise_request(request)
         scope_for_identity = sorted({str(value) for value in request.get("visible_record_ids", ())})
-        identity_material = {"parameters": normalised_request, "visible_record_ids": scope_for_identity}
+        graph_for_identity = self._graph_provider(round_id)
+        graph_edge_ids = sorted(
+            str(edge.get("relationship_id", "") if isinstance(edge, dict) else getattr(edge, "relationship_id", ""))
+            for edge in graph_for_identity.get("edges", ())
+        )
+        identity_material = {
+            "parameters": normalised_request,
+            "visible_record_ids": scope_for_identity,
+            "projection_version": str(graph_for_identity.get("projection_version", "unknown")),
+            "edge_ids": graph_edge_ids,
+        }
         idempotency_key = str(request.get("idempotency_key") or "legacy-" + hashlib.sha256(json.dumps(identity_material, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()[:40])
         request_hash = EconomyService.request_hash({"action": "RUN_GRAPH_ANALYSIS", **identity_material})
         if self._economy is not None:

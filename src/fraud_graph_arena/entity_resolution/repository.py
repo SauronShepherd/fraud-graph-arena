@@ -40,9 +40,13 @@ def _run_to_payload(run: ResolutionRun) -> str:
 
 def _run_from_payload(payload: str) -> ResolutionRun:
     raw = json.loads(payload)
+    raw.setdefault("selection_policy_version", "fga10-kiss-pareto-v1")
     for item in raw["exact_matches"]:
         item.setdefault("provenance_refs", [])
     raw["exact_matches"] = tuple(ExactIdentityMatch(**item) for item in raw["exact_matches"])
+    for item in raw["candidates"]:
+        item.setdefault("selection_rank", 0)
+        item.setdefault("pareto_frontier", True)
     raw["candidates"] = tuple(IdentityCandidate(**item) for item in raw["candidates"])
     return ResolutionRun(**raw)
 

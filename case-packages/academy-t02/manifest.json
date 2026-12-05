@@ -25,16 +25,16 @@
     "Submit a reproducible conclusion that leaves legitimate comparators visible."
   ],
   "supported_actions": [
+    "RUN_GRAPH_ANALYSIS",
     "COMPARE_IDENTITIES",
     "CREATE_HYPOTHESIS",
-    "RUN_GRAPH_ANALYSIS",
     "SUBMIT"
   ],
   "economy": {
     "version": "fga11-economy-v1",
     "initial_credits": 9,
     "costs": {
-      "COMPARE_IDENTITIES": 4,
+      "COMPARE_IDENTITIES": 5,
       "RUN_GRAPH_ANALYSIS": 2
     }
   },

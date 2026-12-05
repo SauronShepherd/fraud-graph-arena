@@ -31,12 +31,12 @@ def submit(client: TestClient, round_id: str, suspects: list[str], claims: list[
 
 def test_six_case_doors_have_explicit_scores_and_endings(client: TestClient) -> None:
     cases = [
-        ("clean", PRIMARY, CLAIMS, 2, 1000, "CLEAN_COLLAR", 3, 0),
-        ("wrecked", PRIMARY + ["T2-O-BAKERY"], [], 2, 760, "CASE_CLOSED_KENNEL_WRECKED", 3, 1),
-        ("cold", [], CLAIMS, 2, 520, "THE_SCENT_WENT_COLD", 3, 0),
+        ("clean", PRIMARY, CLAIMS, 2, 1000, "CLEAN_COLLAR", 2, 0),
+        ("wrecked", PRIMARY + ["T2-O-BAKERY"], [], 2, 760, "CASE_CLOSED_KENNEL_WRECKED", 2, 1),
+        ("cold", [], CLAIMS, 2, 520, "THE_SCENT_WENT_COLD", 2, 0),
         ("budget", [], [], 3, 280, "BISCUIT_BUDGET_BLOWN", 0, 0),
-        ("squirrel", ["T2-P-CIPHER-A", "T2-P-CIPHER-B", "T2-P-CYPHER", "T2-O-ALPHA", "T2-O-BETA", "T2-O-GAMMA", "T2-O-BAKERY"], [], 2, 120, "CHASED_EVERY_SQUIRREL", 3, 2),
-        ("wrong-tree", ["T2-P-CYPHER"], [], 1, 40, "BARKING_UP_THE_WRONG_TREE", 6, 1),
+        ("squirrel", ["T2-P-CIPHER-A", "T2-P-CIPHER-B", "T2-P-CYPHER", "T2-O-ALPHA", "T2-O-BETA", "T2-O-GAMMA", "T2-O-BAKERY"], [], 2, 120, "CHASED_EVERY_SQUIRREL", 2, 2),
+        ("wrong-tree", ["T2-P-CYPHER"], [], 1, 40, "BARKING_UP_THE_WRONG_TREE", 4, 1),
     ]
     for label, suspects, claims, paid, expected_score, expected_ending, expected_credits, false_count in cases:
         round_id = active_t02(client)
@@ -61,7 +61,7 @@ def test_paid_action_replay_is_idempotent_and_does_not_debit_twice(client: TestC
     replay = paid_graph(client, round_id, "same-graph")
     assert replay.json()["analysis_id"] == first.json()["analysis_id"]
     assert replay.json()["cached"] is True
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 7
     ledger = client.get(f"/api/v1/rounds/{round_id}/economy/ledger").json()["entries"]
     assert [item["entry_type"] for item in ledger] == ["CHARGE"]
 
@@ -76,17 +76,17 @@ def test_idempotency_key_cannot_change_the_graph_scope(client: TestClient) -> No
     assert first.status_code == 200
     assert changed.status_code == 409
     assert changed.json()["code"] == "IDEMPOTENCY_KEY_REUSED"
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 7
 
 
 def test_insufficient_credits_are_a_hard_stop_without_a_ledger_entry(client: TestClient) -> None:
     round_id = active_t02(client)
     paid_identity(client, round_id, "spent-identity-1")
     paid_graph(client, round_id, "spent-graph")
-    paid_identity(client, round_id, "spent-identity-2")
+    paid_graph(client, round_id, "spent-graph-2")
     exhausted = client.post(
-        f"/api/v1/rounds/{round_id}/investigations/graph-analytics",
-        json={"idempotency_key": "unaffordable-graph", "algorithm": "CENTRALITY", "result_limit": 5},
+        f"/api/v1/rounds/{round_id}/investigations/entity-resolution",
+        json={"idempotency_key": "unaffordable-identity"},
     )
     assert exhausted.status_code == 409
     assert exhausted.json()["code"] == "INSUFFICIENT_CREDITS"
@@ -141,11 +141,11 @@ def test_sqlite_round_and_ledger_survive_a_restart(tmp_path) -> None:
     with TestClient(__import__("fraud_graph_arena.application", fromlist=["create_app"]).create_app(settings)) as first_client:
         round_id = active_t02(first_client)
         paid_identity(first_client, round_id, "restart-identity")
-        assert first_client.get(f"/api/v1/rounds/{round_id}/economy/ledger").json()["entries"][0]["balance_after"] == 6
+        assert first_client.get(f"/api/v1/rounds/{round_id}/economy/ledger").json()["entries"][0]["balance_after"] == 4
     with TestClient(__import__("fraud_graph_arena.application", fromlist=["create_app"]).create_app(settings)) as second_client:
         workspace = second_client.get(f"/api/v1/rounds/{round_id}/workspace")
         assert workspace.status_code == 200
-        assert workspace.json()["round"]["credits_remaining"] == 6
+        assert workspace.json()["round"]["credits_remaining"] == 4
         replay = paid_identity(second_client, round_id, "restart-identity")
         assert replay.json()["replayed"] is True
         assert len(second_client.get(f"/api/v1/rounds/{round_id}/economy/ledger").json()["entries"]) == 1

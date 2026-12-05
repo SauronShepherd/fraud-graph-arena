@@ -325,6 +325,8 @@ class IdentityCandidateResponse(ApiModel):
     actual_engine_run: bool
     review_required: bool
     snapshot_version: str
+    selection_rank: int = Field(ge=0)
+    pareto_frontier: bool
 
 
 class ExactIdentityMatchResponse(ApiModel):
@@ -356,6 +358,7 @@ class EntityResolutionResponse(ApiModel):
     actual_engine_run: bool
     exact_matches: list[ExactIdentityMatchResponse]
     candidates: list[IdentityCandidateResponse]
+    selection_policy_version: str
     replayed: bool = False
 
 

@@ -7,7 +7,9 @@ from fraud_graph_arena.entity_resolution.engine import (
     FEATURE_CONFIG_VERSION,
     IDENTIFIER_VALIDATION_VERSION,
     IDENTITY_FEATURE_FIELDS,
+    SELECTION_POLICY_VERSION,
     EntityResolutionEngine,
+    load_t02_identity_candidates,
     load_t02_identity_records,
 )
 from fraud_graph_arena.entity_resolution.evaluation import EvaluationExample, evaluate_t02
@@ -112,6 +114,41 @@ def test_golden_match_and_hard_negative_are_separate_player_safe_observations() 
     assert not any("truth" in key.lower() or "fraud" in key.lower() for key in asdict(hard_negative))
     first_feature_fields = set(IDENTITY_FEATURE_FIELDS)
     assert not first_feature_fields.intersection({"address", "device_id", "ip", "fraud_role", "culpability"})
+
+
+def test_kiss_pareto_selection_is_deterministic_and_keeps_frontier_explainable() -> None:
+    run = EntityResolutionEngine().analyze(
+        load_t02_identity_records(),
+        analysis_id="analysis-pareto",
+        round_id="round-1",
+        idempotency_key="key-pareto",
+        request_hash="hash-pareto",
+        focus_record_id=None,
+        charged_credits=5,
+        created_at="2026-11-16T00:00:00+00:00",
+    )
+    assert run.selection_policy_version == SELECTION_POLICY_VERSION
+    assert [candidate.selection_rank for candidate in run.candidates] == list(range(1, len(run.candidates) + 1))
+    assert run.candidates[0].pareto_frontier is True
+    assert {candidate.candidate_id for candidate in run.candidates if candidate.pareto_frontier} == {run.candidates[0].candidate_id}
+    assert any(not candidate.pareto_frontier for candidate in run.candidates[1:])
+
+
+def test_playable_identity_path_reads_precomputed_candidates_without_runtime_comparison() -> None:
+    run = EntityResolutionEngine().analyze_precomputed(
+        load_t02_identity_candidates(),
+        analysis_id="analysis-precomputed",
+        round_id="round-1",
+        idempotency_key="key-precomputed",
+        request_hash="hash-precomputed",
+        focus_record_id=None,
+        charged_credits=5,
+        created_at="2026-11-16T00:00:00+00:00",
+    )
+    assert [candidate.candidate_id for candidate in run.candidates] == ["T2-Z-001", "T2-Z-002"]
+    assert run.exact_matches == ()
+    assert run.generation_mode == "CURATED_APPROXIMATION"
+    assert run.actual_engine_run is False
 
 
 def test_single_shared_contact_field_is_a_review_candidate_not_an_exact_match() -> None:

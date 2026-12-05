@@ -18,7 +18,7 @@ function newResolutionKey(prefix: string): string {
 }
 
 function resolutionRetryStorageKey(roundId: string): string {
-  return `fga09:identity-resolution-retry:${roundId}`;
+  return `fga10:identity-resolution-retry:${roundId}`;
 }
 
 function readResolutionRetryKeys(roundId: string): Map<string, string> {
@@ -343,24 +343,25 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
         </fieldset>
       )}
 
+      <div className="investigation-sequence">
       {identityResolutionAvailable && (
         <fieldset className="identity-resolution-form">
-          <legend>Compare identities</legend>
+          <legend>Compare identities after the exact graph pass</legend>
           <p className="hypothesis-selection-context" role="status">
-            {identityFocusRecordId && selectedNode ? `Focused record: ${selectedNode.label} · ${selectedNode.record_id}` : "Compare the published identity records, then review each candidate."}
+            {identityFocusRecordId && selectedNode ? `Focused record: ${selectedNode.label} · ${selectedNode.record_id}` : "Run the cheaper exact graph question first; then compare the published identity records."}
           </p>
           <button type="button" disabled={resolutionBusy} onClick={() => void compareIdentities()}>
             {resolutionBusy ? "Comparing…" : "Run identity analysis"}
           </button>
-          <p>This costs {actionCosts.COMPARE_IDENTITIES ?? 0} credits. It produces explainable candidates only: similarity is not guilt, and review never creates a canonical merge.</p>
+          <p>This costs {actionCosts.COMPARE_IDENTITIES ?? 0} credits. Zingg produces explainable fuzzy candidates only: similarity is not guilt, Pareto frontier is not truth, and review never creates a canonical merge.</p>
           {latestAnalysis && (
             <div className="identity-resolution-results" aria-live="polite">
-              <p><strong>Analysis:</strong> {latestAnalysis.generation_mode} · snapshot {latestAnalysis.snapshot_version} · Zingg run: {latestAnalysis.actual_engine_run ? "yes" : "no; deterministic fallback"}</p>
+              <p><strong>Analysis:</strong> {latestAnalysis.generation_mode} · snapshot {latestAnalysis.snapshot_version} · selection {latestAnalysis.selection_policy_version ?? "KISS/Pareto fallback"} · Zingg run: {latestAnalysis.actual_engine_run ? "yes" : "no; deterministic fallback"}</p>
               {latestAnalysis.exact_matches.length > 0 && <section aria-labelledby="exact-identity-title"><h3 id="exact-identity-title">Strict identity observations</h3><ul>{latestAnalysis.exact_matches.map((match) => <li key={match.match_id}>{recordLabel(match.left_record_id)} ↔ {recordLabel(match.right_record_id)} · {match.evidence_fields.join(", ")}</li>)}</ul></section>}
               <h3>Candidate review</h3>
               {latestAnalysis.candidates.length ? <ol>{latestAnalysis.candidates.map((candidate) => {
                 const reviewed = reviewFor(candidate.candidate_id);
-                return <li key={candidate.candidate_id} className="identity-candidate"><strong>{recordLabel(candidate.left_record_id)} ↔ {recordLabel(candidate.right_record_id)}</strong><span>{candidate.confidence_band} · {candidate.estimated_score.toFixed(2)} · {candidate.agreement_fields.length ? `agrees: ${candidate.agreement_fields.join(", ")}` : "no agreeing fields"}</span><span>{candidate.disagreement_fields.length ? `disagrees: ${candidate.disagreement_fields.join(", ")}` : "no conflicting fields"}</span>{candidate.missing_fields.length > 0 && <span>missing: {candidate.missing_fields.join(", ")}</span>}<small>{candidate.evidence_reasons.join(" ")}</small>{candidate.review_required && <div><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "ACCEPTED")}>Accept candidate</button><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "REJECTED")}>Reject candidate</button><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "UNRESOLVED")}>Leave unresolved</button></div>}{reviewed && <em>Review: {reviewed.toLowerCase()}.</em>}</li>;
+                return <li key={candidate.candidate_id} className="identity-candidate"><strong>{recordLabel(candidate.left_record_id)} ↔ {recordLabel(candidate.right_record_id)}</strong><span>rank {candidate.selection_rank ?? "—"} · {candidate.pareto_frontier ? "Pareto frontier" : "dominated comparator"} · {candidate.confidence_band} · {candidate.estimated_score.toFixed(2)}</span><span>{candidate.agreement_fields.length ? `agrees: ${candidate.agreement_fields.join(", ")}` : "no agreeing fields"}</span><span>{candidate.disagreement_fields.length ? `disagrees: ${candidate.disagreement_fields.join(", ")}` : "no conflicting fields"}</span>{candidate.missing_fields.length > 0 && <span>missing: {candidate.missing_fields.join(", ")}</span>}<small>{candidate.evidence_reasons.join(" ")}</small>{candidate.review_required && <div><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "ACCEPTED")}>Accept candidate</button><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "REJECTED")}>Reject candidate</button><button type="button" disabled={resolutionBusy} onClick={() => void reviewCandidate(candidate, "UNRESOLVED")}>Leave unresolved</button></div>}{reviewed && <em>Review: {reviewed.toLowerCase()}.</em>}</li>;
               })}</ol> : <p>No identity candidates were produced for this focus.</p>}
             </div>
           )}
@@ -369,9 +370,9 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
 
       {graphAnalyticsAvailable && (
         <fieldset className="graph-analytics-form">
-          <legend>Run bounded graph analysis</legend>
+          <legend>1 · Start with GraphFrames-style exact structure</legend>
           <p className="hypothesis-selection-context" role="status">
-            {selectedNode ? `Selected record: ${selectedNode.label} · ${selectedNode.record_id}` : "Choose a bounded question for the published graph."}
+            {selectedNode ? `Selected record: ${selectedNode.label} · ${selectedNode.record_id}` : "Ask a bounded exact-structure question before paying for fuzzy identity review."}
           </p>
           <label htmlFor="graph-analysis-algorithm">Question</label>
           <select id="graph-analysis-algorithm" aria-label="Graph analysis algorithm" disabled={graphBusy} value={graphAlgorithm} onChange={(event) => setGraphAlgorithm(event.target.value)}>
@@ -412,7 +413,7 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
           <button type="button" disabled={graphBusy} onClick={() => void runGraph()}>
             {graphBusy ? "Analysing…" : "Run graph analysis"}
           </button>
-          <p>This costs {actionCosts.RUN_GRAPH_ANALYSIS ?? 0} credits. It is a bounded structural question; it does not establish identity, control, culpability or guilt.</p>
+          <p>This costs {actionCosts.RUN_GRAPH_ANALYSIS ?? 0} credits. It is the cheap exact-structure pass; it does not establish identity, control, culpability or guilt.</p>
           {latestGraphAnalysis && <div className="graph-analytics-results" aria-live="polite">
             <p><strong>{latestGraphAnalysis.algorithm.replaceAll("_", " ")}</strong> · {latestGraphAnalysis.result_type} · {latestGraphAnalysis.actual_engine_run ? "GraphFrames runtime" : "deterministic fallback"} · snapshot {latestGraphAnalysis.snapshot_version}</p>
             <p>{latestGraphAnalysis.interpretation}</p>
@@ -423,6 +424,7 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
           </div>}
         </fieldset>
       )}
+      </div>
 
       <section className="investigation-history" aria-labelledby="history-title">
         <h3 id="history-title">Manual hypothesis history</h3>

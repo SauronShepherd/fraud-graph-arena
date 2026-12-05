@@ -78,6 +78,8 @@ def _candidate_response(candidate) -> IdentityCandidateResponse:
         actual_engine_run=candidate.actual_engine_run,
         review_required=candidate.review_required,
         snapshot_version=candidate.snapshot_version,
+        selection_rank=candidate.selection_rank,
+        pareto_frontier=candidate.pareto_frontier,
     )
 
 
@@ -109,6 +111,7 @@ def _analysis_response(run, *, replayed: bool = False) -> EntityResolutionRespon
             provenance_refs=list(item.provenance_refs),
         ) for item in run.exact_matches],
         candidates=[_candidate_response(item) for item in run.candidates],
+        selection_policy_version=run.selection_policy_version,
         replayed=replayed,
     )
 

@@ -6,7 +6,7 @@ from enum import StrEnum
 
 ECONOMY_VERSION = "fga11-economy-v1"
 ACTION_COSTS: dict[str, int] = {
-    "COMPARE_IDENTITIES": 4,
+    "COMPARE_IDENTITIES": 5,
     "RUN_GRAPH_ANALYSIS": 2,
 }
 

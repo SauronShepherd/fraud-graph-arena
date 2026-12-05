@@ -14,12 +14,12 @@ from fraud_graph_arena.shared.errors import ConflictError, InvalidRequestError, 
 from fraud_graph_arena.economy import EconomyReservation, EconomyService
 from fraud_graph_arena.observability import instrumented
 
-from .engine import EntityResolutionEngine, load_t02_identity_records
+from .engine import EntityResolutionEngine, load_t02_identity_records, load_t02_identity_candidates
 from .models import IdentityReview, ResolutionRun
 from .repository import EntityResolutionRepository
 
 IDEMPOTENCY_KEY_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
-ANALYSIS_COST = 3
+ANALYSIS_COST = 5
 
 
 class EntityResolutionService:
@@ -50,6 +50,7 @@ class EntityResolutionService:
         package = self._package_provider(round_) if self._package_provider is not None else None
         analysis_cost = int(package.economy.get("costs", {}).get("COMPARE_IDENTITIES", ANALYSIS_COST)) if package is not None else ANALYSIS_COST
         records = package.rows("published/records.csv") if package is not None else load_t02_identity_records()
+        precomputed_candidates = package.rows("published/entity_resolution_candidates.csv") if package is not None else load_t02_identity_candidates()
         allowed_ids = {
             str(row["record_id"])
             for row in records
@@ -71,15 +72,20 @@ class EntityResolutionService:
                 self._rounds.charge(round_id, analysis_cost)
             try:
                 created_at = self._now().astimezone(UTC).isoformat()
-                run = self._engine.analyze(
-                    records,
-                    analysis_id=self._new_id(),
-                    round_id=round_id,
-                    idempotency_key=idempotency_key,
-                    request_hash=request_hash,
-                    focus_record_id=focus_record_id,
-                    charged_credits=analysis_cost,
-                    created_at=created_at,
+                engine_kwargs = {
+                    "analysis_id": self._new_id(),
+                    "round_id": round_id,
+                    "idempotency_key": idempotency_key,
+                    "request_hash": request_hash,
+                    "focus_record_id": focus_record_id,
+                    "charged_credits": analysis_cost,
+                    "created_at": created_at,
+                }
+                precomputed_analyze = getattr(self._engine, "analyze_precomputed", None)
+                run = (
+                    precomputed_analyze(precomputed_candidates, **engine_kwargs)
+                    if precomputed_analyze is not None and precomputed_candidates
+                    else self._engine.analyze(records, **engine_kwargs)
                 )
                 stored, created = self._repository.accept_run(run)
             except Exception:
@@ -163,9 +169,13 @@ class EntityResolutionService:
         """
         from fraud_graph_arena.case_data.graph_data import GraphEdge
 
+        runs = self._repository.list_runs(round_id)
+        accepted_reviews = self._accepted_reviews(round_id)
+        if not runs and not accepted_reviews:
+            return graph
         edges = list(graph["edges"])
         existing_ids = {edge.relationship_id for edge in edges}
-        for run in self._repository.list_runs(round_id):
+        for run in runs:
             for match in run.exact_matches:
                 if match.match_id in existing_ids:
                     continue
@@ -181,7 +191,7 @@ class EntityResolutionService:
                     player_safe_summary="Exact identity observation; not a canonical merge or fraud verdict.",
                     event_time="",
                 ))
-        for candidate_id, review in self._accepted_reviews(round_id).items():
+        for candidate_id, review in accepted_reviews.items():
             candidate = self._repository.find_candidate(round_id, candidate_id)
             if candidate is None:
                 continue
@@ -200,7 +210,22 @@ class EntityResolutionService:
                 player_safe_summary="Player-reviewed identity candidate; not a canonical merge or fraud verdict.",
                 event_time=review.created_at,
             ))
-        return {**graph, "edges": tuple(sorted(edges, key=lambda edge: edge.relationship_id)), "edge_count": len(edges)}
+        evidence_fingerprint = hashlib.sha256(
+            json.dumps(
+                {
+                    "runs": [run.analysis_id for run in runs],
+                    "reviews": [review.review_id for review in accepted_reviews.values()],
+                },
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode("utf-8")
+        ).hexdigest()[:12]
+        return {
+            **graph,
+            "projection_version": f"{graph.get('projection_version', 'unknown')}+identity-evidence-v1-{evidence_fingerprint}",
+            "edges": tuple(sorted(edges, key=lambda edge: edge.relationship_id)),
+            "edge_count": len(edges),
+        }
 
     def _accepted_reviews(self, round_id: str) -> dict[str, IdentityReview]:
         latest_reviews: dict[str, IdentityReview] = {}

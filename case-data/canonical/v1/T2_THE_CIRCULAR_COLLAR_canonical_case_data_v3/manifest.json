@@ -14,10 +14,10 @@
       "sha256": "3348910d4b70ab98fb237566c405de58db2d6a3e4462112de4ef8ba2a3882c5e"
     },
     {
-      "bytes": 398,
+      "bytes": 438,
       "path": "config/case_profiles.csv",
       "rows": 1,
-      "sha256": "dc6671acdbd5c724a4c3957366f5380a3e7fb28242d3a8977b859b26f8cb8acf"
+      "sha256": "91239d94e763229986c9439ddbfcb19a56bb93a6b3b362386d4da61c5557cfc8"
     },
     {
       "bytes": 409,
@@ -179,13 +179,13 @@
       "bytes": 2415,
       "path": "truth/test_scenarios.csv",
       "rows": 6,
-      "sha256": "4926604d7a30d0f0267fd4db8ed91313560a64d82ea8ef38125d5319f99736cd"
+      "sha256": "69895647652f4842c98ef9edc031ea29d0a2804e9c4783f9adfec860ce00d00a"
     },
     {
       "bytes": 6545,
       "path": "truth/assertions.csv",
       "rows": 4,
-      "sha256": "ea55f416b29219d240a907d47d9737a53c663061ece3d7c270f671cd2a0aba62"
+      "sha256": "f1470a11774df71e5f785d49dd134612a8ea37affb4bd6f1add054418d428700"
     },
     {
       "bytes": 2408,

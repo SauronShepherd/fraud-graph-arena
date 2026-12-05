@@ -59,6 +59,8 @@ class IdentityCandidate:
     actual_engine_run: bool
     review_required: bool
     snapshot_version: str
+    selection_rank: int = 0
+    pareto_frontier: bool = True
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,6 +82,7 @@ class ResolutionRun:
     exact_matches: tuple[ExactIdentityMatch, ...]
     candidates: tuple[IdentityCandidate, ...]
     created_at: str
+    selection_policy_version: str = "fga10-kiss-pareto-v1"
 
 
 @dataclass(frozen=True, slots=True)
