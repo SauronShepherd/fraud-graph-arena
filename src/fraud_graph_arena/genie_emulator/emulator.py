@@ -256,7 +256,20 @@ class LocalGenieEmulator:
             and listing
             and not records
             and not relationships
-            and ("which case" in normalized or "what case" in normalized or "que caso" in normalized or "available" in normalized or "disponible" in normalized)
+            and _has_any(
+                normalized,
+                (
+                    "which case",
+                    "which cases",
+                    "what case",
+                    "what cases",
+                    "que caso",
+                    "que casos",
+                    "available",
+                    "disponible",
+                    "disponibles",
+                ),
+            )
         )
 
         if _has_any(normalized, _OPEN_ENDED_WORDS) and not closed_case_listing:

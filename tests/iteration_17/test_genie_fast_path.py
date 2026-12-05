@@ -81,6 +81,13 @@ def test_published_case_catalog_is_a_closed_listing(question: str):
     assert decision.intent.subject == "CASES"
 
 
+def test_case_catalogue_detection_does_not_match_an_unavailable_substring():
+    decision = LocalGenieEmulator().classify("Which cases are unavailable?")
+
+    assert decision.route == LIVE_GENIE_REQUIRED
+    assert decision.intent is None
+
+
 def test_subject_without_an_operation_is_not_assumed_to_be_a_listing():
     decision = LocalGenieEmulator().classify("Records for case_id ACADEMY_T02")
 
