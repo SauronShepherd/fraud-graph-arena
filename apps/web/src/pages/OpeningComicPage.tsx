@@ -1,35 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ApiProblem, completeOpening, getOpening } from "../api/client";
-import type { Opening, ProblemDetails } from "../api/contracts";
+import type { Opening } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
 import { rememberRound } from "../state/session";
+import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
+import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
 export function OpeningComicPage() {
-  const { roundId = "" } = useParams();
-  const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [opening, setOpening] = useState<Opening | null>(null);
-  const [problem, setProblem] = useState<ProblemDetails | null>(null);
-  const [finishing, setFinishing] = useState(false);
+  const { context: routeContext } = useScreenLocation();
+  const roundId = String(routeContext.roundId ?? "");
+  const { model, problem: loadProblem, canRetry, retry, dispatchAction, transitionLocked } = useScreenRuntime();
+  const opening = model as Opening | null;
   const [imageFailed, setImageFailed] = useState(false);
-  const pageNumber = Number(searchParams.get("page") ?? "1");
+  const pageNumber = Number(routeContext.page ?? 1);
 
-  useEffect(() => {
-    let active = true;
-    setProblem(null);
-    getOpening(roundId)
-      .then((result) => {
-        if (!active) return;
-        rememberRound(result.round.id);
-        setOpening(result);
-      })
-      .catch((error: unknown) => {
-        if (active && error instanceof ApiProblem) setProblem(error.problem);
-      });
-    return () => { active = false; };
-  }, [roundId]);
+  useEffect(() => { if (opening) rememberRound(opening.round.id); }, [opening]);
 
   const currentIndex = useMemo(() => {
     if (!opening) return 0;
@@ -41,19 +26,9 @@ export function OpeningComicPage() {
     setImageFailed(false);
   }, [currentIndex]);
 
-  async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") {
-    setFinishing(true);
-    setProblem(null);
-    try {
-      const round = await completeOpening(roundId, completion);
-      navigate(`/rounds/${encodeURIComponent(round.id)}/board`, { replace: true });
-    } catch (error: unknown) {
-      if (error instanceof ApiProblem) setProblem(error.problem);
-      setFinishing(false);
-    }
-  }
+  async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") { await dispatchAction(completion === "SKIPPED" ? "SKIP_INTRO" : "COMPLETE_INTRO"); }
 
-  if (problem) return <ProblemPanel problem={problem} />;
+  if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={canRetry ? retry : undefined} />;
   if (!opening) return <Loading message="Projecting the Academy briefing…" />;
 
   const page = opening.sequence.pages[currentIndex];
@@ -63,7 +38,7 @@ export function OpeningComicPage() {
   return (
     <main className="panel comic-shell">
       <p className="eyebrow">Step 3 of 4 · Opening comic</p>
-      <h1>{opening.case.name}</h1>
+      <h1 tabIndex={-1}>{opening.case.name}</h1>
       <p className="comic-progress" aria-live="polite">
         Page {currentIndex + 1} of {opening.sequence.pages.length}
       </p>
@@ -88,8 +63,8 @@ export function OpeningComicPage() {
         <button
           className="button secondary"
           type="button"
-          disabled={isFirst || finishing}
-          onClick={() => setSearchParams({ page: String(currentIndex) })}
+          disabled={isFirst || transitionLocked}
+          onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex })}
         >
           Previous page
         </button>
@@ -97,18 +72,16 @@ export function OpeningComicPage() {
           <button
             className="button"
             type="button"
-            disabled={finishing}
-            onClick={() => setSearchParams({ page: String(currentIndex + 2) })}
+            disabled={transitionLocked}
+            onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex + 2 })}
           >
             Next page
           </button>
         ) : (
-          <button className="button" type="button" disabled={finishing} onClick={() => void finish()}>
-            {finishing ? "Opening the board…" : "Enter the Academy"}
-          </button>
+          <button className="button" type="button" disabled={transitionLocked} onClick={() => void finish()}>{transitionLocked ? "Opening the board…" : "Enter the Academy"}</button>
         )}
         {opening.sequence.skippable && !isLast ? (
-            <button className="text-button" type="button" disabled={finishing} onClick={() => void finish("SKIPPED")}>
+            <button className="text-button" type="button" disabled={transitionLocked} onClick={() => void finish("SKIPPED")}>
             Skip introduction
           </button>
         ) : null}

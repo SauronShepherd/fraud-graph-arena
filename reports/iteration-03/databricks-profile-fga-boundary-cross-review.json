@@ -1,0 +1,19 @@
+{
+  "article": "FGA-03",
+  "branch": "FGA-03",
+  "source_sha_at_probe": "667bb05d636c30f298c855fa56c72d57d143bd7c",
+  "observed_at_utc": "2026-11-18T06:26:26.9591276Z",
+  "profile": "fga",
+  "identity": "angel.alvarez.pascua@gmail.com",
+  "identity_has_admin_group": true,
+  "catalog": "sda_dev",
+  "schema": "sandbox",
+  "warehouse_id": "eded42c9d0a69b84",
+  "statement_id": "01f1e318-f3c2-1075-9cf4-07fafe3248ee",
+  "statement": "SELECT 1 AS fga03_boundary_probe",
+  "state": "SUCCEEDED",
+  "result": [["1"]],
+  "read_only": true,
+  "writes_performed": false,
+  "qualification_scope": "boundary probe only; FGA-03 does not implement canonical persistence or Databricks publication"
+}

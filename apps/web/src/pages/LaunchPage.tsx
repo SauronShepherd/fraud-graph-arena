@@ -1,21 +1,22 @@
-import { Link } from "react-router-dom";
 import { recalledRound } from "../state/session";
+import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
 export function LaunchPage() {
-  const lastRoundId = recalledRound();
+  const { model, dispatchAction, transitionLocked } = useScreenRuntime();
+  const lastRoundId = (model as { roundId?: string | null } | null)?.roundId ?? recalledRound();
   return (
     <main className="panel hero">
       <p className="eyebrow">Iteration 02 · Responsive investigation board</p>
-      <h1>Fraud Graph Arena</h1>
+      <h1 tabIndex={-1}>Fraud Graph Arena</h1>
       <p className="lede">
         The office is open. The board is empty. Please keep your accusations provisional.
       </p>
       <div className="actions">
-        <Link className="button" to="/paths">Choose your trench coat</Link>
+        <button className="button" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("BEGIN")}>Choose your trench coat</button>
         {lastRoundId ? (
-          <Link className="button secondary" to={`/rounds/${lastRoundId}/board`}>
+          <button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RESUME_LAST_ROUND", { roundId: lastRoundId })}>
             Return to the empty board
-          </Link>
+          </button>
         ) : null}
       </div>
     </main>
