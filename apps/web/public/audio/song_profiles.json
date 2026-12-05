@@ -1,16 +1,27 @@
 {
-  "schema_version": "fga16-radio-song-profile-v1",
+  "schema_version": "fga16-radio-song-profile-v2",
   "analysis": {
+    "classifier_version": "fga16-radio-labeler-v1",
     "method": "offline signal descriptors from the first 30 seconds; tempo, RMS, spectral centroid, flux, flatness, onset density and conservative chroma mode estimate",
+    "sample_window_s": 30,
+    "normalization": "deterministic per-folder robust p10-p90 scaling; threshold bands at 0.33 and 0.67",
+    "source_directory": "songs",
     "source_count": 60,
+    "scientific_basis": [
+      "tempo is treated as an arousal cue, not a personality diagnosis",
+      "mode, timbre and spectral descriptors are weak, interpretable proxies for valence/tension/focus",
+      "all player adaptation remains bounded by the online four-dimensional radio model"
+    ],
     "semantic_warning": "arousal, valence, tension and focus describe musical material; they are not diagnoses or measurements of a player"
   },
   "songs": [
     {
       "id": "legacy_audio_1f25d8f19e4b95541e4d",
-      "title": "00",
+      "title": "The Alibi That Blinked",
       "source_file": "00_.mp3",
-      "path": "/assets/legacy/audio/archive/00_.mp3",
+      "source_sha256": "1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697",
+      "prepared_file": "01-the-alibi-that-blinked.mp3",
+      "path": "/assets/legacy/audio/archive/01-the-alibi-that-blinked.mp3",
       "duration_s": 224.96,
       "tempo_bpm": 129.2,
       "features": {
@@ -19,12 +30,31 @@
         "tension": 0.688,
         "focus": 0.576
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "interrogation"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 224.96,
         "tempo_bpm": 129.2,
         "rms_db": -16.93,
@@ -32,31 +62,61 @@
         "spectral_flux": 0.2605,
         "spectral_flatness": 0.22372,
         "dynamic_range": 0.14405,
-        "onsets_per_min": 124.0,
+        "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.006
+        "mode_confidence": 0.006,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.046,
+          "brightness": 0.411,
+          "flux": 0.79,
+          "flatness": 0.586,
+          "onsets": 0.389,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.453
     },
     {
       "id": "legacy_audio_4b339da715029837461e",
-      "title": "01",
+      "title": "Murder by Small Talk",
       "source_file": "01_.mp3",
-      "path": "/assets/legacy/audio/archive/01_.mp3",
+      "source_sha256": "4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321",
+      "prepared_file": "02-murder-by-small-talk.mp3",
+      "path": "/assets/legacy/audio/archive/02-murder-by-small-talk.mp3",
       "duration_s": 154.96,
       "tempo_bpm": 107.67,
       "features": {
         "arousal": 0.613,
         "valence": 0.655,
         "tension": 0.79,
-        "focus": 0.654
+        "focus": 0.679
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "focused",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-tense",
+        "focus-focused",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 154.96,
         "tempo_bpm": 107.67,
         "rms_db": -13.96,
@@ -66,15 +126,26 @@
         "dynamic_range": 0.17409,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.007
+        "mode_confidence": 0.007,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.788,
+          "brightness": 0.61,
+          "flux": 1.0,
+          "flatness": 0.691,
+          "onsets": 0.0,
+          "dynamics": 0.242
+        }
       },
       "analysis_confidence": 0.453
     },
     {
       "id": "legacy_audio_fcbe83fbbdf1e8233ece",
-      "title": "02",
+      "title": "The Corpse Had Receipts",
       "source_file": "02_.mp3",
-      "path": "/assets/legacy/audio/archive/02_.mp3",
+      "source_sha256": "fcbe83fbbdf1e8233ece383d2f69ef7cae869f47965b1e15c5954505fdda131d",
+      "prepared_file": "03-the-corpse-had-receipts.mp3",
+      "path": "/assets/legacy/audio/archive/03-the-corpse-had-receipts.mp3",
       "duration_s": 232.4,
       "tempo_bpm": 161.5,
       "features": {
@@ -83,13 +154,31 @@
         "tension": 0.497,
         "focus": 0.3
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 232.4,
         "tempo_bpm": 161.5,
         "rms_db": -13.2,
@@ -99,30 +188,59 @@
         "dynamic_range": 0.12456,
         "onsets_per_min": 158.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.978,
+          "brightness": 0.292,
+          "flux": 0.329,
+          "flatness": 0.473,
+          "onsets": 1.0,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_b9625734ccec345bb4a4",
-      "title": "03",
+      "title": "A Very Suspicious Umbrella",
       "source_file": "03_.mp3",
-      "path": "/assets/legacy/audio/archive/03_.mp3",
+      "source_sha256": "b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54",
+      "prepared_file": "04-a-very-suspicious-umbrella.mp3",
+      "path": "/assets/legacy/audio/archive/04-a-very-suspicious-umbrella.mp3",
       "duration_s": 154.0,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.7,
         "valence": 0.709,
         "tension": 0.639,
-        "focus": 0.489
+        "focus": 0.414
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 154.0,
         "tempo_bpm": 117.45,
         "rms_db": -13.5,
@@ -130,30 +248,61 @@
         "spectral_flux": 0.24078,
         "spectral_flatness": 0.3186,
         "dynamic_range": 0.24332,
-        "onsets_per_min": 110.0,
+        "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.01
+        "mode_confidence": 0.01,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.903,
+          "brightness": 1.0,
+          "flux": 0.381,
+          "flatness": 1.0,
+          "onsets": 0.167,
+          "dynamics": 0.877
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_20b4946bf84e2a35642b",
-      "title": "04",
+      "title": "Dead Men Tell Bad Jokes",
       "source_file": "04_.mp3",
-      "path": "/assets/legacy/audio/archive/04_.mp3",
+      "source_sha256": "20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6",
+      "prepared_file": "05-dead-men-tell-bad-jokes.mp3",
+      "path": "/assets/legacy/audio/archive/05-dead-men-tell-bad-jokes.mp3",
       "duration_s": 152.72,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.454,
         "valence": 0.62,
         "tension": 0.566,
-        "focus": 0.051
+        "focus": 0.076
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "steady"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 152.72,
         "tempo_bpm": 92.29,
         "rms_db": -13.13,
@@ -163,29 +312,59 @@
         "dynamic_range": 0.35288,
         "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.004
+        "mode_confidence": 0.004,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.996,
+          "brightness": 0.496,
+          "flux": 0.375,
+          "flatness": 0.64,
+          "onsets": 0.833,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_ac1eb77acea583ac42c0",
-      "title": "05",
+      "title": "The Witness Wore Plaid",
       "source_file": "05_.mp3",
-      "path": "/assets/legacy/audio/archive/05_.mp3",
+      "source_sha256": "ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1",
+      "prepared_file": "06-the-witness-wore-plaid.mp3",
+      "path": "/assets/legacy/audio/archive/06-the-witness-wore-plaid.mp3",
       "duration_s": 174.96,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.467,
         "valence": 0.358,
         "tension": 0.639,
-        "focus": 0.166
+        "focus": 0.191
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "minor",
+        "dynamic_band": "moderate",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "dark",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-minor",
+        "dynamic-moderate",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 174.96,
         "tempo_bpm": 92.29,
         "rms_db": -13.53,
@@ -195,31 +374,60 @@
         "dynamic_range": 0.20603,
         "onsets_per_min": 144.0,
         "mode": "minor",
-        "mode_confidence": 0.004
+        "mode_confidence": 0.004,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.896,
+          "brightness": 0.78,
+          "flux": 0.283,
+          "flatness": 0.851,
+          "onsets": 0.889,
+          "dynamics": 0.535
+        }
       },
       "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_21b2c83e0c4bc0e3a615",
-      "title": "06",
+      "title": "Rain Checks the Crime Scene",
       "source_file": "06_.mp3",
-      "path": "/assets/legacy/audio/archive/06_.mp3",
-      "duration_s": 145.824,
+      "source_sha256": "21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d",
+      "prepared_file": "07-rain-checks-the-crime-scene.mp3",
+      "path": "/assets/legacy/audio/archive/07-rain-checks-the-crime-scene.mp3",
+      "duration_s": 145.82,
       "tempo_bpm": 107.67,
       "features": {
         "arousal": 0.744,
         "valence": 0.694,
         "tension": 0.832,
-        "focus": 0.435
+        "focus": 0.46
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
-        "duration_s": 145.824,
+        "analysis_window_s": 30,
+        "duration_s": 145.82,
         "tempo_bpm": 107.67,
         "rms_db": -12.72,
         "centroid_hz": 1144.08,
@@ -228,30 +436,59 @@
         "dynamic_range": 0.24547,
         "onsets_per_min": 114.0,
         "mode": "major",
-        "mode_confidence": 0.017
+        "mode_confidence": 0.017,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 1.0,
+          "brightness": 1.0,
+          "flux": 0.927,
+          "flatness": 1.0,
+          "onsets": 0.056,
+          "dynamics": 0.897
+        }
       },
       "analysis_confidence": 0.458
     },
     {
       "id": "legacy_audio_431e1e290131e8c8eec5",
-      "title": "07",
+      "title": "The Knife Takes Notes",
       "source_file": "07_.mp3",
-      "path": "/assets/legacy/audio/archive/07_.mp3",
+      "source_sha256": "431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436",
+      "prepared_file": "08-the-knife-takes-notes.mp3",
+      "path": "/assets/legacy/audio/archive/08-the-knife-takes-notes.mp3",
       "duration_s": 85.76,
       "tempo_bpm": 143.55,
       "features": {
         "arousal": 0.722,
         "valence": 0.734,
         "tension": 0.729,
-        "focus": 0.416
+        "focus": 0.441
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-low",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 85.76,
         "tempo_bpm": 143.55,
         "rms_db": -15.82,
@@ -261,60 +498,121 @@
         "dynamic_range": 0.16168,
         "onsets_per_min": 134.0,
         "mode": "major",
-        "mode_confidence": 0.017
+        "mode_confidence": 0.017,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.323,
+          "brightness": 0.842,
+          "flux": 0.709,
+          "flatness": 0.923,
+          "onsets": 0.611,
+          "dynamics": 0.128
+        }
       },
       "analysis_confidence": 0.458
     },
     {
       "id": "legacy_audio_15fb1cdab2d9b4f27c7f",
-      "title": "08",
+      "title": "No Body, No Problem",
       "source_file": "08_.mp3",
-      "path": "/assets/legacy/audio/archive/08_.mp3",
+      "source_sha256": "15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c",
+      "prepared_file": "09-no-body-no-problem.mp3",
+      "path": "/assets/legacy/audio/archive/09-no-body-no-problem.mp3",
       "duration_s": 207.24,
-      "tempo_bpm": 117.45,
+      "tempo_bpm": 123.05,
       "features": {
-        "arousal": 0.558,
-        "valence": 0.645,
-        "tension": 0.624,
+        "arousal": 0.596,
+        "valence": 0.654,
+        "tension": 0.622,
         "focus": 0.429
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 207.24,
-        "tempo_bpm": 117.45,
+        "tempo_bpm": 123.05,
         "rms_db": -14.13,
         "centroid_hz": 731.96,
         "spectral_flux": 0.2513,
         "spectral_flatness": 0.22097,
         "dynamic_range": 0.21891,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 122.0,
         "mode": "major",
-        "mode_confidence": 0.0
+        "mode_confidence": 0.0,
+        "normalized": {
+          "tempo": 0.6,
+          "energy": 0.746,
+          "brightness": 0.361,
+          "flux": 0.599,
+          "flatness": 0.573,
+          "onsets": 0.278,
+          "dynamics": 0.653
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_d5712d7a0a21acd287a8",
-      "title": "09",
+      "title": "Evidence with a Pulse",
       "source_file": "09_.mp3",
-      "path": "/assets/legacy/audio/archive/09_.mp3",
+      "source_sha256": "d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674",
+      "prepared_file": "10-evidence-with-a-pulse.mp3",
+      "path": "/assets/legacy/audio/archive/10-evidence-with-a-pulse.mp3",
       "duration_s": 226.32,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.427,
         "valence": 0.609,
         "tension": 0.278,
-        "focus": 0.4
+        "focus": 0.375
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "calm",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "tonal",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-calm",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-tonal",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 226.32,
         "tempo_bpm": 117.45,
         "rms_db": -13.71,
@@ -322,17 +620,28 @@
         "spectral_flux": 0.21288,
         "spectral_flatness": 0.07155,
         "dynamic_range": 0.22964,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 124.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.851,
+          "brightness": 0.0,
+          "flux": 0.0,
+          "flatness": 0.0,
+          "onsets": 0.333,
+          "dynamics": 0.752
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_f2d0bc36c2515474364c",
-      "title": "10",
+      "title": "The Alibi Needs Coffee",
       "source_file": "10_.mp3",
-      "path": "/assets/legacy/audio/archive/10_.mp3",
+      "source_sha256": "f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107",
+      "prepared_file": "11-the-alibi-needs-coffee.mp3",
+      "path": "/assets/legacy/audio/archive/11-the-alibi-needs-coffee.mp3",
       "duration_s": 165.6,
       "tempo_bpm": 107.67,
       "features": {
@@ -341,13 +650,31 @@
         "tension": 0.355,
         "focus": 0.533
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "tonal",
+        "role": "recovery"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "bright",
-        "steady"
+        "tempo-mid",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-tonal",
+        "role-recovery"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 165.6,
         "tempo_bpm": 107.67,
         "rms_db": -21.57,
@@ -357,15 +684,26 @@
         "dynamic_range": 0.22669,
         "onsets_per_min": 106.0,
         "mode": "major",
-        "mode_confidence": 0.003
+        "mode_confidence": 0.003,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.0,
+          "brightness": 0.357,
+          "flux": 0.0,
+          "flatness": 0.327,
+          "onsets": 0.0,
+          "dynamics": 0.725
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_69ff452795e1f433926a",
-      "title": "11",
+      "title": "Guilty Until Further Snacks",
       "source_file": "11_.mp3",
-      "path": "/assets/legacy/audio/archive/11_.mp3",
+      "source_sha256": "69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03",
+      "prepared_file": "12-guilty-until-further-snacks.mp3",
+      "path": "/assets/legacy/audio/archive/12-guilty-until-further-snacks.mp3",
       "duration_s": 144.2,
       "tempo_bpm": 99.38,
       "features": {
@@ -374,12 +712,31 @@
         "tension": 0.75,
         "focus": 0.637
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "noisy",
+        "role": "interrogation"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 144.2,
         "tempo_bpm": 99.38,
         "rms_db": -13.88,
@@ -389,15 +746,26 @@
         "dynamic_range": 0.18959,
         "onsets_per_min": 108.0,
         "mode": "major",
-        "mode_confidence": 0.008
+        "mode_confidence": 0.008,
+        "normalized": {
+          "tempo": 0.138,
+          "energy": 0.808,
+          "brightness": 0.916,
+          "flux": 0.726,
+          "flatness": 0.927,
+          "onsets": 0.0,
+          "dynamics": 0.384
+        }
       },
       "analysis_confidence": 0.454
     },
     {
       "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
-      "title": "12",
+      "title": "The Shadow Owes Rent",
       "source_file": "12_.mp3",
-      "path": "/assets/legacy/audio/archive/12_.mp3",
+      "source_sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
+      "prepared_file": "13-the-shadow-owes-rent.mp3",
+      "path": "/assets/legacy/audio/archive/13-the-shadow-owes-rent.mp3",
       "duration_s": 168.28,
       "tempo_bpm": 99.38,
       "features": {
@@ -406,13 +774,31 @@
         "tension": 0.411,
         "focus": 0.638
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "bright",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 168.28,
         "tempo_bpm": 99.38,
         "rms_db": -15.67,
@@ -420,63 +806,123 @@
         "spectral_flux": 0.22298,
         "spectral_flatness": 0.21298,
         "dynamic_range": 0.17051,
-        "onsets_per_min": 114.0,
+        "onsets_per_min": 116.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.138,
+          "energy": 0.361,
+          "brightness": 0.484,
+          "flux": 0.011,
+          "flatness": 0.535,
+          "onsets": 0.111,
+          "dynamics": 0.209
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_7e0ef4f7a7867ccf1a55",
-      "title": "13",
+      "title": "A Body in the Bookkeeping",
       "source_file": "13_.mp3",
-      "path": "/assets/legacy/audio/archive/13_.mp3",
+      "source_sha256": "7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27",
+      "prepared_file": "14-a-body-in-the-bookkeeping.mp3",
+      "path": "/assets/legacy/audio/archive/14-a-body-in-the-bookkeeping.mp3",
       "duration_s": 282.4,
-      "tempo_bpm": 107.67,
+      "tempo_bpm": 123.05,
       "features": {
-        "arousal": 0.241,
-        "valence": 0.304,
-        "tension": 0.654,
-        "focus": 0.661
+        "arousal": 0.346,
+        "valence": 0.328,
+        "tension": 0.649,
+        "focus": 0.586
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "dark",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "flat",
+        "texture_band": "tonal",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "dark",
-        "tense"
+        "tempo-fast",
+        "energy-low",
+        "valence-dark",
+        "tension-watchful",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-flat",
+        "texture-tonal",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 282.4,
-        "tempo_bpm": 107.67,
+        "tempo_bpm": 123.05,
         "rms_db": -19.42,
         "centroid_hz": 408.58,
         "spectral_flux": 0.26602,
         "spectral_flatness": 0.0222,
         "dynamic_range": 0.16285,
-        "onsets_per_min": 114.0,
+        "onsets_per_min": 122.0,
         "mode": "minor",
-        "mode_confidence": 0.009
+        "mode_confidence": 0.009,
+        "normalized": {
+          "tempo": 0.6,
+          "energy": 0.0,
+          "brightness": 0.0,
+          "flux": 0.904,
+          "flatness": 0.0,
+          "onsets": 0.278,
+          "dynamics": 0.139
+        }
       },
       "analysis_confidence": 0.454
     },
     {
       "id": "legacy_audio_7ae5dd906ae7253b8556",
-      "title": "14",
+      "title": "The Corpse Missed Its Deadline",
       "source_file": "14_.mp3",
-      "path": "/assets/legacy/audio/archive/14_.mp3",
+      "source_sha256": "7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd",
+      "prepared_file": "15-the-corpse-missed-its-deadline.mp3",
+      "path": "/assets/legacy/audio/archive/15-the-corpse-missed-its-deadline.mp3",
       "duration_s": 198.56,
       "tempo_bpm": 107.67,
       "features": {
         "arousal": 0.464,
         "valence": 0.599,
         "tension": 0.482,
-        "focus": 0.601
+        "focus": 0.626
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "steady"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 198.56,
         "tempo_bpm": 107.67,
         "rms_db": -12.35,
@@ -486,30 +932,59 @@
         "dynamic_range": 0.18468,
         "onsets_per_min": 114.0,
         "mode": "major",
-        "mode_confidence": 0.012
+        "mode_confidence": 0.012,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 1.0,
+          "brightness": 0.05,
+          "flux": 0.329,
+          "flatness": 0.356,
+          "onsets": 0.056,
+          "dynamics": 0.339
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_6e077f3dbb15d051b356",
-      "title": "15",
+      "title": "Clues in a Cheap Suit",
       "source_file": "15.mp3",
-      "path": "/assets/legacy/audio/archive/15.mp3",
+      "source_sha256": "6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515",
+      "prepared_file": "16-clues-in-a-cheap-suit.mp3",
+      "path": "/assets/legacy/audio/archive/16-clues-in-a-cheap-suit.mp3",
       "duration_s": 156.12,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.733,
         "valence": 0.665,
         "tension": 0.799,
-        "focus": 0.624
+        "focus": 0.649
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 156.12,
         "tempo_bpm": 117.45,
         "rms_db": -12.62,
@@ -519,29 +994,59 @@
         "dynamic_range": 0.16636,
         "onsets_per_min": 116.0,
         "mode": "major",
-        "mode_confidence": 0.0
+        "mode_confidence": 0.0,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 1.0,
+          "brightness": 0.554,
+          "flux": 1.0,
+          "flatness": 0.727,
+          "onsets": 0.111,
+          "dynamics": 0.171
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_d125c990542d0fa557ea",
-      "title": "16",
+      "title": "The Detective's Last Biscuit",
       "source_file": "16_.mp3",
-      "path": "/assets/legacy/audio/archive/16_.mp3",
+      "source_sha256": "d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4",
+      "prepared_file": "17-the-detective-s-last-biscuit.mp3",
+      "path": "/assets/legacy/audio/archive/17-the-detective-s-last-biscuit.mp3",
       "duration_s": 202.48,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.302,
         "valence": 0.609,
         "tension": 0.37,
-        "focus": 0.326
+        "focus": 0.276
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "tonal",
+        "role": "recovery"
       },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-tonal",
+        "role-recovery"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 202.48,
         "tempo_bpm": 117.45,
         "rms_db": -15.91,
@@ -549,31 +1054,61 @@
         "spectral_flux": 0.23518,
         "spectral_flatness": 0.04197,
         "dynamic_range": 0.31724,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.301,
+          "brightness": 0.0,
+          "flux": 0.264,
+          "flatness": 0.0,
+          "onsets": 0.389,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_bb1d80a8c0caa04c28c6",
-      "title": "17",
+      "title": "Motive Pending, Coffee Hot",
       "source_file": "17_.mp3",
-      "path": "/assets/legacy/audio/archive/17_.mp3",
+      "source_sha256": "bb1d80a8c0caa04c28c6eadbffbcc43f408ad032855169a6e31eca4cd3a97748",
+      "prepared_file": "18-motive-pending-coffee-hot.mp3",
+      "path": "/assets/legacy/audio/archive/18-motive-pending-coffee-hot.mp3",
       "duration_s": 276.92,
       "tempo_bpm": 161.5,
       "features": {
         "arousal": 0.477,
         "valence": 0.652,
         "tension": 0.555,
-        "focus": 0.303
+        "focus": 0.329
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "tonal",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-tonal",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 276.92,
         "tempo_bpm": 161.5,
         "rms_db": -20.17,
@@ -583,15 +1118,26 @@
         "dynamic_range": 0.11675,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.014
+        "mode_confidence": 0.014,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.0,
+          "brightness": 0.016,
+          "flux": 0.823,
+          "flatness": 0.0,
+          "onsets": 0.944,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.456
     },
     {
       "id": "legacy_audio_54fcf4ba03691cfd84be",
-      "title": "18",
+      "title": "The Suspect Has Left the Building",
       "source_file": "18_.mp3",
-      "path": "/assets/legacy/audio/archive/18_.mp3",
+      "source_sha256": "54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d",
+      "prepared_file": "19-the-suspect-has-left-the-building.mp3",
+      "path": "/assets/legacy/audio/archive/19-the-suspect-has-left-the-building.mp3",
       "duration_s": 181.52,
       "tempo_bpm": 143.55,
       "features": {
@@ -600,12 +1146,31 @@
         "tension": 0.474,
         "focus": 0.38
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 181.52,
         "tempo_bpm": 143.55,
         "rms_db": -13.45,
@@ -613,64 +1178,123 @@
         "spectral_flux": 0.23174,
         "spectral_flatness": 0.17107,
         "dynamic_range": 0.20058,
-        "onsets_per_min": 128.0,
+        "onsets_per_min": 130.0,
         "mode": "minor",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.916,
+          "brightness": 0.279,
+          "flux": 0.193,
+          "flatness": 0.335,
+          "onsets": 0.5,
+          "dynamics": 0.485
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_3c0a6f9565558d419c6b",
-      "title": "19",
+      "title": "A Dark Alley and a Worse Plan",
       "source_file": "19_.mp3",
-      "path": "/assets/legacy/audio/archive/19_.mp3",
+      "source_sha256": "3c0a6f9565558d419c6b2baf380d89fa5673310d4a6ace16835d19a0d30cf842",
+      "prepared_file": "20-a-dark-alley-and-a-worse-plan.mp3",
+      "path": "/assets/legacy/audio/archive/20-a-dark-alley-and-a-worse-plan.mp3",
       "duration_s": 248.36,
-      "tempo_bpm": 143.55,
+      "tempo_bpm": 161.5,
       "features": {
         "arousal": 0.701,
         "valence": 0.379,
         "tension": 0.615,
-        "focus": 0.353
+        "focus": 0.153
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "minor",
+        "dynamic_band": "wide",
+        "texture_band": "tonal",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "dark",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-minor",
+        "dynamic-wide",
+        "texture-tonal",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 248.36,
-        "tempo_bpm": 143.55,
+        "tempo_bpm": 161.5,
         "rms_db": -14.24,
         "centroid_hz": 650.24,
         "spectral_flux": 0.25346,
         "spectral_flatness": 0.15782,
         "dynamic_range": 0.23842,
-        "onsets_per_min": 122.0,
+        "onsets_per_min": 140.0,
         "mode": "minor",
-        "mode_confidence": 0.011
+        "mode_confidence": 0.011,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.718,
+          "brightness": 0.195,
+          "flux": 0.644,
+          "flatness": 0.272,
+          "onsets": 0.778,
+          "dynamics": 0.832
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_c4084fb1778fdcec0c81",
-      "title": "20",
+      "title": "The Fingerprint Has an Alibi",
       "source_file": "20.mp3",
-      "path": "/assets/legacy/audio/archive/20.mp3",
+      "source_sha256": "c4084fb1778fdcec0c81a5e586554cea2b4e63562afdc66507451341b6e5466d",
+      "prepared_file": "21-the-fingerprint-has-an-alibi.mp3",
+      "path": "/assets/legacy/audio/archive/21-the-fingerprint-has-an-alibi.mp3",
       "duration_s": 163.04,
       "tempo_bpm": 161.5,
       "features": {
         "arousal": 0.538,
         "valence": 0.665,
         "tension": 0.357,
-        "focus": 0.352
+        "focus": 0.377
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 163.04,
         "tempo_bpm": 161.5,
         "rms_db": -15.01,
@@ -680,28 +1304,59 @@
         "dynamic_range": 0.13858,
         "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.006
+        "mode_confidence": 0.006,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.526,
+          "brightness": 0.153,
+          "flux": 0.0,
+          "flatness": 0.366,
+          "onsets": 0.833,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.453
     },
     {
       "id": "legacy_audio_671885aac6c687cd1395",
-      "title": "21",
+      "title": "Case Closed, Wallet Open",
       "source_file": "21_.mp3",
-      "path": "/assets/legacy/audio/archive/21_.mp3",
+      "source_sha256": "671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d",
+      "prepared_file": "22-case-closed-wallet-open.mp3",
+      "path": "/assets/legacy/audio/archive/22-case-closed-wallet-open.mp3",
       "duration_s": 220.0,
       "tempo_bpm": 129.2,
       "features": {
         "arousal": 0.538,
         "valence": 0.382,
         "tension": 0.598,
-        "focus": 0.406
+        "focus": 0.331
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "steady"
+        "tempo-fast",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 220.0,
         "tempo_bpm": 129.2,
         "rms_db": -15.58,
@@ -709,32 +1364,61 @@
         "spectral_flux": 0.24886,
         "spectral_flatness": 0.17071,
         "dynamic_range": 0.19115,
-        "onsets_per_min": 128.0,
+        "onsets_per_min": 136.0,
         "mode": "minor",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.383,
+          "brightness": 0.445,
+          "flux": 0.548,
+          "flatness": 0.333,
+          "onsets": 0.667,
+          "dynamics": 0.398
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_386cc2059ee24f34411f",
-      "title": "22",
+      "title": "The Victim Hated Jazz",
       "source_file": "22_.mp3",
-      "path": "/assets/legacy/audio/archive/22_.mp3",
+      "source_sha256": "386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1",
+      "prepared_file": "23-the-victim-hated-jazz.mp3",
+      "path": "/assets/legacy/audio/archive/23-the-victim-hated-jazz.mp3",
       "duration_s": 188.56,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.277,
         "valence": 0.67,
         "tension": 0.636,
-        "focus": 0.1
+        "focus": 0.075
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-low",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 188.56,
         "tempo_bpm": 92.29,
         "rms_db": -16.78,
@@ -742,49 +1426,90 @@
         "spectral_flux": 0.23907,
         "spectral_flatness": 0.30965,
         "dynamic_range": 0.27006,
-        "onsets_per_min": 138.0,
+        "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.083,
+          "brightness": 1.0,
+          "flux": 0.345,
+          "flatness": 0.996,
+          "onsets": 0.833,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_5c3b1a1cd8eb35151811",
-      "title": "24",
+      "title": "Nobody Asked the Knife",
       "source_file": "24_.mp3",
-      "path": "/assets/legacy/audio/archive/24_.mp3",
+      "source_sha256": "5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee",
+      "prepared_file": "24-nobody-asked-the-knife.mp3",
+      "path": "/assets/legacy/audio/archive/24-nobody-asked-the-knife.mp3",
       "duration_s": 202.2,
-      "tempo_bpm": 117.45,
+      "tempo_bpm": 143.55,
       "features": {
-        "arousal": 0.556,
-        "valence": 0.379,
-        "tension": 0.763,
-        "focus": 0.392
+        "arousal": 0.735,
+        "valence": 0.42,
+        "tension": 0.755,
+        "focus": 0.367
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "dark",
-        "tense"
+        "tempo-fast",
+        "energy-medium",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 202.2,
-        "tempo_bpm": 117.45,
+        "tempo_bpm": 143.55,
         "rms_db": -15.22,
         "centroid_hz": 849.03,
         "spectral_flux": 0.26192,
         "spectral_flatness": 0.23048,
         "dynamic_range": 0.22455,
-        "onsets_per_min": 122.0,
+        "onsets_per_min": 126.0,
         "mode": "minor",
-        "mode_confidence": 0.013
+        "mode_confidence": 0.013,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.473,
+          "brightness": 0.599,
+          "flux": 0.819,
+          "flatness": 0.618,
+          "onsets": 0.389,
+          "dynamics": 0.705
+        }
       },
       "analysis_confidence": 0.456
     },
     {
       "id": "legacy_audio_fb5012c08fb229953419",
-      "title": "25",
+      "title": "The Rain Knows Too Much",
       "source_file": "25_.mp3",
-      "path": "/assets/legacy/audio/archive/25_.mp3",
+      "source_sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
+      "prepared_file": "25-the-rain-knows-too-much.mp3",
+      "path": "/assets/legacy/audio/archive/25-the-rain-knows-too-much.mp3",
       "duration_s": 219.72,
       "tempo_bpm": 143.55,
       "features": {
@@ -793,12 +1518,31 @@
         "tension": 0.435,
         "focus": 0.184
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "minor",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "dark",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-minor",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 219.72,
         "tempo_bpm": 143.55,
         "rms_db": -13.61,
@@ -806,31 +1550,61 @@
         "spectral_flux": 0.22389,
         "spectral_flatness": 0.18552,
         "dynamic_range": 0.25387,
-        "onsets_per_min": 132.0,
+        "onsets_per_min": 134.0,
         "mode": "minor",
-        "mode_confidence": 0.005
+        "mode_confidence": 0.005,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.876,
+          "brightness": 0.181,
+          "flux": 0.03,
+          "flatness": 0.404,
+          "onsets": 0.611,
+          "dynamics": 0.974
+        }
       },
       "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_17a8055858eb26c8abd7",
-      "title": "26",
+      "title": "Witness Protection, Budget Edition",
       "source_file": "26_.mp3",
-      "path": "/assets/legacy/audio/archive/26_.mp3",
+      "source_sha256": "17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453",
+      "prepared_file": "26-witness-protection-budget-edition.mp3",
+      "path": "/assets/legacy/audio/archive/26-witness-protection-budget-edition.mp3",
       "duration_s": 144.4,
       "tempo_bpm": 129.2,
       "features": {
         "arousal": 0.62,
         "valence": 0.694,
         "tension": 0.519,
-        "focus": 0.35
+        "focus": 0.325
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 144.4,
         "tempo_bpm": 129.2,
         "rms_db": -14.33,
@@ -838,32 +1612,61 @@
         "spectral_flux": 0.23098,
         "spectral_flatness": 0.26783,
         "dynamic_range": 0.22196,
-        "onsets_per_min": 126.0,
+        "onsets_per_min": 130.0,
         "mode": "major",
-        "mode_confidence": 0.019
+        "mode_confidence": 0.019,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.696,
+          "brightness": 0.661,
+          "flux": 0.177,
+          "flatness": 0.797,
+          "onsets": 0.5,
+          "dynamics": 0.681
+        }
       },
       "analysis_confidence": 0.459
     },
     {
       "id": "legacy_audio_7924a5d6780fcf785008",
-      "title": "27",
+      "title": "The Corpse Was a Little Late",
       "source_file": "27_.mp3",
-      "path": "/assets/legacy/audio/archive/27_.mp3",
+      "source_sha256": "7924a5d6780fcf785008ab400835826c0342282997c22c271566a6b1f94205c7",
+      "prepared_file": "27-the-corpse-was-a-little-late.mp3",
+      "path": "/assets/legacy/audio/archive/27-the-corpse-was-a-little-late.mp3",
       "duration_s": 172.88,
       "tempo_bpm": 161.5,
       "features": {
         "arousal": 0.784,
         "valence": 0.717,
         "tension": 0.566,
-        "focus": 0.195
+        "focus": 0.22
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 172.88,
         "tempo_bpm": 161.5,
         "rms_db": -14.03,
@@ -873,15 +1676,26 @@
         "dynamic_range": 0.22424,
         "onsets_per_min": 138.0,
         "mode": "major",
-        "mode_confidence": 0.022
+        "mode_confidence": 0.022,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.771,
+          "brightness": 0.673,
+          "flux": 0.451,
+          "flatness": 0.623,
+          "onsets": 0.722,
+          "dynamics": 0.702
+        }
       },
       "analysis_confidence": 0.46
     },
     {
       "id": "legacy_audio_849bcc699c4eac01d288",
-      "title": "28",
+      "title": "An Envelope Full of Trouble",
       "source_file": "28_.mp3",
-      "path": "/assets/legacy/audio/archive/28_.mp3",
+      "source_sha256": "849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde",
+      "prepared_file": "28-an-envelope-full-of-trouble.mp3",
+      "path": "/assets/legacy/audio/archive/28-an-envelope-full-of-trouble.mp3",
       "duration_s": 235.0,
       "tempo_bpm": 92.29,
       "features": {
@@ -890,11 +1704,31 @@
         "tension": 0.741,
         "focus": 0.002
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "interrogation"
+      },
       "tags": [
         "legacy-radio",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-tense",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 235.0,
         "tempo_bpm": 92.29,
         "rms_db": -12.95,
@@ -902,63 +1736,123 @@
         "spectral_flux": 0.26491,
         "spectral_flatness": 0.23078,
         "dynamic_range": 0.32271,
-        "onsets_per_min": 156.0,
+        "onsets_per_min": 162.0,
         "mode": "major",
-        "mode_confidence": 0.006
+        "mode_confidence": 0.006,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 1.0,
+          "brightness": 0.374,
+          "flux": 0.881,
+          "flatness": 0.62,
+          "onsets": 1.0,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.453
     },
     {
       "id": "legacy_audio_9db38e3f2350689512e5",
-      "title": "29",
+      "title": "The Missing Link Went Missing",
       "source_file": "29_.mp3",
-      "path": "/assets/legacy/audio/archive/29_.mp3",
+      "source_sha256": "9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d",
+      "prepared_file": "29-the-missing-link-went-missing.mp3",
+      "path": "/assets/legacy/audio/archive/29-the-missing-link-went-missing.mp3",
       "duration_s": 218.68,
-      "tempo_bpm": 86.13,
+      "tempo_bpm": 89.1,
       "features": {
         "arousal": 0.236,
         "valence": 0.596,
         "tension": 0.481,
         "focus": 0.646
       },
+      "attributes": {
+        "tempo_band": "slow",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "tonal",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-slow",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-tonal",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 218.68,
-        "tempo_bpm": 86.13,
+        "tempo_bpm": 89.1,
         "rms_db": -15.35,
         "centroid_hz": 684.46,
         "spectral_flux": 0.23888,
         "spectral_flatness": 0.16884,
         "dynamic_range": 0.18559,
-        "onsets_per_min": 98.0,
+        "onsets_per_min": 102.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.441,
+          "brightness": 0.265,
+          "flux": 0.341,
+          "flatness": 0.325,
+          "onsets": 0.0,
+          "dynamics": 0.347
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_60f1561e052769bab76e",
-      "title": "30",
+      "title": "The Gumshoe Has Shoe Problems",
       "source_file": "30_.mp3",
-      "path": "/assets/legacy/audio/archive/30_.mp3",
+      "source_sha256": "60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2",
+      "prepared_file": "30-the-gumshoe-has-shoe-problems.mp3",
+      "path": "/assets/legacy/audio/archive/30-the-gumshoe-has-shoe-problems.mp3",
       "duration_s": 168.08,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.606,
         "valence": 0.655,
         "tension": 0.616,
-        "focus": 0.402
+        "focus": 0.377
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 168.08,
         "tempo_bpm": 117.45,
         "rms_db": -13.91,
@@ -966,17 +1860,28 @@
         "spectral_flux": 0.25527,
         "spectral_flatness": 0.19317,
         "dynamic_range": 0.2203,
-        "onsets_per_min": 122.0,
+        "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.009
+        "mode_confidence": 0.009,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.801,
+          "brightness": 0.457,
+          "flux": 0.681,
+          "flatness": 0.441,
+          "onsets": 0.389,
+          "dynamics": 0.666
+        }
       },
       "analysis_confidence": 0.454
     },
     {
       "id": "legacy_audio_fe6add842d4d9cf942fc",
-      "title": "31",
+      "title": "A Briefcase of Bad Decisions",
       "source_file": "31_.mp3",
-      "path": "/assets/legacy/audio/archive/31_.mp3",
+      "source_sha256": "fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a",
+      "prepared_file": "31-a-briefcase-of-bad-decisions.mp3",
+      "path": "/assets/legacy/audio/archive/31-a-briefcase-of-bad-decisions.mp3",
       "duration_s": 195.44,
       "tempo_bpm": 129.2,
       "features": {
@@ -985,12 +1890,31 @@
         "tension": 0.66,
         "focus": 0.282
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "interrogation"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 195.44,
         "tempo_bpm": 129.2,
         "rms_db": -14.34,
@@ -998,31 +1922,61 @@
         "spectral_flux": 0.2511,
         "spectral_flatness": 0.26163,
         "dynamic_range": 0.24584,
-        "onsets_per_min": 126.0,
+        "onsets_per_min": 128.0,
         "mode": "major",
-        "mode_confidence": 0.01
+        "mode_confidence": 0.01,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.693,
+          "brightness": 0.601,
+          "flux": 0.595,
+          "flatness": 0.767,
+          "onsets": 0.444,
+          "dynamics": 0.9
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_d2fec3b6970f44a982c9",
-      "title": "32",
+      "title": "The Bloodstain Needs Editing",
       "source_file": "32_.mp3",
-      "path": "/assets/legacy/audio/archive/32_.mp3",
+      "source_sha256": "d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3",
+      "prepared_file": "32-the-bloodstain-needs-editing.mp3",
+      "path": "/assets/legacy/audio/archive/32-the-bloodstain-needs-editing.mp3",
       "duration_s": 137.6,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.484,
         "valence": 0.636,
         "tension": 0.681,
-        "focus": 0.251
+        "focus": 0.276
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-tense",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 137.6,
         "tempo_bpm": 92.29,
         "rms_db": -14.06,
@@ -1032,30 +1986,59 @@
         "dynamic_range": 0.16648,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.012
+        "mode_confidence": 0.012,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.763,
+          "brightness": 0.659,
+          "flux": 0.819,
+          "flatness": 0.494,
+          "onsets": 0.944,
+          "dynamics": 0.172
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_ad04da8c9cb9fe177e78",
-      "title": "33",
+      "title": "The Culprit Was Overbooked",
       "source_file": "33_.mp3",
-      "path": "/assets/legacy/audio/archive/33_.mp3",
+      "source_sha256": "ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8",
+      "prepared_file": "33-the-culprit-was-overbooked.mp3",
+      "path": "/assets/legacy/audio/archive/33-the-culprit-was-overbooked.mp3",
       "duration_s": 174.52,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.817,
         "valence": 0.709,
         "tension": 0.844,
-        "focus": 0.428
+        "focus": 0.454
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 174.52,
         "tempo_bpm": 117.45,
         "rms_db": -12.04,
@@ -1065,29 +2048,59 @@
         "dynamic_range": 0.27579,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.014
+        "mode_confidence": 0.014,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 1.0,
+          "brightness": 1.0,
+          "flux": 0.966,
+          "flatness": 1.0,
+          "onsets": 0.0,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.456
     },
     {
       "id": "legacy_audio_c5361efd33a44237d10d",
-      "title": "34",
+      "title": "Dead End with Customer Service",
       "source_file": "34_.mp3",
-      "path": "/assets/legacy/audio/archive/34_.mp3",
+      "source_sha256": "c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012",
+      "prepared_file": "34-dead-end-with-customer-service.mp3",
+      "path": "/assets/legacy/audio/archive/34-dead-end-with-customer-service.mp3",
       "duration_s": 129.88,
       "tempo_bpm": 129.2,
       "features": {
         "arousal": 0.529,
         "valence": 0.659,
         "tension": 0.374,
-        "focus": 0.457
+        "focus": 0.382
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 129.88,
         "tempo_bpm": 129.2,
         "rms_db": -14.26,
@@ -1095,31 +2108,61 @@
         "spectral_flux": 0.20101,
         "spectral_flatness": 0.19167,
         "dynamic_range": 0.20984,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 128.0,
         "mode": "major",
-        "mode_confidence": 0.013
+        "mode_confidence": 0.013,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.713,
+          "brightness": 0.313,
+          "flux": 0.0,
+          "flatness": 0.433,
+          "onsets": 0.444,
+          "dynamics": 0.57
+        }
       },
       "analysis_confidence": 0.456
     },
     {
       "id": "legacy_audio_e6d1d6e50a32134297e9",
-      "title": "35",
+      "title": "The Alibi Came in Paperback",
       "source_file": "35_.mp3",
-      "path": "/assets/legacy/audio/archive/35_.mp3",
+      "source_sha256": "e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13",
+      "prepared_file": "35-the-alibi-came-in-paperback.mp3",
+      "path": "/assets/legacy/audio/archive/35-the-alibi-came-in-paperback.mp3",
       "duration_s": 139.36,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.653,
         "valence": 0.709,
         "tension": 0.857,
-        "focus": 0.726
+        "focus": 0.751
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "medium",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "focused",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-medium",
+        "valence-bright",
+        "tension-tense",
+        "focus-focused",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 139.36,
         "tempo_bpm": 117.45,
         "rms_db": -15.36,
@@ -1129,15 +2172,26 @@
         "dynamic_range": 0.13122,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.003
+        "mode_confidence": 0.003,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.438,
+          "brightness": 1.0,
+          "flux": 0.999,
+          "flatness": 1.0,
+          "onsets": 0.0,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_269b910e0d8aaaf57258",
-      "title": "36",
+      "title": "A Motive in Three Easy Payments",
       "source_file": "36_.mp3",
-      "path": "/assets/legacy/audio/archive/36_.mp3",
+      "source_sha256": "269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a",
+      "prepared_file": "36-a-motive-in-three-easy-payments.mp3",
+      "path": "/assets/legacy/audio/archive/36-a-motive-in-three-easy-payments.mp3",
       "duration_s": 139.96,
       "tempo_bpm": 92.29,
       "features": {
@@ -1146,12 +2200,31 @@
         "tension": 0.532,
         "focus": 0.244
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 139.96,
         "tempo_bpm": 92.29,
         "rms_db": -15.38,
@@ -1159,31 +2232,61 @@
         "spectral_flux": 0.22497,
         "spectral_flatness": 0.31795,
         "dynamic_range": 0.1689,
-        "onsets_per_min": 148.0,
+        "onsets_per_min": 152.0,
         "mode": "major",
-        "mode_confidence": 0.01
+        "mode_confidence": 0.01,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.433,
+          "brightness": 1.0,
+          "flux": 0.053,
+          "flatness": 1.0,
+          "onsets": 1.0,
+          "dynamics": 0.194
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_96dace29b7f313fa78fe",
-      "title": "37",
+      "title": "The Detective Charges by Clue",
       "source_file": "37_.mp3",
-      "path": "/assets/legacy/audio/archive/37_.mp3",
+      "source_sha256": "96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f",
+      "prepared_file": "37-the-detective-charges-by-clue.mp3",
+      "path": "/assets/legacy/audio/archive/37-the-detective-charges-by-clue.mp3",
       "duration_s": 224.96,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.399,
         "valence": 0.644,
         "tension": 0.48,
-        "focus": 0.075
+        "focus": 0.1
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "noisy",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-noisy",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 224.96,
         "tempo_bpm": 92.29,
         "rms_db": -13.78,
@@ -1193,15 +2296,26 @@
         "dynamic_range": 0.27888,
         "onsets_per_min": 140.0,
         "mode": "major",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.833,
+          "brightness": 0.745,
+          "flux": 0.0,
+          "flatness": 0.835,
+          "onsets": 0.778,
+          "dynamics": 1.0
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_b274902a2a370b872086",
-      "title": "38",
+      "title": "The Body Had a Backup Plan",
       "source_file": "38_.mp3",
-      "path": "/assets/legacy/audio/archive/38_.mp3",
+      "source_sha256": "b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5",
+      "prepared_file": "38-the-body-had-a-backup-plan.mp3",
+      "path": "/assets/legacy/audio/archive/38-the-body-had-a-backup-plan.mp3",
       "duration_s": 150.64,
       "tempo_bpm": 117.45,
       "features": {
@@ -1210,12 +2324,31 @@
         "tension": 0.505,
         "focus": 0.625
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "noisy",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-low",
+        "valence-bright",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-noisy",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 150.64,
         "tempo_bpm": 117.45,
         "rms_db": -16.16,
@@ -1225,15 +2358,26 @@
         "dynamic_range": 0.19481,
         "onsets_per_min": 110.0,
         "mode": "major",
-        "mode_confidence": 0.018
+        "mode_confidence": 0.018,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.238,
+          "brightness": 0.957,
+          "flux": 0.0,
+          "flatness": 1.0,
+          "onsets": 0.0,
+          "dynamics": 0.432
+        }
       },
       "analysis_confidence": 0.458
     },
     {
       "id": "legacy_audio_d4f012622a8e9cf9498a",
-      "title": "39",
+      "title": "A Hunch in a Trench Coat",
       "source_file": "39_.mp3",
-      "path": "/assets/legacy/audio/archive/39_.mp3",
+      "source_sha256": "d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae",
+      "prepared_file": "39-a-hunch-in-a-trench-coat.mp3",
+      "path": "/assets/legacy/audio/archive/39-a-hunch-in-a-trench-coat.mp3",
       "duration_s": 98.16,
       "tempo_bpm": 92.29,
       "features": {
@@ -1242,12 +2386,31 @@
         "tension": 0.789,
         "focus": 0.3
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "loose",
+        "mode": "minor",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
+      },
       "tags": [
         "legacy-radio",
-        "dark",
-        "tense"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-tense",
+        "focus-loose",
+        "mode-minor",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 98.16,
         "tempo_bpm": 92.29,
         "rms_db": -15.52,
@@ -1257,48 +2420,27 @@
         "dynamic_range": 0.12886,
         "onsets_per_min": 150.0,
         "mode": "minor",
-        "mode_confidence": 0.0
+        "mode_confidence": 0.0,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.398,
+          "brightness": 0.78,
+          "flux": 0.688,
+          "flatness": 0.879,
+          "onsets": 1.0,
+          "dynamics": 0.0
+        }
       },
       "analysis_confidence": 0.45
     },
     {
-      "id": "legacy_audio_033393de09e84fbb33b1",
-      "title": "Baton Under Neon",
-      "source_file": "Baton_Under_Neon.mp3",
-      "path": "/assets/legacy/audio/archive/Baton_Under_Neon.mp3",
-      "duration_s": 180.814,
-      "tempo_bpm": 107.67,
-      "features": {
-        "arousal": 0.516,
-        "valence": 0.666,
-        "tension": 0.548,
-        "focus": 0.587
-      },
-      "tags": [
-        "legacy-radio",
-        "bright",
-        "steady"
-      ],
-      "descriptors": {
-        "duration_s": 180.814,
-        "tempo_bpm": 107.67,
-        "rms_db": -14.12,
-        "centroid_hz": 910.48,
-        "spectral_flux": 0.23576,
-        "spectral_flatness": 0.25671,
-        "dynamic_range": 0.18916,
-        "onsets_per_min": 114.0,
-        "mode": "major",
-        "mode_confidence": 0.005
-      },
-      "analysis_confidence": 0.452
-    },
-    {
       "id": "legacy_audio_ccd663526d640d8b331b",
-      "title": "Baton Under Neon",
-      "source_file": "Baton_Under_Neon__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Baton_Under_Neon__1_.mp3",
-      "duration_s": 185.133,
+      "title": "The Case of the Nervous Lamp",
+      "source_file": "Baton Under Neon (1).mp3",
+      "source_sha256": "ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935",
+      "prepared_file": "40-the-case-of-the-nervous-lamp.mp3",
+      "path": "/assets/legacy/audio/archive/40-the-case-of-the-nervous-lamp.mp3",
+      "duration_s": 185.13,
       "tempo_bpm": 107.67,
       "features": {
         "arousal": 0.394,
@@ -1306,13 +2448,32 @@
         "tension": 0.447,
         "focus": 0.749
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "focused",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "investigation"
+      },
       "tags": [
         "legacy-radio",
-        "bright",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-focused",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-investigation"
       ],
       "descriptors": {
-        "duration_s": 185.133,
+        "analysis_window_s": 30,
+        "duration_s": 185.13,
         "tempo_bpm": 107.67,
         "rms_db": -15.34,
         "centroid_hz": 854.02,
@@ -1321,192 +2482,370 @@
         "dynamic_range": 0.14816,
         "onsets_per_min": 110.0,
         "mode": "major",
-        "mode_confidence": 0.002
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.443,
+          "brightness": 0.609,
+          "flux": 0.231,
+          "flatness": 0.389,
+          "onsets": 0.0,
+          "dynamics": 0.004
+        }
       },
       "analysis_confidence": 0.451
     },
     {
-      "id": "legacy_audio_08f86a135d454eca4c8c",
-      "title": "Case Of The Kipper",
-      "source_file": "Case_of_the_Kipper.mp3",
-      "path": "/assets/legacy/audio/archive/Case_of_the_Kipper.mp3",
-      "duration_s": 248.893,
-      "tempo_bpm": 129.2,
+      "id": "legacy_audio_033393de09e84fbb33b1",
+      "title": "A Suspicion with Benefits",
+      "source_file": "Baton Under Neon.mp3",
+      "source_sha256": "033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b",
+      "prepared_file": "41-a-suspicion-with-benefits.mp3",
+      "path": "/assets/legacy/audio/archive/41-a-suspicion-with-benefits.mp3",
+      "duration_s": 180.81,
+      "tempo_bpm": 107.67,
       "features": {
-        "arousal": 0.494,
-        "valence": 0.674,
-        "tension": 0.714,
-        "focus": 0.508
+        "arousal": 0.516,
+        "valence": 0.666,
+        "tension": 0.548,
+        "focus": 0.562
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "noisy",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-noisy",
+        "role-transition"
       ],
       "descriptors": {
-        "duration_s": 248.893,
-        "tempo_bpm": 129.2,
-        "rms_db": -17.52,
-        "centroid_hz": 781.42,
-        "spectral_flux": 0.27734,
-        "spectral_flatness": 0.18387,
-        "dynamic_range": 0.19944,
+        "analysis_window_s": 30,
+        "duration_s": 180.81,
+        "tempo_bpm": 107.67,
+        "rms_db": -14.12,
+        "centroid_hz": 910.48,
+        "spectral_flux": 0.23576,
+        "spectral_flatness": 0.25671,
+        "dynamic_range": 0.18916,
         "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.003
+        "mode_confidence": 0.005,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.748,
+          "brightness": 0.724,
+          "flux": 0.276,
+          "flatness": 0.744,
+          "onsets": 0.167,
+          "dynamics": 0.38
+        }
       },
-      "analysis_confidence": 0.451
+      "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_d7ca3a9851fb7eb2ce0c",
-      "title": "Case Of The Kipper",
-      "source_file": "Case_of_the_Kipper__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Case_of_the_Kipper__1_.mp3",
-      "duration_s": 286.214,
-      "tempo_bpm": 136.0,
+      "title": "The Crime Scene Needs Mopping",
+      "source_file": "Case of the Kipper (1).mp3",
+      "source_sha256": "d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2",
+      "prepared_file": "42-the-crime-scene-needs-mopping.mp3",
+      "path": "/assets/legacy/audio/archive/42-the-crime-scene-needs-mopping.mp3",
+      "duration_s": 286.21,
+      "tempo_bpm": 143.55,
       "features": {
-        "arousal": 0.601,
-        "valence": 0.683,
-        "tension": 0.689,
-        "focus": 0.258
+        "arousal": 0.652,
+        "valence": 0.695,
+        "tension": 0.687,
+        "focus": 0.208
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-low",
+        "valence-bright",
+        "tension-tense",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
-        "duration_s": 286.214,
-        "tempo_bpm": 136.0,
+        "analysis_window_s": 30,
+        "duration_s": 286.21,
+        "tempo_bpm": 143.55,
         "rms_db": -16.15,
         "centroid_hz": 775.1,
         "spectral_flux": 0.26759,
         "spectral_flatness": 0.18536,
         "dynamic_range": 0.25522,
-        "onsets_per_min": 126.0,
+        "onsets_per_min": 132.0,
         "mode": "major",
-        "mode_confidence": 0.014
+        "mode_confidence": 0.014,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.241,
+          "brightness": 0.449,
+          "flux": 0.937,
+          "flatness": 0.403,
+          "onsets": 0.556,
+          "dynamics": 0.986
+        }
       },
       "analysis_confidence": 0.456
     },
     {
+      "id": "legacy_audio_08f86a135d454eca4c8c",
+      "title": "The Informant Wants a Receipt",
+      "source_file": "Case of the Kipper.mp3",
+      "source_sha256": "08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89",
+      "prepared_file": "43-the-informant-wants-a-receipt.mp3",
+      "path": "/assets/legacy/audio/archive/43-the-informant-wants-a-receipt.mp3",
+      "duration_s": 248.89,
+      "tempo_bpm": 143.55,
+      "features": {
+        "arousal": 0.592,
+        "valence": 0.696,
+        "tension": 0.709,
+        "focus": 0.333
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "interrogation"
+      },
+      "tags": [
+        "legacy-radio",
+        "tempo-fast",
+        "energy-low",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-interrogation"
+      ],
+      "descriptors": {
+        "analysis_window_s": 30,
+        "duration_s": 248.89,
+        "tempo_bpm": 143.55,
+        "rms_db": -17.52,
+        "centroid_hz": 781.42,
+        "spectral_flux": 0.27734,
+        "spectral_flatness": 0.18387,
+        "dynamic_range": 0.19944,
+        "onsets_per_min": 134.0,
+        "mode": "major",
+        "mode_confidence": 0.003,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.0,
+          "brightness": 0.462,
+          "flux": 1.0,
+          "flatness": 0.396,
+          "onsets": 0.611,
+          "dynamics": 0.474
+        }
+      },
+      "analysis_confidence": 0.451
+    },
+    {
+      "id": "legacy_audio_831137f8889af579e22e",
+      "title": "The Suspect Is Technically Soup",
+      "source_file": "Case of the Missing Cat (1).mp3",
+      "source_sha256": "831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63",
+      "prepared_file": "44-the-suspect-is-technically-soup.mp3",
+      "path": "/assets/legacy/audio/archive/44-the-suspect-is-technically-soup.mp3",
+      "duration_s": 216.37,
+      "tempo_bpm": 99.38,
+      "features": {
+        "arousal": 0.234,
+        "valence": 0.637,
+        "tension": 0.601,
+        "focus": 0.533
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
+      "tags": [
+        "legacy-radio",
+        "tempo-mid",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-transition"
+      ],
+      "descriptors": {
+        "analysis_window_s": 30,
+        "duration_s": 216.37,
+        "tempo_bpm": 99.38,
+        "rms_db": -18.6,
+        "centroid_hz": 829.41,
+        "spectral_flux": 0.24612,
+        "spectral_flatness": 0.23285,
+        "dynamic_range": 0.20873,
+        "onsets_per_min": 116.0,
+        "mode": "major",
+        "mode_confidence": 0.004,
+        "normalized": {
+          "tempo": 0.138,
+          "energy": 0.0,
+          "brightness": 0.559,
+          "flux": 0.491,
+          "flatness": 0.63,
+          "onsets": 0.111,
+          "dynamics": 0.56
+        }
+      },
+      "analysis_confidence": 0.452
+    },
+    {
       "id": "legacy_audio_bfd075962dd8143abf5c",
-      "title": "Case Of The Missing Cat",
-      "source_file": "Case_of_the_Missing_Cat.mp3",
-      "path": "/assets/legacy/audio/archive/Case_of_the_Missing_Cat.mp3",
-      "duration_s": 183.013,
+      "title": "A Clue with Poor Timing",
+      "source_file": "Case of the Missing Cat.mp3",
+      "source_sha256": "bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b",
+      "prepared_file": "45-a-clue-with-poor-timing.mp3",
+      "path": "/assets/legacy/audio/archive/45-a-clue-with-poor-timing.mp3",
+      "duration_s": 183.01,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.632,
         "valence": 0.664,
         "tension": 0.773,
-        "focus": 0.574
+        "focus": 0.549
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-fast",
+        "energy-high",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-interrogation"
       ],
       "descriptors": {
-        "duration_s": 183.013,
+        "analysis_window_s": 30,
+        "duration_s": 183.01,
         "tempo_bpm": 117.45,
         "rms_db": -14.42,
         "centroid_hz": 823.31,
         "spectral_flux": 0.27038,
         "spectral_flatness": 0.23431,
         "dynamic_range": 0.16673,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 124.0,
         "mode": "major",
-        "mode_confidence": 0.005
+        "mode_confidence": 0.005,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.673,
+          "brightness": 0.547,
+          "flux": 0.995,
+          "flatness": 0.637,
+          "onsets": 0.333,
+          "dynamics": 0.174
+        }
       },
       "analysis_confidence": 0.452
-    },
-    {
-      "id": "legacy_audio_831137f8889af579e22e",
-      "title": "Case Of The Missing Cat",
-      "source_file": "Case_of_the_Missing_Cat__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Case_of_the_Missing_Cat__1_.mp3",
-      "duration_s": 216.374,
-      "tempo_bpm": 92.29,
-      "features": {
-        "arousal": 0.186,
-        "valence": 0.626,
-        "tension": 0.603,
-        "focus": 0.583
-      },
-      "tags": [
-        "legacy-radio",
-        "low-energy",
-        "bright",
-        "steady"
-      ],
-      "descriptors": {
-        "duration_s": 216.374,
-        "tempo_bpm": 92.29,
-        "rms_db": -18.6,
-        "centroid_hz": 829.41,
-        "spectral_flux": 0.24612,
-        "spectral_flatness": 0.23285,
-        "dynamic_range": 0.20873,
-        "onsets_per_min": 100.0,
-        "mode": "major",
-        "mode_confidence": 0.004
-      },
-      "analysis_confidence": 0.452
-    },
-    {
-      "id": "legacy_audio_b81bc0c531eb29ca41b0",
-      "title": "Inkblot Case",
-      "source_file": "Inkblot_Case.mp3",
-      "path": "/assets/legacy/audio/archive/Inkblot_Case.mp3",
-      "duration_s": 157.573,
-      "tempo_bpm": 107.67,
-      "features": {
-        "arousal": 0.746,
-        "valence": 0.694,
-        "tension": 0.794,
-        "focus": 0.591
-      },
-      "tags": [
-        "legacy-radio",
-        "high-energy",
-        "bright",
-        "tense"
-      ],
-      "descriptors": {
-        "duration_s": 157.573,
-        "tempo_bpm": 107.67,
-        "rms_db": -13.23,
-        "centroid_hz": 1048.16,
-        "spectral_flux": 0.29174,
-        "spectral_flatness": 0.2546,
-        "dynamic_range": 0.18743,
-        "onsets_per_min": 114.0,
-        "mode": "major",
-        "mode_confidence": 0.002
-      },
-      "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_d87577c90b952d3f948c",
-      "title": "Inkblot Case",
-      "source_file": "Inkblot_Case__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Inkblot_Case__1_.mp3",
-      "duration_s": 216.613,
+      "title": "The Night Shift Found a Body",
+      "source_file": "Inkblot Case (1).mp3",
+      "source_sha256": "d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036",
+      "prepared_file": "46-the-night-shift-found-a-body.mp3",
+      "path": "/assets/legacy/audio/archive/46-the-night-shift-found-a-body.mp3",
+      "duration_s": 216.61,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.459,
         "valence": 0.66,
         "tension": 0.809,
-        "focus": 0.286
+        "focus": 0.311
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-tense",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
-        "duration_s": 216.613,
+        "analysis_window_s": 30,
+        "duration_s": 216.61,
         "tempo_bpm": 92.29,
         "rms_db": -15.28,
         "centroid_hz": 995.19,
@@ -1515,47 +2854,89 @@
         "dynamic_range": 0.15307,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.458,
+          "brightness": 0.896,
+          "flux": 0.95,
+          "flatness": 0.834,
+          "onsets": 0.944,
+          "dynamics": 0.049
+        }
       },
       "analysis_confidence": 0.45
     },
     {
-      "id": "legacy_audio_9b862685fc309554a6fb",
-      "title": "Midnight Gumshoe",
-      "source_file": "Midnight_Gumshoe.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_Gumshoe.mp3",
-      "duration_s": 221.133,
-      "tempo_bpm": 117.45,
+      "id": "legacy_audio_b81bc0c531eb29ca41b0",
+      "title": "The Evidence Is Feeling Moody",
+      "source_file": "Inkblot Case.mp3",
+      "source_sha256": "b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf",
+      "prepared_file": "47-the-evidence-is-feeling-moody.mp3",
+      "path": "/assets/legacy/audio/archive/47-the-evidence-is-feeling-moody.mp3",
+      "duration_s": 157.57,
+      "tempo_bpm": 107.67,
       "features": {
-        "arousal": 0.623,
-        "valence": 0.406,
-        "tension": 0.694,
-        "focus": 0.556
+        "arousal": 0.746,
+        "valence": 0.694,
+        "tension": 0.794,
+        "focus": 0.616
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "noisy",
+        "role": "pursuit"
       },
       "tags": [
         "legacy-radio",
-        "tense"
+        "tempo-mid",
+        "energy-high",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-noisy",
+        "role-pursuit"
       ],
       "descriptors": {
-        "duration_s": 221.133,
-        "tempo_bpm": 117.45,
-        "rms_db": -14.48,
-        "centroid_hz": 982.43,
-        "spectral_flux": 0.2481,
-        "spectral_flatness": 0.26049,
-        "dynamic_range": 0.17319,
-        "onsets_per_min": 120.0,
-        "mode": "minor",
-        "mode_confidence": 0.005
+        "analysis_window_s": 30,
+        "duration_s": 157.57,
+        "tempo_bpm": 107.67,
+        "rms_db": -13.23,
+        "centroid_hz": 1048.16,
+        "spectral_flux": 0.29174,
+        "spectral_flatness": 0.2546,
+        "dynamic_range": 0.18743,
+        "onsets_per_min": 114.0,
+        "mode": "major",
+        "mode_confidence": 0.002,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.971,
+          "brightness": 1.0,
+          "flux": 1.0,
+          "flatness": 0.734,
+          "onsets": 0.056,
+          "dynamics": 0.364
+        }
       },
-      "analysis_confidence": 0.452
+      "analysis_confidence": 0.451
     },
     {
       "id": "legacy_audio_0d196331ac3e55f9e761",
-      "title": "Midnight Gumshoe",
-      "source_file": "Midnight_Gumshoe__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_Gumshoe__1_.mp3",
-      "duration_s": 185.654,
+      "title": "The Murder Was Poorly Proofread",
+      "source_file": "Midnight Gumshoe (1).mp3",
+      "source_sha256": "0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f",
+      "prepared_file": "48-the-murder-was-poorly-proofread.mp3",
+      "path": "/assets/legacy/audio/archive/48-the-murder-was-poorly-proofread.mp3",
+      "duration_s": 185.65,
       "tempo_bpm": 117.45,
       "features": {
         "arousal": 0.29,
@@ -1563,64 +2944,123 @@
         "tension": 0.504,
         "focus": 0.434
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "bright",
-        "steady"
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
-        "duration_s": 185.654,
+        "analysis_window_s": 30,
+        "duration_s": 185.65,
         "tempo_bpm": 117.45,
         "rms_db": -17.13,
         "centroid_hz": 718.66,
         "spectral_flux": 0.23889,
         "spectral_flatness": 0.19689,
         "dynamic_range": 0.22701,
-        "onsets_per_min": 118.0,
+        "onsets_per_min": 120.0,
         "mode": "major",
-        "mode_confidence": 0.007
+        "mode_confidence": 0.007,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.0,
+          "brightness": 0.334,
+          "flux": 0.341,
+          "flatness": 0.458,
+          "onsets": 0.222,
+          "dynamics": 0.727
+        }
       },
       "analysis_confidence": 0.453
     },
     {
-      "id": "legacy_audio_a43e15bcad9da7507d27",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain.mp3",
-      "duration_s": 133.893,
-      "tempo_bpm": 92.29,
+      "id": "legacy_audio_9b862685fc309554a6fb",
+      "title": "The Cold Case Has a Fever",
+      "source_file": "Midnight Gumshoe.mp3",
+      "source_sha256": "9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7",
+      "prepared_file": "49-the-cold-case-has-a-fever.mp3",
+      "path": "/assets/legacy/audio/archive/49-the-cold-case-has-a-fever.mp3",
+      "duration_s": 221.13,
+      "tempo_bpm": 117.45,
       "features": {
-        "arousal": 0.156,
-        "valence": 0.57,
-        "tension": 0.438,
-        "focus": 0.11
+        "arousal": 0.623,
+        "valence": 0.406,
+        "tension": 0.694,
+        "focus": 0.531
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-fast",
+        "energy-medium",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
-        "duration_s": 133.893,
-        "tempo_bpm": 92.29,
-        "rms_db": -15.9,
-        "centroid_hz": 471.8,
-        "spectral_flux": 0.24333,
-        "spectral_flatness": 0.10143,
-        "dynamic_range": 0.23503,
-        "onsets_per_min": 142.0,
-        "mode": "major",
-        "mode_confidence": 0.001
+        "analysis_window_s": 30,
+        "duration_s": 221.13,
+        "tempo_bpm": 117.45,
+        "rms_db": -14.48,
+        "centroid_hz": 982.43,
+        "spectral_flux": 0.2481,
+        "spectral_flatness": 0.26049,
+        "dynamic_range": 0.17319,
+        "onsets_per_min": 124.0,
+        "mode": "minor",
+        "mode_confidence": 0.005,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.658,
+          "brightness": 0.87,
+          "flux": 0.532,
+          "flatness": 0.762,
+          "onsets": 0.333,
+          "dynamics": 0.234
+        }
       },
-      "analysis_confidence": 0.45
+      "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_bc1031a81f1a4e25ca0c",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain__1_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain__1_.mp3",
-      "duration_s": 134.214,
+      "title": "The Last Witness Forgot Why",
+      "source_file": "Midnight in the Rain (1).mp3",
+      "source_sha256": "bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df",
+      "prepared_file": "50-the-last-witness-forgot-why.mp3",
+      "path": "/assets/legacy/audio/archive/50-the-last-witness-forgot-why.mp3",
+      "duration_s": 134.21,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.204,
@@ -1628,76 +3068,156 @@
         "tension": 0.408,
         "focus": 0.255
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "transition"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
-        "duration_s": 134.214,
+        "analysis_window_s": 30,
+        "duration_s": 134.21,
         "tempo_bpm": 92.29,
         "rms_db": -15.57,
         "centroid_hz": 738.48,
         "spectral_flux": 0.22685,
         "spectral_flatness": 0.18388,
         "dynamic_range": 0.18324,
-        "onsets_per_min": 142.0,
+        "onsets_per_min": 144.0,
         "mode": "major",
-        "mode_confidence": 0.01
+        "mode_confidence": 0.01,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.386,
+          "brightness": 0.374,
+          "flux": 0.092,
+          "flatness": 0.396,
+          "onsets": 0.889,
+          "dynamics": 0.326
+        }
       },
       "analysis_confidence": 0.455
     },
     {
       "id": "legacy_audio_2c9f859af66d80879e0a",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain__4_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain__4_.mp3",
-      "duration_s": 148.733,
+      "title": "The Detective's Expenses Are Alive",
+      "source_file": "Midnight in the Rain (4).mp3",
+      "source_sha256": "2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad",
+      "prepared_file": "51-the-detective-s-expenses-are-alive.mp3",
+      "path": "/assets/legacy/audio/archive/51-the-detective-s-expenses-are-alive.mp3",
+      "duration_s": 148.73,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.396,
         "valence": 0.589,
         "tension": 0.504,
-        "focus": 0.322
+        "focus": 0.297
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "high",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "balanced",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "steady"
+        "tempo-mid",
+        "energy-high",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-flat",
+        "texture-balanced",
+        "role-transition"
       ],
       "descriptors": {
-        "duration_s": 148.733,
+        "analysis_window_s": 30,
+        "duration_s": 148.73,
         "tempo_bpm": 92.29,
         "rms_db": -12.96,
         "centroid_hz": 647.21,
         "spectral_flux": 0.24109,
         "spectral_flatness": 0.17432,
         "dynamic_range": 0.14954,
-        "onsets_per_min": 144.0,
+        "onsets_per_min": 148.0,
         "mode": "major",
-        "mode_confidence": 0.006
+        "mode_confidence": 0.006,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 1.0,
+          "brightness": 0.189,
+          "flux": 0.387,
+          "flatness": 0.351,
+          "onsets": 1.0,
+          "dynamics": 0.016
+        }
       },
       "analysis_confidence": 0.453
     },
     {
       "id": "legacy_audio_225f25cd399ba4087924",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain__5_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain__5_.mp3",
-      "duration_s": 163.654,
+      "title": "A Corpse with Excellent Manners",
+      "source_file": "Midnight in the Rain (5).mp3",
+      "source_sha256": "225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763",
+      "prepared_file": "52-a-corpse-with-excellent-manners.mp3",
+      "path": "/assets/legacy/audio/archive/52-a-corpse-with-excellent-manners.mp3",
+      "duration_s": 163.65,
       "tempo_bpm": 107.67,
       "features": {
         "arousal": 0.513,
         "valence": 0.684,
         "tension": 0.721,
-        "focus": 0.627
+        "focus": 0.652
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "flat",
+        "texture_band": "noisy",
+        "role": "interrogation"
       },
       "tags": [
         "legacy-radio",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-medium",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-flat",
+        "texture-noisy",
+        "role-interrogation"
       ],
       "descriptors": {
-        "duration_s": 163.654,
+        "analysis_window_s": 30,
+        "duration_s": 163.65,
         "tempo_bpm": 107.67,
         "rms_db": -15.47,
         "centroid_hz": 994.73,
@@ -1706,16 +3226,27 @@
         "dynamic_range": 0.15627,
         "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 0.3,
+          "energy": 0.411,
+          "brightness": 0.895,
+          "flux": 0.706,
+          "flatness": 0.843,
+          "onsets": 0.167,
+          "dynamics": 0.078
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_70c70fa6f1f7bb0f4188",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain__6_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain__6_.mp3",
-      "duration_s": 156.413,
+      "title": "The Motive Fell Downstairs",
+      "source_file": "Midnight in the Rain (6).mp3",
+      "source_sha256": "70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877",
+      "prepared_file": "53-the-motive-fell-downstairs.mp3",
+      "path": "/assets/legacy/audio/archive/53-the-motive-fell-downstairs.mp3",
+      "duration_s": 156.41,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.172,
@@ -1723,31 +3254,61 @@
         "tension": 0.327,
         "focus": 0.13
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "calm",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "tonal",
+        "role": "recovery"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-calm",
+        "focus-loose",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-tonal",
+        "role-recovery"
       ],
       "descriptors": {
-        "duration_s": 156.413,
+        "analysis_window_s": 30,
+        "duration_s": 156.41,
         "tempo_bpm": 92.29,
         "rms_db": -15.06,
         "centroid_hz": 405.59,
         "spectral_flux": 0.22826,
         "spectral_flatness": 0.09509,
         "dynamic_range": 0.21009,
-        "onsets_per_min": 164.0,
+        "onsets_per_min": 166.0,
         "mode": "major",
-        "mode_confidence": 0.005
+        "mode_confidence": 0.005,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.513,
+          "brightness": 0.0,
+          "flux": 0.121,
+          "flatness": 0.0,
+          "onsets": 1.0,
+          "dynamics": 0.572
+        }
       },
       "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_3349fd2ea3927c37de6c",
-      "title": "Midnight In The Rain",
-      "source_file": "Midnight_in_the_Rain__7_.mp3",
-      "path": "/assets/legacy/audio/archive/Midnight_in_the_Rain__7_.mp3",
-      "duration_s": 164.494,
+      "title": "The Alibi Is on Hold",
+      "source_file": "Midnight in the Rain (7).mp3",
+      "source_sha256": "3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9",
+      "prepared_file": "54-the-alibi-is-on-hold.mp3",
+      "path": "/assets/legacy/audio/archive/54-the-alibi-is-on-hold.mp3",
+      "duration_s": 164.49,
       "tempo_bpm": 92.29,
       "features": {
         "arousal": 0.141,
@@ -1755,80 +3316,221 @@
         "tension": 0.379,
         "focus": 0.127
       },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "medium",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "tonal",
+        "role": "recovery"
+      },
       "tags": [
         "legacy-radio",
-        "low-energy",
-        "steady"
+        "tempo-mid",
+        "energy-medium",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-tonal",
+        "role-recovery"
       ],
       "descriptors": {
-        "duration_s": 164.494,
+        "analysis_window_s": 30,
+        "duration_s": 164.49,
         "tempo_bpm": 92.29,
         "rms_db": -15.78,
         "centroid_hz": 485.67,
         "spectral_flux": 0.23552,
         "spectral_flatness": 0.09,
         "dynamic_range": 0.22054,
-        "onsets_per_min": 144.0,
+        "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.008
+        "mode_confidence": 0.008,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.333,
+          "brightness": 0.0,
+          "flux": 0.271,
+          "flatness": 0.0,
+          "onsets": 0.944,
+          "dynamics": 0.668
+        }
       },
       "analysis_confidence": 0.454
     },
     {
-      "id": "legacy_audio_cd33e580b55542c0da1d",
-      "title": "Initial Navigation",
-      "source_file": "SONG-INITIAL-NAVIGATION.mp3",
-      "path": "/assets/legacy/audio/archive/SONG-INITIAL-NAVIGATION.mp3",
-      "duration_s": 224.16,
-      "tempo_bpm": 117.45,
+      "id": "legacy_audio_a43e15bcad9da7507d27",
+      "title": "A Knife, a Note, and No Refund",
+      "source_file": "Midnight in the Rain.mp3",
+      "source_sha256": "a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391",
+      "prepared_file": "55-a-knife-a-note-and-no-refund.mp3",
+      "path": "/assets/legacy/audio/archive/55-a-knife-a-note-and-no-refund.mp3",
+      "duration_s": 133.89,
+      "tempo_bpm": 92.29,
       "features": {
-        "arousal": 0.373,
-        "valence": 0.651,
-        "tension": 0.67,
-        "focus": 0.379
+        "arousal": 0.156,
+        "valence": 0.57,
+        "tension": 0.438,
+        "focus": 0.06
+      },
+      "attributes": {
+        "tempo_band": "mid",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "tonal",
+        "role": "transition"
       },
       "tags": [
         "legacy-radio",
-        "case-soundtrack",
-        "opening",
-        "bright",
-        "tense"
+        "tempo-mid",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-wide",
+        "texture-tonal",
+        "role-transition"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
+        "duration_s": 133.89,
+        "tempo_bpm": 92.29,
+        "rms_db": -15.9,
+        "centroid_hz": 471.8,
+        "spectral_flux": 0.24333,
+        "spectral_flatness": 0.10143,
+        "dynamic_range": 0.23503,
+        "onsets_per_min": 148.0,
+        "mode": "major",
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 0.0,
+          "energy": 0.303,
+          "brightness": 0.0,
+          "flux": 0.433,
+          "flatness": 0.003,
+          "onsets": 1.0,
+          "dynamics": 0.801
+        }
+      },
+      "analysis_confidence": 0.45
+    },
+    {
+      "id": "legacy_audio_cd33e580b55542c0da1d",
+      "title": "The Shadow Has a Union",
+      "source_file": "SONG-INITIAL-NAVIGATION.mp3",
+      "source_sha256": "cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e",
+      "prepared_file": "56-the-shadow-has-a-union.mp3",
+      "path": "/assets/legacy/audio/archive/56-the-shadow-has-a-union.mp3",
+      "duration_s": 224.16,
+      "tempo_bpm": 129.2,
+      "features": {
+        "arousal": 0.453,
+        "valence": 0.67,
+        "tension": 0.666,
+        "focus": 0.329
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "opening"
+      },
+      "tags": [
+        "legacy-radio",
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-opening",
+        "case-soundtrack",
+        "opening"
+      ],
+      "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 224.16,
-        "tempo_bpm": 117.45,
+        "tempo_bpm": 129.2,
         "rms_db": -17.11,
         "centroid_hz": 761.68,
         "spectral_flux": 0.26003,
         "spectral_flatness": 0.21065,
         "dynamic_range": 0.22048,
-        "onsets_per_min": 124.0,
+        "onsets_per_min": 130.0,
         "mode": "major",
-        "mode_confidence": 0.018
+        "mode_confidence": 0.018,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.001,
+          "brightness": 0.422,
+          "flux": 0.78,
+          "flatness": 0.524,
+          "onsets": 0.5,
+          "dynamics": 0.668
+        }
       },
       "analysis_confidence": 0.458
     },
     {
       "id": "legacy_audio_64fb3dbf690dc8eaa378",
-      "title": "P1 Conclusion",
+      "title": "The Case Refuses to Behave",
       "source_file": "SONG-P1-CONCLUSION.mp3",
-      "path": "/assets/legacy/audio/archive/SONG-P1-CONCLUSION.mp3",
+      "source_sha256": "64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5",
+      "prepared_file": "57-the-case-refuses-to-behave.mp3",
+      "path": "/assets/legacy/audio/archive/57-the-case-refuses-to-behave.mp3",
       "duration_s": 253.0,
       "tempo_bpm": 143.55,
       "features": {
         "arousal": 0.661,
         "valence": 0.698,
         "tension": 0.748,
-        "focus": 0.399
+        "focus": 0.374
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "bright",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "closing"
       },
       "tags": [
         "legacy-radio",
+        "tempo-fast",
+        "energy-low",
+        "valence-bright",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-closing",
         "case-soundtrack",
-        "closing",
-        "bright",
-        "tense"
+        "closing"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 253.0,
         "tempo_bpm": 143.55,
         "rms_db": -16.24,
@@ -1836,17 +3538,28 @@
         "spectral_flux": 0.27101,
         "spectral_flatness": 0.21607,
         "dynamic_range": 0.19354,
-        "onsets_per_min": 128.0,
+        "onsets_per_min": 132.0,
         "mode": "major",
-        "mode_confidence": 0.001
+        "mode_confidence": 0.001,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.218,
+          "brightness": 0.476,
+          "flux": 1.0,
+          "flatness": 0.55,
+          "onsets": 0.556,
+          "dynamics": 0.42
+        }
       },
       "analysis_confidence": 0.45
     },
     {
       "id": "legacy_audio_44f059cedba33bfcec95",
-      "title": "P1 Presentation",
-      "source_file": "SONG-P1-PRESENTATION.mp3",
-      "path": "/assets/legacy/audio/archive/SONG-P1-PRESENTATION.mp3",
+      "title": "A Dead Quiet Panic",
+      "source_file": "SONG-P1-PRESENTATION .mp3",
+      "source_sha256": "44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f",
+      "prepared_file": "58-a-dead-quiet-panic.mp3",
+      "path": "/assets/legacy/audio/archive/58-a-dead-quiet-panic.mp3",
       "duration_s": 302.76,
       "tempo_bpm": 117.45,
       "features": {
@@ -1855,14 +3568,33 @@
         "tension": 0.71,
         "focus": 0.367
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "major",
+        "dynamic_band": "wide",
+        "texture_band": "balanced",
+        "role": "opening"
+      },
       "tags": [
         "legacy-radio",
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-major",
+        "dynamic-wide",
+        "texture-balanced",
+        "role-opening",
         "case-soundtrack",
-        "opening",
-        "bright",
-        "tense"
+        "opening"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 302.76,
         "tempo_bpm": 117.45,
         "rms_db": -16.93,
@@ -1870,50 +3602,92 @@
         "spectral_flux": 0.26667,
         "spectral_flatness": 0.19892,
         "dynamic_range": 0.24174,
-        "onsets_per_min": 120.0,
+        "onsets_per_min": 122.0,
         "mode": "major",
-        "mode_confidence": 0.004
+        "mode_confidence": 0.004,
+        "normalized": {
+          "tempo": 0.491,
+          "energy": 0.046,
+          "brightness": 0.296,
+          "flux": 0.918,
+          "flatness": 0.468,
+          "onsets": 0.278,
+          "dynamics": 0.863
+        }
       },
       "analysis_confidence": 0.452
     },
     {
       "id": "legacy_audio_76f9db1307ca4bc7f568",
-      "title": "P2 Conclusion",
+      "title": "The Culprit Hired an Accountant",
       "source_file": "SONG-P2-CONCLUSION.mp3",
-      "path": "/assets/legacy/audio/archive/SONG-P2-CONCLUSION.mp3",
+      "source_sha256": "76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a",
+      "prepared_file": "59-the-culprit-hired-an-accountant.mp3",
+      "path": "/assets/legacy/audio/archive/59-the-culprit-hired-an-accountant.mp3",
       "duration_s": 198.72,
-      "tempo_bpm": 123.05,
+      "tempo_bpm": 129.2,
       "features": {
-        "arousal": 0.53,
-        "valence": 0.392,
-        "tension": 0.821,
-        "focus": 0.458
+        "arousal": 0.572,
+        "valence": 0.402,
+        "tension": 0.819,
+        "focus": 0.383
+      },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "low",
+        "valence_band": "neutral",
+        "tension_band": "tense",
+        "focus_band": "steady",
+        "mode": "minor",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "closing"
       },
       "tags": [
         "legacy-radio",
+        "tempo-fast",
+        "energy-low",
+        "valence-neutral",
+        "tension-tense",
+        "focus-steady",
+        "mode-minor",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-closing",
         "case-soundtrack",
-        "closing",
-        "tense"
+        "closing"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 198.72,
-        "tempo_bpm": 123.05,
+        "tempo_bpm": 129.2,
         "rms_db": -16.56,
         "centroid_hz": 869.73,
         "spectral_flux": 0.27275,
         "spectral_flatness": 0.22708,
         "dynamic_range": 0.2183,
-        "onsets_per_min": 118.0,
+        "onsets_per_min": 126.0,
         "mode": "minor",
-        "mode_confidence": 0.008
+        "mode_confidence": 0.008,
+        "normalized": {
+          "tempo": 0.72,
+          "energy": 0.138,
+          "brightness": 0.641,
+          "flux": 1.0,
+          "flatness": 0.602,
+          "onsets": 0.389,
+          "dynamics": 0.648
+        }
       },
       "analysis_confidence": 0.454
     },
     {
       "id": "legacy_audio_ac7654b191aaaeaf6443",
-      "title": "P2 Presentation",
+      "title": "The Final Clue Has Parking",
       "source_file": "SONG-P2-PRESENTATION.mp3",
-      "path": "/assets/legacy/audio/archive/SONG-P2-PRESENTATION.mp3",
+      "source_sha256": "ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27",
+      "prepared_file": "60-the-final-clue-has-parking.mp3",
+      "path": "/assets/legacy/audio/archive/60-the-final-clue-has-parking.mp3",
       "duration_s": 215.4,
       "tempo_bpm": 143.55,
       "features": {
@@ -1922,15 +3696,33 @@
         "tension": 0.596,
         "focus": 0.325
       },
+      "attributes": {
+        "tempo_band": "fast",
+        "energy_band": "high",
+        "valence_band": "bright",
+        "tension_band": "watchful",
+        "focus_band": "loose",
+        "mode": "major",
+        "dynamic_band": "moderate",
+        "texture_band": "balanced",
+        "role": "opening"
+      },
       "tags": [
         "legacy-radio",
+        "tempo-fast",
+        "energy-high",
+        "valence-bright",
+        "tension-watchful",
+        "focus-loose",
+        "mode-major",
+        "dynamic-moderate",
+        "texture-balanced",
+        "role-opening",
         "case-soundtrack",
-        "opening",
-        "high-energy",
-        "bright",
-        "steady"
+        "opening"
       ],
       "descriptors": {
+        "analysis_window_s": 30,
         "duration_s": 215.4,
         "tempo_bpm": 143.55,
         "rms_db": -13.25,
@@ -1938,9 +3730,18 @@
         "spectral_flux": 0.25064,
         "spectral_flatness": 0.21003,
         "dynamic_range": 0.20357,
-        "onsets_per_min": 132.0,
+        "onsets_per_min": 134.0,
         "mode": "major",
-        "mode_confidence": 0.015
+        "mode_confidence": 0.015,
+        "normalized": {
+          "tempo": 1.0,
+          "energy": 0.966,
+          "brightness": 0.32,
+          "flux": 0.585,
+          "flatness": 0.521,
+          "onsets": 0.611,
+          "dynamics": 0.512
+        }
       },
       "analysis_confidence": 0.457
     }

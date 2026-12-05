@@ -6,10 +6,22 @@ function song(id: string, arousal: number, valence: number, tension: number, foc
     id,
     title: id,
     source_file: `${id}.mp3`,
+    prepared_file: `${id}.mp3`,
     path: `/audio/${id}.mp3`,
     duration_s: 120,
     tempo_bpm: 90,
     features: { arousal, valence, tension, focus },
+    attributes: {
+      tempo_band: "mid",
+      energy_band: "medium",
+      valence_band: "neutral",
+      tension_band: "watchful",
+      focus_band: "steady",
+      mode: "major",
+      dynamic_band: "moderate",
+      texture_band: "balanced",
+      role: "transition",
+    },
     tags: [],
   };
 }

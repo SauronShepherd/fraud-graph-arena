@@ -3,6 +3,9 @@
 | Article promise | Implementation | Evidence | Status |
 | --- | --- | --- | --- |
 | The 60 canonical tracks receive a static offline study | `scripts/analyze_audio_catalog.py`; `config/audio/song_profiles.yaml`; browser JSON projection | `test_static_catalog_has_one_profile_for_each_canonical_track` | PASS |
+| Every song gets deterministic tags and categorical attributes | `fga16-radio-labeler-v1`; v2 `attributes`, mirrored tags, SHA-256 provenance and stable noir filenames | catalog schema test; source/output SHA-256 parity check | PASS |
+| Any MP3 folder can be labelled and prepared without mutating its source | `scripts/label_audio_folder.py`; `docs/audio/label-audio-folder.md` | 60-file preparation run; all 60 output hashes match the source folder | PASS |
+| Existing legacy media references remain valid after renaming | `config/narrative/legacy-media.v2.json` archive paths updated to `prepared_file` values | legacy media regression and 60-entry path/size check | PASS |
 | Musical material is described on arousal, valence, tension and focus axes | YAML `features`; `MusicVector`; weighted `featureDistance` | YAML/JSON bounds test; adaptive-radio unit tests | PASS |
 | Player movement and decisions update a recent play-state estimate | `PlayerMove`; `AdaptiveRadioModel.observe`; exponential moving average | careful and accelerated player tests | PASS |
 | Correct and erroneous decisions matter without becoming a diagnosis | bounded correctness/risk/reversal contributions; no personality labels | article research section; model API exposes `PlayerSnapshot` only | PASS |

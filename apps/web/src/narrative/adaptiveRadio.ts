@@ -5,14 +5,29 @@ export interface MusicVector {
   focus: number;
 }
 
+export interface SongAttributes {
+  tempo_band: string;
+  energy_band: string;
+  valence_band: string;
+  tension_band: string;
+  focus_band: string;
+  mode: string;
+  dynamic_band: string;
+  texture_band: string;
+  role: string;
+}
+
 export interface SongProfile {
   id: string;
   title: string;
   source_file: string;
+  source_sha256?: string;
+  prepared_file: string;
   path: string;
   duration_s: number;
   tempo_bpm: number;
   features: MusicVector;
+  attributes: SongAttributes;
   tags: string[];
   analysis_confidence?: number;
 }
@@ -23,6 +38,11 @@ export interface SongCatalogDocument {
     method: string;
     source_count: number;
     semantic_warning: string;
+    classifier_version?: string;
+    sample_window_s?: number;
+    normalization?: string;
+    source_directory?: string;
+    scientific_basis?: string[];
   };
   songs: SongProfile[];
 }
@@ -54,6 +74,19 @@ export interface AdaptiveRadioOptions {
 }
 
 export const SONG_CATALOG_URL = "/audio/song_profiles.json";
+
+const SONG_CATALOG_SCHEMA = "fga16-radio-song-profile-v2";
+const SONG_ATTRIBUTE_KEYS: Array<keyof SongAttributes> = [
+  "tempo_band",
+  "energy_band",
+  "valence_band",
+  "tension_band",
+  "focus_band",
+  "mode",
+  "dynamic_band",
+  "texture_band",
+  "role",
+];
 
 const DEFAULT_REVISIT_AFTER_MS = 10 * 60 * 1000;
 const FEATURE_WEIGHTS: MusicVector = {
@@ -89,10 +122,16 @@ function isMusicVector(value: unknown): value is MusicVector {
   });
 }
 
+function isSongAttributes(value: unknown): value is SongAttributes {
+  if (!value || typeof value !== "object") return false;
+  const attributes = value as Record<string, unknown>;
+  return SONG_ATTRIBUTE_KEYS.every((key) => typeof attributes[key] === "string" && attributes[key].length > 0);
+}
+
 export function validateSongCatalog(value: unknown): SongCatalogDocument {
   if (!value || typeof value !== "object") throw new Error("AUDIO_CATALOG_INVALID");
   const document = value as Partial<SongCatalogDocument>;
-  if (document.schema_version !== "fga16-radio-song-profile-v1" || !Array.isArray(document.songs)) {
+  if (document.schema_version !== SONG_CATALOG_SCHEMA || !Array.isArray(document.songs)) {
     throw new Error("AUDIO_CATALOG_INVALID");
   }
   const ids = new Set<string>();
@@ -101,6 +140,7 @@ export function validateSongCatalog(value: unknown): SongCatalogDocument {
     const candidate = song as SongProfile;
     if (
       !candidate.id || ids.has(candidate.id) || !candidate.path || !candidate.source_file
+      || !candidate.prepared_file || !candidate.title || !isSongAttributes(candidate.attributes)
       || !Number.isFinite(candidate.duration_s) || candidate.duration_s <= 0
       || !Number.isFinite(candidate.tempo_bpm) || candidate.tempo_bpm <= 0
       || !isMusicVector(candidate.features)
@@ -112,6 +152,7 @@ export function validateSongCatalog(value: unknown): SongCatalogDocument {
     return {
       ...candidate,
       features: { ...candidate.features },
+      attributes: { ...candidate.attributes },
       tags: [...candidate.tags],
     };
   });
@@ -156,7 +197,7 @@ export class AdaptiveRadioModel {
 
   constructor(songs: readonly SongProfile[], options: AdaptiveRadioOptions = {}) {
     const catalog = validateSongCatalog({
-      schema_version: "fga16-radio-song-profile-v1",
+      schema_version: SONG_CATALOG_SCHEMA,
       analysis: { method: "runtime catalog", source_count: songs.length, semantic_warning: "" },
       songs,
     }).songs;
