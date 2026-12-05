@@ -1,11 +1,7 @@
 from __future__ import annotations
 import argparse, json, subprocess, sys
 from pathlib import Path
-
-SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
-if str(SRC_ROOT) not in sys.path:
-    sys.path.insert(0, str(SRC_ROOT))
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fraud_graph_arena.canonical_persistence.importer import CanonicalImporter
 from fraud_graph_arena.canonical_persistence.registry import PHYSICAL_TARGETS, validate_registry, expected_topology
 from fraud_graph_arena.canonical_persistence.identity import publication_id
