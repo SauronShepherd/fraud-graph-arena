@@ -487,6 +487,7 @@ class WorkspaceResponse(ApiModel):
     actions: list[ActionAvailability]
     action_costs: dict[str, int]
     claim_options: list[EvidenceClaimOption]
+    submission_available: bool
     graph: GraphResponse
 
 

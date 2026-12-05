@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "iteration": "FGA20",
+  "run_date": "2026-12-04",
+  "scope": "local_without_genie",
+  "worktree": "fraud-graph-arena-fga20-review-20261204",
+  "paths": [
+    {
+      "path_id": "DETECTIVE_ACADEMY",
+      "cases": ["ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03"]
+    },
+    {
+      "path_id": "PUPPY",
+      "cases": ["BISCUIT_RELIEF", "CEO_BARKED_TWICE", "MADDOG"]
+    },
+    {
+      "path_id": "ADULT_DOG",
+      "cases": ["BONE_LEDGER", "DOWNLINE", "GOLDEN_HYDRANT", "PHANTOM_VET"]
+    },
+    {
+      "path_id": "SENIOR_DOG",
+      "cases": ["CRYPTO_KENNEL_LONG_CON", "LOVE_LEASHES_OFFSHORE", "PANAMA_PAWPERS"]
+    }
+  ],
+  "automated_checks": {
+    "python": {"command": "python -m pytest -q", "passed": 327, "failed": 0},
+    "frontend_unit": {"command": "npm test -- --run", "passed": 76, "failed": 0},
+    "frontend_typecheck": {"command": "npm run typecheck", "passed": true},
+    "frontend_build": {"command": "npm run build", "passed": true},
+    "browser_e2e": {"command": "npm run test:e2e", "passed": 47, "failed": 0}
+  },
+  "visual_coverage": {
+    "selection_surfaces": ["SELECT_PATH.png", "SELECT_CASE_ACADEMY.png", "SELECT_CASE_PUPPY.png", "SELECT_CASE_ADULT.png", "SELECT_CASE_SENIOR.png"],
+    "all_cases_opened_and_closed": true,
+    "opening_and_closing_images_decoded": true,
+    "legacy_visual_library_images_checked": 174,
+    "legacy_audio_assets_served": 65,
+    "human_speed_suite_passed": 15,
+    "screenshots_attached_by_playwright": true
+  },
+  "adversarial_coverage": [
+    "malformed route recovery",
+    "disabled previous-page control",
+    "comic transcript open and reload on page two",
+    "back and forward comic navigation",
+    "optional audio toggle",
+    "unavailable investigation tool",
+    "repeated graph-node inspection",
+    "invalid hypothesis with identical endpoints",
+    "repeated graph analysis cache path",
+    "empty submission",
+    "reduced motion and reduced sensory mode",
+    "decorative board asset failure",
+    "responsive wide, laptop and portrait layouts"
+  ],
+  "fixes_during_run": [
+    {
+      "file": "apps/web/e2e/narrative-experience.spec.ts",
+      "change": "The fallback test now aborts the real /assets/** media path instead of the obsolete /images/** path.",
+      "regression": "The fallback, transcript and quiet-controls test passed after the correction."
+    }
+  ],
+  "limits": [
+    "This is local evidence and deliberately does not claim that Genie executed.",
+    "Native CUA screenshot control was unavailable because the Windows helper could not determine the current Chrome URL; Playwright ran the real browser and produced visual attachments instead.",
+    "The deterministic local analytics provider remains distinct from a qualified cloud GraphFrames/Zingg execution."
+  ]
+}

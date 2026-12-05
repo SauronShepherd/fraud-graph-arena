@@ -29,6 +29,7 @@ class WorkspaceProjection:
     actions: tuple[dict[str, str], ...]
     action_costs: dict[str, int]
     claim_options: tuple[dict[str, str | bool], ...]
+    submission_available: bool
     graph: dict
 
 
@@ -105,6 +106,7 @@ class WorkspaceService:
                 for action, cost in package.economy.get("costs", {}).items()
                 if action in package.supported_actions
             }
+        submission_available = package is not None and package.supports("SUBMIT")
         return WorkspaceProjection(
             round_,
             case,
@@ -115,5 +117,6 @@ class WorkspaceService:
             tuple(actions),
             action_costs,
             _claim_options(package),
+            submission_available,
             graph,
         )

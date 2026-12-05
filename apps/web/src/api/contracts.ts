@@ -115,6 +115,7 @@ export interface Workspace {
   actions: ActionAvailability[];
   action_costs: Record<string, number>;
   claim_options: EvidenceClaimOption[];
+  submission_available: boolean;
   graph: Graph;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }

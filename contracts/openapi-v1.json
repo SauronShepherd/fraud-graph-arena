@@ -2637,6 +2637,10 @@
           "round": {
             "$ref": "#/components/schemas/RoundResponse"
           },
+          "submission_available": {
+            "title": "Submission Available",
+            "type": "boolean"
+          },
           "suspect_count": {
             "title": "Suspect Count",
             "type": "integer"
@@ -2653,6 +2657,7 @@
           "actions",
           "action_costs",
           "claim_options",
+          "submission_available",
           "graph"
         ],
         "title": "WorkspaceResponse",

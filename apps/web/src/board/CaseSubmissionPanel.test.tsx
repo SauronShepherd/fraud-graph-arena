@@ -8,6 +8,7 @@ vi.mock("../api/client", () => api);
 
 const workspace = {
   round: { id: "round-11", status: "ACTIVE", credits_remaining: 3 },
+  submission_available: true,
   action_costs: { COMPARE_IDENTITIES: 3, RUN_GRAPH_ANALYSIS: 3 },
   claim_options: [
     { claim_id: "IDENTITY_MERGE", label: "The matching contact pair supports one identity.", claim_type: "IDENTITY", required: true },
@@ -41,5 +42,20 @@ describe("CaseSubmissionPanel", () => {
     render(<CaseSubmissionPanel workspace={packageWorkspace} graph={graph} />);
     expect(screen.getByText(/identity comparison costs 6 credits; graph analysis costs 5 credits/i)).toBeVisible();
     expect(screen.getByLabelText(/Chester controls/i)).toBeVisible();
+  });
+
+  it("explains an empty training board instead of offering an unsupported submission", () => {
+    const trainingWorkspace = {
+      ...workspace,
+      submission_available: false,
+      claim_options: [],
+    } as unknown as Workspace;
+
+    render(<CaseSubmissionPanel workspace={trainingWorkspace} graph={{ nodes: [] } as unknown as Graph} />);
+
+    expect(screen.getByRole("heading", { name: /training board complete/i })).toBeVisible();
+    expect(screen.getByText(/has no evidence or submission contract/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: /submit investigation/i })).not.toBeInTheDocument();
+    expect(api.submitCase).not.toHaveBeenCalled();
   });
 });

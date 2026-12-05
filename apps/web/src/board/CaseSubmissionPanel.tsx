@@ -24,6 +24,15 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
     graphCost !== undefined ? `graph analysis costs ${graphCost} credits` : "",
   ].filter(Boolean).join("; ");
 
+  if (!workspace.submission_available) {
+    return (
+      <section className="case-submission-form" aria-labelledby="training-board-title">
+        <h2 id="training-board-title">Training board complete</h2>
+        <p>This spoiler-free Academy file has no evidence or submission contract. Reaching this board is the exercise; return to the catalogue when you are ready for a published case.</p>
+      </section>
+    );
+  }
+
   const toggle = (value: string, values: string[], setValues: (next: string[]) => void) => {
     setValues(values.includes(value) ? values.filter((item) => item !== value) : [...values, value]);
     retryKey.current = null;

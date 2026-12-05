@@ -95,3 +95,20 @@ def test_each_canonical_case_has_a_reviewed_visual_route_and_audio_fallback() ->
         assert all(page.image_url.startswith("/assets/legacy/") for pages in closing.variants.values() for page in pages)
         assert all(page.alt_text and page.accessible_transcript for page in opening.pages)
         assert all(page.alt_text and page.accessible_transcript for pages in closing.variants.values() for page in pages)
+
+
+def test_empty_academy_case_uses_shipped_visual_assets() -> None:
+    package = CasePackageRegistry().require("ACADEMY_001")
+    assets_root = project_root() / "apps/web/public/assets"
+    repository = InMemoryNarrativeRepository(CasePackageRegistry())
+
+    opening = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.OPENING)
+    closing = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.CLOSING)
+
+    assert opening is not None and closing is not None
+    assert len(opening.pages) == 2
+    assert opening.pages[0].image_url != opening.pages[1].image_url
+    assert opening.pages[1].image_url.endswith("academy-intro-02.svg")
+    for page in [*opening.pages, *closing.pages]:
+        assert page.image_url.startswith("/assets/")
+        assert (assets_root / page.image_url.removeprefix("/assets/")).is_file(), page.image_url

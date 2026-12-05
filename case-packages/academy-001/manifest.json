@@ -34,8 +34,9 @@
     "max_score": 1000
   },
   "assets": {
-    "cover": "fga/13-puppy-love-adult-problems/1.png",
-    "infographic": "fga/13-puppy-love-adult-problems/2.png"
+    "cover": "academy-intro-01.svg",
+    "cover_page_2": "academy-intro-02.svg",
+    "infographic": "academy-closing-01.svg"
   },
   "compatibility": {
     "engine_api": "fga13-engine-v1",
@@ -87,7 +88,7 @@
           "title": "A Board with Nothing to Hide",
           "caption": "Inside waits an empty evidence board. The first lesson is not to solve a fraud, but to prove the whole journey reaches the correct room.",
           "transcript": "Inside waits an empty evidence board. The first lesson is not to solve a fraud, but to prove the whole journey reaches the correct room.",
-          "asset_ref": "cover",
+          "asset_ref": "cover_page_2",
           "alt_text": "A synthetic noir case illustration for ACADEMY_001: a board with nothing to hide.",
           "audio_asset_id": null
         }
