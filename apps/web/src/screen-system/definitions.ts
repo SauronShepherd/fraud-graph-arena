@@ -164,7 +164,17 @@ export function validateScreenSet(input: unknown): ReadonlyMap<ScreenId, ScreenD
   if (errors.length) throw new ScreenConfigurationError("INVALID_SCREEN_SET", errors);
   return map;
 }
-
+export let screenConfigurationError: ScreenConfigurationError | null = null;
+let resolvedDefinitions: ReadonlyMap<ScreenId, ScreenDefinition>;
+try {
+  resolvedDefinitions = validateScreenSet(raw as ScreenSetManifest);
+} catch (error) {
+  screenConfigurationError = error instanceof ScreenConfigurationError
+    ? error
+    : new ScreenConfigurationError("INVALID_SCREEN_SET", ["UNEXPECTED_CONFIGURATION_ERROR"]);
+  resolvedDefinitions = new Map();
+}
+export const screenDefinitions = resolvedDefinitions;
 export const screenSet = raw as ScreenSetManifest;
 let validatedDefinitions: ReadonlyMap<ScreenId, ScreenDefinition> = new Map();
 let validationFailure: ScreenConfigurationError | null = null;

@@ -2,12 +2,13 @@ import { useMemo } from "react";
 import type { CatalogueSections } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
+import { useScreenData } from "../screen-system/useScreenData";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
 export function PathSelectionPage() {
-  const { model, problem, retry, dispatchAction, transitionLocked } = useScreenRuntime();
-  const catalogue = model as CatalogueSections | null;
-  const paths = useMemo(() => catalogue?.sections ?? [], [catalogue]);
+  const { model, problem, retry } = useScreenData<CatalogueSections>("CATALOGUE_SECTIONS", {}, "paths");
+  const paths = useMemo(() => model?.sections ?? [], [model]);
+  const { dispatchAction, transitionLocked } = useScreenRuntime();
 
   if (problem) return <ProblemPanel problem={problem} onRetry={retry} />;
   if (paths.length === 0) return <Loading message="Inspecting available paths…" />;

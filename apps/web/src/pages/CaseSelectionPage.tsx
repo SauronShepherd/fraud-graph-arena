@@ -2,17 +2,27 @@ import { useState } from "react";
 import type { CatalogueSection } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
+import { ScreenLink } from "../screen-system/ScreenLink";
+import { apiProblem, useScreenData } from "../screen-system/useScreenData";
+import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
 export function CaseSelectionPage() {
   const { model, problem, canRetry, retry, dispatchAction, transitionLocked } = useScreenRuntime();
   const section = model as CatalogueSection | null;
   const [openingCase, setOpeningCase] = useState<string | null>(null);
+  const { dispatchAction, transitionLocked } = useScreenRuntime();
 
   async function openCase(caseId: string) {
     setOpeningCase(caseId);
-    const result = await dispatchAction("OPEN_CASE", { caseId });
-    if (!result) setOpeningCase(null);
+    setProblem(null);
+    try {
+      await dispatchAction("OPEN_CASE", { caseId });
+    } catch (error: unknown) {
+      const details = apiProblem(error);
+      if (details) setProblem(details);
+      setOpeningCase(null);
+    }
   }
 
   if (problem) return <ProblemPanel problem={problem} onRetry={canRetry ? retry : undefined} />;

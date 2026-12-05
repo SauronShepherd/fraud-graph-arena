@@ -2,8 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PropsWithChildren } from
 import type { LifecycleHookId, ScreenDefinition, ScreenId } from "./contracts";
 import { lifecycle } from "./lifecycle";
 import { ScreenAnnouncer } from "./ScreenAnnouncer";
-import { ScreenRuntimeProvider, useScreenRuntime } from "./ScreenRuntimeContext";
-import type { ScreenContext } from "./contracts";
+import { useScreenRuntime } from "./ScreenRuntimeContext";
 
 function isRuntimeLifecycleHook(hook: LifecycleHookId): hook is Exclude<LifecycleHookId, "LOAD_SCREEN_MODEL"> { return hook !== "LOAD_SCREEN_MODEL"; }
 function screenInstanceKey(screen: ScreenId, context: ScreenContext): string {
@@ -33,13 +32,14 @@ function ScreenEntryLifecycle({ definition, screen, context, onAnnounce }: { def
 
 export function ScreenHost({ definition, screen, context, children }: PropsWithChildren<{ definition: ScreenDefinition; screen: ScreenId; context: ScreenContext }>) {
   const [announcement, setAnnouncement] = useState(screen.replaceAll("_", " "));
-  const instanceKey = screenInstanceKey(screen, context);
-  const abortReads = useRef<() => void>(() => undefined);
-  const registerAbortReads = useCallback((abort: () => void) => { abortReads.current = abort; }, []);
+  const abortController = useRef<AbortController | null>(null);
+  const runtime = useScreenRuntime();
   useEffect(() => {
-    const services = { focusPrimaryHeading: () => undefined, announce: setAnnouncement, announceScreenName: screen.replaceAll("_", " "), abortReads: () => abortReads.current() };
-    definition.onLoad.filter(isRuntimeLifecycleHook).forEach((hook) => lifecycle[hook](services));
-    return () => definition.onExit.filter(isRuntimeLifecycleHook).forEach((hook) => lifecycle[hook](services));
-  }, [definition, instanceKey, screen]);
-  return <ScreenRuntimeProvider key={instanceKey} definition={definition} context={context} onAbortReady={registerAbortReads}><ScreenEntryLifecycle definition={definition} screen={screen} context={context} onAnnounce={setAnnouncement} /><ScreenAnnouncer message={announcement} /><section data-screen-id={screen}>{children}</section></ScreenRuntimeProvider>;
+    abortController.current?.abort();
+    abortController.current = new AbortController();
+    const services = { focusPrimaryHeading: () => document.querySelector<HTMLElement>("h1, h2")?.focus(), announce: setAnnouncement, abortReads: () => { abortController.current?.abort(); runtime.abortScreenLoad(); } };
+    definition.onEnter.forEach((hook) => lifecycle[hook](services));
+    return () => definition.onExit.forEach((hook) => lifecycle[hook](services));
+  }, [definition, screen, runtime.abortScreenLoad]);
+  return <><ScreenAnnouncer message={announcement} /><section data-screen-id={screen}>{children}</section></>;
 }

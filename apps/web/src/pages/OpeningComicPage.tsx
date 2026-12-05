@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Opening } from "../api/contracts";
+import type { Opening, ProblemDetails } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
 import { rememberRound } from "../state/session";
+import { apiProblem, useScreenData } from "../screen-system/useScreenData";
 import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
 export function OpeningComicPage() {
   const { context: routeContext } = useScreenLocation();
   const roundId = String(routeContext.roundId ?? "");
-  const { model, problem: loadProblem, canRetry, retry, dispatchAction, transitionLocked } = useScreenRuntime();
-  const opening = model as Opening | null;
+  const { model: opening, problem: loadProblem, retry } = useScreenData<Opening>("ROUND_OPENING", { roundId }, roundId);
+  const [problem, setProblem] = useState<ProblemDetails | null>(null);
+  const [finishing, setFinishing] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
+  const { dispatchAction, transitionLocked } = useScreenRuntime();
   const pageNumber = Number(routeContext.page ?? 1);
 
   useEffect(() => { if (opening) rememberRound(opening.round.id); }, [opening]);
@@ -26,7 +29,17 @@ export function OpeningComicPage() {
     setImageFailed(false);
   }, [currentIndex]);
 
-  async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") { await dispatchAction(completion === "SKIPPED" ? "SKIP_INTRO" : "COMPLETE_INTRO"); }
+  async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") {
+    setFinishing(true);
+    setProblem(null);
+    try {
+      await dispatchAction(completion === "SKIPPED" ? "SKIP_INTRO" : "COMPLETE_INTRO");
+    } catch (error: unknown) {
+      const details = apiProblem(error);
+      if (details) setProblem(details);
+      setFinishing(false);
+    }
+  }
 
   if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={canRetry ? retry : undefined} />;
   if (!opening) return <Loading message="Projecting the Academy briefing…" />;
@@ -63,7 +76,7 @@ export function OpeningComicPage() {
         <button
           className="button secondary"
           type="button"
-          disabled={isFirst || transitionLocked}
+          disabled={isFirst || finishing || transitionLocked}
           onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex })}
         >
           Previous page
@@ -72,16 +85,16 @@ export function OpeningComicPage() {
           <button
             className="button"
             type="button"
-            disabled={transitionLocked}
+            disabled={finishing || transitionLocked}
             onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex + 2 })}
           >
             Next page
           </button>
         ) : (
-          <button className="button" type="button" disabled={transitionLocked} onClick={() => void finish()}>{transitionLocked ? "Opening the board…" : "Enter the Academy"}</button>
+          <button className="button" type="button" disabled={finishing || transitionLocked} onClick={() => void finish()}>{finishing ? "Opening the board…" : "Enter the Academy"}</button>
         )}
         {opening.sequence.skippable && !isLast ? (
-            <button className="text-button" type="button" disabled={transitionLocked} onClick={() => void finish("SKIPPED")}>
+            <button className="text-button" type="button" disabled={finishing || transitionLocked} onClick={() => void finish("SKIPPED")}>
             Skip introduction
           </button>
         ) : null}

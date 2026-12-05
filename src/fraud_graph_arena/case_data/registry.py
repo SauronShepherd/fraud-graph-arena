@@ -1,9 +1,11 @@
 from __future__ import annotations
 import json
+from functools import lru_cache
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 CONTRACT=ROOT/'contracts/canonical/v1/canonical-model.json'
 TABLE_PATHS=tuple(json.loads(CONTRACT.read_text(encoding='utf-8'))['tables'])
+MODEL_VERSION = json.loads(CONTRACT.read_text(encoding='utf-8')).get('version', '1.0.0')
 _HEADERS={
 'config/cases.csv':'case_id,short_id,title,path_code,case_order,case_version,snapshot_version,mechanism,currency_code,base_asset,generation_seed,generation_mode,ranked,career_unlock,disclaimer,canonical_model_version',
 'config/case_profiles.csv':'case_id,profile_code,profile_name,cumulative,starting_credits,manual_cost,zingg_cost,graphframes_cost,genie_cost,genie_row_limit,quote_required,no_result_charged,initial_item_count,description,snapshot_version',
@@ -37,5 +39,23 @@ _HEADERS={
 'truth/assertions.csv':'case_id,assertion_id,assertion_type,subject_record_id,related_record_ids_json,expected_value_json,severity,description,snapshot_version',
 'validation/checks.csv':'case_id,check_id,scope,status,details,snapshot_version',
 'validation/metrics.csv':'case_id,metric_name,metric_value_decimal,metric_value_string,dimensions_json,status,snapshot_version'}
-def headers(path: str)->tuple[str,...]: return tuple(_HEADERS[path].split(','))
+def headers(path: str)->tuple[str,...]:
+    """Return columns from the repository's authoritative typed registry."""
+    return tuple(column["name"] for column in load_typed_registry()[path]["columns"])
 def load_registry()->dict[str,tuple[str,...]]: return {p:headers(p) for p in TABLE_PATHS}
+
+def supported_model_versions() -> frozenset[str]:
+    return frozenset({MODEL_VERSION})
+
+@lru_cache(maxsize=1)
+def load_typed_registry() -> dict[str, dict]:
+    """Load the checked-in typed Canonical Model v1 registry artifact."""
+    if not (ROOT / "contracts/canonical/v1/schema-registry.json").exists():
+        raise FileNotFoundError("authoritative typed canonical registry artifact is missing")
+    data = json.loads((ROOT / "contracts/canonical/v1/schema-registry.json").read_text(encoding="utf-8"))
+    if set(data.get("tables", {})) != set(TABLE_PATHS):
+        raise ValueError("typed canonical registry does not define exactly 32 tables")
+    return data["tables"]
+
+def sql_types(path: str) -> tuple[str, ...]:
+    return tuple(column["sql_type"] for column in load_typed_registry()[path]["columns"])
