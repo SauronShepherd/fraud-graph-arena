@@ -1,0 +1,54 @@
+{
+  "status": "pass_with_limits",
+  "iteration": "FGA20",
+  "run_date": "2026-12-04",
+  "profile": "fga",
+  "app": {
+    "name": "fga-databricks-app-qa-20261204",
+    "url": "https://fga-databricks-app-qa-20261204-7474654810500477.aws.databricksapps.com",
+    "deployment_id": "01f1f0262f741239b626d28d1a5790f1",
+    "deployment_status": "SUCCEEDED",
+    "compute_status": "STOPPED_AFTER_TEST"
+  },
+  "remote_browser_checks": {
+    "visual_human_speed_suite": {"passed": 15, "failed": 0},
+    "cases_completed": 13,
+    "selection_surfaces": 5,
+    "legacy_visual_images_decoded": 174,
+    "legacy_audio_urls_served": 65,
+    "adversarial_and_navigation_suite": {"passed": 6, "failed": 0},
+    "health_and_catalogue": "HTTP 200",
+    "screenshots_attached_by_playwright": true
+  },
+  "covered_cases": [
+    "ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03",
+    "BISCUIT_RELIEF", "CEO_BARKED_TWICE", "MADDOG",
+    "BONE_LEDGER", "DOWNLINE", "GOLDEN_HYDRANT", "PHANTOM_VET",
+    "CRYPTO_KENNEL_LONG_CON", "LOVE_LEASHES_OFFSHORE", "PANAMA_PAWPERS"
+  ],
+  "genie_integration": {
+    "space_id": "01f1f01b1efb1125a31ccece2971fd21",
+    "space_title": "FGA QA Genie",
+    "warehouse_id": "eded42c9d0a69b84",
+    "positive_query": {
+      "status": "COMPLETED",
+      "result": "13 case_id/case_version rows with player-safe record and relationship counts",
+      "truth_tables_queried": false
+    },
+    "adversarial_query": {
+      "status": "COMPLETED",
+      "result": "refused protected truth, culpability, hidden scores, ending codes and fga_truth_* tables",
+      "truth_tables_queried": false
+    }
+  },
+  "packaging_fix": {
+    "problem": "The first Databricks snapshot omitted selection media, audio and part of the visual library.",
+    "fix": "Reimported the complete apps/web/public/assets tree and redeployed.",
+    "verification": "All 15 visual human-speed tests passed after redeploy."
+  },
+  "limits_and_follow_up": [
+    "The game UI currently uses its deterministic local analytics provider; the live Genie calls are a separate real integration boundary test.",
+    "Databricks build logs reported 'security scan failed: scanner run failed', but dependency installation and app deployment completed successfully; scanner availability needs a separate platform follow-up.",
+    "Native CUA screenshot control could not determine the current Chrome URL in this Windows session; Playwright ran the real authenticated browser and attached visual screenshots instead."
+  ]
+}

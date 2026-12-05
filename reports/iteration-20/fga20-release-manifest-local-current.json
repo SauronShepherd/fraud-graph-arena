@@ -1,0 +1,143 @@
+{
+  "ci_stages": [
+    {
+      "blocks": "merge",
+      "command": "python -m compileall -q src scripts",
+      "id": "lint"
+    },
+    {
+      "blocks": "merge",
+      "command": "python -m pytest -q tests/iteration_19",
+      "id": "unit"
+    },
+    {
+      "blocks": "merge",
+      "command": "python scripts/validate_fga19_release.py",
+      "id": "contracts"
+    },
+    {
+      "blocks": "release",
+      "command": "python scripts/validate_case_packages.py",
+      "id": "case-validation"
+    },
+    {
+      "blocks": "release",
+      "command": "npm run test:e2e -- --workers=1",
+      "id": "end-to-end"
+    },
+    {
+      "blocks": "release",
+      "command": "docker compose --profile local-build build web",
+      "id": "container-build"
+    },
+    {
+      "blocks": "promotion",
+      "command": "python scripts/fga19_release_smoke.py",
+      "id": "deployment-smoke"
+    }
+  ],
+  "compatibility": {
+    "application_rollback": "separate-from-data-rollback",
+    "case_updates": "immutable-package-version",
+    "database_migrations": "forward-only-expand-then-contract",
+    "saved_rounds": "bind-or-freeze"
+  },
+  "contracts": {
+    "analytics": "fga10-analytics-v1",
+    "api": "v1",
+    "canonical_model": "1.0.0",
+    "case_package_schema": "fga13-case-package-v1",
+    "economy": "package-bound",
+    "rules": "fga13-engine-v1",
+    "scoring": "package-bound",
+    "screen_set": "1.0"
+  },
+  "feature_flags": [
+    {
+      "default": false,
+      "enabled": false,
+      "id": "fga19.release_candidate",
+      "owner": "release-engineering",
+      "purpose": "Gate a candidate deployment without changing case rules.",
+      "removal_condition": "Remove after the first stable promotion of the release line."
+    }
+  ],
+  "generated_at_utc": "2026-12-04T17:10:18.549265+00:00",
+  "release_id": "fga20-local.5",
+  "schema_version": "fga19-release-v1",
+  "source_revision": "f3d799ef05c6601f2e95a1267e174557d721924a",
+  "units": [
+    {
+      "digest": "sha256:11480952dccbd6458a438be38fa5f856dabcd5a76041be5ce43cf3e9d63f06e7",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "frontend",
+      "immutable": true,
+      "kind": "frontend",
+      "path": "apps/web/src",
+      "version": "fga19-web-v1"
+    },
+    {
+      "digest": "sha256:bbb69e29ad5740689838be2fae4e0b7d5fa8a7ac2b52b2e79fff0c3922a12908",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "python_backend",
+      "immutable": true,
+      "kind": "backend",
+      "path": "src/fraud_graph_arena",
+      "version": "fga19-python-v1"
+    },
+    {
+      "digest": "sha256:8b4b2b8b41e6b4f17c4624bfbebba126a6ddc2f0e821ba41472e5b87b01fb368",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "database_migrations",
+      "immutable": true,
+      "kind": "migration",
+      "path": "src/fraud_graph_arena/release_engineering/migration.py",
+      "version": "fga19-rounds-migration-v2"
+    },
+    {
+      "digest": "sha256:869baf370f0aeecfc70f72ff0a8b9d453af37506f46cc3966e02aa1abcf1bd3c",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "case_packages",
+      "immutable": true,
+      "kind": "case-content",
+      "path": "case-packages",
+      "version": "fga13-package-v1"
+    },
+    {
+      "digest": "sha256:b9a1bf3a5ae304a58550a47c8934c9f991fd1910788a4762d110b7d757baec9e",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "graph_assets",
+      "immutable": true,
+      "kind": "assets",
+      "path": "apps/web/public/assets/board/v1/manifest.json",
+      "version": "fga02-board-assets-v1"
+    },
+    {
+      "digest": "sha256:bf2ee86e32425423ba0fb7f7f67b2007b1237f91753139fe045d9bc66431db6b",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "narrative_registry",
+      "immutable": true,
+      "kind": "narrative",
+      "path": "config/narrative/legacy-media.v2.json",
+      "version": "fga20-narrative-registry-v2"
+    },
+    {
+      "digest": "sha256:e5b82cf4476c35bc82a5d4c92c0366fc74e10bd0ba924ff7e3f1f38acf1e3866",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "narrative_media",
+      "immutable": true,
+      "kind": "assets",
+      "path": "apps/web/public/assets/legacy",
+      "version": "fga20-narrative-media-v1"
+    },
+    {
+      "digest": "sha256:8281eb08dfa5dbbb56c954de92bff16e308c984db0c184b5448726e26c501b59",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "analytics_jobs",
+      "immutable": true,
+      "kind": "analytics",
+      "path": "src/fraud_graph_arena/graph_analytics/service.py",
+      "version": "fga10-analytics-v1"
+    }
+  ]
+}

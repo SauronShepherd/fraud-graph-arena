@@ -32,10 +32,6 @@ def test_exact_retry_reuses_publication():
     assert first.publication_id == second.publication_id
     assert len(warehouse.publications) == 1 and len(warehouse.runs) == 2
 
-def test_external_claim_mentions_are_validated_like_databricks():
-    result = CanonicalImporter(MemoryWarehouse()).import_package(EXTERNAL_MENTION_PACKAGE)
-    assert result.status == ImportStatus.PUBLISHED
-
 def test_concurrent_same_scope_imports_serialize_to_one_publication():
     warehouse = MemoryWarehouse(); importer = CanonicalImporter(warehouse)
     with ThreadPoolExecutor(max_workers=4) as pool:

@@ -81,6 +81,8 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
     (action) => action.id === "RUN_GRAPH_ANALYSIS" && action.state === "AVAILABLE",
   );
   const selectedNode = selectedNodeId ? graph.nodes.find((node) => node.record_id === selectedNodeId) : undefined;
+  const identityFocusRecordId = selectedNode?.record_type === "PERSON_RECORD" ? selectedNode.record_id : null;
+  const actionCosts = workspace.action_costs ?? {};
 
   useEffect(() => {
     const controller = new AbortController();
@@ -170,7 +172,6 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
         ? current
         : [...current, result]);
       retryKey.current = null;
-      onMutation?.();
       setFeedback(result.replayed
         ? "The same hypothesis was already recorded. No credits were charged and no evidence was revealed."
         : "Hypothesis recorded. No credits were charged and no evidence was revealed.");
@@ -192,7 +193,7 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
     try {
       const result = await runEntityResolution(workspace.round.id, {
         idempotency_key: idempotencyKey,
-        focus_record_id: selectedNodeId,
+        focus_record_id: identityFocusRecordId,
       });
       setAnalyses((current) => [...current.filter((item) => item.analysis_id !== result.analysis_id), result]);
       resolutionRetryKeys.current.delete(operationKey);
@@ -346,12 +347,12 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
         <fieldset className="identity-resolution-form">
           <legend>Compare identities</legend>
           <p className="hypothesis-selection-context" role="status">
-            {selectedNode ? `Focused record: ${selectedNode.label} · ${selectedNode.record_id}` : "Compare the published identity records, then review each candidate."}
+            {identityFocusRecordId && selectedNode ? `Focused record: ${selectedNode.label} · ${selectedNode.record_id}` : "Compare the published identity records, then review each candidate."}
           </p>
           <button type="button" disabled={resolutionBusy} onClick={() => void compareIdentities()}>
             {resolutionBusy ? "Comparing…" : "Run identity analysis"}
           </button>
-          <p>This costs 3 credits. It produces explainable candidates only: similarity is not guilt, and review never creates a canonical merge.</p>
+          <p>This costs {actionCosts.COMPARE_IDENTITIES ?? 0} credits. It produces explainable candidates only: similarity is not guilt, and review never creates a canonical merge.</p>
           {latestAnalysis && (
             <div className="identity-resolution-results" aria-live="polite">
               <p><strong>Analysis:</strong> {latestAnalysis.generation_mode} · snapshot {latestAnalysis.snapshot_version} · Zingg run: {latestAnalysis.actual_engine_run ? "yes" : "no; deterministic fallback"}</p>
@@ -411,7 +412,7 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
           <button type="button" disabled={graphBusy} onClick={() => void runGraph()}>
             {graphBusy ? "Analysing…" : "Run graph analysis"}
           </button>
-          <p>This is a bounded structural question. It does not establish identity, control, culpability or guilt.</p>
+          <p>This costs {actionCosts.RUN_GRAPH_ANALYSIS ?? 0} credits. It is a bounded structural question; it does not establish identity, control, culpability or guilt.</p>
           {latestGraphAnalysis && <div className="graph-analytics-results" aria-live="polite">
             <p><strong>{latestGraphAnalysis.algorithm.replaceAll("_", " ")}</strong> · {latestGraphAnalysis.result_type} · {latestGraphAnalysis.actual_engine_run ? "GraphFrames runtime" : "deterministic fallback"} · snapshot {latestGraphAnalysis.snapshot_version}</p>
             <p>{latestGraphAnalysis.interpretation}</p>

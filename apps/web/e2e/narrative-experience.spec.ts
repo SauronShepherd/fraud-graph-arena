@@ -1,7 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test("the opening narrative keeps transcript, fallback and quiet controls usable", async ({ page }) => {
-  await page.route("**/images/**", (route) => route.abort());
+  // Narrative images are served from the public `/assets` tree.  The old
+  // `/images` interceptor stopped exercising the fallback after the Academy
+  // media was migrated to the same asset registry as the other cases.
+  await page.route("**/assets/**", (route) => {
+    if (/\.(?:png|jpe?g|webp|svg)(?:\?|$)/i.test(route.request().url())) {
+      return route.abort();
+    }
+    return route.continue();
+  });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("link", { name: /choose your trench coat/i }).click();

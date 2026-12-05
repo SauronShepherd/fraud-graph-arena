@@ -1,4 +1,4 @@
-"""Qualify the FGA-19 release contract and Databricks public boundary."""
+"""Qualify an FGA release contract and Databricks public boundary."""
 
 from __future__ import annotations
 
@@ -40,6 +40,7 @@ def main() -> int:
     parser.add_argument("--warehouse-id", default="eded42c9d0a69b84")
     parser.add_argument("--manifest", type=Path, default=Path("reports/iteration-19/fga19-release-manifest-current.json"))
     parser.add_argument("--report", type=Path, default=Path("reports/iteration-19/databricks-fga19-release-current.json"))
+    parser.add_argument("--iteration", default="FGA19", help="Iteration label written to the receipt; defaults to the legacy FGA-19 name.")
     parser.add_argument("--skip-profile-check", action="store_true")
     args = parser.parse_args()
     manifest_path = args.manifest if args.manifest.is_absolute() else ROOT / args.manifest
@@ -74,7 +75,7 @@ def main() -> int:
     status = "pass" if not manifest_errors and identity["status"] in {"pass", "skipped"} and (remote_pass or args.skip_profile_check) else "fail"
     report = {
         "status": status,
-        "iteration": "FGA19",
+        "iteration": args.iteration,
         "run_at_utc": datetime.now(UTC).isoformat(),
         "source_commit": source_commit(),
         "profile": args.profile,

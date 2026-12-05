@@ -27,7 +27,41 @@ class WorkspaceProjection:
     evidence_count: int
     suspect_count: int
     actions: tuple[dict[str, str], ...]
+    action_costs: dict[str, int]
+    claim_options: tuple[dict[str, str | bool], ...]
+    submission_available: bool
     graph: dict
+
+
+def _claim_options(package: "CasePackage | None") -> tuple[dict[str, str | bool], ...]:
+    if package is None or package.kind != "canonical":
+        return ()
+    claims = package.rows(package.evidence_rules["required_claims_path"])
+    requirements = {
+        row.get("claim_id", ""): row
+        for row in package.rows("truth/evidence_requirements.csv")
+        if row.get("claim_id")
+    }
+    options: list[dict[str, str | bool]] = []
+    for row in claims:
+        claim_id = row.get("claim_id", "").strip()
+        if not claim_id:
+            continue
+        requirement = requirements.get(claim_id, {})
+        # Expose an authored declaration label and category, never the
+        # protected target entity or evaluator-only claim columns.
+        label = requirement.get("description", "").strip()
+        if not label:
+            label = f"{row.get('claim_type', 'GENERAL').replace('_', ' ').title()} evidence statement"
+        options.append(
+            {
+                "claim_id": claim_id,
+                "label": label,
+                "claim_type": row.get("claim_type", "GENERAL").strip() or "GENERAL",
+                "required": row.get("required", "").strip().lower() == "true",
+            }
+        )
+    return tuple(options)
 
 class WorkspaceService:
     def __init__(self, rounds: RoundService, catalogue: CatalogueService, *, graph_provider: object | None = None) -> None:
@@ -65,4 +99,24 @@ class WorkspaceService:
             ]
         path = next(path for path in self._catalogue.list_paths() if path.id == round_.path_id)
         graph = self._graph_provider(round_id) if self._graph_provider is not None else {"projection_version": "empty", "nodes": (), "edges": (), "node_count": 0, "edge_count": 0}
-        return WorkspaceProjection(round_, case, path.name, "GRAPH_READY" if graph["nodes"] else "NO_EVIDENCE_REVEALED", len(graph["nodes"]), 0, tuple(actions), graph)
+        action_costs = {}
+        if package is not None:
+            action_costs = {
+                str(action): int(cost)
+                for action, cost in package.economy.get("costs", {}).items()
+                if action in package.supported_actions
+            }
+        submission_available = package is not None and package.supports("SUBMIT")
+        return WorkspaceProjection(
+            round_,
+            case,
+            path.name,
+            "GRAPH_READY" if graph["nodes"] else "NO_EVIDENCE_REVEALED",
+            len(graph["nodes"]),
+            0,
+            tuple(actions),
+            action_costs,
+            _claim_options(package),
+            submission_available,
+            graph,
+        )

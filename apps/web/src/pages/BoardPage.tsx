@@ -48,12 +48,13 @@ export function BoardPage() {
   useEffect(() => { setGraph(workspace?.graph ?? null); }, [workspace?.graph]);
 
   if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={() => { setAttempt((n) => n + 1); retry(); }} />;
-  if (!workspace) return <Loading message="Recovering the training file from authoritative state…" />;
+  if (!workspace) return <Loading message="Recovering the case file from authoritative state…" />;
+  const currentGraph = graph ?? workspace.graph;
   const handleExpand = (nodeId: string) => {
-    if (!graph) return;
+    if (!currentGraph) return;
     setGraphError("");
     setExpandingNodeId(nodeId);
-    void expandGraph(roundId, graph, nodeId)
+    void expandGraph(roundId, currentGraph, nodeId)
       .then(setGraph)
       .catch(() => setGraphError("The evidence room could not expand this view. Nothing has been changed."))
       .finally(() => setExpandingNodeId(null));
@@ -66,11 +67,11 @@ export function BoardPage() {
       <div className="board-layout">
         <div data-region="CASE_PAPER" style={geometry ? { minHeight: geometry.regions.CASE_PAPER.height } : undefined}><CasePaper workspace={{ ...workspace, graph: graph ?? workspace.graph }} /></div>
         <div data-region="GRAPH_VIEWPORT" style={geometry ? { minHeight: geometry.regions.GRAPH_VIEWPORT.height } : undefined}>
-          {graph && <div>{graphError && <p role="alert">{graphError}</p>}<GraphViewport graph={graph} selectedNodeId={selectedNodeId} selectedEdgeId={selectedEdgeId} onNodeSelect={setSelectedNodeId} onEdgeSelect={setSelectedEdgeId} expandingNodeId={expandingNodeId} onExpand={handleExpand} relationshipFamilies={relationshipFamilies} onRelationshipFamiliesChange={setRelationshipFamilies} /></div>}
+          {currentGraph && <div>{graphError && <p role="alert">{graphError}</p>}<GraphViewport graph={currentGraph} selectedNodeId={selectedNodeId} selectedEdgeId={selectedEdgeId} onNodeSelect={setSelectedNodeId} onEdgeSelect={setSelectedEdgeId} expandingNodeId={expandingNodeId} onExpand={handleExpand} relationshipFamilies={relationshipFamilies} onRelationshipFamiliesChange={setRelationshipFamilies} /></div>}
         </div>
       </div>
-      <div data-region="TYPEWRITER_CONTROLS"><InvestigationActions workspace={workspace} graph={graph ?? workspace.graph} selectedNodeId={selectedNodeId} onMutation={() => setAttempt((value) => value + 1)} /><CaseSubmissionPanel workspace={workspace} graph={graph ?? workspace.graph} /></div>
-      <footer className="board-footer"><p><strong>Training round:</strong> {workspace.round.id} · Future capabilities explain themselves when unavailable.</p><button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to Academy catalogue</button></footer>
+      <div data-region="TYPEWRITER_CONTROLS"><InvestigationActions workspace={workspace} graph={currentGraph} selectedNodeId={selectedNodeId} onMutation={() => setAttempt((value) => value + 1)} /><CaseSubmissionPanel workspace={workspace} graph={currentGraph} /></div>
+      <footer className="board-footer"><p><strong>Investigation round:</strong> {workspace.round.id} · Future capabilities explain themselves when unavailable.</p><button className="button secondary" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to {workspace.path_name} catalogue</button></footer>
     </section>
     <DebugOverlay mode={compact ? "COMPACT" : "FULL"} />
   </main>;

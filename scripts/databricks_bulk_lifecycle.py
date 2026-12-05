@@ -1,12 +1,8 @@
 """Shared live bulk/repeat lifecycle for candidate publications."""
 from __future__ import annotations
-
-import json
-import subprocess
-import uuid
+import json, subprocess, uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
 from fraud_graph_arena.canonical_persistence.databricks_warehouse import DatabricksWarehouse
 from fraud_graph_arena.canonical_persistence.registry import PHYSICAL_TARGETS
 from fraud_graph_arena.canonical_persistence.identity import publication_id

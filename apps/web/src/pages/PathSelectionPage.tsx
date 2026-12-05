@@ -4,6 +4,7 @@ import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
 import { useScreenData } from "../screen-system/useScreenData";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
+import { LEGACY_SELECTION_ART } from "../narrative/legacyAssets";
 
 export function PathSelectionPage() {
   const { model, problem, retry } = useScreenData<CatalogueSections>("CATALOGUE_SECTIONS", {}, "paths");
@@ -17,7 +18,11 @@ export function PathSelectionPage() {
     <main className="panel">
       <p className="eyebrow">Step 1 of 4</p>
       <h1>Choose your trench coat</h1>
-      <p>The Academy is the public laboratory. Ranked case files remain sealed and spoiler-free.</p>
+      <p>The Academy teaches the mechanics. Ranked case files are available when the catalogue marks their path open.</p>
+      <figure className="selection-art-frame">
+        <img src={LEGACY_SELECTION_ART.path} alt="Four investigation paths: Detective Academy, Puppy, Adult Dog and Senior Dog." />
+        <figcaption>Historical path map reviewed from the legacy game build.</figcaption>
+      </figure>
       <div className="card-grid" aria-label="Investigation paths">
         {paths.map((path) => {
           const isOpen = path.status === "OPEN";

@@ -469,6 +469,13 @@ class ResolutionContextResponse(ApiModel):
     ledger: LedgerResponse
 
 
+class EvidenceClaimOption(ApiModel):
+    claim_id: str
+    label: str
+    claim_type: str
+    required: bool
+
+
 class WorkspaceResponse(ApiModel):
     round: RoundResponse
     case: CaseResponse
@@ -478,6 +485,9 @@ class WorkspaceResponse(ApiModel):
     path_name: str
     empty_state_code: str
     actions: list[ActionAvailability]
+    action_costs: dict[str, int]
+    claim_options: list[EvidenceClaimOption]
+    submission_available: bool
     graph: GraphResponse
 
 

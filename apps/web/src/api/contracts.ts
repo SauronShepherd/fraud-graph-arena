@@ -113,8 +113,12 @@ export interface Workspace {
   path_name: string;
   empty_state_code: string;
   actions: ActionAvailability[];
+  action_costs: Record<string, number>;
+  claim_options: EvidenceClaimOption[];
+  submission_available: boolean;
   graph: Graph;
 }
+export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
 export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; }
 export interface GraphEdge { relationship_id: string; source_record_id: string; target_record_id: string; relationship_family: string; relationship_type: string; directed: boolean; provenance: string; event_time: string; player_safe_summary: string; }
 export interface Graph {

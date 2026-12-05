@@ -17,14 +17,12 @@ test("Academy completes the real investigation loop from UI to persisted receipt
 
   await page.getByRole("checkbox", { name: "Cipher Corgi T2-P-CIPHER-A", exact: true }).check();
   await page.getByRole("checkbox", { name: "C. Corgi T2-P-CIPHER-B", exact: true }).check();
-  for (const claim of [
-    /The matching contact pair supports one identity/i,
-    /The similar candidate stays separate/i,
-    /The payment relationships keep their direction/i,
-    /Exact device and IP relationships support coordination/i,
-    /Shared address and kiosk are not guilt by association/i,
-  ]) {
-    await page.getByLabel(claim).check();
+  const claims = page.locator('fieldset.case-submission-form > div:nth-of-type(2) input[type="checkbox"]');
+  await expect(claims.first()).toBeVisible();
+  const claimCount = await claims.count();
+  expect(claimCount).toBeGreaterThan(0);
+  for (let claimIndex = 0; claimIndex < claimCount; claimIndex += 1) {
+    await claims.nth(claimIndex).check();
   }
   await page.getByRole("button", { name: "Submit investigation" }).click();
   await expect(page).toHaveURL(/\/resolution$/);

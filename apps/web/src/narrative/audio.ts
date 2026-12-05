@@ -122,7 +122,7 @@ export class AudioManager {
     return this.snapshot();
   }
 
-  async play(asset: OptionalAudioAsset): Promise<"PLAYING" | "FALLBACK" | "SUPPRESSED"> {
+  async play(asset: OptionalAudioAsset, options: { userInitiated?: boolean } = {}): Promise<"PLAYING" | "FALLBACK" | "SUPPRESSED"> {
     if (!asset.src) {
       this.record("MISSING_ASSET", asset.id);
       this.record("FALLBACK_ACTIVATED", asset.id);
@@ -132,7 +132,7 @@ export class AudioManager {
       this.record("PLAYBACK_SUPPRESSED", asset.id);
       return "SUPPRESSED";
     }
-    if (!this.preferences.autoplayAllowed) {
+    if (!this.preferences.autoplayAllowed && !options.userInitiated) {
       this.record("AUTOPLAY_BLOCKED", asset.id);
       this.record("FALLBACK_ACTIVATED", asset.id);
       return "FALLBACK";

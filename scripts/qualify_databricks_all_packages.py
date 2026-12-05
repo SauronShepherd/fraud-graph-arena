@@ -2,9 +2,7 @@ from __future__ import annotations
 import argparse, json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-
 from databricks_bulk_lifecycle import run_package
-
 
 def main() -> int:
     p=argparse.ArgumentParser(); p.add_argument("--package-root",type=Path,default=Path("case-data/canonical/v1")); p.add_argument("--profile",default="sda"); p.add_argument("--catalog",default="sda_dev"); p.add_argument("--schema",default="sandbox"); p.add_argument("--warehouse",default="e444f39962128242"); p.add_argument("--package-workers",type=int,default=2); p.add_argument("--report",type=Path,default=Path("reports/iteration-05/databricks-all-packages.json")); a=p.parse_args(); root=Path(__file__).resolve().parents[1]; packages=sorted(x for x in a.package_root.iterdir() if x.is_dir())

@@ -66,6 +66,10 @@ def test_new_case_uses_the_shared_workspace_without_case_specific_application_br
     assert payload["graph"]["edge_count"] == 27
     assert [item["id"] for item in payload["actions"]] == ["RUN_GRAPH_ANALYSIS"]
     assert payload["round"]["credits_remaining"] == 15
+    assert payload["action_costs"] == {"RUN_GRAPH_ANALYSIS": 3}
+    assert len(payload["claim_options"]) == 6
+    assert all(option["required"] for option in payload["claim_options"])
+    assert all("target_entity_id" not in json.dumps(option) for option in payload["claim_options"])
     public_text = json.dumps(payload).lower()
     assert "culpability" not in public_text
     assert "expected_truth" not in public_text
@@ -103,6 +107,25 @@ def test_new_case_can_analyse_and_submit_six_required_claims(client) -> None:
     assert result["economy_version"] == "fga12-economy-v1"
     assert "expected_truth" not in json.dumps(result).lower()
     assert client.get(f"/api/v1/rounds/{round_id}/closing").status_code == 200
+
+
+def test_every_canonical_package_exposes_player_claims_and_its_declared_costs(client) -> None:
+    registry = CasePackageRegistry()
+    for package in registry.published():
+        if package.kind != "canonical":
+            continue
+        created = client.post("/api/v1/rounds", json={"path_id": package.path_id.value, "case_id": package.case_id})
+        assert created.status_code == 201, created.text
+        round_id = created.json()["id"]
+        assert client.post(f"/api/v1/rounds/{round_id}/start").status_code == 200
+        assert client.post(f"/api/v1/rounds/{round_id}/opening/complete").status_code == 200
+        payload = client.get(f"/api/v1/rounds/{round_id}/workspace").json()
+        expected_claims = package.rows(package.evidence_rules["required_claims_path"])
+        assert {item["claim_id"] for item in payload["claim_options"]} == {item["claim_id"] for item in expected_claims}
+        assert payload["action_costs"] == {key: int(value) for key, value in package.economy["costs"].items()}
+        public = json.dumps(payload).lower()
+        for marker in ("target_entity_id", "culpability", "expected_classification", "protected_notes"):
+            assert marker not in public
 
 
 def test_declared_action_contract_blocks_undeclared_identity_resolution(client) -> None:

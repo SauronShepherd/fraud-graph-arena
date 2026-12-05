@@ -30,6 +30,9 @@ h2 { margin-top: .2rem; }
 .choice-card:hover { border-color: #d9b46c; transform: translateY(-2px); }
 .choice-title { display: block; font-size: 1.65rem; font-weight: 700; }
 .case-card p { line-height: 1.5; }
+.selection-art-frame { margin: 1.5rem 0; border: 1px solid #77644b; background: #100d0a; }
+.selection-art-frame img { display: block; width: 100%; max-height: 560px; object-fit: contain; }
+.selection-art-frame figcaption { padding: .55rem .8rem; color: #c7b898; font-size: .82rem; }
 .loading, .problem, .empty-state { width: min(720px, 90vw); margin: 15vh auto; padding: 2rem; border: 1px solid #77644b; background: #211a14; }
 .problem { border-color: #bd6b5a; }
 .problem button { display: block; margin-top: 1rem; }
@@ -98,6 +101,9 @@ h2 { margin-top: .2rem; }
 .comic-caption summary, .resolution-dialogue summary { color: #d9b46c; cursor: pointer; }
 .comic-transcript { color: #d7c8aa; }
 .comic-fictionalization { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 3px solid #d9b46c; color: #c7b898; font-size: .9rem; line-height: 1.5; }
+.optional-audio-cue { display: grid; gap: .75rem; margin: 1rem 0; padding: 1rem; border: 1px solid #654a2e; background: rgba(34,24,16,.72); }
+.optional-audio-cue h2, .optional-audio-cue p { margin: 0; }
+.optional-audio-cue audio { width: 100%; }
 .audio-controls { margin-top: 1.5rem; padding: 1rem; border: 1px solid #654a2e; background: rgba(23,16,11,.78); }
 .audio-controls__heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .audio-controls__heading h2 { margin: .2rem 0 0; font-size: 1.2rem; }

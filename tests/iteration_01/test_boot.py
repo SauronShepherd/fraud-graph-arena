@@ -1,3 +1,5 @@
+from fastapi.routing import APIRoute
+
 from fraud_graph_arena.application import create_app
 from fraud_graph_arena.config import Settings
 

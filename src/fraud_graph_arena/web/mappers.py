@@ -126,8 +126,9 @@ def map_closing(value: Closing) -> OpeningResponse:
 
 def map_workspace(value: WorkspaceProjection) -> WorkspaceResponse:
     return WorkspaceResponse(
-        round=map_round(value.round), case=map_case(value.case), board_message="Published Academy graph loaded." if value.graph["node_count"] else "No evidence has been revealed.",
+        round=map_round(value.round), case=map_case(value.case), board_message=f"Published {value.case.name} evidence loaded." if value.graph["node_count"] else "No evidence has been revealed.",
         evidence_count=value.evidence_count, suspect_count=value.suspect_count, path_name=value.path_name,
-        empty_state_code=value.empty_state_code, actions=value.actions,
+        empty_state_code=value.empty_state_code, actions=value.actions, action_costs=value.action_costs,
+        claim_options=value.claim_options, submission_available=value.submission_available,
         graph={"projection_version": value.graph["projection_version"], "nodes": [{"record_id": _graph_field(node, "record_id"), "record_type": _graph_field(node, "record_type"), "label": _graph_field(node, "label"), "safe_summary": _graph_field(node, "safe_summary"), "record_subtype": _graph_field(node, "record_subtype"), "source_system_id": _graph_field(node, "source_system_id"), "provenance_ref": _graph_field(node, "provenance_ref")} for node in value.graph["nodes"]], "edges": [{"relationship_id": _graph_field(edge, "relationship_id"), "source_record_id": _graph_field(edge, "source_record_id"), "target_record_id": _graph_field(edge, "target_record_id"), "relationship_family": _graph_field(edge, "relationship_family"), "relationship_type": _graph_field(edge, "relationship_type"), "directed": _graph_field(edge, "directed"), "provenance": _graph_field(edge, "provenance"), "player_safe_summary": _graph_field(edge, "player_safe_summary"), "event_time": _graph_field(edge, "event_time")} for edge in value.graph["edges"]], "node_count": value.graph["node_count"], "edge_count": value.graph["edge_count"], "partial": value.graph.get("partial", False), "omitted_node_count": value.graph.get("omitted_node_count", 0), "omitted_edge_count": value.graph.get("omitted_edge_count", 0), "relationship_filters": value.graph.get("relationship_filters", [])},
     )

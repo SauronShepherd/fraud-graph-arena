@@ -48,6 +48,7 @@ def test_selected_academy_case_reaches_opening_then_empty_board(client: TestClie
     assert payload["case"]["name"] == "The Case of the Empty Evidence Board"
     assert payload["evidence_count"] == 0
     assert payload["suspect_count"] == 0
+    assert payload["submission_available"] is False
     assert [(action["id"], action["reason"]) for action in payload["actions"]] == list(SEMANTIC_ACTIONS)
     assert {action["state"] for action in payload["actions"]} == {NOT_IMPLEMENTED}
 

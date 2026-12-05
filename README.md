@@ -1,34 +1,43 @@
 # Fraud Graph Arena
 
-This repository is the historical `FGA-19` snapshot of Fraud Graph Arena. The code, tests and receipts in this checkout are authoritative only for this milestone. The complete package-driven MVP is maintained on `FGA-20`; later release claims must not be back-projected here.
+This repository contains the Fraud Graph Arena implementation built across FGA 00–20. The final FGA-20 line is a playable, versioned and testable MVP: a modular Python application, a React frontend, declarative case packages, bounded graph and identity analysis, a player-visible Academy, release bindings, observability and reproducible qualification evidence. The Databricks profile `fga` qualifies the published player-safe boundary in read-only mode; it is not presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
-This branch's playable surface is milestone-specific. Reproduce it from the code, tests and receipts in this checkout; later FGA packages and the final cross-path release claims do not apply here.
+`launch → choose a path → choose a published case → create/start round → opening comic → investigate → pay for bounded analysis → submit → resolve → restart`
 
-The current full-game result is documented on FGA-20, not by this historical branch.
+Every production screen is resolved through the versioned screen set, closed registries, semantic action boundary, deterministic machine, route codec, shared lifecycle host and centralized transition effect. The same game engine serves the Academy, Puppy, Adult and Senior package families; package manifests, not per-case branches, define the case-specific content.
 
-## Why this snapshot is separate
+The player-safe projection is deliberately separate from protected truth. The route, comic contract, state ownership, persistence boundary, composition root, tests and release receipts are real; the deterministic local adapters are labelled as fallbacks where a cloud engine is not qualified.
 
-Each FGA branch freezes one point in the series. Catalogue availability, narrative scope, package count and Databricks receipts must be read from this branch's own contracts and reports. A later branch may extend the same modules without making that later capability part of this snapshot.
+## Case catalogue and qualification boundary
+
+The package catalogue contains fourteen manifests: the empty Academy shell plus thirteen canonical cases distributed across three Academy, three Puppy, four Adult and three Senior packages. The four paths are represented in the catalogue and share one engine. A package is playable only when its own publication and compatibility checks make it available; a path label is not permission to expose protected truth.
+
+The authority boundary is explicit:
+
+- the frontend renders state and sends commands;
+- the backend owns path availability, case publication, credits, evidence disclosure and resolution;
+- case packages own declarative content, schema, profile, narrative and asset references;
+- the evaluator reads protected truth only on the server;
+- the Databricks qualifier reads the active public projection and never mutates it.
+
+The final acceptance receipt keeps delivered behaviour, deferred scope and unqualified claims separate.
 
 ## What is implemented
 
-> The inventory below describes code present in this checkout. Run the listed tests and inspect the branch receipts before attributing a later FGA capability to this snapshot.
-
 - React/TypeScript presentation under `apps/web`;
 - FastAPI/Python backend under `src/fraud_graph_arena`;
-- modular-monolith boundaries between catalogue, narrative, round/game state, persistence adapters, analytics boundary and web presentation;
+- modular-monolith boundaries between catalogue, narrative, rounds, case packages, identity resolution, graph analytics, economy, case resolution, observability, persistence and web presentation;
 - canonical path IDs, availability and access messages supplied by the catalogue API;
-- case and catalogue content available at this milestone, governed by this branch's contracts and tests;
-- a generic opening/closing comic-sequence domain contract;
-- two accessible opening comic pages with narration, alt text, URL-addressable page position and image fallback;
-- narrative and closing-sequence scope available at this milestone;
+- fourteen versioned case manifests with three Academy, three Puppy, four Adult and three Senior canonical packages plus the empty Academy shell;
+- package-driven opening and closing comic sequences with narration, alt text, URL-addressable page position and image fallback;
+- bounded graph projection, entity-resolution candidates, graph analysis, credits, immutable submissions and protected evaluator truth;
 - an enforced round lifecycle: `CREATED → INTRO_PENDING → ACTIVE`;
 - board access blocked until the opening comic is completed or skipped;
 - server-authoritative round state with memory and SQLite adapters;
 - refresh-safe comic and board recovery from URL plus backend state;
-- versioned `/api/v1` health, catalogue, round, opening and workspace contracts;
+- versioned `/api/v1` health, catalogue, round, opening, workspace, analysis and resolution contracts;
 - explicit mapping between domain, API, persistence and presentation models;
 - RFC 9457-style `application/problem+json` failures with correlation IDs;
 - typed environment configuration and explicit dependency composition;
@@ -44,6 +53,7 @@ Each FGA branch freezes one point in the series. Catalogue availability, narrati
 - FGA-19 release bindings for frontend, backend, migrations, case packages, graph assets and analytics jobs;
 - immutable round/package version binding with forward-only SQLite migration and bind-or-freeze compatibility;
 - machine-readable release manifests, explicit CI stages and a local promotion/rollback drill that keeps data rollback separate;
+- FGA-20 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions;
 - Canonical Model v1 packages, typed registry, registered converters and strict package validation;
 - candidate-aware case-version-scoped persistence, typed DDL, active-pointer publication and recovery primitives;
 - registry-generated physical targets and least-privilege layer grants for Databricks deployment.
@@ -72,31 +82,24 @@ npm run dev
 
 Vite proxies `/api` to the backend on port `8000`.
 
-## Run the tests
+## Run the verification gates
 
 ```text
-python -m pytest -v
+python -m pytest -q
 
 cd apps/web
 npm run typecheck
 npm run test
 npm run test:e2e
+npm run build
 
+cd ..
 python scripts/validate_screen_definitions.py
-python scripts/run_iteration_03_gate.py --report reports/iteration-03/gate.json
+python scripts/validate_all_canonical_packages.py
+python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
 ```
 
-The Playwright tests define the UI scope for this historical snapshot. Later branch capabilities are not inferred from this checkout.
-
-## Run the Iteration 01 gate
-
-After Python and frontend dependencies are installed:
-
-```text
-python scripts/run_iteration_01_gate.py --report reports/iteration-01/gate.json
-```
-
-The gate runs Python tests, frontend typechecking, component tests and Playwright. The iteration is not formally closed until every reported check has status `passed`.
+The FGA-20 receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the FGA-19 release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
 ## Run the FGA-17 container workflows
 
@@ -198,6 +201,20 @@ boundary in `sda_dev.sandbox`. It does not mutate a publication, run Docker in
 SQL Warehouse or query protected truth. The local release manifest, SQLite
 migration and rollback pointer remain local evidence.
 
+## Run the FGA-20 MVP acceptance
+
+The epilogue turns the preceding receipts into one evidence-backed MVP report:
+
+```text
+python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
+python -m pytest -q tests/iteration_20
+```
+
+The report runs the Academy scenarios, published-case regression and SQLite
+restart probe, then cross-checks the FGA-19 release and Databricks receipts. It
+separates delivered behaviour from limited or deferred scope; it does not turn
+the local qualification duration into a production latency claim.
+
 ## Export the OpenAPI contract
 
 ```text
@@ -213,17 +230,14 @@ The generated contract is written to `contracts/openapi-v1.json`.
 - **Case content** owns canonical path and spoiler-free Academy metadata.
 - **Narrative** owns versioned opening and closing comic sequences, page order, transcript text and alt text.
 - **Persistence** implements the round repository port; it does not invent game rules.
-- **Analytics** has a port but no implementation or authority in I01.
+- **Analytics** is an application-owned boundary with deterministic local providers; a cloud provider may be qualified separately but cannot gain authority over player state or protected truth.
 
 ## Deliberate non-goals
 
-There is no real ranked case content or player-facing evaluator behaviour. The graph gallery remains a safe presentation/interaction lab and does not authorize investigation or mutate canonical evidence. The `fga` Databricks evidence covers the current sandbox qualification, while the administrator identity cannot prove non-admin denial.
+The MVP does not claim collaboration, an external authentication provider, a visual case-authoring UI, community case publication, production-scale operations, a qualified non-admin Databricks authorization test or a cloud GraphFrames/Zingg execution. The graph and identity fallbacks are deterministic and useful for the player contract, but their receipts retain `actual_engine_run=false` when no named external engine ran.
 
 ## Release status
 
-The current FGA-06 release line is qualified locally and tagged through the release evidence workflow. Strict delivery status remains 24/25 in-scope obligations (96%) because the historical FGA05 immutable closure cannot be reconstructed from the current identity; Astra is not claimed because no local target or registered tooling exists.
+The FGA-20 release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
 
-Iteration 01 proves architectural continuity without spending any real-case spoilers.
-
-The skeleton walks into class. It still solves nothing.
-
+The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.

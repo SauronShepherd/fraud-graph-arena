@@ -30,6 +30,8 @@ def test_release_manifest_names_every_deployable_unit_and_validates_digests() ->
         "database_migrations",
         "case_packages",
         "graph_assets",
+        "narrative_registry",
+        "narrative_media",
         "analytics_jobs",
     }
     assert all(unit["immutable"] is True for unit in manifest["units"])

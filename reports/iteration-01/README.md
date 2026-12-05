@@ -1,17 +1,30 @@
 # Iteration 01 implementation evidence
 
-This directory records the checks executed while reviewing the Academy-first Iteration 01 branch. The final gate is in `gate.json`; the full failure-and-repair narrative is in [FGA01_CROSS_ARTICLE_REVIEW.md](FGA01_CROSS_ARTICLE_REVIEW.md).
+This directory records the checks executed while preparing the Academy-first Iteration 01 implementation candidate.
 
-The final clean QA worktree gate passed:
+## Executed successfully
 
-- Python suite: **36 passed**.
-- Frontend typecheck: passed.
-- Frontend Vitest: **8 passed across 3 files**.
-- Playwright Academy journey: **1 passed**.
-- Production build: passed (33 modules).
-- The OpenAPI contract includes the Academy catalogue, `INTRO_PENDING` lifecycle, opening sequence and opening-completion endpoints.
+- Python source compilation: passed.
+- Backend, catalogue, narrative, persistence, contract, architecture, opening-comic and SPA fallback tests: **25 passed**.
+- Core frontend and test TypeScript sources were parsed and checked with temporary ambient framework stubs. This catches local syntax and internal type errors, but it is not a substitute for the dependency-backed frontend gate.
+- The generated OpenAPI contract includes the Academy catalogue, `INTRO_PENDING` lifecycle, opening sequence and opening-completion endpoints.
 
-The Playwright journey covers:
+## Included but not executed in this sandbox
+
+The sandbox package mirror does not provide `@playwright/test`, so the actual npm dependency installation could not complete. Consequently, the dependency-backed TypeScript typecheck, Vitest component suite and Playwright browser suite were not executed here.
+
+The repository includes all three commands and the no-pass-no-progress gate deliberately reports the candidate as not fully qualified until they pass in an environment with npm dependencies installed:
+
+```text
+cd apps/web
+npm install
+npx playwright install chromium
+npm run typecheck
+npm run test
+npm run test:e2e
+```
+
+The Playwright test covers:
 
 ```text
 Launch
@@ -25,4 +38,4 @@ Launch
 → refresh and retain the same training case
 ```
 
-The final gate was executed from a clean detached QA worktree. Its frontend `node_modules` was a junction to the already-installed dependency tree; no source or generated files were shared or changed through that junction.
+`pytest-results.txt` contains the complete executed Python test output. `gate.json` is implementation evidence, not a formal Iteration 01 closure record, because `fully_qualified` remains `false` until the npm-backed checks pass.
