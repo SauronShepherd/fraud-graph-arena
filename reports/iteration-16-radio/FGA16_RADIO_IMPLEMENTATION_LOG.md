@@ -4,7 +4,7 @@
 
 - Article: `FGA 16: The Radio Knows Your Rhythm`.
 - Game branch: `FGA-16`, created from the clean `FGA-20` HEAD `c31c3ad` in a dedicated worktree.
-- Article branch: `FGA-16`, final commit `127c5ca5f2678723111e069cee08f5c4024edc59`, created from the clean article `main` HEAD `36d2d79` in a dedicated worktree.
+- Article branch: `FGA-16`, final commit `0e66f16`, created from the clean article `main` HEAD `36d2d79` in a dedicated worktree.
 - Assets branch: `FGA-16`, final commit `3a44445b8edc76c3e33519552bd3044e8de62a99`, created from the clean assets `main` HEAD `7d5031b` in a dedicated worktree.
 - Editorial placement: the radio article now sits between FGA 15's narrative/audio foundation and FGA 17's testing article; FGA 16–21 were renumbered to FGA 17–22.
 
