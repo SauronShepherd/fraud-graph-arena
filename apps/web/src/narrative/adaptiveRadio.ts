@@ -92,7 +92,7 @@ function isMusicVector(value: unknown): value is MusicVector {
 export function validateSongCatalog(value: unknown): SongCatalogDocument {
   if (!value || typeof value !== "object") throw new Error("AUDIO_CATALOG_INVALID");
   const document = value as Partial<SongCatalogDocument>;
-  if (document.schema_version !== "fga16-audio-song-profile-v1" || !Array.isArray(document.songs)) {
+  if (document.schema_version !== "fga16-radio-song-profile-v1" || !Array.isArray(document.songs)) {
     throw new Error("AUDIO_CATALOG_INVALID");
   }
   const ids = new Set<string>();
@@ -156,7 +156,7 @@ export class AdaptiveRadioModel {
 
   constructor(songs: readonly SongProfile[], options: AdaptiveRadioOptions = {}) {
     const catalog = validateSongCatalog({
-      schema_version: "fga16-audio-song-profile-v1",
+      schema_version: "fga16-radio-song-profile-v1",
       analysis: { method: "runtime catalog", source_count: songs.length, semantic_warning: "" },
       songs,
     }).songs;

@@ -1,4 +1,4 @@
-# FGA-22 article / implementation / evidence matrix
+# FGA-16 article / implementation / evidence matrix
 
 | Article promise | Implementation | Evidence | Status |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | A current track always finishes before the next one starts | `AdaptiveRadioPlayer` advances from `ended`; `finishTrack` is the only handoff | ended-callback test | PASS |
 | Previously played tracks return only after a prudent interval when possible | ten-minute `revisitAfterMs` cooldown with safe relaxation if needed | recency/cooldown test | PASS |
 | Existing audio preferences and fallbacks remain authoritative | `AudioPlayOptions`; `AudioManager` owns playback policy | typecheck plus inherited audio tests | PASS |
-| The article is available without changing earlier articles or the public catalogue | new FGA 16-AUDIO file and one unlisted slug | content validation; static build emitted `/fga/16-audio-the-radio-knows-your-rhythm/` | PASS |
-| The two article images match the FGA visual language | assets branch `FGA-16-audio`, commit `c3513e525c9041f4c4167532213f8685e47f0158` | generated and visually inspected cover and infographic | PASS |
+| The article is available with the definitive series numbering | FGA 16 file and one unlisted slug | final content validation and static build | PASS |
+| The two article images match the FGA visual language | assets branch `FGA-16`, final renumbering commit | generated and visually inspected cover and infographic | PASS |
 
 The matrix does not claim that adaptive music improves player performance or that gameplay telemetry can recover stable personality traits. Those remain future human-study questions.

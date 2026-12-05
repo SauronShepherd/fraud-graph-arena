@@ -21,7 +21,7 @@ const catalogue = [
   song("noir", 0.45, 0.35, 0.65, 0.45),
 ];
 
-describe("FGA-22 adaptive radio model", () => {
+describe("FGA-16 adaptive radio model", () => {
   it("moves a careful, successful player toward calm and bright music", () => {
     const model = new AdaptiveRadioModel(catalogue, { revisitAfterMs: 1_000 });
     for (let index = 0; index < 12; index += 1) {

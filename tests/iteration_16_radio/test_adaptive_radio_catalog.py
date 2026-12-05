@@ -16,8 +16,8 @@ def test_static_catalog_has_one_profile_for_each_canonical_track() -> None:
     yaml_document = yaml.safe_load(YAML_PATH.read_text(encoding="utf-8"))
     json_document = json.loads(JSON_PATH.read_text(encoding="utf-8"))
 
-    assert yaml_document["schema_version"] == "fga16-audio-song-profile-v1"
-    assert json_document["schema_version"] == "fga16-audio-song-profile-v1"
+    assert yaml_document["schema_version"] == "fga16-radio-song-profile-v1"
+    assert json_document["schema_version"] == "fga16-radio-song-profile-v1"
     assert len(yaml_document["songs"]) == 60
     assert len(json_document["songs"]) == 60
     assert {song["id"] for song in yaml_document["songs"]} == {song["id"] for song in json_document["songs"]}

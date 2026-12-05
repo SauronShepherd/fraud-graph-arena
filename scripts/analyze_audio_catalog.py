@@ -236,7 +236,7 @@ def build_catalog(audio_dir: Path) -> list[dict[str, Any]]:
 
 def write_outputs(catalog: list[dict[str, Any]], yaml_path: Path, json_path: Path) -> None:
     document = {
-        "schema_version": "fga16-audio-song-profile-v1",
+        "schema_version": "fga16-radio-song-profile-v1",
         "analysis": {
             "method": "offline signal descriptors from the first 30 seconds; tempo, RMS, spectral centroid, flux, flatness, onset density and conservative chroma mode estimate",
             "source_count": len(catalog),
