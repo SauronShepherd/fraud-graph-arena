@@ -74,7 +74,7 @@ class InMemoryEntityResolutionRepository:
 
     def list_runs(self, round_id: str) -> tuple[ResolutionRun, ...]:
         with self._lock:
-            return tuple(sorted((run for run in self._runs.values() if run.round_id == round_id), key=lambda item: (item.created_at, item.analysis_id)))
+            return tuple(sorted((run for run in self._runs.values() if run.round_id == round_id), key=lambda item: item.created_at))
 
     def find_candidate(self, round_id: str, candidate_id: str) -> IdentityCandidate | None:
         with self._lock:
@@ -101,7 +101,7 @@ class InMemoryEntityResolutionRepository:
 
     def list_reviews(self, round_id: str) -> tuple[IdentityReview, ...]:
         with self._lock:
-            return tuple(sorted((review for review in self._reviews.values() if review.round_id == round_id), key=lambda item: (item.created_at, item.review_id)))
+            return tuple(sorted((review for review in self._reviews.values() if review.round_id == round_id), key=lambda item: item.created_at))
 
 
 class SqliteEntityResolutionRepository:
@@ -172,7 +172,7 @@ class SqliteEntityResolutionRepository:
 
     def list_runs(self, round_id: str) -> tuple[ResolutionRun, ...]:
         with self._connection() as connection:
-            rows = connection.execute("SELECT payload_json FROM identity_resolution_runs WHERE round_id=? ORDER BY created_at, analysis_id", (round_id,)).fetchall()
+            rows = connection.execute("SELECT payload_json FROM identity_resolution_runs WHERE round_id=? ORDER BY created_at, rowid", (round_id,)).fetchall()
         return tuple(_run_from_payload(row["payload_json"]) for row in rows)
 
     def find_candidate(self, round_id: str, candidate_id: str) -> IdentityCandidate | None:
@@ -200,7 +200,7 @@ class SqliteEntityResolutionRepository:
 
     def list_reviews(self, round_id: str) -> tuple[IdentityReview, ...]:
         with self._connection() as connection:
-            rows = connection.execute("SELECT * FROM identity_resolution_reviews WHERE round_id=? ORDER BY created_at, review_id", (round_id,)).fetchall()
+            rows = connection.execute("SELECT * FROM identity_resolution_reviews WHERE round_id=? ORDER BY created_at, rowid", (round_id,)).fetchall()
         return tuple(self._review_from_row(row) for row in rows)
 
     @staticmethod

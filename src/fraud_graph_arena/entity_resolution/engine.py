@@ -155,6 +155,65 @@ class EntityResolutionEngine:
         created_at: str,
     ) -> ResolutionRun:
         """Present curated candidate artifacts without recomputing pairwise matches."""
+        return self._analyze_candidate_rows(
+            raw_candidates,
+            analysis_id=analysis_id,
+            round_id=round_id,
+            idempotency_key=idempotency_key,
+            request_hash=request_hash,
+            focus_record_id=focus_record_id,
+            charged_credits=charged_credits,
+            created_at=created_at,
+            generation_mode="CURATED_APPROXIMATION",
+            actual_engine_run=False,
+            framework_semantics=FRAMEWORK_SEMANTICS,
+            model_version=MODEL_VERSION,
+        )
+
+    def analyze_external_candidates(
+        self,
+        raw_candidates: Iterable[dict[str, Any]],
+        *,
+        analysis_id: str,
+        round_id: str,
+        idempotency_key: str,
+        request_hash: str,
+        focus_record_id: str | None,
+        charged_credits: int,
+        created_at: str,
+    ) -> ResolutionRun:
+        """Normalize candidates returned by a configured local Zingg runner."""
+        return self._analyze_candidate_rows(
+            raw_candidates,
+            analysis_id=analysis_id,
+            round_id=round_id,
+            idempotency_key=idempotency_key,
+            request_hash=request_hash,
+            focus_record_id=focus_record_id,
+            charged_credits=charged_credits,
+            created_at=created_at,
+            generation_mode="REAL_ZINGG_LOCAL",
+            actual_engine_run=True,
+            framework_semantics="ZINGG_NATIVE_ENTITY_RESOLUTION",
+            model_version="zingg-local-runner",
+        )
+
+    def _analyze_candidate_rows(
+        self,
+        raw_candidates: Iterable[dict[str, Any]],
+        *,
+        analysis_id: str,
+        round_id: str,
+        idempotency_key: str,
+        request_hash: str,
+        focus_record_id: str | None,
+        charged_credits: int,
+        created_at: str,
+        generation_mode: str,
+        actual_engine_run: bool,
+        framework_semantics: str,
+        model_version: str,
+    ) -> ResolutionRun:
         candidates: list[IdentityCandidate] = []
         for row in raw_candidates:
             left = str(row.get("left_record_id", ""))
@@ -168,7 +227,11 @@ class EntityResolutionEngine:
             raw_score = str(row.get("estimated_score", "")).strip()
             score = float(raw_score) if raw_score else {"HIGH": 0.90, "MEDIUM": 0.60, "LOW": 0.30}.get(band, 0.50)
             provenance_note = str(row.get("provenance_note", "")).strip()
-            reasons = ["Precomputed Zingg-style candidate artifact; no live comparison was run."]
+            reasons = [
+                "Local Zingg candidate artifact returned by the configured runner."
+                if actual_engine_run
+                else "Precomputed Zingg-style candidate artifact; no live comparison was run."
+            ]
             if provenance_note:
                 reasons.append(provenance_note)
             candidates.append(
@@ -183,12 +246,12 @@ class EntityResolutionEngine:
                     disagreement_fields=disagreements,
                     missing_fields=missing,
                     evidence_reasons=tuple(reasons),
-                    model_version=MODEL_VERSION,
+                    model_version=str(row.get("model_version", model_version)),
                     threshold_version=THRESHOLD_VERSION,
                     normalization_version=NORMALIZATION_VERSION,
-                    framework_semantics=str(row.get("framework_semantics", FRAMEWORK_SEMANTICS)),
-                    generation_mode=str(row.get("generation_mode", "CURATED_APPROXIMATION")),
-                    actual_engine_run=str(row.get("actual_engine_run", "false")).lower() == "true",
+                    framework_semantics=str(row.get("framework_semantics", framework_semantics)),
+                    generation_mode=str(row.get("generation_mode", generation_mode)),
+                    actual_engine_run=actual_engine_run,
                     review_required=True,
                     snapshot_version=str(row.get("snapshot_version", "")),
                 )
@@ -203,12 +266,12 @@ class EntityResolutionEngine:
             status="COMPLETED",
             charged_credits=charged_credits,
             normalization_version=NORMALIZATION_VERSION,
-            model_version=MODEL_VERSION,
+            model_version=model_version,
             threshold_version=THRESHOLD_VERSION,
             snapshot_version=ranked[0].snapshot_version if ranked else "",
-            generation_mode="CURATED_APPROXIMATION",
-            framework_semantics=FRAMEWORK_SEMANTICS,
-            actual_engine_run=False,
+            generation_mode=generation_mode,
+            framework_semantics=framework_semantics,
+            actual_engine_run=actual_engine_run,
             exact_matches=(),
             candidates=ranked,
             created_at=created_at,

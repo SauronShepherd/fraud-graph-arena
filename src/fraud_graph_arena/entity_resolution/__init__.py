@@ -20,10 +20,13 @@ from .repository import (
     SqliteEntityResolutionRepository,
 )
 from .service import EntityResolutionService
+from .providers import LocalZinggProvider, PrecomputedEntityResolutionProvider
 
 __all__ = [
     "EntityResolutionEngine",
     "EntityResolutionService",
+    "LocalZinggProvider",
+    "PrecomputedEntityResolutionProvider",
     "ExactIdentityMatch",
     "IdentityCandidate",
     "IdentityReview",

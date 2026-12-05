@@ -30,16 +30,20 @@ from fraud_graph_arena.web.spa import SpaStaticFiles
 from fraud_graph_arena.workspace import WorkspaceService
 from fraud_graph_arena.workspace.graph_service import GraphInvestigationService
 from fraud_graph_arena.entity_resolution import (
+    EntityResolutionEngine,
     EntityResolutionService,
     InMemoryEntityResolutionRepository,
     SqliteEntityResolutionRepository,
 )
-from fraud_graph_arena.graph_analytics import GraphAnalyticsService
+from fraud_graph_arena.graph_analytics import GraphAnalyticsEngine, GraphAnalyticsService
 from fraud_graph_arena.economy import EconomyService, InMemoryLedgerRepository, SqliteLedgerRepository
 from fraud_graph_arena.case_resolution import CaseResolutionService, InMemorySubmissionRepository, SqliteSubmissionRepository
 from fraud_graph_arena.case_data.graph_investigation import MAX_GRAPH_EDGES, MAX_GRAPH_NODES, initial_subset
 from fraud_graph_arena.observability import ObservabilityRecorder
+from fraud_graph_arena.providers import ProviderMode, select_provider
 from fraud_graph_arena.release_engineering.runtime import load_runtime_context
+from fraud_graph_arena.graph_analytics.providers import LocalGraphFramesProvider
+from fraud_graph_arena.entity_resolution.providers import LocalZinggProvider, PrecomputedEntityResolutionProvider
 
 
 _UUID_PATH_SEGMENT = re.compile(r"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=/|$)", re.IGNORECASE)
@@ -112,7 +116,26 @@ def build_web_container(settings: Settings) -> Container:
         if settings.round_repository == "memory"
         else SqliteEntityResolutionRepository(settings.sqlite_path)
     )
-    entity_resolution = EntityResolutionService(round_service, entity_repository, economy=economy, package_provider=package_for_round)
+    entity_engine = EntityResolutionEngine()
+    entity_provider = None
+    if settings.zingg_mode != ProviderMode.PRECOMPUTED:
+        entity_provider = select_provider(
+            settings.zingg_mode,
+            fallback=PrecomputedEntityResolutionProvider(entity_engine),
+            real=LocalZinggProvider(
+                engine=entity_engine,
+                runner_path=settings.zingg_runner,
+                work_dir=settings.zingg_work_dir,
+            ),
+        )
+    entity_resolution = EntityResolutionService(
+        round_service,
+        entity_repository,
+        engine=entity_engine,
+        economy=economy,
+        package_provider=package_for_round,
+        provider=entity_provider,
+    )
 
     def graph_provider(round_id: str) -> dict:
         round_ = round_service.require(round_id)
@@ -145,6 +168,13 @@ def build_web_container(settings: Settings) -> Container:
         command_repository = SqliteInvestigationCommandRepository(settings.sqlite_path)
 
     submission_repository = InMemorySubmissionRepository() if settings.round_repository == "memory" else SqliteSubmissionRepository(settings.sqlite_path)
+    graph_engine = GraphAnalyticsEngine()
+    if settings.graphframes_mode != ProviderMode.PRECOMPUTED:
+        graph_engine = select_provider(
+            settings.graphframes_mode,
+            fallback=graph_engine,
+            real=LocalGraphFramesProvider(master=settings.spark_master, app_name=settings.spark_app_name),
+        )
     return Container(
         settings=settings,
         academy=academy_registry,
@@ -160,7 +190,7 @@ def build_web_container(settings: Settings) -> Container:
             package_provider=package_for_round,
         ),
         entity_resolution=entity_resolution,
-        graph_analytics=GraphAnalyticsService(round_service, graph_analysis_provider, economy=economy, package_provider=package_for_round),
+        graph_analytics=GraphAnalyticsService(round_service, graph_analysis_provider, engine=graph_engine, economy=economy, package_provider=package_for_round),
         economy=economy,
         case_resolution=CaseResolutionService(round_service, economy, submission_repository, package_provider=package_for_round),
     )

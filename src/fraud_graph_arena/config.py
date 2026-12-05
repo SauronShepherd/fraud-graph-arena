@@ -7,6 +7,8 @@ from typing import Literal
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from fraud_graph_arena.providers import ProviderMode
+
 
 class RuntimeRole(StrEnum):
     WEB = "WEB"
@@ -43,6 +45,13 @@ class Settings(BaseSettings):
     frontend_dist: Path = Path("apps/web/dist")
     observability_enabled: bool = True
     instrumentation_config: Path = Path("contracts/observability/fga18-instrumentation.json")
+
+    graphframes_mode: ProviderMode = ProviderMode.PRECOMPUTED
+    zingg_mode: ProviderMode = ProviderMode.PRECOMPUTED
+    spark_master: str = "local[2]"
+    spark_app_name: str = "fraud-graph-arena-local-analytics"
+    zingg_runner: str | None = None
+    zingg_work_dir: Path = Path(".fga/zingg")
 
     allowed_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 

@@ -45,7 +45,10 @@ class InMemoryLedgerRepository:
 
     def list_for_round(self, round_id: str) -> tuple[LedgerEntry, ...]:
         with self._lock:
-            return tuple(sorted((entry for entry in self._entries.values() if entry.round_id == round_id), key=lambda item: (item.created_at, item.entry_id)))
+            return tuple(sorted(
+                (entry for entry in self._entries.values() if entry.round_id == round_id),
+                key=lambda item: (item.created_at, 0 if item.entry_type == LedgerEntryType.CHARGE else 1, item.entry_id),
+            ))
 
 
 class SqliteLedgerRepository:
@@ -110,7 +113,10 @@ class SqliteLedgerRepository:
 
     def list_for_round(self, round_id: str) -> tuple[LedgerEntry, ...]:
         with self._connect() as connection:
-            rows = connection.execute("SELECT * FROM credit_ledger WHERE round_id=? ORDER BY created_at, entry_id", (round_id,)).fetchall()
+            rows = connection.execute(
+                "SELECT * FROM credit_ledger WHERE round_id=? ORDER BY created_at, CASE WHEN entry_type='CHARGE' THEN 0 ELSE 1 END, entry_id",
+                (round_id,),
+            ).fetchall()
         return tuple(self._from_row(row) for row in rows)
 
     @staticmethod

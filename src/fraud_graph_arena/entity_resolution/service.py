@@ -13,6 +13,7 @@ from fraud_graph_arena.rounds.service import RoundService
 from fraud_graph_arena.shared.errors import ConflictError, InvalidRequestError, NotFoundError
 from fraud_graph_arena.economy import EconomyReservation, EconomyService
 from fraud_graph_arena.observability import instrumented
+from fraud_graph_arena.providers import ProviderBoundaryError
 
 from .engine import EntityResolutionEngine, load_t02_identity_records, load_t02_identity_candidates
 from .models import IdentityReview, ResolutionRun
@@ -33,6 +34,7 @@ class EntityResolutionService:
         new_id: Callable[[], str] = lambda: str(uuid4()),
         economy: EconomyService | None = None,
         package_provider: Callable[[Any], Any] | None = None,
+        provider: Any | None = None,
     ) -> None:
         self._rounds = rounds
         self._repository = repository
@@ -41,6 +43,7 @@ class EntityResolutionService:
         self._new_id = new_id
         self._economy = economy
         self._package_provider = package_provider
+        self._provider = provider
         self._lock = RLock()
 
     @instrumented("domain.entity-resolution.analyze")
@@ -81,13 +84,27 @@ class EntityResolutionService:
                     "charged_credits": analysis_cost,
                     "created_at": created_at,
                 }
-                precomputed_analyze = getattr(self._engine, "analyze_precomputed", None)
-                run = (
-                    precomputed_analyze(precomputed_candidates, **engine_kwargs)
-                    if precomputed_analyze is not None and precomputed_candidates
-                    else self._engine.analyze(records, **engine_kwargs)
-                )
+                if self._provider is not None:
+                    run = self._provider.analyze(records, precomputed_candidates, **engine_kwargs)
+                else:
+                    precomputed_analyze = getattr(self._engine, "analyze_precomputed", None)
+                    run = (
+                        precomputed_analyze(precomputed_candidates, **engine_kwargs)
+                        if precomputed_analyze is not None and precomputed_candidates
+                        else self._engine.analyze(records, **engine_kwargs)
+                    )
                 stored, created = self._repository.accept_run(run)
+            except ProviderBoundaryError as error:
+                if reservation is not None:
+                    self._economy.settle(reservation, None, refund=True)
+                else:
+                    self._rounds.refund(round_id, analysis_cost)
+                raise ConflictError(
+                    code="REAL_PROVIDER_UNAVAILABLE",
+                    title="The configured identity provider is unavailable",
+                    detail=str(error),
+                    recovery="Select PRECOMPUTED or configure the local Zingg runner before retrying.",
+                ) from error
             except Exception:
                 if reservation is not None:
                     self._economy.settle(reservation, None, refund=True)
@@ -231,7 +248,7 @@ class EntityResolutionService:
         latest_reviews: dict[str, IdentityReview] = {}
         for review in self._repository.list_reviews(round_id):
             previous = latest_reviews.get(review.candidate_id)
-            if previous is None or (review.created_at, review.review_id) >= (previous.created_at, previous.review_id):
+            if previous is None or review.created_at >= previous.created_at:
                 latest_reviews[review.candidate_id] = review
         return {candidate_id: review for candidate_id, review in latest_reviews.items() if review.outcome == "ACCEPTED"}
 
