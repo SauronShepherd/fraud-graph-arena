@@ -1,6 +1,6 @@
 # Fraud Graph Arena
 
-This repository is the historical `FGA-12` snapshot of Fraud Graph Arena. The code, tests and receipts in this checkout are authoritative only for this milestone. The complete package-driven MVP is maintained on `FGA-20`; later release claims must not be back-projected here.
+This repository is the historical `FGA-13` snapshot of Fraud Graph Arena. The code, tests and receipts in this checkout are authoritative only for this milestone. The complete package-driven MVP is maintained on `FGA-20`; later release claims must not be back-projected here.
 
 ## Playable result
 
