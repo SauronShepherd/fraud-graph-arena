@@ -39,6 +39,11 @@ export interface OptionalAudioAsset {
   maxConcurrency?: number;
 }
 
+export interface AudioPlayOptions {
+  userInitiated?: boolean;
+  onEnded?: () => void;
+}
+
 export const AUDIO_PREFERENCES_KEY = "fga.narrativeAudio.v1";
 
 export const DEFAULT_AUDIO_PREFERENCES: AudioPreferences = {
@@ -122,7 +127,7 @@ export class AudioManager {
     return this.snapshot();
   }
 
-  async play(asset: OptionalAudioAsset, options: { userInitiated?: boolean } = {}): Promise<"PLAYING" | "FALLBACK" | "SUPPRESSED"> {
+  async play(asset: OptionalAudioAsset, options: AudioPlayOptions = {}): Promise<"PLAYING" | "FALLBACK" | "SUPPRESSED"> {
     if (!asset.src) {
       this.record("MISSING_ASSET", asset.id);
       this.record("FALLBACK_ACTIVATED", asset.id);
@@ -157,6 +162,7 @@ export class AudioManager {
       element.addEventListener("ended", () => {
         this.activeByBus.set(asset.bus, Math.max(0, (this.activeByBus.get(asset.bus) ?? 1) - 1));
         this.record("PLAYBACK_STOP", asset.id);
+        options.onEnded?.();
       }, { once: true });
       return "PLAYING";
     } catch {
