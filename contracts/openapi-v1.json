@@ -232,6 +232,188 @@
         "title": "CreateRoundRequest",
         "type": "object"
       },
+      "GraphEdgeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "directed": {
+            "title": "Directed",
+            "type": "boolean"
+          },
+          "event_time": {
+            "title": "Event Time",
+            "type": "string"
+          },
+          "player_safe_summary": {
+            "title": "Player Safe Summary",
+            "type": "string"
+          },
+          "provenance": {
+            "title": "Provenance",
+            "type": "string"
+          },
+          "relationship_family": {
+            "title": "Relationship Family",
+            "type": "string"
+          },
+          "relationship_id": {
+            "title": "Relationship Id",
+            "type": "string"
+          },
+          "relationship_type": {
+            "title": "Relationship Type",
+            "type": "string"
+          },
+          "source_record_id": {
+            "title": "Source Record Id",
+            "type": "string"
+          },
+          "target_record_id": {
+            "title": "Target Record Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "relationship_id",
+          "source_record_id",
+          "target_record_id",
+          "relationship_family",
+          "relationship_type",
+          "directed",
+          "provenance",
+          "player_safe_summary",
+          "event_time"
+        ],
+        "title": "GraphEdgeResponse",
+        "type": "object"
+      },
+      "GraphNodeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "provenance_ref": {
+            "title": "Provenance Ref",
+            "type": "string"
+          },
+          "record_id": {
+            "title": "Record Id",
+            "type": "string"
+          },
+          "record_subtype": {
+            "title": "Record Subtype",
+            "type": "string"
+          },
+          "record_type": {
+            "title": "Record Type",
+            "type": "string"
+          },
+          "safe_summary": {
+            "title": "Safe Summary",
+            "type": "string"
+          },
+          "source_system_id": {
+            "title": "Source System Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id",
+          "record_type",
+          "label",
+          "safe_summary",
+          "record_subtype",
+          "source_system_id",
+          "provenance_ref"
+        ],
+        "title": "GraphNodeResponse",
+        "type": "object"
+      },
+      "GraphResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "edge_count": {
+            "title": "Edge Count",
+            "type": "integer"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdgeResponse"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "node_count": {
+            "title": "Node Count",
+            "type": "integer"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNodeResponse"
+            },
+            "title": "Nodes",
+            "type": "array"
+          },
+          "omitted_edge_count": {
+            "default": 0,
+            "title": "Omitted Edge Count",
+            "type": "integer"
+          },
+          "omitted_node_count": {
+            "default": 0,
+            "title": "Omitted Node Count",
+            "type": "integer"
+          },
+          "partial": {
+            "default": false,
+            "title": "Partial",
+            "type": "boolean"
+          },
+          "projection_version": {
+            "title": "Projection Version",
+            "type": "string"
+          },
+          "relationship_filters": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Relationship Filters",
+            "type": "array"
+          }
+        },
+        "required": [
+          "projection_version",
+          "nodes",
+          "edges",
+          "node_count",
+          "edge_count"
+        ],
+        "title": "GraphResponse",
+        "type": "object"
+      },
+      "GraphViewRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 100,
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "seeds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "title": "Seeds",
+            "type": "array"
+          }
+        },
+        "title": "GraphViewRequest",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -547,6 +729,9 @@
             "title": "Evidence Count",
             "type": "integer"
           },
+          "graph": {
+            "$ref": "#/components/schemas/GraphResponse"
+          },
           "path_name": {
             "title": "Path Name",
             "type": "string"
@@ -567,7 +752,8 @@
           "suspect_count",
           "path_name",
           "empty_state_code",
-          "actions"
+          "actions",
+          "graph"
         ],
         "title": "WorkspaceResponse",
         "type": "object"
@@ -762,6 +948,65 @@
           }
         },
         "summary": "Create Round",
+        "tags": [
+          "rounds"
+        ]
+      }
+    },
+    "/api/v1/rounds/{round_id}/graph/initial": {
+      "post": {
+        "operationId": "initial_graph_api_v1_rounds__round_id__graph_initial_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "round_id",
+            "required": true,
+            "schema": {
+              "title": "Round Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/GraphViewRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Initial Graph",
         "tags": [
           "rounds"
         ]

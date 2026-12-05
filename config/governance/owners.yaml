@@ -28,6 +28,7 @@ assignments:
   - {path: docs/iteration-03/**, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/iteration-04/**, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/iteration-05/**, owner: delivery-governance, reviewer: architecture-governance}
+  - {path: docs/iteration-06/**, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/iteration-05/*.md, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/iteration-05/SECURITY.md, owner: security-assurance, reviewer: quality-engineering}
   - {path: docs/architecture/**, owner: architecture-governance, reviewer: quality-engineering}
@@ -39,6 +40,7 @@ assignments:
   - {path: src/fraud_graph_arena/case_data/**, owner: architecture-governance, reviewer: security-assurance}
   - {path: contracts/canonical/**, owner: architecture-governance, reviewer: security-assurance}
   - {path: config/canonical-corpus.v1.json, owner: architecture-governance, reviewer: release-management}
+  - {path: config/canonical-reference-rules.v1.json, owner: architecture-governance, reviewer: quality-engineering}
   - {path: config/canonical-validation-checks.v1.json, owner: quality-engineering, reviewer: architecture-governance}
   - {path: config/converters/**, owner: architecture-governance, reviewer: quality-engineering}
   - {path: config/lakehouse/destructive-environments.v1.json, owner: security-assurance, reviewer: architecture-governance}

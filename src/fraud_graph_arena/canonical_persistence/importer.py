@@ -91,7 +91,8 @@ class CanonicalImporter:
                 # The commit succeeded; only the client response was lost.
                 raise
             if run.status not in (ImportStatus.FAILED, ImportStatus.FAILED_CLEANUP): self._transition(run, ImportStatus.FAILED)
-            run.error_code = "CANCELED" if isinstance(exc, ImportCancelled) else type(exc).__name__; run.error_summary = "import canceled by operator" if isinstance(exc, ImportCancelled) else redact_error(str(exc)); run.finished_at_utc = datetime.now(timezone.utc).isoformat();
+            secrets = tuple(str(getattr(self.warehouse, name, "")) for name in ("profile", "warehouse_id", "catalog", "schema"))
+            run.error_code = "CANCELED" if isinstance(exc, ImportCancelled) else type(exc).__name__; run.error_summary = "import canceled by operator" if isinstance(exc, ImportCancelled) else redact_error(str(exc), secrets); run.finished_at_utc = datetime.now(timezone.utc).isoformat();
             if pub_id in self.warehouse.candidates:
                 try: self.warehouse.cleanup_candidate(pub_id)
                 except Exception: run.status = ImportStatus.FAILED_CLEANUP

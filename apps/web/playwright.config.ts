@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const processEnvironment = (globalThis as typeof globalThis & { process?: { env?: Record<string, string | undefined> } }).process?.env;
+const sqlitePath = process.env.FGA_SQLITE_PATH ?? ".fga/e2e.sqlite3";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -20,7 +20,7 @@ export default defineConfig({
       env: {
         FGA_ENVIRONMENT: "test",
         FGA_ROUND_REPOSITORY: "sqlite",
-        FGA_SQLITE_PATH: processEnvironment?.FGA_SQLITE_PATH ?? `${processEnvironment?.TEMP ?? processEnvironment?.TMP ?? processEnvironment?.TMPDIR ?? ".fga"}/fga-e2e-${globalThis.crypto.randomUUID()}.sqlite3`,
+        FGA_SQLITE_PATH: sqlitePath,
         FGA_FRONTEND_DIST: "apps/web/missing-dist"
       }
     },

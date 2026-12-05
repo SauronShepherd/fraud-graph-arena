@@ -11,7 +11,13 @@ def test_candidate_operations_are_registry_resolved(monkeypatch):
     from pathlib import Path
     warehouse = DatabricksWarehouse()
     statements = []
-    monkeypatch.setattr(DatabricksWarehouse, "execute", lambda self, statement: statements.append(statement) or {"status": {"state": "SUCCEEDED"}})
+    def fake_execute(self, statement):
+        statements.append(statement)
+        if "SELECT status,case_id,case_version,snapshot_version,canonical_model_version" in statement:
+            return {"result": {"data_array": [["VALIDATED", "case_1", "1.0.0", "snap_1", "1.0.0"]]}}
+        return {"status": {"state": "SUCCEEDED"}}
+
+    monkeypatch.setattr(DatabricksWarehouse, "execute", fake_execute)
     package = Path("case-data/canonical/v1/T1_THE_MISSING_120_canonical_case_data_v3")
     with (package / "config/cases.csv").open(newline="", encoding="utf-8") as handle:
         row = next(csv.DictReader(handle))

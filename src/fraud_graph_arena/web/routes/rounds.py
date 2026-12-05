@@ -9,6 +9,7 @@ from fraud_graph_arena.web.api_models import (
     OpeningResponse,
     RoundResponse,
     WorkspaceResponse,
+    GraphViewRequest, GraphResponse,
 )
 from fraud_graph_arena.web.mappers import map_opening, map_round, map_workspace
 
@@ -45,3 +46,8 @@ def complete_opening(round_id: str, request: Request, payload: IntroCompletionRe
 @router.get("/{round_id}/workspace", response_model=WorkspaceResponse)
 def workspace(round_id: str, request: Request) -> WorkspaceResponse:
     return map_workspace(request.app.state.container.workspace.get(round_id))
+
+@router.post("/{round_id}/graph/initial", response_model=GraphResponse)
+def initial_graph(round_id: str, request: Request, payload: GraphViewRequest | None = None) -> GraphResponse:
+    body = payload or GraphViewRequest()
+    return GraphResponse.model_validate(request.app.state.container.graph.initial(round_id, body.seeds, body.limit))

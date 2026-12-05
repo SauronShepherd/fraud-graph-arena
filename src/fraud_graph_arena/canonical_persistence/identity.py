@@ -33,7 +33,8 @@ def _typed_node(value):
         if not math.isfinite(value): raise ValueError("non-finite float cannot be fingerprinted")
         return ["float", value.hex()]
     if isinstance(value, datetime):
-        if value.tzinfo is None or value.utcoffset() is None: raise ValueError("naive datetime cannot be fingerprinted")
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("naive datetime cannot be fingerprinted")
         normalized = value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
         return ["datetime", normalized]
     if isinstance(value, date): return ["date", value.isoformat()]
@@ -41,8 +42,10 @@ def _typed_node(value):
     if isinstance(value, list): return ["list", [_typed_node(item) for item in value]]
     if isinstance(value, tuple): return ["tuple", [_typed_node(item) for item in value]]
     if isinstance(value, dict):
-        if any(not isinstance(key, str) for key in value): raise TypeError("canonical JSON object keys must be strings")
-        return ["object", [[key, _typed_node(item)] for key, item in sorted(value.items(), key=lambda item: item[0])]]
+        if any(not isinstance(key, str) for key in value):
+            raise TypeError("canonical JSON object keys must be strings")
+        items = sorted(value.items(), key=lambda item: item[0])
+        return ["object", [[key, _typed_node(item)] for key, item in items]]
     raise TypeError(f"unsupported canonical value type: {type(value).__name__}")
 
 def canonical_json(value) -> str:

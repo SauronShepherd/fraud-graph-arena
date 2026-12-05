@@ -15,7 +15,8 @@ def parse_timestamp(value: str, field: str = "timestamp") -> datetime:
         try: return datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
         except ValueError as exc: raise ValueError(f"{field}: invalid timestamp") from exc
     if not value: raise ValueError(f"{field}: timestamp is required")
-    try: result = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
+    try:
+        result = datetime.fromisoformat(value[:-1] + "+00:00" if value.endswith("Z") else value)
     except ValueError as exc: raise ValueError(f"{field}: invalid timestamp") from exc
     if result.tzinfo is None: raise ValueError(f"{field}: timestamp must include a timezone")
     return result.astimezone(timezone.utc)
