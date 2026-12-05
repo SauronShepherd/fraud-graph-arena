@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 FROM node:22-bookworm-slim AS web-build
 WORKDIR /workspace/apps/web
-COPY apps/web/package.json ./
-RUN npm install --no-audit --no-fund
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY apps/web/ ./
 RUN npm run build
 
@@ -22,4 +22,4 @@ RUN python -m pip install --no-cache-dir .
 COPY --from=web-build /workspace/apps/web/dist ./apps/web/dist
 RUN mkdir -p /data
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "fraud_graph_arena.web.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "fraud_graph_arena.runtime"]

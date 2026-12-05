@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from fraud_graph_arena.catalogue.domain import CaseStatus, PathId, PathStatus
 from fraud_graph_arena.narrative.domain import ComicKind
-from fraud_graph_arena.rounds.domain import RoundStatus
+from fraud_graph_arena.rounds.domain import IntroCompletion, RoundStatus
 
 
 class ApiModel(BaseModel):
@@ -82,6 +82,15 @@ class OpeningResponse(ApiModel):
     case: CaseResponse
     sequence: ComicSequenceResponse
 
+class IntroCompletionRequest(ApiModel):
+    completion: IntroCompletion = IntroCompletion.FINISHED
+
+class ActionAvailability(ApiModel):
+    id: str
+    state: str
+    reason_code: str
+    reason: str
+
 
 class WorkspaceResponse(ApiModel):
     round: RoundResponse
@@ -89,6 +98,9 @@ class WorkspaceResponse(ApiModel):
     board_message: str
     evidence_count: int
     suspect_count: int
+    path_name: str
+    empty_state_code: str
+    actions: list[ActionAvailability]
 
 
 class LiveHealthResponse(ApiModel):

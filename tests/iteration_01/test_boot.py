@@ -4,8 +4,6 @@ from fraud_graph_arena.config import Settings
 
 def test_application_boots_and_registers_walking_skeleton_routes(test_settings: Settings) -> None:
     app = create_app(test_settings)
-    # FastAPI 0.141 represents included routers lazily; the public OpenAPI
-    # contract is stable across that representation change and older pins.
     paths = set(app.openapi()["paths"])
 
     assert "/api/v1/health/live" in paths

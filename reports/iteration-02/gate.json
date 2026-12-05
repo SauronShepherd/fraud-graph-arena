@@ -1,0 +1,117 @@
+{
+  "iteration": "02",
+  "scope": "FGA 00-02 backlog",
+  "timestamp_utc": "2026-11-18T06:47:45.048368+00:00",
+  "commit": "f1110a439f6220c106e3e9f51a22436cb8c1957c",
+  "qualified_source_commit": "f1110a439f6220c106e3e9f51a22436cb8c1957c",
+  "clean_before_gate": false,
+  "status_before_gate": [
+    "M reports/iteration-02/gate.json",
+    "?? consolidate_fga_outline.py",
+    "?? qualification/",
+    "?? reports/iteration-02/docx-review-final/",
+    "?? reports/iteration-02/docx-review-final2/",
+    "?? reports/iteration-03/"
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+  "node_version": "v26.13.1",
+  "npm_version": "11.20.0",
+  "checks": [
+    {
+      "label": "python-tests",
+      "command": [
+        "C:\\Users\\angel.alvarez\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "duration_seconds": 207.006,
+      "stdout": "...............................................                          [100%]\n47 passed in 205.85s (0:03:25)\n",
+      "stderr": ""
+    },
+    {
+      "label": "release-lineage",
+      "command": [
+        "C:\\Users\\angel.alvarez\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/verify_release_lineage.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.492,
+      "stdout": "fga-iteration-00-r1 is an ancestor of f1110a439f6220c106e3e9f51a22436cb8c1957c\n",
+      "stderr": ""
+    },
+    {
+      "label": "board-manifest",
+      "command": [
+        "C:\\Users\\angel.alvarez\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/validate_board_manifest.py"
+      ],
+      "returncode": 0,
+      "duration_seconds": 0.18,
+      "stdout": "board manifest valid\n",
+      "stderr": ""
+    },
+    {
+      "label": "approved-artwork",
+      "command": [
+        "C:\\Users\\angel.alvarez\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/validate_board_manifest.py",
+        "--require-approved-artwork"
+      ],
+      "returncode": 1,
+      "duration_seconds": 0.173,
+      "stdout": "",
+      "stderr": "approved artwork is required for release closure\n"
+    },
+    {
+      "label": "frontend-typecheck",
+      "command": [
+        "npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "returncode": 0,
+      "duration_seconds": 3.717,
+      "stdout": "\n> @fraud-graph-arena/web@0.1.0 typecheck\n> tsc -b --pretty false\n\n",
+      "stderr": ""
+    },
+    {
+      "label": "frontend-build",
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "returncode": 0,
+      "duration_seconds": 4.29,
+      "stdout": "\n> @fraud-graph-arena/web@0.1.0 build\n> tsc -b && vite build\n\nvite v8.2.0 building client environment for production...\n\u001b[2K\ntransforming...\u2713 39 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.45 kB \u2502 gzip:  0.29 kB\ndist/assets/index-CchPKVHs.css    8.19 kB \u2502 gzip:  2.73 kB\ndist/assets/index-Y0MWG9Bj.js   245.19 kB \u2502 gzip: 78.19 kB\n\n\u2713 built in 297ms\n",
+      "stderr": ""
+    },
+    {
+      "label": "frontend-vitest",
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "returncode": 0,
+      "duration_seconds": 17.08,
+      "stdout": "\n> @fraud-graph-arena/web@0.1.0 test\n> vitest run --pool=threads --no-file-parallelism --maxWorkers=1\n\n\n RUN  v4.1.10 C:/Users/angel.alvarez/PycharmProjects/fraud-graph-arena/apps/web\n\n\n Test Files  5 passed (5)\n      Tests  14 passed (14)\n   Start at  07:47:02\n   Duration  15.52s (transform 352ms, setup 3.48s, import 454ms, tests 491ms, environment 9.56s)\n\n",
+      "stderr": "(node:10052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:10052) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    },
+    {
+      "label": "frontend-e2e-accessibility",
+      "command": [
+        "npm.cmd",
+        "run",
+        "test:e2e"
+      ],
+      "returncode": 0,
+      "duration_seconds": 27.346,
+      "stdout": "\n> @fraud-graph-arena/web@0.1.0 test:e2e\n> playwright test\n\n\nRunning 6 tests using 2 workers\n\n  ok 1 e2e\\walking-skeleton.spec.ts:3:1 \u203a Academy walking skeleton preserves comic and board context across refresh (5.4s)\n  ok 2 e2e\\investigation-board.spec.ts:18:5 \u203a I02 investigation board \u203a wide preserves the empty investigation contract (6.6s)\n  ok 3 e2e\\investigation-board.spec.ts:18:5 \u203a I02 investigation board \u203a laptop preserves the empty investigation contract (3.9s)\n  ok 4 e2e\\investigation-board.spec.ts:18:5 \u203a I02 investigation board \u203a portrait preserves the empty investigation contract (3.7s)\n  ok 5 e2e\\investigation-board.spec.ts:33:3 \u203a I02 investigation board \u203a remains usable when decorative board art fails (2.0s)\n  ok 6 e2e\\investigation-board.spec.ts:39:3 \u203a I02 investigation board \u203a preserves state under reduced motion and effective high zoom (1.7s)\n\n  6 passed (25.7s)\n",
+      "stderr": "[WebServer] INFO:     Started server process [33220]\n[WebServer] INFO:     Waiting for application startup.\n[WebServer] INFO:     Application startup complete.\n[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n[WebServer] (node:45232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:37536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:48032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ],
+  "fully_qualified": false
+}

@@ -24,5 +24,5 @@ test("Academy walking skeleton preserves comic and board context across refresh"
   await page.reload();
   await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
   await expect(page.getByText("ACADEMY_001")).toBeVisible();
-  await expect(page.getByText(/right dog reached the right room/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
 });

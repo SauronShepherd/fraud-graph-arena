@@ -1,0 +1,20 @@
+{
+  "article": "FGA-02",
+  "branch": "FGA-02",
+  "source_commit": "f1110a439f6220c106e3e9f51a22436cb8c1957c",
+  "profile": "fga",
+  "identity": "angel.alvarez.pascua@gmail.com",
+  "identity_groups_include": ["admins"],
+  "catalog": "sda_dev",
+  "schema": "sandbox",
+  "warehouse_id": "eded42c9d0a69b84",
+  "statement_id": "01f1e31b-ffc4-183b-b548-328f42e0635c",
+  "statement": "SELECT 1 AS fga02_boundary_probe",
+  "state": "SUCCEEDED",
+  "result": {
+    "fga02_boundary_probe": 1
+  },
+  "read_only": true,
+  "writes_performed": false,
+  "qualification_scope": "Databricks connectivity and profile boundary only; no canonical persistence, publication, or graph-investigation qualification claimed."
+}
