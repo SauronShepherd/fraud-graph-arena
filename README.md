@@ -241,14 +241,14 @@ The MVP does not claim collaboration, an external authentication provider, a vis
 The FGA-20 release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
 
 The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.
-# Emulador local de Genie
+# Genie in My Local
 
-El proyecto incluye un emulador determinista para probar en local las preguntas sencillas que usan la superficie segura de Genie, sin LLM, red ni credenciales de Databricks. Lee únicamente los fixtures `genie/` de los casos publicados con proyección canónica.
+El proyecto incluye un emulador determinista y un fast path de bajo riesgo para probar en local las preguntas sencillas que usan la superficie segura de Genie, sin LLM, red ni credenciales de Databricks. Lee únicamente los fixtures `genie/` de los casos publicados con proyección canónica. La misma intención canónica puede convertirse en un plan SQL read-only (`databricks_plan()`) para que el adaptador gobernado de Databricks lo ejecute; las preguntas complejas siguen necesitando Genie real.
 
 ```powershell
 $env:PYTHONPATH = "src"
 python scripts/run_genie_emulator.py "How many published records and relationships are available for each case_id and case_version?"
 ```
 
-Admite conteos y listados básicos de `records`, `relationships` y casos, con filtros `case_id` y `case_version`, en español o inglés. Las preguntas no reconocidas devuelven `UNSUPPORTED_QUESTION`; las que solicitan verdad protegida, culpable, sospechoso correcto o reglas de finalización devuelven `REFUSED_PROTECTED_DATA`. En ambos casos no se consulta ninguna tabla `truth/`.
+Admite conteos y listados básicos de `records`, `relationships` y casos, con filtros `case_id` y `case_version`, en español o inglés. `classify()` devuelve `LOCAL_FAST_PATH` cuando la orden encaja en la gramática cerrada, `LIVE_GENIE_REQUIRED` cuando debe continuar hacia Genie real y `REFUSED_PROTECTED_DATA` cuando intenta pedir verdad protegida. `databricks_plan()` solo emite SQL cuando la ruta es `DATABRICKS_FAST_PATH`; en ningún caso se consulta una tabla `truth/`.
 
