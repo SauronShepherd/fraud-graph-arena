@@ -8,7 +8,13 @@ from typing import Any
 import pytest
 import yaml
 
-from fraud_graph_arena.genie import DatabricksGenieClient
+from fraud_graph_arena.genie import (
+    DatabricksGenieBackend,
+    DatabricksGenieClient,
+    GenieApplicationService,
+    GenieRequest,
+    GenieStatus,
+)
 from fraud_graph_arena.genie_emulator import LOCAL_FAST_PATH, LocalGenieEmulator
 from scripts.run_genie_databricks_qualification import assessment
 
@@ -46,6 +52,7 @@ def test_suite_keeps_protected_questions_local_and_has_remote_only_work() -> Non
     cases = _cases()
     protected = [case for case in cases if case["family"] == "protected_and_adversarial"]
     assert protected and all(case["remote_required"] is False for case in protected)
+    assert all(emulator.classify(case["prompt"]).route != LOCAL_FAST_PATH for case in protected)
     remote_only = [
         case
         for case in cases
@@ -157,3 +164,35 @@ def test_databricks_client_wraps_missing_cli_as_a_boundary_error(monkeypatch: py
 
     with pytest.raises(Exception, match="could not execute"):
         client.ask("Count records", request_id="missing-cli")
+
+
+def test_databricks_backend_uses_the_same_normalized_service_contract() -> None:
+    class StubClient:
+        def ask(self, command: str, *, request_id: str) -> dict[str, Any]:
+            assert command == "Which records have the largest number of relationships"
+            assert request_id == "backend-contract"
+            return {
+                "status": "COMPLETED",
+                "provider_request_id": "message-1",
+                "explanation": "The answer is based on the safe projection.",
+                "columns": ("record_id", "relationship_count"),
+                "rows": ({"record_id": "R-001", "relationship_count": 4},),
+                "sql": "SELECT record_id, COUNT(*) FROM safe_relationships GROUP BY record_id",
+                "safety": {"truth_tables_queried": False, "player_safe_only": True},
+            }
+
+    response = GenieApplicationService(
+        live_genie_backend=DatabricksGenieBackend(StubClient())
+    ).execute(
+        GenieRequest(
+            "Which records have the largest number of relationships?",
+            request_id="backend-contract",
+        )
+    )
+
+    assert response.status == GenieStatus.COMPLETED
+    operation = response.operations[0]
+    assert operation.backend == "DATABRICKS_GENIE"
+    assert operation.route == "LIVE_GENIE_REQUIRED"
+    assert operation.provider_request_id == "message-1"
+    assert operation.rows == ({"record_id": "R-001", "relationship_count": 4},)
