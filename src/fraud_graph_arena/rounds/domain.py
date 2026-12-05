@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from enum import StrEnum
 
 from fraud_graph_arena.catalogue.domain import PathId
-from fraud_graph_arena.release_engineering.migration import LEGACY_RELEASE_ID
+from fraud_graph_arena.release_engineering.constants import LEGACY_RELEASE_ID
 
 
 class RoundStatus(StrEnum):

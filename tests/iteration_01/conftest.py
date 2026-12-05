@@ -15,7 +15,6 @@ def test_settings(tmp_path: Path) -> Settings:
     return Settings(
         environment="test",
         round_repository="memory",
-        sqlite_path=tmp_path / "rounds.sqlite3",
         frontend_dist=tmp_path / "missing-dist",
         allowed_origins=["http://testserver"],
     )

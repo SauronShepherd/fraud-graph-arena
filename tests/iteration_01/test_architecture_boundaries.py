@@ -10,7 +10,6 @@ FORBIDDEN_INFRASTRUCTURE_IMPORTS = {
     "fastapi",
     "pydantic",
     "pydantic_settings",
-    "sqlite3",
     "uvicorn",
 }
 

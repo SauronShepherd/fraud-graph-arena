@@ -5,6 +5,7 @@ import sqlite3
 from pathlib import Path
 
 from fraud_graph_arena.shared.errors import ConflictError
+from fraud_graph_arena.storage.sqlite import connect
 
 from ..service import InvestigationCommand
 
@@ -18,9 +19,7 @@ class SqliteInvestigationCommandRepository:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self._path, timeout=5, isolation_level=None)
-        connection.row_factory = sqlite3.Row
-        return connection
+        return connect(self._path, isolation_level=None)
 
     def _initialize(self) -> None:
         with self._connect() as connection:

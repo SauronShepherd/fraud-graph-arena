@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 // Keep the local test runner quiet when the host exports a forced colour flag.
 process.env.FORCE_COLOR = "0";
 
-const sqlitePath = process.env.FGA_SQLITE_PATH ?? ".fga/e2e.sqlite3";
+const sqlitePath = process.env.FGA_SQLITE_PATH ?? ".fga-playwright.sqlite3";
 const pythonCommand = process.env.FGA_PYTHON ?? "python";
 const remoteBaseURL = process.env.FGA_E2E_BASE_URL?.trim();
 const appToken = process.env.FGA_APP_TOKEN?.trim();

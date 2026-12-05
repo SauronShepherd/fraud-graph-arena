@@ -93,7 +93,6 @@ def main() -> int:
             "errors": manifest_errors,
         },
         "profile_identity": identity,
-        "docker_execution_on_databricks": False,
         "databricks_public_boundary": {
             "status": "pass" if remote_pass else ("skipped" if args.skip_profile_check else "fail"),
             "package_count": len(remote),

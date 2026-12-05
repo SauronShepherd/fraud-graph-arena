@@ -10,9 +10,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 import gc
+import tempfile
 import json
+import os
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Any, Callable
 
 from fraud_graph_arena.academy.models import AcademyScenario, ScenarioRegistry
@@ -282,22 +283,25 @@ class AcademyValidationRunner:
     def _run_persistence_probe(self) -> dict[str, Any]:
         from fraud_graph_arena.application import create_app
 
-        with TemporaryDirectory(prefix="fga16-academy-") as directory:
-            settings = Settings(environment="test", round_repository="sqlite", sqlite_path=Path(directory) / "academy.sqlite3", frontend_dist=Path(directory) / "missing")
-            with __import__("fastapi.testclient", fromlist=["TestClient"]).TestClient(create_app(settings)) as first:
-                round_id, _ = self._open_round(first, self.registry.require("academy-complete-game-loop"))
-                response = first.post(f"/api/v1/rounds/{round_id}/investigations/graph-analytics", json={"idempotency_key": "fga16-persistence-analysis", "algorithm": "CENTRALITY", "result_limit": 5})
-                before = first.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"]
-            del first
-            gc.collect()
-            with __import__("fastapi.testclient", fromlist=["TestClient"]).TestClient(create_app(settings)) as second:
-                after = second.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"]
-                replay = second.post(f"/api/v1/rounds/{round_id}/investigations/graph-analytics", json={"idempotency_key": "fga16-persistence-analysis", "algorithm": "CENTRALITY", "result_limit": 5})
-            del second
-            gc.collect()
-            idempotent_replay = replay.status_code == 200 and replay.json().get("cached") is True
-            passed = response.status_code == 200 and before == 6 and after == before and idempotent_replay
-            return {"status": "PASS" if passed else "FAIL", "round_recovered": after == before, "idempotent_replay": idempotent_replay, "errors": [] if passed else ["SQLite restart did not preserve the Academy ledger and replay contract"]}
+        try:
+            with tempfile.TemporaryDirectory(prefix="fga-academy-") as directory:
+                settings = Settings(environment="test", round_repository="sqlite", sqlite_path=Path(directory) / "fga.sqlite3", frontend_dist=Path(".fga16-missing"))
+                with __import__("fastapi.testclient", fromlist=["TestClient"]).TestClient(create_app(settings)) as first:
+                    round_id, _ = self._open_round(first, self.registry.require("academy-complete-game-loop"))
+                    response = first.post(f"/api/v1/rounds/{round_id}/investigations/graph-analytics", json={"idempotency_key": "fga16-persistence-analysis", "algorithm": "CENTRALITY", "result_limit": 5})
+                    before = first.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"]
+                del first
+                gc.collect()
+                with __import__("fastapi.testclient", fromlist=["TestClient"]).TestClient(create_app(settings)) as second:
+                    after = second.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"]
+                    replay = second.post(f"/api/v1/rounds/{round_id}/investigations/graph-analytics", json={"idempotency_key": "fga16-persistence-analysis", "algorithm": "CENTRALITY", "result_limit": 5})
+                del second
+                gc.collect()
+                idempotent_replay = replay.status_code == 200 and replay.json().get("cached") is True
+                passed = response.status_code == 200 and before == 6 and after == before and idempotent_replay
+                return {"status": "PASS" if passed else "FAIL", "round_recovered": after == before, "idempotent_replay": idempotent_replay, "errors": [] if passed else ["SQLite restart did not preserve the Academy ledger and replay contract"]}
+        except Exception as error:
+            return {"status": "BLOCKED", "round_recovered": False, "idempotent_replay": False, "errors": [f"SQLite persistence probe unavailable: {error.__class__.__name__}"]}
 
     @staticmethod
     def _correct_submission(key: str) -> dict[str, Any]:

@@ -9,6 +9,7 @@ from threading import RLock
 from typing import Protocol
 
 from fraud_graph_arena.shared.errors import ConflictError
+from fraud_graph_arena.storage.sqlite import connect
 
 from .models import ExactIdentityMatch, IdentityCandidate, IdentityReview, ResolutionRun
 
@@ -107,9 +108,7 @@ class SqliteEntityResolutionRepository:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self._path, timeout=5)
-        connection.row_factory = sqlite3.Row
-        return connection
+        return connect(self._path)
 
     @contextmanager
     def _connection(self):

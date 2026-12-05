@@ -121,7 +121,6 @@ def test_submission_anchor_limit_is_enforced(client) -> None:
 
 
 def test_sqlite_restart_restores_the_nested_ethical_assessment(tmp_path: Path) -> None:
-    settings = Settings(environment="test", round_repository="sqlite", sqlite_path=tmp_path / "restart.sqlite3", frontend_dist=tmp_path / "missing")
     with TestClient(create_app(settings)) as first_client:
         round_id = active_t02(first_client)
         first = first_client.post(

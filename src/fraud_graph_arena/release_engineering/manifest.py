@@ -18,7 +18,7 @@ class ReleaseManifestError(ValueError):
 UNIT_DEFINITIONS: tuple[tuple[str, str, str, str], ...] = (
     ("frontend", "fga19-web-v1", "apps/web/src", "frontend"),
     ("python_backend", "fga19-python-v1", "src/fraud_graph_arena", "backend"),
-    ("database_migrations", "fga19-rounds-migration-v2", "src/fraud_graph_arena/release_engineering/migration.py", "migration"),
+    ("database_migrations", "fga-local-sqlite-migration-v1", "src/fraud_graph_arena/release_engineering/migration.py", "migration"),
     ("case_packages", "fga13-package-v1", "case-packages", "case-content"),
     ("graph_assets", "fga02-board-assets-v1", "apps/web/public/assets/board/v1/manifest.json", "assets"),
     ("narrative_registry", "fga20-narrative-registry-v2", "config/narrative/legacy-media.v2.json", "narrative"),
@@ -32,7 +32,6 @@ CI_STAGES: tuple[dict[str, Any], ...] = (
     {"id": "contracts", "command": "python scripts/validate_fga19_release.py", "blocks": "merge"},
     {"id": "case-validation", "command": "python scripts/validate_case_packages.py", "blocks": "release"},
     {"id": "end-to-end", "command": "npm run test:e2e -- --workers=1", "blocks": "release"},
-    {"id": "container-build", "command": "docker compose --profile local-build build web", "blocks": "release"},
     {"id": "deployment-smoke", "command": "python scripts/fga19_release_smoke.py", "blocks": "promotion"},
 )
 

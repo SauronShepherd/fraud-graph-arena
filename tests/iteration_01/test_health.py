@@ -30,6 +30,7 @@ def test_version_exposes_only_safe_runtime_metadata(client: TestClient) -> None:
         "environment": "test",
     }
     body = response.text.lower()
-    assert "sqlite_path" not in body
+    assert "database_url" not in body
+    assert "lakebase_url" not in body
     assert "password" not in body
     assert "secret" not in body

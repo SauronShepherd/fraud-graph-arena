@@ -38,21 +38,25 @@ class Settings(BaseSettings):
     contract_version: str = "v1"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
-    round_repository: Literal["memory", "sqlite"] = "sqlite"
+    round_repository: Literal["memory", "sqlite", "lakebase"] = "sqlite"
     sqlite_path: Path = Path(".fga/fga.sqlite3")
+    lakebase_url: str = ""
     frontend_dist: Path = Path("apps/web/dist")
     observability_enabled: bool = True
     instrumentation_config: Path = Path("contracts/observability/fga18-instrumentation.json")
+    require_player_identity: bool = False
 
     allowed_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
     @model_validator(mode="after")
     def validate_production_safety(self) -> "Settings":
         if self.environment == "production":
-            if self.round_repository == "memory":
-                raise ValueError("production requires a durable round repository")
+            if self.round_repository != "lakebase":
+                raise ValueError("production requires the Lakebase round repository")
             if "*" in self.allowed_origins:
                 raise ValueError("production CORS origins must be explicit")
+        if self.round_repository == "lakebase" and not self.lakebase_url:
+            raise ValueError("lakebase requires FGA_LAKEBASE_URL")
         if not self.api_prefix.startswith("/"):
             raise ValueError("api_prefix must begin with '/'")
         return self

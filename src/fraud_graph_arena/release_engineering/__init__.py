@@ -9,7 +9,7 @@ from .manifest import (
     package_digest,
     validate_release_manifest,
 )
-from .migration import LEGACY_RELEASE_ID, ROUND_MIGRATION_VERSION, apply_round_migrations
+from .constants import LEGACY_RELEASE_ID, ROUND_MIGRATION_VERSION
 from .promotion import ReleasePromotion
 from .runtime import ReleaseContext, load_runtime_context
 
@@ -22,7 +22,6 @@ __all__ = [
     "ReleaseContext",
     "ReleaseManifestError",
     "ReleasePromotion",
-    "apply_round_migrations",
     "build_release_manifest",
     "evaluate_saved_round",
     "load_release_manifest",

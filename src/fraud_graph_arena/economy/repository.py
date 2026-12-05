@@ -8,6 +8,7 @@ from threading import RLock
 from typing import Protocol
 
 from fraud_graph_arena.shared.errors import ConflictError
+from fraud_graph_arena.storage.sqlite import connect
 from fraud_graph_arena.observability import instrumented
 
 from .models import ECONOMY_VERSION, LedgerEntry, LedgerEntryType
@@ -55,9 +56,7 @@ class SqliteLedgerRepository:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self._path, timeout=5)
-        connection.row_factory = sqlite3.Row
-        return connection
+        return connect(self._path)
 
     def _initialize(self) -> None:
         with self._connect() as connection:

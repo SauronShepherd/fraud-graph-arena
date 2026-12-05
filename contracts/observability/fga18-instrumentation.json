@@ -23,6 +23,15 @@
     {"id": "repository.sqlite.ledger.get-charge", "target": "fraud_graph_arena.economy.repository:SqliteLedgerRepository.get_charge", "kind": "repository", "enabled": true, "redaction_policy": "safe", "options": {"operation": "select", "resource": "credit_ledger"}},
     {"id": "repository.sqlite.ledger.add", "target": "fraud_graph_arena.economy.repository:SqliteLedgerRepository.add", "kind": "repository", "enabled": true, "redaction_policy": "safe", "options": {"operation": "insert", "resource": "credit_ledger"}},
     {"id": "repository.sqlite.ledger.update", "target": "fraud_graph_arena.economy.repository:SqliteLedgerRepository.update", "kind": "repository", "enabled": true, "redaction_policy": "safe", "options": {"operation": "update", "resource": "credit_ledger"}},
+    {"id": "genie.request.received", "target": "fraud_graph_arena.genie.service:GenieApplicationService.execute", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_command": false}},
+    {"id": "genie.route.decided", "target": "fraud_graph_arena.genie.service:GenieApplicationService.execute", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_command": false}},
+    {"id": "genie.request.sent", "target": "fraud_graph_arena.genie.adapters", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_command": false}},
+    {"id": "genie.response.received", "target": "fraud_graph_arena.genie.adapters", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_rows": false}},
+    {"id": "genie.sql.generated", "target": "fraud_graph_arena.genie.sql", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_parameters": false}},
+    {"id": "genie.sql.submitted", "target": "fraud_graph_arena.genie.adapters", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_parameters": false}},
+    {"id": "genie.sql.response.received", "target": "fraud_graph_arena.genie.adapters", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_rows": false}},
+    {"id": "genie.response.completed", "target": "fraud_graph_arena.genie.service:GenieApplicationService.execute", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_rows": false}},
+    {"id": "genie.request.failed", "target": "fraud_graph_arena.genie.service:GenieApplicationService.execute", "kind": "analytics", "enabled": true, "redaction_policy": "safe", "options": {"capture_command": false}},
     {"id": "test.async-probe", "target": "tests.iteration_18:test_async_probe", "kind": "test", "enabled": true, "redaction_policy": "safe", "options": {"purpose": "semantic-preservation"}}
   ]
 }

@@ -16,18 +16,19 @@ from fraud_graph_arena.observability import instrumented
 
 from .evaluator import evaluate, published_record_ids
 from .models import SCORING_VERSION, SubmissionResult
-from .repository import SubmissionRepository
+from .ports import SubmissionRepository
 
 
 KEY_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
 
 
 class CaseResolutionService:
-    def __init__(self, rounds: RoundService, economy: EconomyService, repository: SubmissionRepository, *, package_provider: Callable[[Any], Any] | None = None, now: Callable[[], datetime] = lambda: datetime.now(UTC), new_id: Callable[[], str] = lambda: str(uuid4())) -> None:
+    def __init__(self, rounds: RoundService, economy: EconomyService, repository: SubmissionRepository, *, package_provider: Callable[[Any], Any] | None = None, use_qa_scenarios: bool = False, now: Callable[[], datetime] = lambda: datetime.now(UTC), new_id: Callable[[], str] = lambda: str(uuid4())) -> None:
         self._rounds = rounds
         self._economy = economy
         self._repository = repository
         self._package_provider = package_provider
+        self._use_qa_scenarios = use_qa_scenarios
         self._now = now
         self._new_id = new_id
 
@@ -59,7 +60,7 @@ class CaseResolutionService:
         unknown_evidence = sorted(set(evidence_record_ids) - published_record_ids(package))
         if unknown_evidence:
             raise NotFoundError(code="EVIDENCE_NOT_AVAILABLE", title="An evidence anchor is unavailable", detail=f"The published case does not contain: {', '.join(unknown_evidence[:5])}.")
-        score, ending, dimensions, false_accusations, complete, title, narrative = evaluate(round_, package, self._economy.ledger(round_id), suspect_record_ids, evidence_claim_ids)
+        score, ending, dimensions, false_accusations, complete, title, narrative = evaluate(round_, package, self._economy.ledger(round_id), suspect_record_ids, evidence_claim_ids, use_qa_scenarios=self._use_qa_scenarios)
         ethics = assess_submission(
             package,
             suspect_record_ids=suspect_record_ids,
@@ -73,7 +74,14 @@ class CaseResolutionService:
             submission_id=self._new_id(), round_id=round_id, idempotency_key=idempotency_key, status="RECORDED", score=score, ending_code=ending, ending_title=title, ending_narrative=narrative, dimensions=dimensions, false_accusations=false_accusations, required_claims_complete=complete, submitted_suspect_count=len(set(suspect_record_ids)), credits_remaining=round_.credits_remaining, scoring_version=package.scoring_version, economy_version=package.economy_version, created_at=self._now().astimezone(UTC).isoformat(), request_hash=request_hash, ethics=ethics,
         )
         self._repository.add(result)
-        self._rounds.submit(round_id, result.submission_id)
+        try:
+            self._rounds.submit(round_id, result.submission_id)
+        except Exception:
+            # The repository and round services currently have separate
+            # connection scopes. Remove the receipt if closing the round fails,
+            # so a transient/competing failure cannot leave an orphan receipt.
+            self._repository.delete(result.submission_id)
+            raise
         return result, True
 
     def get(self, round_id: str) -> SubmissionResult | None:

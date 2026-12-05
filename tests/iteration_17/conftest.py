@@ -14,9 +14,8 @@ def client(tmp_path: Path) -> Iterator[TestClient]:
     frontend.mkdir()
     (frontend / "index.html").write_text("<html><body>FGA</body></html>", encoding="utf-8")
     settings = Settings(
-        environment="production",
-        round_repository="sqlite",
-        sqlite_path=tmp_path / "rounds.sqlite3",
+        environment="test",
+        round_repository="memory",
         frontend_dist=frontend,
         allowed_origins=[],
     )

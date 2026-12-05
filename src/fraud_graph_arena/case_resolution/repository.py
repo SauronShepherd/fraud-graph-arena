@@ -8,6 +8,7 @@ from threading import RLock
 from typing import Protocol
 
 from fraud_graph_arena.shared.errors import ConflictError
+from fraud_graph_arena.storage.sqlite import connect
 
 from fraud_graph_arena.ethics.models import EvidenceStatement, EthicalAssessment
 
@@ -18,6 +19,7 @@ class SubmissionRepository(Protocol):
     def get_by_key(self, round_id: str, idempotency_key: str) -> SubmissionResult | None: ...
     def add(self, result: SubmissionResult) -> None: ...
     def list_for_round(self, round_id: str) -> tuple[SubmissionResult, ...]: ...
+    def delete(self, submission_id: str) -> None: ...
 
 
 def _payload(result: SubmissionResult) -> str:
@@ -63,6 +65,13 @@ class InMemorySubmissionRepository:
         with self._lock:
             return tuple(sorted((item for item in self._results.values() if item.round_id == round_id), key=lambda item: (item.created_at, item.submission_id)))
 
+    def delete(self, submission_id: str) -> None:
+        with self._lock:
+            for key, result in tuple(self._results.items()):
+                if result.submission_id == submission_id:
+                    del self._results[key]
+                    return
+
 
 class SqliteSubmissionRepository:
     def __init__(self, path: Path) -> None:
@@ -71,9 +80,7 @@ class SqliteSubmissionRepository:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self._path, timeout=5)
-        connection.row_factory = sqlite3.Row
-        return connection
+        return connect(self._path)
 
     def _initialize(self) -> None:
         with self._connect() as connection:
@@ -99,3 +106,7 @@ class SqliteSubmissionRepository:
         with self._connect() as connection:
             rows = connection.execute("SELECT payload_json FROM case_submissions WHERE round_id=? ORDER BY created_at, submission_id", (round_id,)).fetchall()
         return tuple(_from_payload(row["payload_json"]) for row in rows)
+
+    def delete(self, submission_id: str) -> None:
+        with self._connect() as connection:
+            connection.execute("DELETE FROM case_submissions WHERE submission_id=?", (submission_id,))

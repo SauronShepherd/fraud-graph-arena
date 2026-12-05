@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 import re
@@ -14,9 +14,9 @@ from fraud_graph_arena.shared.errors import ConflictError, InvalidRequestError, 
 from fraud_graph_arena.economy import EconomyReservation, EconomyService
 from fraud_graph_arena.observability import instrumented
 
-from .engine import EntityResolutionEngine, load_t02_identity_records
+from .engine import ZinggEmulator, load_t02_identity_records
 from .models import IdentityReview, ResolutionRun
-from .repository import EntityResolutionRepository
+from .ports import EntityResolutionRepository, ZinggProvider
 
 IDEMPOTENCY_KEY_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
 ANALYSIS_COST = 3
@@ -28,7 +28,7 @@ class EntityResolutionService:
         rounds: RoundService,
         repository: EntityResolutionRepository,
         *,
-        engine: EntityResolutionEngine | None = None,
+        engine: ZinggProvider | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
         new_id: Callable[[], str] = lambda: str(uuid4()),
         economy: EconomyService | None = None,
@@ -36,12 +36,13 @@ class EntityResolutionService:
     ) -> None:
         self._rounds = rounds
         self._repository = repository
-        self._engine = engine or EntityResolutionEngine()
+        self._engine = engine or ZinggEmulator()
         self._now = now
         self._new_id = new_id
         self._economy = economy
         self._package_provider = package_provider
         self._lock = RLock()
+        self._last_review_created_at: dict[str, datetime] = {}
 
     @instrumented("domain.entity-resolution.analyze")
     def analyze(self, round_id: str, idempotency_key: str, focus_record_id: str | None = None) -> tuple[ResolutionRun, bool]:
@@ -113,6 +114,7 @@ class EntityResolutionService:
                 if existing.request_hash != request_hash:
                     raise ConflictError(code="IDEMPOTENCY_KEY_REUSED", title="Review request identity was reused", detail="The idempotency key already belongs to a different candidate review.", recovery="Use the original review request or choose a new idempotency key.")
                 return existing, False
+            created_at = self._next_review_timestamp(round_id)
             review = IdentityReview(
                 review_id=self._new_id(),
                 round_id=round_id,
@@ -121,7 +123,7 @@ class EntityResolutionService:
                 request_hash=request_hash,
                 outcome=outcome,
                 status="RECORDED",
-                created_at=self._now().astimezone(UTC).isoformat(),
+                created_at=created_at,
             )
             return self._repository.accept_review(review)
 
@@ -157,6 +159,22 @@ class EntityResolutionService:
                 event_time=review.created_at,
             ))
         return {**graph, "edges": tuple(sorted(edges, key=lambda edge: edge.relationship_id)), "edge_count": len(edges)}
+
+    def _next_review_timestamp(self, round_id: str) -> str:
+        """Return an ordered timestamp when the system clock has equal precision.
+
+        Review repositories sort history by ``created_at``.  Two immediate
+        requests can receive the same clock value, so the UUID tie-breaker
+        would otherwise make a later rejection appear older than an earlier
+        acceptance.  Keeping the ordering monotonic per round preserves the
+        latest-review contract for both memory and durable repositories.
+        """
+        current = self._now().astimezone(UTC)
+        previous = self._last_review_created_at.get(round_id)
+        if previous is not None and current <= previous:
+            current = previous + timedelta(microseconds=1)
+        self._last_review_created_at[round_id] = current
+        return current.isoformat()
 
     @staticmethod
     def _validate_key(key: str) -> None:

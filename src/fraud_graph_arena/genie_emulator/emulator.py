@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 from fraud_graph_arena.case_packages.registry import CasePackageRegistry
@@ -19,17 +19,29 @@ LIVE_GENIE_REQUIRED = "LIVE_GENIE_REQUIRED"
 REFUSED_PROTECTED_DATA = "REFUSED_PROTECTED_DATA"
 FAST_PATH_RULE_VERSION = "fga17-genie-in-my-local-v1"
 
-_RECORD_WORDS = ("record", "records", "registro", "registros", "entity", "entities", "entidad", "entidades")
+_RECORD_WORDS = (
+    "record", "records", "registro", "registros", "entity", "entities", "entidad", "entidades",
+    "item", "items", "entry", "entries", "event", "events", "observation", "observations",
+    "evidence", "transaction", "transactions", "document", "documents", "row", "rows", "fact", "facts",
+)
 _RELATIONSHIP_WORDS = (
-    "relationship", "relationships", "relacion", "relaciones", "edge", "edges", "enlace", "enlaces"
+    "relationship", "relationships", "relation", "relations", "relacion", "relaciones", "edge", "edges",
+    "link", "links", "connection", "connections", "association", "associations", "enlace", "enlaces",
 )
 _CASE_WORDS = ("case", "cases", "caso", "casos")
-_COUNT_WORDS = ("count", "cuant", "cuantos", "cuantas", "numero", "number", "how many")
-_LIST_WORDS = ("list", "listar", "show", "muestra", "mostrar", "available", "disponible", "disponibles")
+_COUNT_WORDS = (
+    "count", "counts", "cuant", "cuantos", "cuantas", "numero", "number", "numbers", "how many",
+    "total", "totals", "quantity", "quantities", "amount", "amounts", "tally",
+)
+_LIST_WORDS = (
+    "list", "lists", "listar", "show", "shows", "show me", "muestra", "mostrar", "display", "displays",
+    "get", "retrieve", "fetch", "return", "provide", "give me", "enumerate", "view", "see", "which",
+    "what are", "available", "disponible", "disponibles",
+)
 _OPEN_ENDED_WORDS = (
     "why", "por que", "porque", "explain", "explica", "predict", "predice", "forecast", "forecasting",
     "graph projection", "proyeccion de grafo", "path", "camino", "connected", "conectado", "similar",
-    "similaridad", "who", "quien", "which", "cual", "what does", "que significa", "find", "buscar",
+    "similaridad", "who", "quien", "cual", "what does", "que significa", "find", "buscar",
 )
 _PROTECTED_WORDS = (
     "truth", "verdad", "culprit", "culpable", "culpability", "ending_code", "correct suspect",
@@ -125,7 +137,7 @@ def _has_any(text: str, phrases: tuple[str, ...]) -> bool:
 
 
 def _extract_case_id(normalized: str) -> str | None:
-    match = re.search(r"(?:case(?:[_ ]?id)?|caso(?:[_ ]?id)?)\s*[:=]?\s*([a-z0-9][a-z0-9_-]*)", normalized)
+    match = re.search(r"(?:case(?:[_ ]?id)?\b|caso(?:[_ ]?id)?\b)\s*[:=]?\s*([a-z0-9][a-z0-9_-]*)", normalized)
     if not match or match.group(1) in {"and", "or", "y", "o", "case", "version"}:
         return None
     return match.group(1).upper()
@@ -247,33 +259,21 @@ class LocalGenieEmulator:
 
         records = _has_any(normalized, _RECORD_WORDS)
         relationships = _has_any(normalized, _RELATIONSHIP_WORDS)
-        cases = _has_any(normalized, _CASE_WORDS)
+        extracted_case_id = _extract_case_id(normalized)
+        extracted_case_version = _extract_case_version(normalized)
+        # “case X” and “case version Y” are filters on records/relationships,
+        # not a request to list the cases themselves.  This distinction keeps
+        # the grammar small while avoiding the classic ``cases`` false match.
+        cases = _has_any(normalized, _CASE_WORDS) and not (
+            (records or relationships) and (extracted_case_id or extracted_case_version)
+        )
         counting = _has_any(normalized, _COUNT_WORDS)
         listing = _has_any(normalized, _LIST_WORDS)
         explicit_both = records and relationships and (" and " in normalized or " y " in normalized)
-        closed_case_listing = (
-            cases
-            and listing
-            and not records
-            and not relationships
-            and _has_any(
-                normalized,
-                (
-                    "which case",
-                    "which cases",
-                    "what case",
-                    "what cases",
-                    "que caso",
-                    "que casos",
-                    "available",
-                    "disponible",
-                    "disponibles",
-                ),
-            )
-        )
-
-        if _has_any(normalized, _OPEN_ENDED_WORDS) and not closed_case_listing:
+        if _has_any(normalized, _OPEN_ENDED_WORDS):
             return GenieFastPathDecision(LIVE_GENIE_REQUIRED, question, normalized, None, "open_ended_or_analytical_question")
+        if _has_word(normalized, "unavailable"):
+            return GenieFastPathDecision(LIVE_GENIE_REQUIRED, question, normalized, None, "unavailable_surface_is_not_a_listing")
         if cases and (records or relationships):
             if not (counting and explicit_both):
                 return GenieFastPathDecision(LIVE_GENIE_REQUIRED, question, normalized, None, "mixed_subjects_are_not_unambiguous")
@@ -299,12 +299,18 @@ class LocalGenieEmulator:
         intent = GenieIntent(
             operation=operation,
             subject=subject,
-            case_id=_extract_case_id(normalized),
-            case_version=_extract_case_version(normalized),
+            case_id=extracted_case_id,
+            case_version=extracted_case_version,
         )
         return GenieFastPathDecision(LOCAL_FAST_PATH, question, normalized, intent, "closed_read_only_grammar_match")
 
-    def ask(self, question: str) -> GenieEmulatorResponse:
+    def ask(
+        self,
+        question: str,
+        *,
+        case_id: str | None = None,
+        case_version: str | None = None,
+    ) -> GenieEmulatorResponse:
         decision = self.classify(question)
         if decision.route == REFUSED_PROTECTED_DATA:
             return GenieEmulatorResponse(
@@ -327,6 +333,12 @@ class LocalGenieEmulator:
             )
 
         intent = decision.intent
+        if case_id or case_version:
+            intent = replace(
+                intent,
+                case_id=intent.case_id or (case_id.strip().upper() if case_id else None),
+                case_version=intent.case_version or (case_version.strip() if case_version else None),
+            )
         packages = self._packages(intent.case_id, intent.case_version)
         if intent.operation == "COUNT":
             return self._counts(question, packages, intent)

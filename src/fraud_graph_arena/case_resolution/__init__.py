@@ -2,6 +2,7 @@
 
 from .models import SubmissionResult, ScoreDimensions
 from .repository import InMemorySubmissionRepository, SqliteSubmissionRepository
+from .lakebase_repository import LakebaseSubmissionRepository
 from .service import CaseResolutionService
 
-__all__ = ["CaseResolutionService", "InMemorySubmissionRepository", "ScoreDimensions", "SqliteSubmissionRepository", "SubmissionResult"]
+__all__ = ["CaseResolutionService", "InMemorySubmissionRepository", "SqliteSubmissionRepository", "LakebaseSubmissionRepository", "ScoreDimensions", "SubmissionResult"]

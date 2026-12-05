@@ -1,0 +1,119 @@
+# Genie service boundary
+
+The game exposes one provider-neutral application service:
+
+```text
+player command
+    -> GenieRequest
+    -> deterministic local classifier
+    -> canonical intent
+    -> local fixture or canonical SQL (Lakebase/Databricks SQL)
+    -> GenieResponse
+```
+
+`GenieApplicationService` is the routing policy. It always asks the local
+backend first. A safe local intent is never sent to an external provider.
+Unsupported questions can use the generic injected `ExternalGenieBackend` or
+`DatabricksGenieBackend` only when an integration supplies one; the local
+container does not create that connection. Protected truth and SQL-like input
+fail closed.
+
+## Contract
+
+The public contract is `fga-genie-contract-v1` and contains one normalized
+operation result per command. It includes status, route, backend, canonical
+intent, optional SQL, columns, rows, safety, provenance, normalized errors and
+basic response statistics. Provider-specific SDK objects are not part of this
+contract.
+
+The local parser supports a deliberately small closed grammar: count or list
+cases, records and relationships, with optional `case_id` and `case_version`
+filters. Explicit separators allow multiple commands in one request. The
+conjunction in “records and relationships” remains one compound count, while
+“count records and list relationships” becomes two operations.
+
+## SQL targets
+
+`render_sql()` returns one canonical SQL text for `LOCAL`, `LAKEBASE`,
+`DATABRICKS_SQL` and `GENIE`. It uses the logical governed views
+`genie_records`, `genie_relationships` and `genie_publications`, plus named
+parameters such as `:case_id`. It never interpolates a catalog, schema or case
+value into the public statement, so the SQL and its fingerprint remain stable
+across supported targets.
+
+Lakebase translates `:name` to psycopg's `%(name)s` markers only
+at the driver boundary. Their namespace is a connection/session concern, not
+part of the public SQL contract. `LakebaseSqlExecutor` is ready for an injected
+connection; no external database connection is created by the default web
+container.
+
+## Declarative local corpus
+
+The source of truth for the English SQL contract tests is
+`tests/fixtures/genie/english_queries_v1.yaml`. Each case has exactly four
+fields: `test_id`, `description`, `prompt` and `expected_sql`. The description
+identifies the behavior under test; `expected_sql` is a list so an explicit
+multi-operation prompt can describe more than one statement, and it is empty
+for unsupported, protected or unsafe input. `tests/iteration_21/test_genie_english_corpus.py`
+loads it directly without a second prompt list in Python. The fixture contains
+2,994 distinct English prompts: broad coverage of high-frequency wording around a
+small safe grammar, not an LLM-shaped grammar with unbounded interpretations.
+That is the Pareto choice: spend test volume on the paths that matter and keep
+the parser KISS.
+
+The parametrized suite checks the local classifier, local-first routing,
+canonical SQL text, multi-operation ordering, fail-closed behavior and the
+absence of physical or engine-specific names. It is intentionally local and
+does not contact any external provider or Databricks workspace.
+
+## Databricks and real Genie extension point
+
+The contract is ready for the eventual Databricks deployment without making
+Databricks a prerequisite for local development. `DatabricksSqlBackend` and
+`DatabricksWarehouseExecutor` accept an injected warehouse transport, while
+`DatabricksGenieBackend` accepts an injected `GenieProviderClient`. Both
+adapters normalize results to the same `GenieResponse`; neither opens a
+connection by itself. Local tests use only fakes and the canonical renderer,
+so remote qualification remains a separate, explicitly requested activity.
+
+## Observability
+
+The service emits structured events through the existing privacy-safe recorder:
+
+- `genie.request.received`
+- `genie.route.decided`
+- `genie.request.sent`
+- `genie.response.received`
+- `genie.sql.generated`
+- `genie.sql.submitted`
+- `genie.sql.response.received`
+- `genie.response.completed`
+- `genie.request.failed`
+
+Events carry request and operation correlation, backend, route, SQL fingerprint,
+dialect, duration, row/column counts and response size. Commands and SQL
+parameters are not logged as raw values; generated SQL is parameterized and
+the recorder applies the existing redaction policy. Provider SQL is represented
+by a fingerprint unless it can be normalized to the canonical contract.
+
+## HTTP entry point
+
+```text
+POST /api/v1/rounds/{round_id}/investigations/genie
+```
+
+Example body:
+
+```json
+{
+  "question": "How many records are available?",
+  "target": "AUTO",
+  "max_operations": 8
+}
+```
+
+The selected round supplies the case scope. `AUTO` uses the local fast path and
+only falls back to an injected generic provider for unsupported, non-protected
+commands. The extension point is deliberately provider-neutral: adding a
+future transport does not change `GenieRequest`, `GenieResponse` or the
+canonical SQL contract.

@@ -8,6 +8,7 @@ from fraud_graph_arena.catalogue.domain import PathId
 from fraud_graph_arena.rounds.domain import Round, RoundStatus
 from fraud_graph_arena.observability import instrumented
 from fraud_graph_arena.release_engineering.migration import apply_round_migrations
+from fraud_graph_arena.storage.sqlite import connect
 
 
 class SqliteRoundRepository:
@@ -23,9 +24,7 @@ class SqliteRoundRepository:
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
-        connection = sqlite3.connect(self._path, timeout=5)
-        connection.row_factory = sqlite3.Row
-        return connection
+        return connect(self._path)
 
     def _initialize(self) -> None:
         with self._connect() as connection:
@@ -143,7 +142,8 @@ class SqliteRoundRepository:
     def is_ready(self) -> bool:
         try:
             with self._connect() as connection:
-                value = connection.execute("SELECT 1").fetchone()[0]
+                row = connection.execute("SELECT 1 AS ready").fetchone()
+                value = row["ready"] if isinstance(row, dict) else row[0]
             return value == 1
         except sqlite3.Error:
             return False

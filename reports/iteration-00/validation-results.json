@@ -1,77 +1,81 @@
 {
   "report_id": "FGA-I00-VALIDATION-RESULTS-1.1-20260726",
-  "generated_at": "2026-07-26T17:57:30.903492Z",
-  "repository": "/mnt/data/fga_patch_work",
-  "source_commit": "eb219e5a6bc49be2aa71720499e73f92e97e9744",
-  "clean_checkout_observed": true,
+  "generated_at": "2026-12-05T08:51:15.718760Z",
+  "repository": "C:\\Users\\angel.alvarez\\PycharmProjects\\fraud-graph-arena",
+  "source_commit": "c31c3ad19042cf83f8a774ffa9ec31e7f70736ff",
+  "clean_checkout_observed": false,
   "checks": [
     {
       "id": "dependencies",
       "status": "pass",
-      "duration_ms": 0,
+      "duration_ms": 1,
       "errors": []
     },
     {
       "id": "schemas",
       "status": "pass",
-      "duration_ms": 82,
+      "duration_ms": 413,
       "errors": []
     },
     {
       "id": "baseline",
       "status": "pass",
-      "duration_ms": 17,
+      "duration_ms": 1680,
       "errors": []
     },
     {
       "id": "markdown",
-      "status": "pass",
-      "duration_ms": 1,
-      "errors": []
+      "status": "fail",
+      "duration_ms": 707,
+      "errors": [
+        "docs\\architecture\\FGA_ARCHITECTURE_IMPROVEMENT_PLAN.md: broken link: ../../src/fraud_graph_arena/rounds/adapters/sqlite.py"
+      ]
     },
     {
       "id": "ids",
       "status": "pass",
-      "duration_ms": 5,
+      "duration_ms": 54,
       "errors": []
     },
     {
       "id": "owners",
       "status": "pass",
-      "duration_ms": 5,
+      "duration_ms": 117,
       "errors": []
     },
     {
       "id": "traceability",
       "status": "pass",
-      "duration_ms": 1,
+      "duration_ms": 2,
       "errors": []
     },
     {
       "id": "secret_scan",
       "status": "pass",
-      "duration_ms": 12,
+      "duration_ms": 103047,
       "errors": []
     },
     {
       "id": "truth_scan",
       "status": "pass",
-      "duration_ms": 11,
+      "duration_ms": 6118,
       "errors": []
     },
     {
       "id": "approvals",
       "status": "pass",
-      "duration_ms": 5,
+      "duration_ms": 9,
       "errors": []
     },
     {
       "id": "evidence",
       "status": "pass",
-      "duration_ms": 17,
+      "duration_ms": 96,
       "errors": []
     }
   ],
-  "blocking_prerequisites": [],
-  "status": "pass"
+  "blocking_prerequisites": [
+    "candidate-checkout-not-clean"
+  ],
+  "status": "fail"
 }

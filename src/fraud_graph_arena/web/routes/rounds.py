@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fraud_graph_arena.rounds.domain import IntroCompletion
 
 from fraud_graph_arena.web.api_models import (
@@ -17,10 +17,36 @@ from fraud_graph_arena.web.api_models import (
     GraphAnalysisRequest, GraphAnalysisResponse, GraphAnalysisHistoryResponse,
     GraphAnalysisPathResponse, GraphAnalysisComponentResponse, GraphAnalysisLeadResponse, GraphAnalysisMotifResponse,
     SubmissionRequest, SubmissionResponse, ScoreDimensionsResponse, EthicalAssessmentResponse, EvidenceStatementResponse, LedgerEntryResponse, LedgerResponse,
+    GenieQueryRequest, GenieQueryResponse,
 )
 from fraud_graph_arena.web.mappers import map_closing, map_opening, map_round, map_workspace
+from fraud_graph_arena.genie import ExecutionTarget, GenieRequest
 
-router = APIRouter(prefix="/rounds", tags=["rounds"])
+def _identity_required(request: Request) -> bool:
+    settings = request.app.state.container.settings
+    return settings.environment == "production" or bool(getattr(settings, "require_player_identity", False))
+
+
+def _effective_player_id(request: Request) -> str | None:
+    value = request.headers.get("X-Player-ID", "").strip()
+    return value or None
+
+
+def _require_round_owner(request: Request) -> None:
+    round_id = request.path_params.get("round_id")
+    if not round_id:
+        return
+    if not _identity_required(request):
+        return
+    identity = _effective_player_id(request)
+    if identity is None:
+        raise HTTPException(status_code=401, detail="X-Player-ID is required for round access")
+    round_ = request.app.state.container.rounds.require(round_id)
+    if round_.player_id != identity:
+        raise HTTPException(status_code=403, detail="The authenticated player does not own this round")
+
+
+router = APIRouter(prefix="/rounds", tags=["rounds"], dependencies=[Depends(_require_round_owner)])
 
 
 def _command_response(command, *, replayed: bool = False) -> InvestigationCommandResponse:
@@ -50,6 +76,24 @@ def submit_hypothesis(round_id: str, payload: HypothesisRequest, request: Reques
         payload.relationship_type,
     )
     return _command_response(command, replayed=not created)
+
+
+@router.post("/{round_id}/investigations/genie", response_model=GenieQueryResponse)
+def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> GenieQueryResponse:
+    round_ = request.app.state.container.rounds.require(round_id)
+    correlation_id = getattr(request.state, "correlation_id", None)
+    genie_request = GenieRequest(
+        command=payload.question,
+        target=ExecutionTarget(payload.target),
+        case_id=round_.case_id,
+        case_version=round_.case_version,
+        max_operations=payload.max_operations,
+        request_id=correlation_id or round_id,
+    )
+    recorder = request.app.state.observability
+    with recorder.bind(round_id=round_id, path_id=str(round_.path_id), case_id=round_.case_id):
+        result = request.app.state.container.genie.execute(genie_request)
+    return GenieQueryResponse.model_validate(result.to_dict())
 
 
 @router.get("/{round_id}/investigations/history", response_model=InvestigationCommandListResponse)
@@ -286,6 +330,12 @@ def economy_ledger(round_id: str, request: Request) -> LedgerResponse:
 
 @router.post("", response_model=RoundResponse, status_code=status.HTTP_201_CREATED)
 def create_round(payload: CreateRoundRequest, request: Request) -> RoundResponse:
+    identity = _effective_player_id(request)
+    if _identity_required(request):
+        if identity is None:
+            raise HTTPException(status_code=401, detail="X-Player-ID is required to create a round")
+        if payload.player_id != identity:
+            raise HTTPException(status_code=403, detail="player_id must match X-Player-ID")
     round_ = request.app.state.container.rounds.create(
         player_id=payload.player_id,
         path_id=payload.path_id,

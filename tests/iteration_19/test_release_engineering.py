@@ -4,17 +4,20 @@ import copy
 import json
 import sqlite3
 from pathlib import Path
+from uuid import uuid4
+
+import pytest
 
 from fraud_graph_arena.case_packages import CasePackageRegistry
 from fraud_graph_arena.release_engineering import (
     CompatibilityDecision,
     ReleasePromotion,
-    apply_round_migrations,
     build_release_manifest,
     evaluate_saved_round,
     load_runtime_context,
     validate_release_manifest,
 )
+from fraud_graph_arena.release_engineering.migration import apply_round_migrations
 from fraud_graph_arena.rounds.adapters.sqlite import SqliteRoundRepository
 
 
@@ -53,7 +56,6 @@ def test_ci_contract_keeps_blocking_stages_explicit() -> None:
         "contracts",
         "case-validation",
         "end-to-end",
-        "container-build",
         "deployment-smoke",
     ]
     assert contract["stages"][-1]["blocks"] == "promotion"
@@ -115,7 +117,13 @@ def test_saved_round_stays_bound_after_a_runtime_restart(tmp_path: Path) -> None
     from fraud_graph_arena.config import Settings
 
     path = tmp_path / "restart.sqlite3"
-    settings = Settings(environment="test", round_repository="sqlite", sqlite_path=path, frontend_dist=tmp_path / "missing", allowed_origins=[])
+    settings = Settings(
+        environment="test",
+        round_repository="sqlite",
+        sqlite_path=path,
+        frontend_dist=tmp_path / "missing",
+        allowed_origins=[],
+    )
     with TestClient(create_app(settings)) as first:
         created = first.post("/api/v1/rounds", json={"player_id": "hercule", "path_id": "DETECTIVE_ACADEMY", "case_id": "ACADEMY_T03"}).json()
         first.post(f"/api/v1/rounds/{created['id']}/start")
@@ -140,15 +148,18 @@ def test_old_round_is_playable_only_when_its_exact_case_version_remains() -> Non
 
 def test_broken_promotion_is_rejected_and_rollback_moves_only_the_app_pointer() -> None:
     promotion = ReleasePromotion(ROOT)
-    stable = build_release_manifest(ROOT, release_id="fga19-stable-test", source_revision="2" * 40)
+    suffix = uuid4().hex[:8]
+    stable_id = f"fga19-stable-test-{suffix}"
+    candidate_id = f"fga19-candidate-test-{suffix}"
+    stable = build_release_manifest(ROOT, release_id=stable_id, source_revision="2" * 40)
     assert promotion.promote(stable, gates={"tests": True}).status == "PROMOTED"
     broken = copy.deepcopy(stable)
-    broken["release_id"] = "fga19-broken-test"
+    broken["release_id"] = f"fga19-broken-test-{suffix}"
     broken["units"][0]["digest"] = "sha256:" + ("f" * 64)
     assert promotion.promote(broken, gates={"tests": True}).status == "REJECTED"
-    candidate = build_release_manifest(ROOT, release_id="fga19-candidate-test", source_revision="3" * 40)
+    candidate = build_release_manifest(ROOT, release_id=candidate_id, source_revision="3" * 40)
     assert promotion.promote(candidate, gates={"tests": True}).status == "PROMOTED"
-    receipt = promotion.rollback("fga19-stable-test")
+    receipt = promotion.rollback(stable_id)
     assert receipt.status == "ROLLED_BACK"
     assert "data rollback remains separate" in receipt.reason
-    assert promotion.active_release_id == "fga19-stable-test"
+    assert promotion.active_release_id == stable_id

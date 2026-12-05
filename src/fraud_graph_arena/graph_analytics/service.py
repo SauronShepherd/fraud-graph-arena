@@ -18,12 +18,14 @@ from .engine import (
     FRAMEWORK_SEMANTICS,
     GRAPH_ANALYTICS_VERSION,
     GRAPH_ENGINE,
-    GraphAnalyticsEngine,
+    GraphFramesEmulator,
 )
 from .models import GRAPH_ANALYTICS_ALGORITHMS, GraphAnalysisResult
+from .ports import GraphAnalyticsProvider
 
 
 MAX_VISIBLE_RECORDS = 300
+MAX_RESULT_EDGES = 700
 MAX_CACHE_ENTRIES = 256
 FAILURE_GENERATION_MODE = "RUNTIME_FAILURE_BOUNDARY"
 FAILURE_LIMITATIONS = (
@@ -40,14 +42,14 @@ class GraphAnalyticsService:
         rounds: RoundService,
         graph_provider: Callable[[str], dict[str, Any]],
         *,
-        engine: GraphAnalyticsEngine | None = None,
+        engine: GraphAnalyticsProvider | None = None,
         new_id: Callable[[], str] = lambda: str(uuid4()),
         economy: EconomyService | None = None,
         package_provider: Callable[[Any], Any] | None = None,
     ) -> None:
         self._rounds = rounds
         self._graph_provider = graph_provider
-        self._engine = engine or GraphAnalyticsEngine()
+        self._engine = engine or GraphFramesEmulator()
         self._new_id = new_id
         self._economy = economy
         self._package_provider = package_provider
@@ -155,6 +157,9 @@ class GraphAnalyticsService:
                 )
                 self._history.setdefault(round_id, []).append(failure)
                 return failure
+            result_edges = tuple(payload["edges"][:MAX_RESULT_EDGES])
+            result_supporting = tuple(payload["supporting_relationship_ids"][:MAX_RESULT_EDGES])
+            omitted_edges = max(0, len(payload["edges"]) - len(result_edges))
             result = GraphAnalysisResult(
                 analysis_id=self._new_id(),
                 round_id=round_id,
@@ -169,16 +174,16 @@ class GraphAnalyticsService:
                 generation_mode=str(payload["generation_mode"]),
                 actual_engine_run=bool(payload["actual_engine_run"]),
                 input_node_count=len(scoped_graph["nodes"]),
-                input_edge_count=len(scoped_graph["edges"]),
+                input_edge_count=int(payload.get("input_edge_count", len(scoped_graph["edges"]))),
                 nodes=tuple(payload["nodes"]),
-                edges=tuple(payload["edges"]),
+                edges=result_edges,
                 paths=tuple(payload["paths"]),
                 components=tuple(payload["components"]),
                 ranked_leads=tuple(payload["ranked_leads"]),
                 motifs=tuple(payload["motifs"]),
-                supporting_relationship_ids=tuple(payload["supporting_relationship_ids"]),
-                partial=bool(payload["partial"]),
-                omitted_result_count=int(payload["omitted_result_count"]),
+                supporting_relationship_ids=result_supporting,
+                partial=bool(payload["partial"]) or omitted_edges > 0,
+                omitted_result_count=int(payload["omitted_result_count"]) + omitted_edges,
                 interpretation=str(payload["interpretation"]),
                 limitations=tuple(payload["limitations"]),
                 cache_key=cache_key,

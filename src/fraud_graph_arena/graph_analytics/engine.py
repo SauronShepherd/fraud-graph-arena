@@ -2,19 +2,41 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 from hashlib import sha256
+import json
 import math
+import re
+import unicodedata
 from typing import Any, Iterable
 
 from .models import GRAPH_ANALYTICS_ALGORITHMS
 
 
 GRAPH_ANALYTICS_VERSION = "fga10-graph-analytics-v1"
-GRAPH_ENGINE = "FGA_GRAPH_ANALYTICS_ADAPTER"
+GRAPH_ENGINE = "GRAPHFRAMES_LITE_EMULATOR"
 GENERATION_MODE = "RUNTIME_DETERMINISTIC_FALLBACK"
 FRAMEWORK_SEMANTICS = "GRAPHFRAMES_STYLE_ALGORITHM_CONTRACT"
+GRAPHFRAMES_LITE_VERSION = "fga10-graphframes-lite-v1"
 MAX_RESULT_ITEMS = 20
 MAX_PATH_LENGTH = 6
 MAX_HOPS = 3
+MAX_DERIVED_EXACT_EDGES = 700
+MAX_EXACT_VALUE_GROUP = 32
+
+_GRAPHFRAMES_EXACT_FIELDS = frozenset({"address", "device_id", "ip"})
+_GRAPHFRAMES_FIELD_ALIASES = {
+    "device": "device_id",
+    "registered_address": "address",
+}
+_GRAPHFRAMES_PLACEHOLDERS = frozenset({
+    "",
+    "na",
+    "n/a",
+    "none",
+    "null",
+    "unknown",
+    "not available",
+    "not provided",
+})
 
 _STRUCTURAL_LIMITATION = (
     "Structural importance is a lead, not identity, control, culpability or a fraud verdict."
@@ -71,12 +93,41 @@ def _stable_component_id(record_ids: Iterable[str]) -> str:
     return f"COMP-{sha256(joined.encode('utf-8')).hexdigest()[:12].upper()}"
 
 
-class GraphAnalyticsEngine:
-    """Run deterministic bounded algorithms behind the FGA-owned adapter.
+def _graphframes_field(field: Any) -> str:
+    normalized = str(field).strip().casefold()
+    return _GRAPHFRAMES_FIELD_ALIASES.get(normalized, normalized)
 
-    The implementation deliberately uses ordinary Python structures for the local
-    and SQL-Warehouse-compatible fallback. A future GraphFrames provider can satisfy
-    the same result contract without leaking DataFrames into the game boundary.
+
+def _graphframes_value(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = unicodedata.normalize("NFKC", str(value)).casefold().strip()
+    if text in _GRAPHFRAMES_PLACEHOLDERS:
+        return None
+    compact = re.sub(r"\s+", " ", text)
+    return compact or None
+
+
+def _safe_attributes(node: Any) -> dict[str, Any]:
+    raw = _value(node, "safe_attributes_json", {})
+    if isinstance(raw, dict):
+        return raw
+    if not isinstance(raw, str) or not raw.strip():
+        return {}
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError:
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+class GraphAnalyticsEngine:
+    """Run the deterministic GraphFrames-shaped algorithms.
+
+    This compatibility name remains available to existing callers. The application
+    uses ``GraphFramesEmulator`` explicitly, while a future real GraphFrames
+    provider can implement the same narrow service seam without leaking DataFrames
+    into the game boundary.
     """
 
     def analyze(self, graph: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
@@ -552,3 +603,76 @@ class GraphAnalyticsEngine:
             "framework_semantics": FRAMEWORK_SEMANTICS,
             "actual_engine_run": False,
         }
+
+
+class GraphFramesEmulator(GraphAnalyticsEngine):
+    """Small, deterministic GraphFrames emulation used by the local game.
+
+    The real GraphFrames object is two DataFrames (`vertices` and `edges`). This
+    provider mirrors the useful local slice: it builds bounded undirected exact
+    edges by self-joining safe node attributes, then runs the existing graph
+    algorithms over the resulting graph. Source relationships remain direct
+    evidence; GraphFrames-derived edges are created at execution time.
+    """
+
+    provider_id = "GRAPHFRAMES_EMULATOR"
+
+    def analyze(self, graph: dict[str, Any], request: dict[str, Any]) -> dict[str, Any]:
+        enriched = self._with_exact_relationships(graph)
+        result = super().analyze(enriched, request)
+        result["input_edge_count"] = len(enriched.get("edges", ()))
+        result["graphframes_lite_version"] = GRAPHFRAMES_LITE_VERSION
+        return result
+
+    @classmethod
+    def derive_exact_relationships(cls, graph: dict[str, Any]) -> tuple[dict[str, Any], ...]:
+        groups: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for node in graph.get("nodes", ()):
+            record_id = _node_id(node)
+            for raw_field, raw_value in _safe_attributes(node).items():
+                field = _graphframes_field(raw_field)
+                if field not in _GRAPHFRAMES_EXACT_FIELDS:
+                    continue
+                normalized = _graphframes_value(raw_value)
+                if normalized is not None:
+                    groups[(field, normalized)].add(record_id)
+
+        derived: list[dict[str, Any]] = []
+        for (field, _normalized), record_ids in sorted(groups.items()):
+            members = sorted(record_ids)
+            if len(members) < 2 or len(members) > MAX_EXACT_VALUE_GROUP:
+                continue
+            for index, left in enumerate(members):
+                for right in members[index + 1:]:
+                    relationship_id = "GF-LITE-" + sha256(
+                        f"{field}|{left}|{right}".encode("utf-8")
+                    ).hexdigest()[:12].upper()
+                    derived.append(
+                        {
+                            "relationship_id": relationship_id,
+                            "source_record_id": left,
+                            "target_record_id": right,
+                            "relationship_family": "GRAPHFRAMES_EXACT",
+                            "relationship_type": f"SHARED_{field.upper()}",
+                            "directed": False,
+                            "provenance": "FGA10:GRAPHFRAMES_LITE:SAFE_FIELD_SELF_JOIN",
+                            "player_safe_summary": (
+                                f"Two visible records share a normalized {field} value; "
+                                "this is structural evidence, not identity or culpability."
+                            ),
+                            "event_time": "",
+                        }
+                    )
+        return tuple(sorted(derived, key=lambda edge: edge["relationship_id"]))[:MAX_DERIVED_EXACT_EDGES]
+
+    @classmethod
+    def _with_exact_relationships(cls, graph: dict[str, Any]) -> dict[str, Any]:
+        existing_ids = {_edge_id(edge) for edge in graph.get("edges", ())}
+        derived = tuple(
+            edge
+            for edge in cls.derive_exact_relationships(graph)
+            if edge["relationship_id"] not in existing_ids
+        )
+        if not derived:
+            return graph
+        return {**graph, "edges": tuple(graph.get("edges", ())) + derived}

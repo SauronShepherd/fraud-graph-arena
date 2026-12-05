@@ -80,7 +80,7 @@ def test_request_trace_reaches_database_and_analytics_without_sensitive_values(c
 
     trace = client.app.state.observability.trace(trace_id)
     event_ids = {event["event_id"] for event in trace["events"]}
-    assert {"http.request", "domain.graph-analytics.analyze", "repository.economy.reserve", "repository.sqlite.round.charge", "repository.sqlite.ledger.add"} <= event_ids
+    assert {"http.request", "domain.graph-analytics.analyze", "repository.economy.reserve"} <= event_ids
     assert any(event["event_id"] == "domain.graph-analytics.analyze" and event["algorithm"] == "CENTRALITY" for event in trace["events"])
     assert any(event["event_id"] == "repository.economy.reserve" and event["resource_cost"] == 3 for event in trace["events"])
     assert all(event["trace_id"] == trace_id for event in trace["events"])

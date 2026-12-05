@@ -1,6 +1,6 @@
 # Fraud Graph Arena
 
-This repository contains the Fraud Graph Arena implementation built across FGA 00–20. The final FGA-20 line is a playable, versioned and testable MVP: a modular Python application, a React frontend, declarative case packages, bounded graph and identity analysis, a player-visible Academy, release bindings, observability and reproducible qualification evidence. The Databricks profile `fga` qualifies the published player-safe boundary in read-only mode; it is not presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
+This repository contains the Fraud Graph Arena implementation built across FGA 00–21. The final FGA-20 line is a playable, versioned and testable MVP; FGA-21 adds the local-first Genie contract, deterministic emulator and the prepared Databricks/Genie adapter boundary. The Databricks profile `fga` qualifies the published player-safe boundary in read-only mode; it is not presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
@@ -101,57 +101,23 @@ python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acce
 
 The FGA-20 receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the FGA-19 release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
-## Run the FGA-17 container workflows
+## Run locally
 
-The local workflow is explicit about what Compose is resolving and what the
-container receives at runtime:
-
-```text
-docker compose --profile local-build up --build
-python scripts/fga17_startup_smoke.py --base-url http://127.0.0.1:8000
-```
-
-Open `http://127.0.0.1:8000` after the smoke test passes. The image is built
-from the checked-out source, tagged as `fraud-graph-arena:local` by default,
-and stores rounds in the `fga-local-data` volume. `FGA_SOURCE_REVISION` is a
-non-secret build label; it is not a substitute for a release digest.
-
-The published-image workflow is a separate Compose file. It cannot silently
-fall back to a local build or an image that happens to be in the developer's
-cache:
+The local application uses SQLite by default and does not require PostgreSQL,
+Docker or any database service:
 
 ```text
-$env:FGA_IMAGE = "registry.example/fga@sha256:..."
-docker compose -f compose.yaml -f compose.published.yaml --profile published-image up
+$env:PYTHONPATH = "src"
+python -m fraud_graph_arena.runtime
 ```
 
-If `FGA_IMAGE` is absent, Compose fails before a container is created. A value
-from `env_file` would arrive too late to fix that interpolation. The optional
-PostgreSQL witness can be inspected independently:
+The database file is `.fga/fga.sqlite3` by default. Override it with
+`FGA_SQLITE_PATH` when a test or a parallel local session needs an isolated
+file. Start the frontend separately with its native npm commands when needed.
 
-```text
-docker compose --profile postgres up -d postgres
-docker compose --profile postgres ps
-```
-
-Its `pg_isready` result proves that PostgreSQL accepts a connection. It does
-not prove that this repository's SQLite-backed application is ready, migrated,
-authenticated or reachable from a browser. The app and the witness are kept
-separate until a PostgreSQL application adapter exists.
-
-The host workflow remains a third choice: load `.env`, start the Python API
-and the frontend with their native commands, and use `127.0.0.1` for both.
-Do not mix a host backend with a container-only hostname such as `web`, or a
-browser on the host with a frontend URL that only exists inside the Compose
-network.
-
-Stop local services with `docker compose --profile local-build down`; add
-`--volumes` only when intentionally resetting the local round file. The
-static contract can be checked without Docker:
-
-```text
-python scripts/fga17_compose_contract.py
-```
+The Databricks deployment is the only remote persistence path: set
+`FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
+install the optional `lakebase` dependency group.
 
 ## Run the FGA-18 observability smoke
 
@@ -168,7 +134,7 @@ python scripts/qualify_fga18_observability.py --profile fga --catalog sda_dev --
 ```
 
 The Databricks command is a read-only public-boundary qualification. It does
-not execute the local recorder, Docker or a hidden-truth query. The JSON
+not execute the local recorder or a hidden-truth query. The JSON
 instrumentation catalogue selects registered instrumentation IDs; it never
 contains Python code or executable expressions. Logs, metrics, traces and
 game-event history remain separate surfaces.
@@ -191,14 +157,14 @@ python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema
 
 The CI contract is in `contracts/release/fga19-ci-pipeline.json`. It names the
 blocking stages from lint and unit tests through case validation, end-to-end,
-container build and deployment smoke. The release smoke first migrates an old
+deployment smoke. The release smoke first migrates an old
 round database, then rejects a deliberately corrupted digest, promotes a valid
 candidate and moves the application pointer back. It does not pretend that an
 application pointer rollback restores database state.
 
 The Databricks command uses profile `fga` only for the read-only public case
-boundary in `sda_dev.sandbox`. It does not mutate a publication, run Docker in
-SQL Warehouse or query protected truth. The local release manifest, SQLite
+boundary in `sda_dev.sandbox`. It does not mutate a publication or query
+protected truth. The local release manifest, SQLite
 migration and rollback pointer remain local evidence.
 
 ## Run the FGA-20 MVP acceptance
@@ -243,12 +209,20 @@ The FGA-20 release line records the player journey, fourteen package manifests, 
 The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.
 # Genie in My Local
 
-El proyecto incluye un emulador determinista y un fast path de bajo riesgo para probar en local las preguntas sencillas que usan la superficie segura de Genie, sin LLM, red ni credenciales de Databricks. Lee únicamente los fixtures `genie/` de los casos publicados con proyección canónica. La misma intención canónica puede convertirse en un plan SQL read-only (`databricks_plan()`) para que el adaptador gobernado de Databricks lo ejecute; las preguntas complejas siguen necesitando Genie real.
+El proyecto incluye un emulador determinista y un fast path de bajo riesgo para probar en local las preguntas sencillas que usan la superficie segura de Genie, sin LLM, red ni credenciales externas. Lee únicamente los fixtures `genie/` de los casos publicados con proyección canónica. Las preguntas complejas quedan como `LIVE_GENIE_REQUIRED` para una futura integración, sin añadir un proveedor concreto al núcleo local.
 
 ```powershell
 $env:PYTHONPATH = "src"
 python scripts/run_genie_emulator.py "How many published records and relationships are available for each case_id and case_version?"
 ```
 
-Admite conteos y listados básicos de `records`, `relationships` y casos, con filtros `case_id` y `case_version`, en español o inglés. `classify()` devuelve `LOCAL_FAST_PATH` cuando la orden encaja en la gramática cerrada, `LIVE_GENIE_REQUIRED` cuando debe continuar hacia Genie real y `REFUSED_PROTECTED_DATA` cuando intenta pedir verdad protegida. `databricks_plan()` solo emite SQL cuando la ruta es `DATABRICKS_FAST_PATH`; en ningún caso se consulta una tabla `truth/`.
+Admite conteos y listados básicos de `records`, `relationships` y casos, con filtros `case_id` y `case_version`, en español o inglés. `classify()` devuelve `LOCAL_FAST_PATH` cuando la orden encaja en la gramática cerrada, `LIVE_GENIE_REQUIRED` cuando necesita una integración futura y `REFUSED_PROTECTED_DATA` cuando intenta pedir verdad protegida. El emulador solo expone la proyección segura del jugador; en ningún caso se consulta una tabla `truth/`.
+
+La batería declarativa está en [`tests/fixtures/genie/english_queries_v1.yaml`](tests/fixtures/genie/english_queries_v1.yaml). Contiene 2.994 frases inglesas distintas, con `test_id`, descripción, prompt y una lista `expected_sql`; una lista vacía representa una orden que debe rechazarse o continuar hacia una integración futura sin producir SQL. El corpus aplica KISS y Pareto: muchas variaciones de las intenciones frecuentes, una gramática cerrada y casos negativos explícitos, en lugar de intentar entender cualquier frase. Los targets locales y la futura ruta Databricks comparten exactamente el mismo SQL canónico sobre las vistas lógicas `genie_records`, `genie_relationships` y `genie_publications`; los adaptadores traducen parámetros y namespace solo en el último instante.
+
+## Genie service boundary
+
+El servicio común está en `fraud_graph_arena.genie`. Todas las consultas pasan primero por el emulador local y comparten el contrato `fga-genie-contract-v1`. Las intenciones seguras pueden ejecutarse mediante fixtures locales o renderizarse como el mismo SQL canónico para Lakebase y Databricks SQL. Una integración externa es un puerto opcional inyectable y no se configura ni se contacta en el runtime local por defecto; `DatabricksGenieBackend` queda preparado para Genie real y el SQL propietario que devuelva solo se expone si puede normalizarse a una intención canónica.
+
+El endpoint jugable es `POST /api/v1/rounds/{round_id}/investigations/genie`. Acepta una orden, un destino (`AUTO`, `LOCAL`, `LAKEBASE`, `DATABRICKS_SQL` o `GENIE`) y hasta ocho operaciones explícitas en una petición. La trazabilidad registra la decisión local, las llamadas externas que sí se hagan, el SQL generado y enviado, y las estadísticas de filas, columnas, tamaño y latencia, aplicando la política de redacción existente. La arquitectura detallada está en [`docs/architecture/GENIE_SERVICE.md`](docs/architecture/GENIE_SERVICE.md).
 

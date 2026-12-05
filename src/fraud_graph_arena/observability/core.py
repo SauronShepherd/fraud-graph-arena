@@ -359,6 +359,55 @@ class ObservabilityRecorder:
             metric["duration_ms_max"] = max(float(metric["duration_ms_max"]), float(safe["duration_ms"]))
         self._logger.info(json.dumps(safe, sort_keys=True, separators=(",", ":")))
 
+    def record_event(
+        self,
+        identifier: str,
+        fields: dict[str, Any] | None = None,
+        *,
+        status: str = "ok",
+        duration_ms: float = 0.0,
+        result: Any = None,
+    ) -> dict[str, Any] | None:
+        """Record an instantaneous structured event without changing control flow.
+
+        Domain services use this for multi-stage workflows where a span is not
+        sufficient: the event remains correlated with the current request and
+        parent span, while the recorder keeps the same redaction and metric
+        guarantees as normal instrumentation.
+        """
+        if not self.enabled or not self.config.enabled(identifier):
+            return None
+        spec = self.config.get(identifier)
+        context = _current_context()
+        safe = self._safe_event(
+            {
+                "timestamp_utc": datetime.now(UTC).isoformat(),
+                "event_id": identifier,
+                "kind": spec.kind if spec is not None else "event",
+                "request_id": context.request_id,
+                "trace_id": context.trace_id,
+                "span_id": _SPAN.get() or uuid4().hex[:16],
+                "status": status,
+                "duration_ms": max(0.0, round(float(duration_ms), 3)),
+                **({"round_ref": context.round_ref} if context.round_ref else {}),
+                **({"path_id": context.path_id} if context.path_id else {}),
+                **({"case_id": context.case_id} if context.case_id else {}),
+                **(fields or {}),
+                **_result_fields(result),
+            }
+        )
+        with self._lock:
+            self._events.append(safe)
+            metric = self._metrics.setdefault(
+                f"{identifier}|{status}",
+                {"count": 0, "duration_ms_total": 0.0, "duration_ms_max": 0.0},
+            )
+            metric["count"] = int(metric["count"]) + 1
+            metric["duration_ms_total"] = float(metric["duration_ms_total"]) + float(safe["duration_ms"])
+            metric["duration_ms_max"] = max(float(metric["duration_ms_max"]), float(safe["duration_ms"]))
+        self._logger.info(json.dumps(safe, sort_keys=True, separators=(",", ":")))
+        return dict(safe)
+
     def _safe_event(self, event: dict[str, Any]) -> dict[str, Any]:
         safe: dict[str, Any] = {}
         for raw_key, value in event.items():

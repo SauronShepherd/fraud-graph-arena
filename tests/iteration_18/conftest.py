@@ -12,8 +12,7 @@ from fraud_graph_arena.config import Settings
 def client(tmp_path: Path) -> Iterator[TestClient]:
     settings = Settings(
         environment="test",
-        round_repository="sqlite",
-        sqlite_path=tmp_path / "rounds.sqlite3",
+        round_repository="memory",
         frontend_dist=tmp_path / "missing",
         allowed_origins=[],
     )

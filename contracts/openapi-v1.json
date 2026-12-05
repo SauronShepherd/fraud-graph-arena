@@ -913,6 +913,393 @@
         "title": "ExactIdentityMatchResponse",
         "type": "object"
       },
+      "GenieIntentResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Id"
+          },
+          "case_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Case Version"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "rule_version": {
+            "title": "Rule Version",
+            "type": "string"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "subject",
+          "rule_version"
+        ],
+        "title": "GenieIntentResponse",
+        "type": "object"
+      },
+      "GenieOperationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "backend": {
+            "title": "Backend",
+            "type": "string"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Columns",
+            "type": "array"
+          },
+          "command": {
+            "title": "Command",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GenieIntentResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "operation_id": {
+            "title": "Operation Id",
+            "type": "string"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "provider_request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Request Id"
+          },
+          "referenced_tables": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Referenced Tables",
+            "type": "array"
+          },
+          "route": {
+            "title": "Route",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "safety": {
+            "additionalProperties": true,
+            "title": "Safety",
+            "type": "object"
+          },
+          "sql": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GenieSqlResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "$ref": "#/components/schemas/GenieStatsResponse"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation_id",
+          "command",
+          "status",
+          "route",
+          "backend",
+          "columns",
+          "rows",
+          "referenced_tables",
+          "safety",
+          "provenance",
+          "stats"
+        ],
+        "title": "GenieOperationResponse",
+        "type": "object"
+      },
+      "GenieQueryRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "max_operations": {
+            "default": 8,
+            "maximum": 16.0,
+            "minimum": 1.0,
+            "title": "Max Operations",
+            "type": "integer"
+          },
+          "question": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "target": {
+            "default": "AUTO",
+            "enum": [
+              "AUTO",
+              "LOCAL",
+              "LAKEBASE",
+              "DATABRICKS_SQL",
+              "GENIE"
+            ],
+            "title": "Target",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "title": "GenieQueryRequest",
+        "type": "object"
+      },
+      "GenieQueryResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "contract_version": {
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Explanation"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/GenieOperationResponse"
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "route": {
+            "title": "Route",
+            "type": "string"
+          },
+          "safety": {
+            "additionalProperties": true,
+            "title": "Safety",
+            "type": "object"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "contract_version",
+          "status",
+          "route",
+          "operations",
+          "safety",
+          "provenance"
+        ],
+        "title": "GenieQueryResponse",
+        "type": "object"
+      },
+      "GenieSqlResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "dialect": {
+            "title": "Dialect",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "parameter_names": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Parameter Names",
+            "type": "array"
+          },
+          "read_only": {
+            "title": "Read Only",
+            "type": "boolean"
+          },
+          "referenced_tables": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Referenced Tables",
+            "type": "array"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "sql": {
+            "title": "Sql",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dialect",
+          "sql",
+          "parameter_names",
+          "referenced_tables",
+          "read_only",
+          "source",
+          "fingerprint"
+        ],
+        "title": "GenieSqlResponse",
+        "type": "object"
+      },
+      "GenieStatsResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "column_count": {
+            "minimum": 0.0,
+            "title": "Column Count",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "minimum": 0.0,
+            "title": "Duration Ms",
+            "type": "number"
+          },
+          "execution_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Ms"
+          },
+          "null_counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Null Counts",
+            "type": "object"
+          },
+          "queue_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Queue Ms"
+          },
+          "response_bytes": {
+            "minimum": 0.0,
+            "title": "Response Bytes",
+            "type": "integer"
+          },
+          "row_count": {
+            "minimum": 0.0,
+            "title": "Row Count",
+            "type": "integer"
+          },
+          "truncated": {
+            "default": false,
+            "title": "Truncated",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "duration_ms",
+          "row_count",
+          "column_count",
+          "response_bytes",
+          "null_counts"
+        ],
+        "title": "GenieStatsResponse",
+        "type": "object"
+      },
       "GraphAnalysisComponentResponse": {
         "additionalProperties": false,
         "properties": {
@@ -3256,6 +3643,58 @@
           }
         },
         "summary": "Entity Resolution Review",
+        "tags": [
+          "rounds"
+        ]
+      }
+    },
+    "/api/v1/rounds/{round_id}/investigations/genie": {
+      "post": {
+        "operationId": "genie_query_api_v1_rounds__round_id__investigations_genie_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "round_id",
+            "required": true,
+            "schema": {
+              "title": "Round Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenieQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenieQueryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Genie Query",
         "tags": [
           "rounds"
         ]

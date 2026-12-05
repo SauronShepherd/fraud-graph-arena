@@ -15,12 +15,14 @@ from fraud_graph_arena.case_packages import CasePackage
 from fraud_graph_arena.config import RuntimeRole, Settings
 from fraud_graph_arena.investigation_commands.adapters.memory import InMemoryInvestigationCommandRepository
 from fraud_graph_arena.investigation_commands.adapters.sqlite import SqliteInvestigationCommandRepository
+from fraud_graph_arena.investigation_commands.adapters.lakebase import LakebaseInvestigationCommandRepository
 from fraud_graph_arena.investigation_commands.ports import InvestigationCommandRepository
 from fraud_graph_arena.investigation_commands.service import InvestigationCommandService
 from fraud_graph_arena.narrative.adapters.memory import InMemoryNarrativeRepository
 from fraud_graph_arena.narrative.service import NarrativeService
 from fraud_graph_arena.rounds.adapters.memory import InMemoryRoundRepository
 from fraud_graph_arena.rounds.adapters.sqlite import SqliteRoundRepository
+from fraud_graph_arena.rounds.adapters.lakebase import LakebaseRoundRepository
 from fraud_graph_arena.rounds.domain import Round
 from fraud_graph_arena.rounds.ports import RoundRepository
 from fraud_graph_arena.rounds.service import RoundService
@@ -32,14 +34,16 @@ from fraud_graph_arena.workspace.graph_service import GraphInvestigationService
 from fraud_graph_arena.entity_resolution import (
     EntityResolutionService,
     InMemoryEntityResolutionRepository,
-    SqliteEntityResolutionRepository,
+    SqliteEntityResolutionRepository, LakebaseEntityResolutionRepository,
 )
 from fraud_graph_arena.graph_analytics import GraphAnalyticsService
-from fraud_graph_arena.economy import EconomyService, InMemoryLedgerRepository, SqliteLedgerRepository
-from fraud_graph_arena.case_resolution import CaseResolutionService, InMemorySubmissionRepository, SqliteSubmissionRepository
+from fraud_graph_arena.economy import EconomyService, InMemoryLedgerRepository, SqliteLedgerRepository, LakebaseLedgerRepository
+from fraud_graph_arena.case_resolution import CaseResolutionService, InMemorySubmissionRepository, SqliteSubmissionRepository, LakebaseSubmissionRepository
+from fraud_graph_arena.storage import LakebaseDatabase
 from fraud_graph_arena.case_data.graph_investigation import MAX_GRAPH_EDGES, MAX_GRAPH_NODES, initial_subset
 from fraud_graph_arena.observability import ObservabilityRecorder
 from fraud_graph_arena.release_engineering.runtime import load_runtime_context
+from fraud_graph_arena.genie import GenieApplicationService
 
 
 _UUID_PATH_SEGMENT = re.compile(r"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=/|$)", re.IGNORECASE)
@@ -71,6 +75,7 @@ class Container:
     graph_analytics: GraphAnalyticsService
     economy: EconomyService
     case_resolution: CaseResolutionService
+    genie: GenieApplicationService
 
 
 def build_web_container(settings: Settings) -> Container:
@@ -84,8 +89,11 @@ def build_web_container(settings: Settings) -> Container:
         narrative.validate_case(case)
 
     round_repository: RoundRepository
+    database = LakebaseDatabase(settings.lakebase_url) if settings.round_repository == "lakebase" else None
     if settings.round_repository == "memory":
         round_repository = InMemoryRoundRepository()
+    elif database is not None:
+        round_repository = LakebaseRoundRepository(database)
     else:
         round_repository = SqliteRoundRepository(settings.sqlite_path)
     round_service = RoundService(
@@ -101,17 +109,22 @@ def build_web_container(settings: Settings) -> Container:
         package = package_for_round(round_service.require(round_id))
         return None if package is None else package.economy.get("costs", {}).get(action)
 
-    ledger_repository = InMemoryLedgerRepository() if settings.round_repository == "memory" else SqliteLedgerRepository(settings.sqlite_path)
+    ledger_repository = (
+        InMemoryLedgerRepository() if settings.round_repository == "memory"
+        else LakebaseLedgerRepository(database) if database is not None
+        else SqliteLedgerRepository(settings.sqlite_path)
+    )
     economy = EconomyService(
         round_service,
         ledger_repository,
         cost_provider=package_cost,
     )
-    entity_repository = (
-        InMemoryEntityResolutionRepository()
-        if settings.round_repository == "memory"
-        else SqliteEntityResolutionRepository(settings.sqlite_path)
-    )
+    if settings.round_repository == "memory":
+        entity_repository = InMemoryEntityResolutionRepository()
+    elif database is not None:
+        entity_repository = LakebaseEntityResolutionRepository(database)
+    else:
+        entity_repository = SqliteEntityResolutionRepository(settings.sqlite_path)
     entity_resolution = EntityResolutionService(round_service, entity_repository, economy=economy, package_provider=package_for_round)
 
     def graph_provider(round_id: str) -> dict:
@@ -121,18 +134,33 @@ def build_web_container(settings: Settings) -> Container:
         if package is None or package.kind != "canonical":
             return graph
         authorized = entity_resolution.graph_with_reviews(round_id, graph) if package.supports("COMPARE_IDENTITIES") else graph
-        # The package owns the learning-sized initial view; the API retains the
-        # renderer hard ceiling.  The omitted counts make truncation explicit.
+        # Keep the complete published projection as the authorized universe.
+        # Viewport limits belong to initial_subset/expand, otherwise a later
+        # expansion could never reach a published neighbour omitted here.
+        return authorized
+
+    def workspace_graph_provider(round_id: str) -> dict:
+        authorized = graph_provider(round_id)
+        package = package_for_round(round_service.require(round_id))
+        if package is None or package.kind != "canonical":
+            return authorized
         limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
         return initial_subset(authorized, limit=limit, edge_limit=MAX_GRAPH_EDGES)
 
     command_repository: InvestigationCommandRepository
     if settings.round_repository == "memory":
         command_repository = InMemoryInvestigationCommandRepository()
+    elif database is not None:
+        command_repository = LakebaseInvestigationCommandRepository(database)
     else:
         command_repository = SqliteInvestigationCommandRepository(settings.sqlite_path)
 
-    submission_repository = InMemorySubmissionRepository() if settings.round_repository == "memory" else SqliteSubmissionRepository(settings.sqlite_path)
+    if settings.round_repository == "memory":
+        submission_repository = InMemorySubmissionRepository()
+    elif database is not None:
+        submission_repository = LakebaseSubmissionRepository(database)
+    else:
+        submission_repository = SqliteSubmissionRepository(settings.sqlite_path)
     return Container(
         settings=settings,
         academy=academy_registry,
@@ -140,7 +168,7 @@ def build_web_container(settings: Settings) -> Container:
         narrative=narrative,
         rounds=round_service,
         round_repository=round_repository,
-        workspace=WorkspaceService(round_service, catalogue, graph_provider=graph_provider),
+        workspace=WorkspaceService(round_service, catalogue, graph_provider=workspace_graph_provider),
         graph=GraphInvestigationService(graph_provider),
         investigation_commands=InvestigationCommandService(
             round_service,
@@ -150,7 +178,14 @@ def build_web_container(settings: Settings) -> Container:
         entity_resolution=entity_resolution,
         graph_analytics=GraphAnalyticsService(round_service, graph_provider, economy=economy, package_provider=package_for_round),
         economy=economy,
-        case_resolution=CaseResolutionService(round_service, economy, submission_repository, package_provider=package_for_round),
+        case_resolution=CaseResolutionService(
+            round_service,
+            economy,
+            submission_repository,
+            package_provider=package_for_round,
+            use_qa_scenarios=settings.environment == "test",
+        ),
+        genie=GenieApplicationService(),
     )
 
 
@@ -188,7 +223,7 @@ def create_app(
         allow_origins=resolved_settings.allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type", "X-Correlation-ID", "X-Trace-ID"],
+        allow_headers=["Content-Type", "X-Correlation-ID", "X-Trace-ID", "X-Player-ID"],
         expose_headers=["X-Correlation-ID", "X-Trace-ID"],
     )
 

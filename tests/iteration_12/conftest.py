@@ -15,7 +15,6 @@ def client(tmp_path: Path) -> Iterator[TestClient]:
     settings = Settings(
         environment="test",
         round_repository="memory",
-        sqlite_path=tmp_path / "rounds.sqlite3",
         frontend_dist=tmp_path / "missing",
     )
     with TestClient(create_app(settings)) as value:

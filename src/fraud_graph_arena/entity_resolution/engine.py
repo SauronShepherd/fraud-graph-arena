@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import csv
 import hashlib
+from collections import defaultdict
 from difflib import SequenceMatcher
+from itertools import combinations
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -19,6 +21,8 @@ IDENTIFIER_VALIDATION_VERSION = "fga09-identifier-contract-v1"
 IDENTITY_FEATURE_FIELDS = ("given_name", "surname", "email", "phone", "identifier")
 FRAMEWORK_SEMANTICS = "ZINGG_LIKE_ENTITY_RESOLUTION_CANDIDATE"
 GENERATION_MODE = "RUNTIME_DETERMINISTIC_FALLBACK"
+BLOCKING_VERSION = "fga09-lite-blocking-v1"
+MAX_BLOCK_SIZE = 64
 
 
 def load_t02_identity_records() -> list[dict[str, Any]]:
@@ -33,10 +37,11 @@ def _pair_id(prefix: str, left: str, right: str) -> str:
 
 
 class EntityResolutionEngine:
-    """Deterministic fallback used when a Zingg job is not available in the runtime.
+    """Deterministic identity-resolution implementation kept for compatibility.
 
-    It deliberately emits player-safe reasons and never carries labels, truth, fraud
-    roles, or evaluator metadata into a resolution run.
+    ``ZinggEmulator`` is the explicit local provider name. Both names share this
+    deliberately small implementation and emit player-safe reasons; neither carries
+    labels, truth, fraud roles, or evaluator metadata into a resolution run.
     """
 
     def analyze(
@@ -61,57 +66,56 @@ class EntityResolutionEngine:
                 records = [record for record in records if record.record_id in allowed]
         exact_matches: list[ExactIdentityMatch] = []
         candidates: list[IdentityCandidate] = []
-        for index, left in enumerate(records):
-            for right in records[index + 1 :]:
-                exact_fields = self._strict_exact_fields(left, right)
-                comparison = self._compare(left, right)
-                candidate_signal = comparison["name_signal"] or bool(
-                    set(comparison["agreements"]) & {"email", "phone", "identifier"}
-                )
-                if not exact_fields and not candidate_signal:
-                    continue
-                if exact_fields:
-                    exact_matches.append(
-                        ExactIdentityMatch(
-                            match_id=_pair_id("EXACT", left.record_id, right.record_id),
-                            left_record_id=left.record_id,
-                            right_record_id=right.record_id,
-                            entity_type=left.entity_type,
-                            rule_id="STRICT_CONTACT_PAIR_MATCH" if "identifier" not in exact_fields else "VALIDATED_IDENTIFIER_MATCH",
-                            evidence_fields=tuple(exact_fields),
-                            evidence_reasons=("At least two normalized contact fields agree under the strict identity rule." if "identifier" not in exact_fields else "A validated unique identifier agrees under the strict identity rule.", "This is an identity rule match, not a fraud verdict."),
-                            normalization_version=NORMALIZATION_VERSION,
-                            snapshot_version=left.snapshot_version,
-                            provenance_refs=tuple(ref for ref in (left.provenance_ref, right.provenance_ref) if ref),
-                        )
-                    )
-                score = 0.99 if exact_fields else round(comparison["score"], 3)
-                band = "HIGH" if score >= 0.85 else "MEDIUM" if score >= 0.40 else "LOW"
-                reasons = list(comparison["reasons"])
-                if exact_fields:
-                    reasons.insert(0, "Strict normalized contact agreement supports an identity observation.")
-                candidates.append(
-                    IdentityCandidate(
-                        candidate_id=_pair_id("CAND", left.record_id, right.record_id),
+        for left, right in self._candidate_pairs(records):
+            exact_fields = self._strict_exact_fields(left, right)
+            comparison = self._compare(left, right)
+            candidate_signal = comparison["name_signal"] or bool(
+                set(comparison["agreements"]) & {"email", "phone", "identifier"}
+            )
+            if not exact_fields and not candidate_signal:
+                continue
+            if exact_fields:
+                exact_matches.append(
+                    ExactIdentityMatch(
+                        match_id=_pair_id("EXACT", left.record_id, right.record_id),
                         left_record_id=left.record_id,
                         right_record_id=right.record_id,
                         entity_type=left.entity_type,
-                        confidence_band=band,
-                        estimated_score=score,
-                        agreement_fields=tuple(comparison["agreements"]),
-                        disagreement_fields=tuple(comparison["disagreements"]),
-                        missing_fields=tuple(comparison["missing"]),
-                        evidence_reasons=tuple(reasons),
-                        model_version=MODEL_VERSION,
-                        threshold_version=THRESHOLD_VERSION,
+                        rule_id="STRICT_CONTACT_PAIR_MATCH" if "identifier" not in exact_fields else "VALIDATED_IDENTIFIER_MATCH",
+                        evidence_fields=tuple(exact_fields),
+                        evidence_reasons=("At least two normalized contact fields agree under the strict identity rule." if "identifier" not in exact_fields else "A validated unique identifier agrees under the strict identity rule.", "This is an identity rule match, not a fraud verdict."),
                         normalization_version=NORMALIZATION_VERSION,
-                        framework_semantics=FRAMEWORK_SEMANTICS,
-                        generation_mode=GENERATION_MODE,
-                        actual_engine_run=False,
-                        review_required=not bool(exact_fields),
                         snapshot_version=left.snapshot_version,
+                        provenance_refs=tuple(ref for ref in (left.provenance_ref, right.provenance_ref) if ref),
                     )
                 )
+            score = 0.99 if exact_fields else round(comparison["score"], 3)
+            band = "HIGH" if score >= 0.85 else "MEDIUM" if score >= 0.40 else "LOW"
+            reasons = list(comparison["reasons"])
+            if exact_fields:
+                reasons.insert(0, "Strict normalized contact agreement supports an identity observation.")
+            candidates.append(
+                IdentityCandidate(
+                    candidate_id=_pair_id("CAND", left.record_id, right.record_id),
+                    left_record_id=left.record_id,
+                    right_record_id=right.record_id,
+                    entity_type=left.entity_type,
+                    confidence_band=band,
+                    estimated_score=score,
+                    agreement_fields=tuple(comparison["agreements"]),
+                    disagreement_fields=tuple(comparison["disagreements"]),
+                    missing_fields=tuple(comparison["missing"]),
+                    evidence_reasons=tuple(reasons),
+                    model_version=MODEL_VERSION,
+                    threshold_version=THRESHOLD_VERSION,
+                    normalization_version=NORMALIZATION_VERSION,
+                    framework_semantics=FRAMEWORK_SEMANTICS,
+                    generation_mode=GENERATION_MODE,
+                    actual_engine_run=False,
+                    review_required=not bool(exact_fields),
+                    snapshot_version=left.snapshot_version,
+                )
+            )
         return ResolutionRun(
             analysis_id=analysis_id,
             round_id=round_id,
@@ -132,23 +136,59 @@ class EntityResolutionEngine:
             created_at=created_at,
         )
 
-    @staticmethod
+    @classmethod
     def _candidate_neighbours(
+        cls,
         focus: NormalizedRecord,
         records: list[NormalizedRecord],
     ) -> set[str]:
         neighbours: set[str] = set()
-        for record in records:
-            if record.record_id == focus.record_id:
-                continue
-            exact_fields = EntityResolutionEngine._strict_exact_fields(focus, record)
-            comparison = EntityResolutionEngine._compare(focus, record)
-            candidate_signal = comparison["name_signal"] or bool(
-                set(comparison["agreements"]) & {"email", "phone", "identifier"}
-            )
-            if exact_fields or candidate_signal:
-                neighbours.add(record.record_id)
+        for left, right in cls._candidate_pairs(records):
+            if left.record_id == focus.record_id:
+                neighbours.add(right.record_id)
+            elif right.record_id == focus.record_id:
+                neighbours.add(left.record_id)
         return neighbours
+
+    @classmethod
+    def _candidate_pairs(
+        cls,
+        records: list[NormalizedRecord],
+    ) -> tuple[tuple[NormalizedRecord, NormalizedRecord], ...]:
+        """Generate bounded candidate pairs through deterministic blocking.
+
+        This is the lite equivalent of Zingg's learned blocking stage. It avoids
+        an unconditional Cartesian product while keeping exact contact matches
+        and plausible name variants in the same block.
+        """
+        by_id = {record.record_id: record for record in records}
+        blocks: dict[str, set[str]] = defaultdict(set)
+        for record in records:
+            for key in cls._blocking_keys(record):
+                blocks[key].add(record.record_id)
+
+        pair_ids: set[tuple[str, str]] = set()
+        for key in sorted(blocks):
+            members = sorted(blocks[key])
+            if len(members) > MAX_BLOCK_SIZE:
+                continue
+            pair_ids.update(combinations(members, 2))
+        return tuple((by_id[left], by_id[right]) for left, right in sorted(pair_ids))
+
+    @staticmethod
+    def _blocking_keys(record: NormalizedRecord) -> tuple[str, ...]:
+        keys: set[str] = set()
+        for field in ("email", "phone", "identifier"):
+            normalized = value(record, field)
+            if normalized:
+                keys.add(f"exact:{field}:{normalized}")
+        surname = value(record, "surname")
+        given = value(record, "given_name")
+        if surname:
+            keys.add(f"surname:{surname}")
+            if given:
+                keys.add(f"name:{surname}:{given[:1]}")
+        return tuple(sorted(keys))
 
     @staticmethod
     def _strict_exact_fields(left: NormalizedRecord, right: NormalizedRecord) -> list[str]:
@@ -228,4 +268,10 @@ class EntityResolutionEngine:
             "name_signal": name_signal,
             "reasons": reasons,
         }
+
+
+class ZinggEmulator(EntityResolutionEngine):
+    """Small, deterministic Zingg-shaped emulation for the FGA-09 contract."""
+
+    provider_id = "ZINGG_EMULATOR"
 

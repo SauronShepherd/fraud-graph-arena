@@ -19,7 +19,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from fraud_graph_arena.case_packages import CasePackageRegistry  # noqa: E402
 from fraud_graph_arena.observability import load_instrumentation_config  # noqa: E402
-from scripts.fga17_compose_contract import validate as validate_compose  # noqa: E402
 from scripts.qualify_case_packages import qualify  # noqa: E402
 from scripts.qualify_investigation_boundary import source_commit  # noqa: E402
 
@@ -73,7 +72,6 @@ def main() -> int:
     parser.add_argument("--skip-profile-check", action="store_true")
     args = parser.parse_args()
 
-    compose_errors = validate_compose(ROOT)
     observability = _observability_contract()
     identity = {"status": "skipped", "profile": args.profile} if args.skip_profile_check else _profile_identity(args.profile)
     remote: list[dict[str, Any]] = []
@@ -94,11 +92,11 @@ def main() -> int:
             except Exception as exc:
                 result = {"status": "fail", "read_only": True, "profile": args.profile, "case_id": package.case_id, "error": str(exc)}
             result["package_id"] = package.package_id
-            result["qualification_scope"] = "SELECT-only public publication boundary; observability and Docker remain local"
+            result["qualification_scope"] = "SELECT-only public publication boundary; observability and local SQLite remain local"
             remote.append(result)
 
     remote_pass = bool(remote) and all(item.get("status") == "pass" for item in remote)
-    status = "pass" if not compose_errors and observability["status"] == "pass" and identity["status"] in {"pass", "skipped"} and (remote_pass or args.skip_profile_check) else "fail"
+    status = "pass" if observability["status"] == "pass" and identity["status"] in {"pass", "skipped"} and (remote_pass or args.skip_profile_check) else "fail"
     report = {
         "status": status,
         "iteration": "FGA18",
@@ -111,10 +109,8 @@ def main() -> int:
         "read_only": True,
         "truth_source_queried": False,
         "actual_engine_run": False,
-        "compose_contract": {"status": "pass" if not compose_errors else "fail", "errors": compose_errors},
         "observability_contract": observability,
         "profile_identity": identity,
-        "docker_execution_on_databricks": False,
         "databricks_public_boundary": {
             "status": "pass" if remote_pass else ("skipped" if args.skip_profile_check else "fail"),
             "package_count": len(remote),

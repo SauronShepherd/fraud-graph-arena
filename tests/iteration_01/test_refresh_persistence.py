@@ -1,5 +1,4 @@
 from pathlib import Path
-
 from fastapi.testclient import TestClient
 
 from fraud_graph_arena.application import create_app
@@ -9,11 +8,11 @@ from fraud_graph_arena.config import Settings
 def test_academy_context_and_intro_completion_survive_application_recomposition(
     tmp_path: Path,
 ) -> None:
-    database = tmp_path / "durable-rounds.sqlite3"
+    sqlite_path = tmp_path / "refresh.sqlite3"
     settings = Settings(
         environment="test",
         round_repository="sqlite",
-        sqlite_path=database,
+        sqlite_path=sqlite_path,
         frontend_dist=tmp_path / "missing",
         allowed_origins=["http://testserver"],
     )

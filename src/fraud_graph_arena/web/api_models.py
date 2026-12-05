@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -99,6 +99,71 @@ class RoundResponse(ApiModel):
     api_contract_version: str = "v1"
     analytics_version: str = "legacy-analytics"
     package_digest: str = "legacy-package-digest"
+
+
+class GenieQueryRequest(ApiModel):
+    question: str = Field(min_length=1, max_length=4000)
+    target: Literal["AUTO", "LOCAL", "LAKEBASE", "DATABRICKS_SQL", "GENIE"] = "AUTO"
+    max_operations: int = Field(default=8, ge=1, le=16)
+
+
+class GenieIntentResponse(ApiModel):
+    operation: str
+    subject: str
+    case_id: str | None = None
+    case_version: str | None = None
+    rule_version: str
+
+
+class GenieSqlResponse(ApiModel):
+    dialect: str
+    sql: str
+    parameter_names: list[str]
+    referenced_tables: list[str]
+    read_only: bool
+    source: str
+    fingerprint: str
+
+
+class GenieStatsResponse(ApiModel):
+    duration_ms: float = Field(ge=0)
+    queue_ms: float | None = None
+    execution_ms: float | None = None
+    row_count: int = Field(ge=0)
+    column_count: int = Field(ge=0)
+    response_bytes: int = Field(ge=0)
+    truncated: bool = False
+    null_counts: dict[str, int]
+
+
+class GenieOperationResponse(ApiModel):
+    operation_id: str
+    command: str
+    status: str
+    route: str
+    backend: str
+    explanation: str | None = None
+    intent: GenieIntentResponse | None = None
+    sql: GenieSqlResponse | None = None
+    columns: list[str]
+    rows: list[dict[str, Any]]
+    referenced_tables: list[str]
+    safety: dict[str, Any]
+    provenance: dict[str, Any]
+    stats: GenieStatsResponse
+    error_code: str | None = None
+    provider_request_id: str | None = None
+
+
+class GenieQueryResponse(ApiModel):
+    request_id: str
+    contract_version: str
+    status: str
+    route: str
+    operations: list[GenieOperationResponse]
+    explanation: str | None = None
+    safety: dict[str, Any]
+    provenance: dict[str, Any]
 
 
 class ComicPageResponse(ApiModel):

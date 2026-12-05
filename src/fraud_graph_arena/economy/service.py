@@ -13,7 +13,7 @@ from fraud_graph_arena.shared.errors import ConflictError
 from fraud_graph_arena.observability import instrumented
 
 from .models import ACTION_COSTS, ECONOMY_VERSION, LedgerEntry, LedgerEntryType
-from .repository import LedgerRepository
+from .ports import LedgerRepository
 
 T = TypeVar("T")
 

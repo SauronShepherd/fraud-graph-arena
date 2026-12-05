@@ -3,14 +3,15 @@ from __future__ import annotations
 import argparse
 import json
 
-from fraud_graph_arena.genie_emulator import LocalGenieEmulator
+from fraud_graph_arena.genie import GenieApplicationService, GenieRequest
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Deterministic local Genie emulator for FGA")
     parser.add_argument("question")
     args = parser.parse_args()
-    print(json.dumps(LocalGenieEmulator().ask(args.question).to_dict(), ensure_ascii=False, indent=2))
+    response = GenieApplicationService().execute(GenieRequest(args.question))
+    print(json.dumps(response.to_dict(), ensure_ascii=False, indent=2, default=str))
     return 0
 
 

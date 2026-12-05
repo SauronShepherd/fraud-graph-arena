@@ -255,7 +255,7 @@ def build_report(
             "academy_duration_ms": academy_duration_ms,
             "methods": {
                 "case_counts": "Databricks public active-publication and snapshot summaries",
-                "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
+            "player_journey": "AcademyValidationRunner and its public API/SQLite probes",
                 "test_counts": "Current command receipts plus inherited FGA-19 baselines; visual coverage is explicit and not inferred from source-file counts",
             },
         },

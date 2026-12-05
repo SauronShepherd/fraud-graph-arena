@@ -31,6 +31,8 @@ export function BoardPage() {
   const [graphError, setGraphError] = useState("");
   const [relationshipFamilies, setRelationshipFamilies] = useState<string[] | null>(null);
   const boardRef = useRef<HTMLElement>(null);
+  const expansionSequence = useRef(0);
+  const expansionAbort = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const element = boardRef.current;
@@ -46,6 +48,10 @@ export function BoardPage() {
   useEffect(() => { if (workspace) rememberRound(workspace.round.id); else if (roundId) rememberRound(roundId); }, [workspace, roundId]);
   useEffect(() => { setSelectedNodeId(null); setSelectedEdgeId(null); setRelationshipFamilies(null); }, [workspace?.round.id]);
   useEffect(() => { setGraph(workspace?.graph ?? null); }, [workspace?.graph]);
+  useEffect(() => () => {
+    expansionAbort.current?.abort();
+    expansionAbort.current = null;
+  }, [roundId]);
 
   if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={() => { setAttempt((n) => n + 1); retry(); }} />;
   if (!workspace) return <Loading message="Recovering the case file from authoritative state…" />;
@@ -54,10 +60,24 @@ export function BoardPage() {
     if (!currentGraph) return;
     setGraphError("");
     setExpandingNodeId(nodeId);
-    void expandGraph(roundId, currentGraph, nodeId)
-      .then(setGraph)
-      .catch(() => setGraphError("The evidence room could not expand this view. Nothing has been changed."))
-      .finally(() => setExpandingNodeId(null));
+    const sequence = ++expansionSequence.current;
+    expansionAbort.current?.abort();
+    const controller = new AbortController();
+    expansionAbort.current = controller;
+    void expandGraph(roundId, currentGraph, nodeId, controller.signal)
+      .then((expanded) => {
+        if (sequence === expansionSequence.current) setGraph(expanded);
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted || sequence !== expansionSequence.current) return;
+        setGraphError("The evidence room could not expand this view. Nothing has been changed.");
+      })
+      .finally(() => {
+        if (sequence === expansionSequence.current) {
+          expansionAbort.current = null;
+          setExpandingNodeId(null);
+        }
+      });
   };
 
   return <main ref={boardRef} data-board-mode={compact ? "COMPACT" : "FULL"} className={`board-shell${compact ? " board-shell--compact" : ""}`} aria-labelledby="board-title">

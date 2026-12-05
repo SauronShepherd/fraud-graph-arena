@@ -19,8 +19,7 @@ class PromotionReceipt:
 class ReleasePromotion:
     """A local immutable release pointer used by the FGA-19 rollback drill.
 
-    It deliberately does not deploy containers or mutate Databricks. The same
-    guard is useful before a real platform promotion: validate the candidate,
+    It deliberately stays local. The same guard validates the candidate,
     require all blocking gates, then move one pointer. Data rollback remains a
     separate operation.
     """
