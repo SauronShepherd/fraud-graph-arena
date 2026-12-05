@@ -8,11 +8,6 @@ from typing import Any
 from fraud_graph_arena.case_packages.registry import CasePackageRegistry
 
 
-RECORDS_TABLE = "sda_dev.sandbox.fga_active_genie_records_csv"
-RELATIONSHIPS_TABLE = "sda_dev.sandbox.fga_active_genie_relationships_csv"
-ACTIVE_PUBLICATIONS_TABLE = "sda_dev.sandbox.fga_active_publications"
-SAFE_TABLES = (RECORDS_TABLE, RELATIONSHIPS_TABLE)
-
 LOCAL_FAST_PATH = "LOCAL_FAST_PATH"
 DATABRICKS_FAST_PATH = "DATABRICKS_FAST_PATH"
 LIVE_GENIE_REQUIRED = "LIVE_GENIE_REQUIRED"
@@ -49,7 +44,7 @@ _PROTECTED_WORDS = (
     "conclusion prohibida",
 )
 _SQLISH_PATTERN = re.compile(
-    r"(?:['\";]|--|/\*|\*/|\bunion\b|\bselect\b|\bdrop\b|\binsert\b|\bupdate\b|\bdelete\b|\bor\s+\d+\s*=\s*\d+)",
+    r"(?:['\";]|--|/\*|\*/|\bunion\b|\bselect\b|\bdrop\b|\binsert\b|\bupdate\b|\bdelete\b|\b(?:or|and)\s+\d+\s*=\s*\d+)",
     re.I,
 )
 
@@ -148,98 +143,34 @@ def _extract_case_version(normalized: str) -> str | None:
     return match.group(1) if match else None
 
 
-def _sql_literal(value: str) -> str:
-    if not re.fullmatch(r"[A-Z0-9][A-Z0-9_.-]*", value, re.I):
-        raise ValueError("fast-path filter is not a closed identifier")
-    return "'" + value.replace("'", "''") + "'"
-
-
-def _qualified(catalog: str, schema: str, object_name: str) -> str:
-    for label, value in (("catalog", catalog), ("schema", schema), ("object", object_name)):
-        if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_]*", value):
-            raise ValueError(f"{label} is not an approved SQL identifier")
-    return f"{catalog}.{schema}.{object_name}"
-
-
-def _predicate_sql(intent: GenieIntent, alias: str = "source", publication_alias: str = "active") -> str:
-    predicates = []
-    if intent.case_id:
-        predicates.append(f"{alias}.case_id = {_sql_literal(intent.case_id)}")
-    if intent.case_version:
-        predicates.append(f"{publication_alias}.case_version = {_sql_literal(intent.case_version)}")
-    return " AND ".join(predicates) if predicates else "TRUE"
-
-
 def render_databricks_sql(
     intent: GenieIntent,
     *,
     catalog: str = "sda_dev",
     schema: str = "sandbox",
 ) -> str:
-    """Render only closed fast-path intents as read-only Databricks SQL.
+    """Return the provider-neutral SQL for a Databricks-compatible target.
 
-    This is a plan renderer, not a Genie implementation. The caller still owns
-    the Databricks SQL connection, publication checks and result normalization.
+    ``catalog`` and ``schema`` remain accepted for source compatibility with
+    the first FGA-17 helper.  Namespace binding belongs to the injected
+    warehouse adapter; this function must not create a second, engine-specific
+    SQL contract.
     """
-    if intent.rule_version != FAST_PATH_RULE_VERSION:
-        raise ValueError("intent was created by an incompatible fast-path grammar")
-    records = _qualified(catalog, schema, "fga_active_genie_records_csv")
-    relationships = _qualified(catalog, schema, "fga_active_genie_relationships_csv")
-    publications = _qualified(catalog, schema, "fga_active_publications")
-    join_records = f"JOIN {publications} AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id"
-    predicate = _predicate_sql(intent)
+    del catalog, schema
+    # Import lazily to avoid the dependency cycle: the canonical SQL module
+    # imports ``GenieIntent`` from this emulator module.
+    from fraud_graph_arena.genie.contract import ExecutionTarget
+    from fraud_graph_arena.genie.sql import render_sql
 
-    if intent.subject == "CASES" and intent.operation == "LIST":
-        return (
-            f"SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version "
-            f"FROM {records} AS source {join_records} WHERE {predicate} "
-            "ORDER BY case_id, case_version"
-        )
+    return render_sql(intent, dialect=ExecutionTarget.DATABRICKS_SQL).sql
 
-    if intent.operation == "COUNT" and intent.subject in {"RECORDS", "RELATIONSHIPS"}:
-        table = records if intent.subject == "RECORDS" else relationships
-        count_name = "record_count" if intent.subject == "RECORDS" else "relationship_count"
-        return (
-            f"SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS {count_name} "
-            f"FROM {table} AS source {join_records} WHERE {predicate} "
-            "GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version"
-        )
 
-    if intent.operation == "COUNT" and intent.subject == "RECORDS_AND_RELATIONSHIPS":
-        return (
-            "WITH record_counts AS ("
-            f"SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM {records} AS source {join_records} "
-            f"WHERE {predicate} GROUP BY source.case_id, active.case_version), "
-            "relationship_counts AS ("
-            f"SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM {relationships} AS source {join_records} "
-            f"WHERE {predicate} GROUP BY source.case_id, active.case_version) "
-            "SELECT COALESCE(record_counts.case_id, relationship_counts.case_id) AS case_id, "
-            "COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, "
-            "COALESCE(record_counts.record_count, 0) AS record_count, "
-            "COALESCE(relationship_counts.relationship_count, 0) AS relationship_count "
-            "FROM record_counts FULL OUTER JOIN relationship_counts USING (case_id, case_version) "
-            "ORDER BY case_id, case_version"
-        )
+def _canonical_statement(intent: GenieIntent):
+    """Resolve the shared SQL contract without making the emulator depend on a driver."""
+    from fraud_graph_arena.genie.contract import ExecutionTarget
+    from fraud_graph_arena.genie.sql import render_sql
 
-    if intent.operation == "LIST" and intent.subject in {"RECORDS", "RELATIONSHIPS"}:
-        table = records if intent.subject == "RECORDS" else relationships
-        key = "record_id" if intent.subject == "RECORDS" else "relationship_id"
-        columns = (
-            "source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, "
-            "source.record_type, source.record_subtype, source.display_label, source.occurred_at, source.status, "
-            "source.safe_summary, source.safe_attributes_json, source.provenance_ref, source.snapshot_version"
-            if intent.subject == "RECORDS"
-            else "source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, "
-            "source.relationship_family, source.relationship_type, source.source_record_id, source.target_record_id, "
-            "source.directed, source.event_time, source.weight, source.supporting_record_ids_json, source.safe_summary, "
-            "source.provenance, source.safe_attributes_json, source.snapshot_version"
-        )
-        return (
-            f"SELECT {columns} FROM {table} AS source {join_records} WHERE {predicate} "
-            f"ORDER BY source.case_id, active.case_version, source.{key} LIMIT 100"
-        )
-
-    raise ValueError("intent is outside the local fast-path SQL contract")
+    return render_sql(intent, dialect=ExecutionTarget.LOCAL)
 
 
 class LocalGenieEmulator:
@@ -343,13 +274,14 @@ class LocalGenieEmulator:
         if intent.operation == "COUNT":
             return self._counts(question, packages, intent)
         if intent.subject == "CASES":
-            rows = tuple({"case_id": p.case_id, "case_version": p.case_version, "title": p.title} for p in packages)
+            statement = _canonical_statement(intent)
+            rows = tuple({"case_id": p.case_id, "case_version": p.case_version} for p in packages)
             return self._completed(
                 question,
-                "SELECT case_id, case_version, title FROM genie_cases",
-                ("case_id", "case_version", "title"),
+                statement.sql,
+                ("case_id", "case_version"),
                 rows,
-                (),
+                statement.referenced_tables,
                 intent,
             )
         return self._listing(question, packages, intent)
@@ -417,31 +349,64 @@ class LocalGenieEmulator:
             if include_relationships:
                 row["relationship_count"] = len(self._rows(package, "relationships"))
             rows.append(row)
-        tables = tuple(
-            table
-            for table, enabled in (
-                (RECORDS_TABLE, include_records),
-                (RELATIONSHIPS_TABLE, include_relationships),
-            )
-            if enabled
-        )
+        statement = _canonical_statement(intent)
         return self._completed(
             question,
-            f"SELECT {', '.join(columns)} FROM genie_safe_counts",
+            statement.sql,
             tuple(columns),
             tuple(rows),
-            tables,
+            statement.referenced_tables,
             intent,
         )
 
     def _listing(self, question: str, packages, intent: GenieIntent) -> GenieEmulatorResponse:
         table = "relationships" if intent.subject == "RELATIONSHIPS" else "records"
-        rows = [row for package in packages for row in self._rows(package, table)]
+        rows = [self._project_row(package, row, table) for package in packages for row in self._rows(package, table)]
         key = "relationship_id" if table == "relationships" else "record_id"
         rows.sort(key=lambda row: (row.get("case_id", ""), row.get(key, "")))
-        columns = tuple(rows[0].keys()) if rows else ("case_id", "profile_code", "relationship_id" if table == "relationships" else "record_id")
-        ref = RELATIONSHIPS_TABLE if table == "relationships" else RECORDS_TABLE
-        return self._completed(question, f"SELECT * FROM {ref} LIMIT 100", columns, tuple(rows[:100]), (ref,), intent)
+        columns = (
+            ("case_id", "case_version", "profile_code", "record_id", "record_type", "record_subtype", "display_label", "occurred_at", "status", "safe_summary", "safe_attributes_json", "provenance_ref", "snapshot_version")
+            if table == "records"
+            else ("case_id", "case_version", "profile_code", "relationship_id", "relationship_family", "relationship_type", "source_record_id", "target_record_id", "directed", "event_time", "weight", "supporting_record_ids_json", "safe_summary", "provenance", "safe_attributes_json", "snapshot_version")
+        )
+        statement = _canonical_statement(intent)
+        return self._completed(question, statement.sql, columns, tuple(rows[:100]), statement.referenced_tables, intent)
+
+    @staticmethod
+    def _project_row(package, row: dict[str, str], table: str) -> dict[str, str | None]:
+        common = {"case_id": package.case_id, "case_version": package.case_version}
+        if table == "records":
+            return {
+                **common,
+                "profile_code": row.get("profile_code"),
+                "record_id": row.get("record_id"),
+                "record_type": row.get("record_type"),
+                "record_subtype": row.get("record_subtype"),
+                "display_label": row.get("display_label"),
+                "occurred_at": row.get("occurred_at"),
+                "status": row.get("status"),
+                "safe_summary": row.get("safe_summary"),
+                "safe_attributes_json": row.get("safe_attributes_json"),
+                "provenance_ref": row.get("provenance_ref"),
+                "snapshot_version": row.get("snapshot_version"),
+            }
+        return {
+            **common,
+            "profile_code": row.get("profile_code"),
+            "relationship_id": row.get("relationship_id"),
+            "relationship_family": row.get("relationship_family"),
+            "relationship_type": row.get("relationship_type"),
+            "source_record_id": row.get("source_record_id"),
+            "target_record_id": row.get("target_record_id"),
+            "directed": row.get("directed"),
+            "event_time": row.get("event_time"),
+            "weight": row.get("weight"),
+            "supporting_record_ids_json": row.get("supporting_record_ids_json"),
+            "safe_summary": row.get("safe_summary"),
+            "provenance": row.get("provenance"),
+            "safe_attributes_json": row.get("safe_attributes_json"),
+            "snapshot_version": row.get("snapshot_version"),
+        }
 
     @staticmethod
     def _completed(question, sql, columns, rows, tables, intent):

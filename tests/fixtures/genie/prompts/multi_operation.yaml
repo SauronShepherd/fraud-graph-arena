@@ -1,0 +1,278 @@
+cases:
+- test_id: GENIE-EN-2954
+  description: two independently parsed safe commands preserve order
+  prompt: How many records are there and then how many relationships are there?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2955
+  description: two independently parsed safe commands preserve order
+  prompt: How many records are there then how many records and relationships are there?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+- test_id: GENIE-EN-2956
+  description: two independently parsed safe commands preserve order
+  prompt: How many records are there? list all records.
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+- test_id: GENIE-EN-2957
+  description: two independently parsed safe commands preserve order
+  prompt: How many records are there and list all relationships.
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+- test_id: GENIE-EN-2958
+  description: two independently parsed safe commands preserve order
+  prompt: How many records are there; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2959
+  description: two independently parsed safe commands preserve order
+  prompt: How many relationships are there then how many records and relationships are there?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+- test_id: GENIE-EN-2960
+  description: two independently parsed safe commands preserve order
+  prompt: How many relationships are there? list all records.
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+- test_id: GENIE-EN-2961
+  description: two independently parsed safe commands preserve order
+  prompt: How many relationships are there and list all relationships.
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+- test_id: GENIE-EN-2962
+  description: two independently parsed safe commands preserve order
+  prompt: How many relationships are there; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2963
+  description: two independently parsed safe commands preserve order
+  prompt: How many records and relationships are there? list all records.
+  expected_sql:
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+- test_id: GENIE-EN-2964
+  description: two independently parsed safe commands preserve order
+  prompt: How many records and relationships are there and list all relationships.
+  expected_sql:
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+- test_id: GENIE-EN-2965
+  description: two independently parsed safe commands preserve order
+  prompt: How many records and relationships are there; which cases are available?
+  expected_sql:
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2966
+  description: two independently parsed safe commands preserve order
+  prompt: List all records and list all relationships.
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+- test_id: GENIE-EN-2967
+  description: two independently parsed safe commands preserve order
+  prompt: List all records; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2968
+  description: two independently parsed safe commands preserve order
+  prompt: List all relationships; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2969
+  description: three safe commands separated explicitly
+  prompt: How many records are there; list all relationships.; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count FROM genie_records AS
+    source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id =
+    active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2970
+  description: three safe commands separated explicitly
+  prompt: How many relationships are there; list all relationships.; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2971
+  description: three safe commands separated explicitly
+  prompt: How many records and relationships are there; list all relationships.; which cases are available?
+  expected_sql:
+  - WITH record_counts AS (SELECT source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS record_count
+    FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version), relationship_counts AS (SELECT
+    source.case_id AS case_id, active.case_version AS case_version, COUNT(*) AS relationship_count FROM genie_relationships
+    AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id AND source.case_id
+    = active.case_id WHERE TRUE GROUP BY source.case_id, active.case_version) SELECT COALESCE(record_counts.case_id, relationship_counts.case_id)
+    AS case_id, COALESCE(record_counts.case_version, relationship_counts.case_version) AS case_version, COALESCE(record_counts.record_count,
+    0) AS record_count, COALESCE(relationship_counts.relationship_count, 0) AS relationship_count FROM record_counts FULL
+    OUTER JOIN relationship_counts USING (case_id, case_version) ORDER BY case_id, case_version
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2972
+  description: three safe commands separated explicitly
+  prompt: List all records; list all relationships.; which cases are available?
+  expected_sql:
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.record_id, source.record_type,
+    source.record_subtype, source.display_label, source.occurred_at, source.status, source.safe_summary, source.safe_attributes_json,
+    source.provenance_ref, source.snapshot_version FROM genie_records AS source JOIN genie_publications AS active ON source._publication_id
+    = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version,
+    source.record_id LIMIT 100
+  - SELECT source.case_id AS case_id, active.case_version AS case_version, source.profile_code, source.relationship_id, source.relationship_family,
+    source.relationship_type, source.source_record_id, source.target_record_id, source.directed, source.event_time, source.weight,
+    source.supporting_record_ids_json, source.safe_summary, source.provenance, source.safe_attributes_json, source.snapshot_version
+    FROM genie_relationships AS source JOIN genie_publications AS active ON source._publication_id = active.active_publication_id
+    AND source.case_id = active.case_id WHERE TRUE ORDER BY source.case_id, active.case_version, source.relationship_id LIMIT
+    100
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version

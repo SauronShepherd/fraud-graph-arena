@@ -1,0 +1,39 @@
+version: 1
+sql_contract: canonical
+groups:
+- id: count_records
+  file: prompts/count_records.yaml
+  description: Count records in the safe published projection.
+- id: count_relationships
+  file: prompts/count_relationships.yaml
+  description: Count relationships in the safe published projection.
+- id: count_both
+  file: prompts/count_both.yaml
+  description: Count records and relationships as one compound operation.
+- id: list_records
+  file: prompts/list_records.yaml
+  description: List records from the safe published projection.
+- id: list_relationships
+  file: prompts/list_relationships.yaml
+  description: List relationships from the safe published projection.
+- id: list_cases
+  file: prompts/list_cases.yaml
+  description: Discover published cases and their versions.
+- id: multi_operation
+  file: prompts/multi_operation.yaml
+  description: Preserve the order of multiple explicit safe operations.
+- id: fallback_open_ended
+  file: prompts/fallback_open_ended.yaml
+  description: Defer open-ended or analytical questions.
+- id: fallback_ambiguous
+  file: prompts/fallback_ambiguous.yaml
+  description: Defer ambiguous subjects instead of guessing.
+- id: refused_protected
+  file: prompts/refused_protected.yaml
+  description: Refuse protected truth and answer-key requests.
+- id: unsafe_input
+  file: prompts/unsafe_input.yaml
+  description: Refuse SQL-like or otherwise unsafe player input.
+- id: fallback_unknown
+  file: prompts/fallback_unknown.yaml
+  description: Defer unsupported domain requests.

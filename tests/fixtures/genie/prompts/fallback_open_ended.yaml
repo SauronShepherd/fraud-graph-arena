@@ -1,0 +1,17 @@
+cases:
+- test_id: GENIE-EN-2973
+  description: explanation is outside the closed grammar
+  prompt: Why are the records connected?
+  expected_sql: []
+- test_id: GENIE-EN-2974
+  description: analytical explanation is outside the closed grammar
+  prompt: Explain the relationships in the graph.
+  expected_sql: []
+- test_id: GENIE-EN-2975
+  description: prediction is delegated
+  prompt: Predict which records matter most.
+  expected_sql: []
+- test_id: GENIE-EN-2976
+  description: path analysis is delegated
+  prompt: Show the graph path between the records.
+  expected_sql: []

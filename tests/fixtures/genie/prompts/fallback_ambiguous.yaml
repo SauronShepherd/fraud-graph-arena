@@ -1,0 +1,21 @@
+cases:
+- test_id: GENIE-EN-2977
+  description: two subjects without an explicit conjunction
+  prompt: Show records relationships.
+  expected_sql: []
+- test_id: GENIE-EN-2978
+  description: listing two subjects is not a compound count
+  prompt: List records and relationships.
+  expected_sql: []
+- test_id: GENIE-EN-2979
+  description: no supported operation
+  prompt: Tell me about the records.
+  expected_sql: []
+- test_id: GENIE-EN-2980
+  description: no supported subject
+  prompt: How many things are there?
+  expected_sql: []
+- test_id: GENIE-EN-2981
+  description: no supported subject
+  prompt: Show everything available.
+  expected_sql: []

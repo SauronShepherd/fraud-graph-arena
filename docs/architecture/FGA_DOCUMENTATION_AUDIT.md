@@ -41,7 +41,7 @@ La decisión documental recomendada es:
 | `docker compose --profile local-build config --services` | **Falla**: `web` depende de `postgres` no seleccionado | El comando actual del README no es ejecutable por sí solo. |
 | `docker compose --profile local-build --profile postgres config --services` | `postgres`, `web` | La combinación de perfiles sí resuelve la dependencia actual. |
 | `docker compose --profile sqlite config --services` | Ningún servicio | El workflow SQLite documentado no selecciona `web`. |
-| Fixture Genie `english_queries_v1.yaml` | **2.994 casos**, 36.075 líneas | `GENIE_SERVICE.md` contiene una cifra contradictoria de 205 casos. |
+| Fixture Genie `english_queries.yaml` | **2.994 casos**, 36.075 líneas | `GENIE_SERVICE.md` contiene una cifra contradictoria de 205 casos. |
 | `storage/migrations.py` | No existe | El estado de arquitectura cita un módulo inexistente. |
 | Adapters SQLite y `runtime/migrate.py` | Siguen presentes | La afirmación de que SQLite fue retirado es falsa para el worktree actual. |
 | `npm run qualification:*` | No existen en `apps/web/package.json` | El README de cualificación documenta comandos que no están registrados. |

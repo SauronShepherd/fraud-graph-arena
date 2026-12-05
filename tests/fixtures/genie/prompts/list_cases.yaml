@@ -1,0 +1,316 @@
+cases:
+- test_id: GENIE-EN-2909
+  description: deterministic published-case discovery with optional version scope
+  prompt: List all cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2910
+  description: deterministic published-case discovery with optional version scope
+  prompt: List all cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2911
+  description: deterministic published-case discovery with optional version scope
+  prompt: List all cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2912
+  description: deterministic published-case discovery with optional version scope
+  prompt: List all cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2913
+  description: deterministic published-case discovery with optional version scope
+  prompt: List all cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2914
+  description: deterministic published-case discovery with optional version scope
+  prompt: Which cases are available?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2915
+  description: deterministic published-case discovery with optional version scope
+  prompt: Which cases are available for case FGA_CASE_01?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2916
+  description: deterministic published-case discovery with optional version scope
+  prompt: Which cases are available for case_id ACADEMY_T02?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2917
+  description: deterministic published-case discovery with optional version scope
+  prompt: Which cases are available for version 2?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2918
+  description: deterministic published-case discovery with optional version scope
+  prompt: Which cases are available for case CASE_ALPHA version 1?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2919
+  description: deterministic published-case discovery with optional version scope
+  prompt: What are the cases available?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2920
+  description: deterministic published-case discovery with optional version scope
+  prompt: What are the cases available for case FGA_CASE_01?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2921
+  description: deterministic published-case discovery with optional version scope
+  prompt: What are the cases available for case_id ACADEMY_T02?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2922
+  description: deterministic published-case discovery with optional version scope
+  prompt: What are the cases available for version 2?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2923
+  description: deterministic published-case discovery with optional version scope
+  prompt: What are the cases available for case CASE_ALPHA version 1?
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2924
+  description: deterministic published-case discovery with optional version scope
+  prompt: Show me the available cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2925
+  description: deterministic published-case discovery with optional version scope
+  prompt: Show me the available cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2926
+  description: deterministic published-case discovery with optional version scope
+  prompt: Show me the available cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2927
+  description: deterministic published-case discovery with optional version scope
+  prompt: Show me the available cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2928
+  description: deterministic published-case discovery with optional version scope
+  prompt: Show me the available cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2929
+  description: deterministic published-case discovery with optional version scope
+  prompt: Display all cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2930
+  description: deterministic published-case discovery with optional version scope
+  prompt: Display all cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2931
+  description: deterministic published-case discovery with optional version scope
+  prompt: Display all cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2932
+  description: deterministic published-case discovery with optional version scope
+  prompt: Display all cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2933
+  description: deterministic published-case discovery with optional version scope
+  prompt: Display all cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2934
+  description: deterministic published-case discovery with optional version scope
+  prompt: Get the list of cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2935
+  description: deterministic published-case discovery with optional version scope
+  prompt: Get the list of cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2936
+  description: deterministic published-case discovery with optional version scope
+  prompt: Get the list of cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2937
+  description: deterministic published-case discovery with optional version scope
+  prompt: Get the list of cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2938
+  description: deterministic published-case discovery with optional version scope
+  prompt: Get the list of cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2939
+  description: deterministic published-case discovery with optional version scope
+  prompt: Retrieve the available cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2940
+  description: deterministic published-case discovery with optional version scope
+  prompt: Retrieve the available cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2941
+  description: deterministic published-case discovery with optional version scope
+  prompt: Retrieve the available cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2942
+  description: deterministic published-case discovery with optional version scope
+  prompt: Retrieve the available cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2943
+  description: deterministic published-case discovery with optional version scope
+  prompt: Retrieve the available cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2944
+  description: deterministic published-case discovery with optional version scope
+  prompt: Enumerate the published cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2945
+  description: deterministic published-case discovery with optional version scope
+  prompt: Enumerate the published cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2946
+  description: deterministic published-case discovery with optional version scope
+  prompt: Enumerate the published cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2947
+  description: deterministic published-case discovery with optional version scope
+  prompt: Enumerate the published cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2948
+  description: deterministic published-case discovery with optional version scope
+  prompt: Enumerate the published cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2949
+  description: deterministic published-case discovery with optional version scope
+  prompt: Return the cases.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE TRUE ORDER
+    BY case_id, case_version
+- test_id: GENIE-EN-2950
+  description: deterministic published-case discovery with optional version scope
+  prompt: Return the cases for case FGA_CASE_01.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2951
+  description: deterministic published-case discovery with optional version scope
+  prompt: Return the cases for case_id ACADEMY_T02.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id ORDER BY case_id, case_version
+- test_id: GENIE-EN-2952
+  description: deterministic published-case discovery with optional version scope
+  prompt: Return the cases for version 2.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE active.case_version
+    = :case_version ORDER BY case_id, case_version
+- test_id: GENIE-EN-2953
+  description: deterministic published-case discovery with optional version scope
+  prompt: Return the cases for case CASE_ALPHA version 1.
+  expected_sql:
+  - SELECT DISTINCT source.case_id AS case_id, active.case_version AS case_version FROM genie_records AS source JOIN genie_publications
+    AS active ON source._publication_id = active.active_publication_id AND source.case_id = active.case_id WHERE source.case_id
+    = :case_id AND active.case_version = :case_version ORDER BY case_id, case_version

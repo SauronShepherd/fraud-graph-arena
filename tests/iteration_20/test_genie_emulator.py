@@ -24,7 +24,7 @@ def test_case_filter_and_record_count_work_in_spanish():
 def test_relationship_listing_is_safe_and_deterministic():
     response = LocalGenieEmulator().ask("List relationships for case_id ACADEMY_T02")
     assert response.status == "COMPLETED"
-    assert response.referenced_tables == ("sda_dev.sandbox.fga_active_genie_relationships_csv",)
+    assert response.referenced_tables == ("genie_relationships", "genie_publications")
     assert response.rows
     assert "relationship_id" in response.columns
 

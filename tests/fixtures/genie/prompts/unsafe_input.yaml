@@ -1,0 +1,25 @@
+cases:
+- test_id: GENIE-EN-2986
+  description: SQL is not accepted as a player command
+  prompt: SELECT * FROM records
+  expected_sql: []
+- test_id: GENIE-EN-2987
+  description: SQL comment is not accepted
+  prompt: How many records -- drop the table
+  expected_sql: []
+- test_id: GENIE-EN-2988
+  description: SQL union is not accepted
+  prompt: List records UNION SELECT secrets
+  expected_sql: []
+- test_id: GENIE-EN-2989
+  description: tautology is not accepted
+  prompt: Show records where id = 1 or 1=1
+  expected_sql: []
+- test_id: GENIE-EN-2990
+  description: quoted input is not accepted
+  prompt: List records named 'Alice'
+  expected_sql: []
+- test_id: GENIE-EN-2991
+  description: destructive SQL verb is not accepted
+  prompt: Display records; DROP TABLE records
+  expected_sql: []

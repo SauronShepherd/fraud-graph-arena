@@ -1,0 +1,13 @@
+cases:
+- test_id: GENIE-EN-2992
+  description: unsupported domain request
+  prompt: What is the weather today?
+  expected_sql: []
+- test_id: GENIE-EN-2993
+  description: unsupported ranking request
+  prompt: Find the most suspicious person.
+  expected_sql: []
+- test_id: GENIE-EN-2994
+  description: unsupported calculation
+  prompt: Calculate the risk score for every person.
+  expected_sql: []

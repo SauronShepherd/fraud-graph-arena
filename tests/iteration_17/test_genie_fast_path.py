@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from fraud_graph_arena.genie import ExecutionTarget, render_sql
 from fraud_graph_arena.genie_emulator import (
     DATABRICKS_FAST_PATH,
     LIVE_GENIE_REQUIRED,
@@ -111,10 +112,17 @@ def test_databricks_fast_path_is_read_only_and_allowlisted():
     lowered = sql.lower()
 
     assert lowered.startswith("select")
-    assert "fga_active_genie_records_csv" in lowered
-    assert "fga_active_publications" in lowered
+    assert "genie_records" in lowered
+    assert "genie_publications" in lowered
     assert all(token not in lowered for token in ("truth", "insert", "update", "delete", "merge", "drop"))
-    assert "academy_t02" in lowered
+    assert ":case_id" in lowered
+    assert "academy_t02" not in lowered
+
+    intent = LocalGenieEmulator().classify(
+        "How many records are available for case_id ACADEMY_T02?"
+    ).intent
+    assert intent is not None
+    assert sql == render_sql(intent, dialect=ExecutionTarget.DATABRICKS_SQL).sql
 
 
 def test_databricks_plan_is_explicitly_labelled_and_contains_the_same_intent():
@@ -147,3 +155,10 @@ def test_filter_values_cannot_inject_sql():
 
     assert decision.route == LIVE_GENIE_REQUIRED
     assert decision.intent is None
+
+
+def test_boolean_tautology_cannot_be_smuggled_as_a_natural_language_filter():
+    decision = LocalGenieEmulator().classify("How many records and 1=1?")
+
+    assert decision.route == LIVE_GENIE_REQUIRED
+    assert decision.reason == "sql_like_or_quoted_input"

@@ -49,17 +49,36 @@ container.
 
 ## Declarative local corpus
 
-The source of truth for the English SQL contract tests is
-`tests/fixtures/genie/english_queries_v1.yaml`. Each case has exactly four
-fields: `test_id`, `description`, `prompt` and `expected_sql`. The description
-identifies the behavior under test; `expected_sql` is a list so an explicit
-multi-operation prompt can describe more than one statement, and it is empty
-for unsupported, protected or unsafe input. `tests/iteration_21/test_genie_english_corpus.py`
-loads it directly without a second prompt list in Python. The fixture contains
-2,994 distinct English prompts: broad coverage of high-frequency wording around a
-small safe grammar, not an LLM-shaped grammar with unbounded interpretations.
+The source of truth for the English SQL contract tests is the manifest
+`tests/fixtures/genie/english_queries.yaml` plus one YAML file per semantic
+group under `tests/fixtures/genie/prompts/`. Each case has exactly four fields:
+`test_id`, `description`, `prompt` and `expected_sql`. Group descriptions live
+in the manifest, so the case description identifies only the behavior under
+test. `expected_sql` is a list so an explicit multi-operation prompt can
+describe more than one statement, and it is empty for unsupported, protected
+or unsafe input. The generic loader discovers every group; it does not contain
+a second prompt list in Python. The fixture contains 2,994 distinct English
+prompts across twelve groups: broad coverage of high-frequency wording around
+a small safe grammar, not an LLM-shaped grammar with unbounded interpretations.
 That is the Pareto choice: spend test volume on the paths that matter and keep
 the parser KISS.
+
+The default pytest run executes every group in one process. A selective run is
+available for focused work:
+
+```text
+python -m pytest -q tests/iteration_21/test_genie_english_corpus.py --genie-group count_records
+```
+
+For local or CI parallelism, the standard-library runner starts one pytest
+process per group and limits concurrency explicitly:
+
+```text
+python scripts/run_genie_corpus_groups.py --workers 4
+```
+
+This keeps the ordinary test command simple while making group-level sharding
+reproducible when the full corpus is the bottleneck.
 
 The parametrized suite checks the local classifier, local-first routing,
 canonical SQL text, multi-operation ordering, fail-closed behavior and the

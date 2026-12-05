@@ -16,6 +16,7 @@ from fraud_graph_arena.genie import (
     SqlExecutionResult,
     SqlStatement,
 )
+from fraud_graph_arena.genie_emulator import LocalGenieEmulator
 from fraud_graph_arena.observability import ObservabilityRecorder
 
 
@@ -59,6 +60,18 @@ def test_local_first_never_calls_live_genie_for_a_safe_command() -> None:
     assert response.status == GenieStatus.COMPLETED
     assert response.provenance["genie_called"] is False
     assert response.operations[0].backend == "LOCAL_EMULATOR"
+
+
+def test_legacy_emulator_entry_point_uses_the_same_sql_and_row_shape() -> None:
+    question = "List relationships for case_id ACADEMY_T02"
+    direct = LocalGenieEmulator().ask(question)
+    service = GenieApplicationService().execute(GenieRequest(question, request_id="legacy-contract-1"))
+    operation = service.operations[0]
+
+    assert direct.sql == operation.sql.sql
+    assert direct.referenced_tables == operation.referenced_tables
+    assert direct.columns == operation.columns
+    assert direct.rows == operation.rows
 
 
 def test_multi_operation_preserves_order_and_uses_one_normalized_contract() -> None:
@@ -222,3 +235,13 @@ def test_max_operations_is_a_local_guardrail() -> None:
 
     assert response.status == GenieStatus.NOT_UNDERSTOOD
     assert response.operations == ()
+
+
+def test_sql_like_boolean_tautology_is_refused_without_live_genie() -> None:
+    response = GenieApplicationService().execute(
+        GenieRequest("How many records and 1=1?", request_id="unsafe-tautology-1")
+    )
+
+    assert response.status == GenieStatus.UNSAFE
+    assert response.provenance["genie_called"] is False
+    assert response.operations[0].error_code == "UNSAFE_COMMAND_INPUT"

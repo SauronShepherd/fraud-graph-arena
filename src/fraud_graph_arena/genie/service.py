@@ -16,7 +16,7 @@ _OPERATION_SEPARATOR = re.compile(r"\s*(?:;|\n+|\b(?:and then|then|despues|despu
 # A semicolon is an explicit, supported multi-operation separator.  Quotes,
 # comments and SQL verbs remain fail-closed before either the local parser or
 # a remote provider sees the command.
-_UNSAFE_INPUT_PATTERN = re.compile(r"(?:['\"]|--|/\*|\*/|\bunion\b|\bselect\b|\bdrop\b|\binsert\b|\bupdate\b|\bdelete\b|\bor\s+\d+\s*=\s*\d+)", re.IGNORECASE)
+_UNSAFE_INPUT_PATTERN = re.compile(r"(?:['\"]|--|/\*|\*/|\bunion\b|\bselect\b|\bdrop\b|\binsert\b|\bupdate\b|\bdelete\b|\b(?:or|and)\s+\d+\s*=\s*\d+)", re.IGNORECASE)
 
 
 def split_commands(command: str, *, max_operations: int = 8) -> tuple[str, ...]:
