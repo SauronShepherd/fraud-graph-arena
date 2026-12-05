@@ -221,6 +221,7 @@ export interface GraphAnalysisComponent {
   record_ids: string[];
   node_count: number;
   edge_count: number;
+  relationship_ids: string[];
 }
 
 export interface GraphAnalysisLead {

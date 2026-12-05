@@ -44,6 +44,7 @@ def test_components_are_structural_not_identity_claims() -> None:
     assert result["result_type"] == "COMPONENT"
     assert result["components"][0]["node_count"] == 17
     assert len(result["components"]) >= 2
+    assert all(component["relationship_ids"] for component in result["components"] if component["edge_count"])
     serialized = json.dumps(result).lower()
     assert "expected_truth" not in serialized
     assert "mastermind" not in serialized

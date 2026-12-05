@@ -31,7 +31,7 @@ def test_analysis_is_paid_once_and_replayed_without_hidden_truth(client: TestCli
     response = client.post(f"/api/v1/rounds/{round_id}/investigations/entity-resolution", json={"idempotency_key": "analysis-1", "focus_record_id": "T2-P-CIPHER-A"})
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["charged_credits"] == 3
+    assert body["charged_credits"] == 4
     assert body["actual_engine_run"] is False
     assert body["generation_mode"] == "RUNTIME_DETERMINISTIC_FALLBACK"
     assert len(body["exact_matches"]) == 1
@@ -44,7 +44,7 @@ def test_analysis_is_paid_once_and_replayed_without_hidden_truth(client: TestCli
     assert replay.status_code == 200
     assert replay.json()["replayed"] is True
     assert replay.json()["analysis_id"] == body["analysis_id"]
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 5
 
 
 def test_analysis_reuses_key_only_for_the_same_request(client: TestClient) -> None:
@@ -55,7 +55,7 @@ def test_analysis_reuses_key_only_for_the_same_request(client: TestClient) -> No
     assert first.status_code == 200
     assert changed.status_code == 409
     assert changed.json()["code"] == "IDEMPOTENCY_KEY_REUSED"
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 5
 
 
 def test_concurrent_same_analysis_key_has_one_charge(client: TestClient) -> None:
@@ -67,7 +67,7 @@ def test_concurrent_same_analysis_key_has_one_charge(client: TestClient) -> None
     bodies = [response.json() for response in responses]
     assert len({body["analysis_id"] for body in bodies}) == 1
     assert sum(not body["replayed"] for body in bodies) == 1
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 5
 
 
 def test_player_can_review_candidate_without_canonical_merge(client: TestClient) -> None:
@@ -120,9 +120,9 @@ def test_latest_review_outcome_controls_the_player_review_edge(client: TestClien
 
 def test_analysis_is_rejected_when_credits_are_exhausted(client: TestClient) -> None:
     round_id = _active_round(client)
-    for key in ("a1", "a2", "a3"):
+    for key in ("a1", "a2"):
         assert client.post(f"/api/v1/rounds/{round_id}/investigations/entity-resolution", json={"idempotency_key": key}).status_code == 200
-    denied = client.post(f"/api/v1/rounds/{round_id}/investigations/entity-resolution", json={"idempotency_key": "a4"})
+    denied = client.post(f"/api/v1/rounds/{round_id}/investigations/entity-resolution", json={"idempotency_key": "a3"})
     assert denied.status_code == 409
     assert denied.json()["code"] == "INSUFFICIENT_CREDITS"
 

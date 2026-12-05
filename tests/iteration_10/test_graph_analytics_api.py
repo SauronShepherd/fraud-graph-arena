@@ -33,7 +33,7 @@ def test_centrality_response_is_bounded_player_safe_and_cacheable(client: TestCl
     assert len(body["ranked_leads"]) == 5
     assert "culpability" in body["limitations"][0].lower()
     assert "expected_truth" not in json.dumps(body).lower()
-    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 6
+    assert client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]["credits_remaining"] == 7
 
 
 def test_path_and_cycle_results_expose_supporting_relationships(client: TestClient) -> None:

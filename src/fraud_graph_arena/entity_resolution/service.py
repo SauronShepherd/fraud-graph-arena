@@ -130,12 +130,7 @@ class EntityResolutionService:
         return self._repository.list_runs(round_id), self._repository.list_reviews(round_id)
 
     def graph_with_reviews(self, round_id: str, graph: dict) -> dict:
-        latest_reviews: dict[str, IdentityReview] = {}
-        for review in self._repository.list_reviews(round_id):
-            previous = latest_reviews.get(review.candidate_id)
-            if previous is None or (review.created_at, review.review_id) >= (previous.created_at, previous.review_id):
-                latest_reviews[review.candidate_id] = review
-        reviews = {candidate_id: review for candidate_id, review in latest_reviews.items() if review.outcome == "ACCEPTED"}
+        reviews = self._accepted_reviews(round_id)
         if not reviews:
             return graph
         edges = list(graph["edges"])
@@ -157,6 +152,63 @@ class EntityResolutionService:
                 event_time=review.created_at,
             ))
         return {**graph, "edges": tuple(sorted(edges, key=lambda edge: edge.relationship_id)), "edge_count": len(edges)}
+
+    def graph_with_identity_evidence(self, round_id: str, graph: dict) -> dict:
+        """Add exact observations and accepted reviews to an analytical graph.
+
+        Exact observations and accepted candidate reviews are useful graph edges,
+        but neither one is promoted to a canonical merge.  The method is used by
+        the GraphFrames-style analytical projection, not by the source workspace
+        projection.
+        """
+        from fraud_graph_arena.case_data.graph_data import GraphEdge
+
+        edges = list(graph["edges"])
+        existing_ids = {edge.relationship_id for edge in edges}
+        for run in self._repository.list_runs(round_id):
+            for match in run.exact_matches:
+                if match.match_id in existing_ids:
+                    continue
+                existing_ids.add(match.match_id)
+                edges.append(GraphEdge(
+                    relationship_id=match.match_id,
+                    source_record_id=match.left_record_id,
+                    target_record_id=match.right_record_id,
+                    relationship_family="IDENTITY_EXACT_OBSERVATION",
+                    directed=False,
+                    provenance=f"FGA_ENTITY_RESOLUTION:{match.match_id}",
+                    relationship_type="EXACT_IDENTITY_OBSERVATION",
+                    player_safe_summary="Exact identity observation; not a canonical merge or fraud verdict.",
+                    event_time="",
+                ))
+        for candidate_id, review in self._accepted_reviews(round_id).items():
+            candidate = self._repository.find_candidate(round_id, candidate_id)
+            if candidate is None:
+                continue
+            edge_id = f"ER-REVIEW-{review.review_id}"
+            if edge_id in existing_ids:
+                continue
+            existing_ids.add(edge_id)
+            edges.append(GraphEdge(
+                relationship_id=edge_id,
+                source_record_id=candidate.left_record_id,
+                target_record_id=candidate.right_record_id,
+                relationship_family="IDENTITY_REVIEW",
+                directed=False,
+                provenance=f"FGA_ENTITY_RESOLUTION_REVIEW:{review.review_id}",
+                relationship_type="PLAYER_REVIEWED_IDENTITY",
+                player_safe_summary="Player-reviewed identity candidate; not a canonical merge or fraud verdict.",
+                event_time=review.created_at,
+            ))
+        return {**graph, "edges": tuple(sorted(edges, key=lambda edge: edge.relationship_id)), "edge_count": len(edges)}
+
+    def _accepted_reviews(self, round_id: str) -> dict[str, IdentityReview]:
+        latest_reviews: dict[str, IdentityReview] = {}
+        for review in self._repository.list_reviews(round_id):
+            previous = latest_reviews.get(review.candidate_id)
+            if previous is None or (review.created_at, review.review_id) >= (previous.created_at, previous.review_id):
+                latest_reviews[review.candidate_id] = review
+        return {candidate_id: review for candidate_id, review in latest_reviews.items() if review.outcome == "ACCEPTED"}
 
     @staticmethod
     def _validate_key(key: str) -> None:

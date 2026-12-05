@@ -34,8 +34,8 @@
     "version": "fga11-economy-v1",
     "initial_credits": 9,
     "costs": {
-      "COMPARE_IDENTITIES": 3,
-      "RUN_GRAPH_ANALYSIS": 3
+      "COMPARE_IDENTITIES": 4,
+      "RUN_GRAPH_ANALYSIS": 2
     }
   },
   "evidence_rules": {

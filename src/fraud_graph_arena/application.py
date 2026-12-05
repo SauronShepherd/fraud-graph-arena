@@ -126,6 +126,18 @@ def build_web_container(settings: Settings) -> Container:
         limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
         return initial_subset(authorized, limit=limit, edge_limit=MAX_GRAPH_EDGES)
 
+    def graph_analysis_provider(round_id: str) -> dict:
+        round_ = round_service.require(round_id)
+        package = package_for_round(round_)
+        graph = package.analysis_graph() if package is not None and package.kind == "canonical" else {
+            "nodes": (), "edges": (), "node_count": 0, "edge_count": 0, "projection_version": "empty"
+        }
+        if package is None or package.kind != "canonical":
+            return graph
+        authorized = entity_resolution.graph_with_identity_evidence(round_id, graph) if package.supports("COMPARE_IDENTITIES") else graph
+        limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
+        return initial_subset(authorized, limit=limit, edge_limit=MAX_GRAPH_EDGES)
+
     command_repository: InvestigationCommandRepository
     if settings.round_repository == "memory":
         command_repository = InMemoryInvestigationCommandRepository()
@@ -148,7 +160,7 @@ def build_web_container(settings: Settings) -> Container:
             package_provider=package_for_round,
         ),
         entity_resolution=entity_resolution,
-        graph_analytics=GraphAnalyticsService(round_service, graph_provider, economy=economy, package_provider=package_for_round),
+        graph_analytics=GraphAnalyticsService(round_service, graph_analysis_provider, economy=economy, package_provider=package_for_round),
         economy=economy,
         case_resolution=CaseResolutionService(round_service, economy, submission_repository, package_provider=package_for_round),
     )

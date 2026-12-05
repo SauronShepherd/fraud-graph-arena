@@ -219,6 +219,7 @@ class GraphAnalysisComponentResponse(ApiModel):
     record_ids: list[str]
     node_count: int = Field(ge=0)
     edge_count: int = Field(ge=0)
+    relationship_ids: list[str] = Field(default_factory=list, max_length=700)
 
 
 class GraphAnalysisLeadResponse(ApiModel):

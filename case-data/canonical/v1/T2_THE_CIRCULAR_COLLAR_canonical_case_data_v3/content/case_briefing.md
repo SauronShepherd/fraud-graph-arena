@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The second redesigned Academy case is the Connections Lab. It introduces Zingg fuzzy identity candidates and GraphFrames exact structural relationships, while preserving direct-source direction and provenance. Genie remains visible but disabled; advanced prompting is introduced in T3.
+The second redesigned Academy case is the Connections Lab. It introduces GraphFrames-style exact structural relationships before Zingg fuzzy identity candidates, while preserving direct-source direction and provenance. Genie remains visible but disabled; advanced prompting is introduced in T3.
 
 ## Case truth
 
@@ -11,14 +11,15 @@ Cipher Corgi and C. Corgi are source-system records for the same person. Cypher 
 ## Golden path
 
 1. Review the provenance legend and observe that Genie is locked until T3.
-2. Quote and run Zingg.
-3. Accept T2-Z-001 and reject T2-Z-002.
-4. Trace the directed payment cycle.
-5. Quote and run GraphFrames.
-6. Classify T2-GF-001/002/003 as relevant or supporting and T2-GF-004/005 as shared infrastructure.
-7. Protect Cypher Corgi and Blue Bowl Bakery.
-8. Pin all five evidence groups.
-9. Submit the merged Cipher identity as primary controller.
+2. Quote and run GraphFrames.
+3. Classify T2-GF-001/002/003 as relevant or supporting and T2-GF-004/005 as shared infrastructure.
+4. Compare the direct payment arrows with the exact structural relationships.
+5. Quote and run Zingg.
+6. Accept T2-Z-001 as a player-reviewed identity candidate and reject T2-Z-002.
+7. Trace the directed payment cycle after the identity evidence is reviewed.
+8. Protect Cypher Corgi and Blue Bowl Bakery.
+9. Pin all five evidence groups.
+10. Submit the reviewed Cipher identity as primary controller.
 
 ## Expected result
 

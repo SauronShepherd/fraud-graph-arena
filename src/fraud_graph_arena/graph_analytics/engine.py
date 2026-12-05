@@ -326,6 +326,12 @@ class GraphAnalyticsEngine:
                 "record_ids": list(component),
                 "node_count": len(component),
                 "edge_count": sum(1 for edge in selected_edges if str(_value(edge, "source_record_id")) in component and str(_value(edge, "target_record_id")) in component),
+                "relationship_ids": sorted(
+                    _edge_id(edge)
+                    for edge in selected_edges
+                    if str(_value(edge, "source_record_id")) in component
+                    and str(_value(edge, "target_record_id")) in component
+                ),
             }
             for component in selected
         )
