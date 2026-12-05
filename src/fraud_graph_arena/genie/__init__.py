@@ -23,6 +23,7 @@ from .contract import (
     SqlExecutionResult,
     SqlStatement,
 )
+from .databricks_client import DatabricksGenieClient, DatabricksGenieClientError
 from .service import GenieApplicationService, split_commands
 from .sql import CANONICAL_SQL_DIALECT, render_canonical_sql, render_sql
 
@@ -32,6 +33,8 @@ __all__ = [
     "CANONICAL_SQL_DIALECT",
     "CONTRACT_VERSION",
     "DatabricksGenieBackend",
+    "DatabricksGenieClient",
+    "DatabricksGenieClientError",
     "DatabricksSqlBackend",
     "DatabricksWarehouseExecutor",
     "ExecutionTarget",
