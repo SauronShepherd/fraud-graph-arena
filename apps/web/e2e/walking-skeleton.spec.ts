@@ -10,14 +10,17 @@ test("Academy walking skeleton preserves comic and board context across refresh"
   await expect(page.getByText(/12 mechanics · one complete loop/i)).toBeVisible();
   await page.getByRole("article").filter({ hasText: "ACADEMY_001" }).getByRole("button", { name: /open training case/i }).click();
 
-  await expect(page.getByRole("heading", { name: "The Academy Door" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
   await page.getByRole("button", { name: /next page/i }).click();
-  await expect(page.getByRole("heading", { name: "A Board with Nothing to Hide" })).toBeVisible();
+  await expect(page.getByText(/the first room has no culprit/i).first()).toBeVisible();
   await expect(page).toHaveURL(/\/intro\?page=2$/);
 
   await page.reload();
-  await expect(page.getByRole("heading", { name: "A Board with Nothing to Hide" })).toBeVisible();
-  await expect(page.getByText(/page 2 of 2/i)).toBeVisible();
+  await expect(page.getByText(/the first room has no culprit/i).first()).toBeVisible();
+  await expect(page.getByText(/page 2 of 4/i)).toBeVisible();
+
+  await page.getByRole("button", { name: /next page/i }).click();
+  await page.getByRole("button", { name: /next page/i }).click();
 
   await page.getByRole("button", { name: /enter the academy/i }).click();
   await expect(page).toHaveURL(/\/board$/);

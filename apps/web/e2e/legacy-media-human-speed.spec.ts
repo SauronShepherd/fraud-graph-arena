@@ -72,7 +72,7 @@ async function completeCaseAtHumanSpeed(page: Page, caseId: string, pathName: Re
   await assertAudioIsReachable(page, `${caseId} opening`);
   await captureVisual(page, `${caseId}-opening-01`);
 
-  const progress = await page.locator(".comic-progress").textContent();
+  const progress = await page.locator("main.comic-shell > p.comic-progress").textContent();
   const openingPages = Number(progress?.match(/of\s+(\d+)/i)?.[1] ?? 1);
   for (let index = 1; index < openingPages; index += 1) {
     await clickLikeAHuman(page, page.getByRole("button", { name: /next page/i }));

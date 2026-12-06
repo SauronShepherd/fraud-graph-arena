@@ -8,7 +8,9 @@ async function openBoard(page: Page, failArt = false) {
   await page.getByRole("link", { name: /choose your trench coat/i }).click();
   await page.getByRole("button", { name: /detective academy/i }).click();
   await page.getByRole("article").filter({ hasText: "ACADEMY_001" }).getByRole("button", { name: /open training case/i }).click();
-  await page.getByRole("button", { name: /next page/i }).click();
+  for (let panel = 0; panel < 3; panel += 1) {
+    await page.getByRole("button", { name: /next page/i }).click();
+  }
   await page.getByRole("button", { name: /enter the academy/i }).click();
   await expect(page.getByRole("heading", { name: /empty evidence board/i })).toBeVisible();
 }
@@ -53,6 +55,9 @@ test.describe("I02 investigation board", () => {
     await page.getByRole("button", { name: /detective academy/i }).click();
     await page.getByRole("article").filter({ hasText: "ACADEMY_T02" }).getByRole("button", { name: /open training case/i }).click();
     await expect(page.getByRole("heading", { name: "The Circular Collar" })).toBeVisible();
+    for (let panel = 0; panel < 3; panel += 1) {
+      await page.getByRole("button", { name: /next page/i }).click();
+    }
     await page.getByRole("button", { name: /enter the academy/i }).click();
     await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
     expect(Date.now() - start).toBeLessThan(5000);

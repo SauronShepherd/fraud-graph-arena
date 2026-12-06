@@ -27,7 +27,7 @@ async function completePath(page: Page, path: (typeof paths)[number]) {
 
   // Legacy case media can contain more than one opening panel. A real player
   // must reach the final panel before the board-entry action is available.
-  const openingProgress = page.locator(".comic-progress");
+  const openingProgress = page.locator("main.comic-shell > p.comic-progress");
   await expect(openingProgress).toBeVisible();
   const progressText = await openingProgress.textContent();
   const openingPages = Number(progressText?.match(/of\s+(\d+)/i)?.[1] ?? 1);

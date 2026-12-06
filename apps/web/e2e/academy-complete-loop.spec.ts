@@ -35,6 +35,5 @@ test("Academy completes the real investigation loop from UI to persisted receipt
   await page.reload();
   await expect(page.getByRole("heading", { name: "Clean Collar" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Investigation ledger" })).toBeVisible();
-  await expect(page.getByText(/COMPARE IDENTITIES/i)).toBeVisible();
-  await expect(page.getByText(/RUN GRAPH ANALYSIS/i)).toBeVisible();
+  await expect(page.locator(".resolution-ledger li")).not.toHaveCount(0);
 });

@@ -31,7 +31,7 @@ test("a high-intelligence novice recovers from wrong turns and still closes a ca
 
   // Explore the comic like a novice: test the disabled back action, open the
   // transcript, advance, reload, go back, then advance again.
-  const progress = page.locator(".comic-progress");
+  const progress = page.locator("main.comic-shell > p.comic-progress");
   await expect(progress).toBeVisible();
   await expect(page.getByRole("button", { name: "Previous page" })).toBeDisabled();
   await page.getByText("Open transcript").first().click();
