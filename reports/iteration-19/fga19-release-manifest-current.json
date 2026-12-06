@@ -62,13 +62,13 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-12-04T07:24:38.761385+00:00",
+  "generated_at_utc": "2026-12-06T18:54:19.609945+00:00",
   "release_id": "fga19-mvp.1",
   "schema_version": "fga19-release-v1",
-  "source_revision": "693fbf6065a76588e3fcc921ae7477cb05fb3c1b",
+  "source_revision": "1522d82f788a5e028443ca8055fa095acb8213f2",
   "units": [
     {
-      "digest": "sha256:d5f6347a932471922b951eaf9f5f0fcdf028065df114d28bbd4c002217891d4c",
+      "digest": "sha256:a122937dea953fbd0d847e9e5b535356b75ac4fb6bee8db6b38f67c0056d7a66",
       "digest_algorithm": "sha256-tree-v1",
       "id": "frontend",
       "immutable": true,
@@ -77,7 +77,7 @@
       "version": "fga19-web-v1"
     },
     {
-      "digest": "sha256:6643e8c5dc66810a169fa96b112363614a332fbac4cb5e7e9b037eaaf31bb40b",
+      "digest": "sha256:696511bdc70bcf98213b7cbcf58a9867c8585e7b4f217ceed396bf2bcf263e0a",
       "digest_algorithm": "sha256-tree-v1",
       "id": "python_backend",
       "immutable": true,
@@ -92,10 +92,10 @@
       "immutable": true,
       "kind": "migration",
       "path": "src/fraud_graph_arena/release_engineering/migration.py",
-      "version": "fga19-rounds-migration-v2"
+      "version": "fga-local-sqlite-migration-v1"
     },
     {
-      "digest": "sha256:869baf370f0aeecfc70f72ff0a8b9d453af37506f46cc3966e02aa1abcf1bd3c",
+      "digest": "sha256:8e6dce1663bfd3e50fa785bb2e89cdd9c883898a7d4ae06dd9a4cfcf435a1257",
       "digest_algorithm": "sha256-tree-v1",
       "id": "case_packages",
       "immutable": true,
@@ -113,7 +113,25 @@
       "version": "fga02-board-assets-v1"
     },
     {
-      "digest": "sha256:8281eb08dfa5dbbb56c954de92bff16e308c984db0c184b5448726e26c501b59",
+      "digest": "sha256:b4ac588cc47277e9c7f7e9a0a53000c891e3cb275711272203831660bc52be6e",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "narrative_registry",
+      "immutable": true,
+      "kind": "narrative",
+      "path": "config/narrative/legacy-media.v2.json",
+      "version": "fga20-narrative-registry-v2"
+    },
+    {
+      "digest": "sha256:9caf5d794d8ec9efdca8b1af175b832d0c9c993fdcbe8050a327d5a5c3097478",
+      "digest_algorithm": "sha256-tree-v1",
+      "id": "narrative_media",
+      "immutable": true,
+      "kind": "assets",
+      "path": "apps/web/public/assets/legacy",
+      "version": "fga20-narrative-media-v1"
+    },
+    {
+      "digest": "sha256:9312df5d3f2e27c4e089799aa022b060a52896db62d3d117e6f7a0aea4eaa11f",
       "digest_algorithm": "sha256-tree-v1",
       "id": "analytics_jobs",
       "immutable": true,
