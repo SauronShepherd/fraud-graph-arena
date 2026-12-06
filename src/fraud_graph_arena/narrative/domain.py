@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import StrEnum
+from typing import Any
 
 
 class ComicKind(StrEnum):
@@ -20,6 +21,7 @@ class ComicPage:
     caption: str = ""
     transcript: str = ""
     audio_asset_id: str | None = None
+    timeline: dict[str, Any] | None = None
 
     @property
     def accessible_caption(self) -> str:
@@ -43,6 +45,7 @@ class ComicSequence:
     reduced_motion_behavior: str = "Keep the current panel visible and remove transition motion."
     preload_next: bool = True
     audio_asset_ids: tuple[str, ...] = ()
+    comic: dict[str, Any] = field(default_factory=dict)
 
     def pages_for_variant(self, variant: str | None = None) -> tuple[ComicPage, ...]:
         if not variant:

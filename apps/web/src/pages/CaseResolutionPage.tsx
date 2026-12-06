@@ -9,6 +9,7 @@ import { AudioControls, useAudioManager, useAudioPreferences } from "../narrativ
 import type { AudioManager } from "../narrative/audio";
 import { recordTranscriptOpen } from "../narrative/transcript";
 import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
+import { PanelByPanelComic } from "../narrative/PanelByPanelComic";
 
 interface ClosingNarrativeProps {
   pages: ComicPage[];
@@ -18,39 +19,9 @@ interface ClosingNarrativeProps {
 }
 
 function ClosingNarrative({ pages, sequence, variant, audioManager }: ClosingNarrativeProps) {
-  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
-
-  useEffect(() => {
-    setFailedImages(new Set());
-    if (!sequence.preload_next) return;
-    pages.slice(1).forEach((page) => {
-      const image = new Image();
-      image.src = page.image_url;
-    });
-  }, [pages, sequence.preload_next]);
-
-  function markImageFailed(page: ComicPage) {
-    setFailedImages((current) => new Set(current).add(page.id));
-    audioManager.record("MISSING_ASSET", page.id);
-    audioManager.record("FALLBACK_ACTIVATED", page.id);
-  }
-
   return <section className="resolution-dialogue" aria-labelledby="closing-title">
     <h2 id="closing-title">The closing note · {variant.toLowerCase()}</h2>
-    {pages.map((page) => <article key={page.id}>
-      <div className="comic-frame">
-        {failedImages.has(page.id) ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img src={page.image_url} alt={page.alt_text} onError={() => markImageFailed(page)} />}
-      </div>
-      <div className="comic-caption">
-        <p className="eyebrow">{page.id}</p>
-        <h3 id={`closing-page-title-${page.id}`}>{page.title}</h3>
-        <p>{page.caption || page.narration}</p>
-        <details onToggle={(event) => recordTranscriptOpen(event.currentTarget, audioManager)}>
-          <summary>Open transcript</summary>
-          <p className="comic-transcript">{page.transcript || page.narration}</p>
-        </details>
-      </div>
-    </article>)}
+    <PanelByPanelComic pages={pages} sequence={sequence} showNavigation onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} />
   </section>;
 }
 

@@ -11,7 +11,11 @@ from fraud_graph_arena.config import Settings
 
 @pytest.fixture
 def client(tmp_path: Path):
-    settings = Settings(environment="test", round_repository="memory", frontend_dist=tmp_path / "missing")
+    settings = Settings(
+        environment="test",
+        round_repository="memory",
+        frontend_dist=tmp_path / "missing",
+    )
     with TestClient(create_app(settings)) as value:
         yield value
 
