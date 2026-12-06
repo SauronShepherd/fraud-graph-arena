@@ -80,6 +80,7 @@ def map_comic_page(value: ComicPage) -> ComicPageResponse:
         caption=value.accessible_caption,
         transcript=value.accessible_transcript,
         audio_asset_id=value.audio_asset_id,
+        timeline=value.timeline,
     )
 
 
@@ -96,6 +97,7 @@ def map_comic_sequence(value: ComicSequence) -> ComicSequenceResponse:
         reduced_motion_behavior=value.reduced_motion_behavior,
         preload_next=value.preload_next,
         audio_asset_ids=list(value.audio_asset_ids),
+        comic=value.comic,
     )
 
 

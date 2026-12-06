@@ -82,6 +82,39 @@ export interface ComicPage {
   caption: string;
   transcript: string;
   audio_asset_id: string | null;
+  timeline?: ComicPanelTimeline | null;
+}
+
+export interface ComicBubble {
+  id: string;
+  speaker: string;
+  text: string;
+  appear_ms: number;
+  visible_ms: number;
+  position: { x: number; y: number; w: number; h: number };
+  origin: { x: number; y: number };
+  style: "speech" | "thought" | "caption" | "shout";
+  typewriter: { chars_per_second: number; cursor: boolean };
+  voice: { enabled: boolean; language: string; rate: number; pitch: number };
+}
+
+export interface ComicPanelTimeline {
+  id: string;
+  position: number;
+  image_url: string;
+  duration_ms: number;
+  transition: string;
+  effect: string;
+  caption: string;
+  bubbles: ComicBubble[];
+}
+
+export interface ComicPresentation {
+  version: string;
+  music: { enabled: boolean; url: string; volume: number; loop: boolean };
+  voice: { enabled: boolean; language: string; rate: number; pitch: number };
+  defaults: { duration_ms: number; transition: string; effect: string; typewriter: { chars_per_second: number; cursor: boolean } };
+  characters: Record<string, { name: string; voice: string }>;
 }
 
 export interface ComicSequence {
@@ -96,6 +129,7 @@ export interface ComicSequence {
   reduced_motion_behavior: string;
   preload_next: boolean;
   audio_asset_ids: string[];
+  comic?: ComicPresentation;
 }
 
 export interface Opening {
