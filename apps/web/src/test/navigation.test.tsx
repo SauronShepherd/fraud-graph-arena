@@ -143,6 +143,7 @@ describe("walking skeleton navigation", () => {
 
     render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
 
+    fireEvent.click(screen.getByRole("button", { name: /click hercule to enter/i }));
     fireEvent.click(screen.getByRole("link", { name: /choose your trench coat/i }));
     expect(await screen.findByRole("button", { name: /puppy/i })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /detective academy/i }));

@@ -4,6 +4,7 @@ test("public screen URLs reconstruct semantic screens and malformed URLs recover
   await page.goto("/paths");
   await expect(page.getByRole("heading", { name: /choose your trench coat/i })).toBeVisible();
   await page.goto("/not-a-screen");
+  await page.getByRole("button", { name: /click hercule to enter/i }).click();
   await expect(page.getByRole("heading", { name: /fraud graph arena/i })).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
 });

@@ -5,7 +5,7 @@ interface LaunchGateProps {
 export function LaunchGate({ onEnter }: LaunchGateProps) {
   return (
     <div className="launch-gate" role="dialog" aria-modal="true" aria-labelledby="launch-gate-title">
-      <button className="launch-gate__button" type="button" onClick={onEnter} aria-describedby="launch-gate-hint">
+      <button className="launch-gate__button" type="button" autoFocus onClick={onEnter} aria-describedby="launch-gate-hint">
         <img
           className="launch-gate__icon"
           src="/assets/launch/hercule-perrot-graph.png"

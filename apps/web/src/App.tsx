@@ -10,10 +10,11 @@ import { locationFor } from "./screen-system/routeCodec";
 import type { ActionId, TransitionPlan } from "./screen-system/contracts";
 import { useNavigate } from "react-router-dom";
 import { ConfigurationFailurePage } from "./pages/ConfigurationFailurePage";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ScreenLoadCoordinator } from "./screen-system/loadCoordinator";
 import type { DataSourceId } from "./screen-system/contracts";
 import { LaunchGate } from "./components/LaunchGate";
+import { AUDIO_PREFERENCES_KEY } from "./narrative/audio";
 import { LEGACY_AUDIO_SOURCES, LEGACY_SELECTION_ART } from "./narrative/legacyAssets";
 
 const DEFAULT_GAME_BACKGROUND = "/assets/legacy/cases/A1-COVER.png";
@@ -27,6 +28,28 @@ function backgroundForScreen(screen: string, pathId: unknown): string {
   return DEFAULT_GAME_BACKGROUND;
 }
 
+function isNavigationScreen(screen: string): boolean {
+  return screen === "LAUNCH" || screen === "PATH_SELECTION" || screen === "CASE_SELECTION";
+}
+
+function navigationAudioAllowed(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(AUDIO_PREFERENCES_KEY) ?? "null") as { master?: number; music?: number; muted?: boolean; reducedSensory?: boolean } | null;
+    return !saved?.muted && !saved?.reducedSensory && (saved?.master ?? 1) > 0 && (saved?.music ?? 0.7) > 0;
+  } catch {
+    return true;
+  }
+}
+
+function playAudioSafely(audio: HTMLAudioElement): void {
+  try {
+    void Promise.resolve(audio.play()).catch(() => undefined);
+  } catch {
+    // Test environments and older browsers may not implement media playback.
+  }
+}
+
 export function App() {
   if (screenConfigurationError) {
     return <div className="app-shell"><ConfigurationFailurePage code={screenConfigurationError.code} /></div>;
@@ -34,6 +57,7 @@ export function App() {
   const { screen, context } = useScreenLocation();
   const navigate = useNavigate();
   const navigationMusic = useRef<HTMLAudioElement>(null);
+  const [navigationMusicStarted, setNavigationMusicStarted] = useState(false);
   const [launchOpen, setLaunchOpen] = useState(screen !== "LAUNCH");
   const [transitionPlan, setTransitionPlan] = useState<TransitionPlan | null>(null);
   const [transitionLocked, setTransitionLocked] = useState(false);
@@ -42,6 +66,15 @@ export function App() {
     return loadCoordinator.current.load(source, loadContext);
   }, [screen]);
   const abortScreenLoad = useCallback(() => loadCoordinator.current.abort(), []);
+  useEffect(() => {
+    const audio = navigationMusic.current;
+    if (!audio || !navigationMusicStarted) return;
+    if (!isNavigationScreen(screen) || !navigationAudioAllowed()) {
+      audio.pause();
+      return;
+    }
+    playAudioSafely(audio);
+  }, [navigationMusicStarted, screen]);
   const handleTransitionComplete = useCallback((completedPlan: TransitionPlan) => {
     navigate(locationFor(screenDefinitions.get(completedPlan.target)!, completedPlan.context), { replace: completedPlan.history === "REPLACE" });
     setTransitionPlan(null);
@@ -71,10 +104,11 @@ export function App() {
   const background = backgroundForScreen(screen, context.pathId);
   const enterGame = () => {
     setLaunchOpen(true);
+    setNavigationMusicStarted(true);
     const audio = navigationMusic.current;
-    if (audio) {
+    if (audio && navigationAudioAllowed()) {
       audio.volume = 0.62;
-      void audio.play().catch(() => undefined);
+      playAudioSafely(audio);
     }
     if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.().catch(() => undefined);
   };
@@ -83,7 +117,7 @@ export function App() {
       <img className="game-background" src={background} alt="" aria-hidden="true" />
       <div className="game-background__scrim" aria-hidden="true" />
       <audio ref={navigationMusic} data-navigation-music src={LEGACY_AUDIO_SOURCES["legacy-navigation-theme"]} preload="auto" loop aria-label="Fraud Graph Arena navigation music" />
-      <div className="app-content">
+      <div className="app-content" aria-hidden={screen === "LAUNCH" && !launchOpen ? true : undefined}>
         <TransitionCoordinator plan={transitionPlan} onComplete={handleTransitionComplete} />
         <header className="masthead">
           <span className="paw" aria-hidden="true">🐾</span>
