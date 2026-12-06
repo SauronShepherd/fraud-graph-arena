@@ -1,10 +1,30 @@
 from __future__ import annotations
 
+import json
+from functools import lru_cache
 from typing import Any
 
 from fraud_graph_arena.case_packages import CasePackage, CasePackageRegistry
 from fraud_graph_arena.narrative.comic import load_comic_script, panel_timeline, sequence_comic_metadata
 from fraud_graph_arena.narrative.domain import ComicKind, ComicPage, ComicSequence
+from fraud_graph_arena.paths import project_root
+
+
+@lru_cache(maxsize=1)
+def _legacy_media() -> dict[str, Any]:
+    """Load the reviewed historical media registry without making it authoritative truth."""
+
+    path = project_root() / "config" / "narrative" / "legacy-media.v2.json"
+    if not path.is_file():
+        return {}
+    value = json.loads(path.read_text(encoding="utf-8"))
+    return value if isinstance(value, dict) else {}
+
+
+def _legacy_case(case_id: str) -> dict[str, Any]:
+    cases = _legacy_media().get("cases", {})
+    value = cases.get(case_id, {}) if isinstance(cases, dict) else {}
+    return value if isinstance(value, dict) else {}
 
 
 def _page(package: CasePackage, raw: dict[str, Any]) -> ComicPage:
