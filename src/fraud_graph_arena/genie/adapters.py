@@ -7,6 +7,7 @@ import re
 from time import perf_counter
 from typing import Any, Mapping, Protocol, runtime_checkable
 
+from fraud_graph_arena.case_data.projection_contract import PLAYER_RESPONSE_PROTECTED_TOKENS, truth_leak_paths
 from fraud_graph_arena.genie_emulator import (
     FAST_PATH_RULE_VERSION,
     LOCAL_FAST_PATH,
@@ -70,6 +71,81 @@ def _redact_sql(sql: str, *, limit: int = 2000) -> str:
 
 _CANONICAL_PARAMETER = re.compile(r"(?<!:):([A-Za-z_][A-Za-z0-9_]*)")
 _SAFE_PARAMETER_VALUE = re.compile(r"^[A-Z0-9][A-Z0-9_.-]*$", re.IGNORECASE)
+_SAFE_PROVIDER_COLUMN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,127}$")
+_MAX_PROVIDER_ROWS = 100
+_MAX_PROVIDER_COLUMNS = 32
+_MAX_PROVIDER_STRING_LENGTH = 2048
+_MAX_PROVIDER_RESPONSE_BYTES = 256_000
+
+
+class _ProviderResultGuardError(ValueError):
+    def __init__(self, reason: str, *, protected: bool = False, scope: bool = False) -> None:
+        super().__init__(reason)
+        self.protected = protected
+        self.scope = scope
+
+
+def _guard_provider_result(
+    raw: Mapping[str, Any],
+    request: GenieRequest,
+) -> tuple[tuple[str, ...], tuple[dict[str, Any], ...]]:
+    """Normalize and validate a remote result before it reaches the player.
+
+    A provider's ``safety`` flag is metadata, not an authorization decision.
+    The application therefore validates shape, size, protected fields and the
+    round scope locally on every response.
+    """
+    raw_columns = raw.get("columns", ())
+    raw_rows = raw.get("rows", ())
+    if raw_columns is None:
+        raw_columns = ()
+    if raw_rows is None:
+        raw_rows = ()
+    if not isinstance(raw_columns, (list, tuple)) or not isinstance(raw_rows, (list, tuple)):
+        raise _ProviderResultGuardError("provider result has an invalid tabular shape")
+    if len(raw_columns) > _MAX_PROVIDER_COLUMNS:
+        raise _ProviderResultGuardError("provider result contains too many columns")
+    if len(raw_rows) > _MAX_PROVIDER_ROWS:
+        raise _ProviderResultGuardError("provider result contains too many rows")
+
+    columns: list[str] = []
+    for column in raw_columns:
+        if not isinstance(column, str) or not _SAFE_PROVIDER_COLUMN.fullmatch(column):
+            raise _ProviderResultGuardError("provider result contains an invalid column name")
+        if column in columns:
+            raise _ProviderResultGuardError("provider result contains duplicate columns")
+        if truth_leak_paths({column: None}, "columns", protected_tokens=PLAYER_RESPONSE_PROTECTED_TOKENS):
+            raise _ProviderResultGuardError("provider result contains a protected column name", protected=True)
+        columns.append(column)
+
+    rows: list[dict[str, Any]] = []
+    for raw_row in raw_rows:
+        if not isinstance(raw_row, Mapping):
+            raise _ProviderResultGuardError("provider result contains a non-object row")
+        row = dict(raw_row)
+        if len(row) > _MAX_PROVIDER_COLUMNS:
+            raise _ProviderResultGuardError("provider result row contains too many columns")
+        if columns and set(row) - set(columns):
+            raise _ProviderResultGuardError("provider result row disagrees with its column schema")
+        if any(not isinstance(key, str) or not _SAFE_PROVIDER_COLUMN.fullmatch(key) for key in row):
+            raise _ProviderResultGuardError("provider result contains an invalid row key")
+        if truth_leak_paths(row, "rows", protected_tokens=PLAYER_RESPONSE_PROTECTED_TOKENS):
+            raise _ProviderResultGuardError("provider result contains protected evaluator data", protected=True)
+        for value in row.values():
+            if isinstance(value, str) and len(value) > _MAX_PROVIDER_STRING_LENGTH:
+                raise _ProviderResultGuardError("provider result contains an oversized text value")
+        if request.case_id and str(row.get("case_id", "")).upper() != request.case_id:
+            raise _ProviderResultGuardError("provider result escaped the case scope", scope=True)
+        if request.case_version and str(row.get("case_version", "")) != request.case_version:
+            raise _ProviderResultGuardError("provider result escaped the case version scope", scope=True)
+        rows.append(row)
+
+    if not columns and rows:
+        columns = sorted({key for row in rows for key in row})
+    encoded = json.dumps(rows, ensure_ascii=False, default=str, separators=(",", ":")).encode("utf-8")
+    if len(encoded) > _MAX_PROVIDER_RESPONSE_BYTES:
+        raise _ProviderResultGuardError("provider result exceeds the response size limit")
+    return tuple(columns), tuple(rows)
 
 
 def _bind_lakebase_sql(statement: SqlStatement) -> tuple[str, dict[str, Any]]:
@@ -307,8 +383,16 @@ class ExternalGenieBackend:
         except Exception as error:
             _emit("genie.response.received", {"operation_id": operation_id, "backend": self.name}, status="error")
             return BackendResult(status=GenieStatus.ERROR, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation="El proveedor Genie no pudo completar la consulta.", error_code="GENIE_PROVIDER_FAILED", provenance={"error_type": type(error).__name__}, stats=QueryStats(duration_ms=(perf_counter() - started) * 1000))
-        columns = tuple(str(column) for column in raw.get("columns", ()))
-        rows = tuple(dict(row) for row in raw.get("rows", ()))
+        if not isinstance(raw, Mapping):
+            return BackendResult(
+                status=GenieStatus.UNAVAILABLE,
+                route="LIVE_GENIE_REQUIRED",
+                backend=self.name,
+                explanation="La respuesta de Genie no cumple el contrato seguro.",
+                error_code="GENIE_PROVIDER_RESPONSE_INVALID",
+                provenance={"provider": "external_genie", "safe_result_guard": "rejected"},
+                stats=QueryStats(duration_ms=(perf_counter() - started) * 1000),
+            )
         provider_sql_value = raw.get("sql")
         provider_intent, scope_error = _scoped_intent(_provider_intent(raw), request)
         if scope_error:
@@ -322,6 +406,35 @@ class ExternalGenieBackend:
                 provenance={"provider": "external_genie", "scope_error": scope_error},
                 stats=QueryStats(duration_ms=(perf_counter() - started) * 1000),
             )
+        try:
+            columns, rows = _guard_provider_result(raw, request)
+        except _ProviderResultGuardError as error:
+            if error.protected:
+                status = GenieStatus.REFUSED
+                route = REFUSED_PROTECTED_DATA
+                error_code = "GENIE_PROVIDER_PROTECTED_RESPONSE"
+                explanation = "La respuesta de Genie contenía datos protegidos y fue descartada."
+            elif error.scope:
+                status = GenieStatus.REFUSED
+                route = REFUSED_PROTECTED_DATA
+                error_code = "CASE_SCOPE_MISMATCH"
+                explanation = "La respuesta de Genie queda fuera del ámbito de la partida."
+            else:
+                status = GenieStatus.UNAVAILABLE
+                route = "LIVE_GENIE_REQUIRED"
+                error_code = "GENIE_PROVIDER_RESPONSE_INVALID"
+                explanation = "La respuesta de Genie no cumple el contrato seguro."
+            _emit("genie.response.received", {"operation_id": operation_id, "backend": self.name, "status": str(status), "guard_error": error_code}, status="refused" if status == GenieStatus.REFUSED else "unavailable")
+            return BackendResult(
+                status=status,
+                route=route,
+                backend=self.name,
+                explanation=explanation,
+                error_code=error_code,
+                safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": False},
+                provenance={"provider": "external_genie", "safe_result_guard": "rejected"},
+                stats=QueryStats(duration_ms=(perf_counter() - started) * 1000),
+            )
         sql = None
         if provider_intent is not None:
             try:
@@ -333,10 +446,17 @@ class ExternalGenieBackend:
         provider_sql_available = isinstance(provider_sql_value, str) and bool(provider_sql_value.strip())
         provider_sql_fingerprint = sha256(provider_sql_value.encode("utf-8")).hexdigest()[:20] if provider_sql_available else None
         raw_status = str(raw.get("status", GenieStatus.COMPLETED)).upper()
-        status = str(GenieStatus.COMPLETED) if raw_status in {"SUCCEEDED", "SUCCESS", "COMPLETED"} else raw_status
+        if raw_status in {"SUCCEEDED", "SUCCESS", "COMPLETED"}:
+            status = str(GenieStatus.COMPLETED)
+        elif raw_status in {str(item) for item in GenieStatus}:
+            status = raw_status
+        elif raw_status in {"FAILED", "CANCELLED", "QUERY_RESULT_EXPIRED", "TIMEOUT", "UNAVAILABLE"}:
+            status = str(GenieStatus.UNAVAILABLE)
+        else:
+            status = str(GenieStatus.ERROR)
         stats = QueryStats(duration_ms=float(raw.get("duration_ms", (perf_counter() - started) * 1000)), row_count=len(rows), column_count=len(columns), response_bytes=len(json.dumps(rows, default=str, separators=(",", ":")).encode("utf-8")), truncated=bool(raw.get("truncated", False)))
         _emit("genie.response.received", {"operation_id": operation_id, "backend": self.name, "provider_request_id": raw.get("provider_request_id"), "status": status, "row_count": len(rows), "column_count": len(columns), "duration_ms": stats.duration_ms, "response_bytes": stats.response_bytes, "sql_fingerprint": sql.fingerprint if sql else None, "provider_sql_fingerprint": provider_sql_fingerprint, "canonical_sql_exposed": sql is not None}, status="ok" if status == GenieStatus.COMPLETED else status.lower())
-        return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=str(raw.get("explanation")) if raw.get("explanation") is not None else None, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety=dict(raw.get("safety", {"truth_tables_queried": False, "player_safe_only": True})), provenance={"provider": "external_genie", "operation_id": operation_id, "provider_sql_available": provider_sql_available, "canonical_sql_exposed": sql is not None}, stats=stats, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
+        return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=str(raw.get("explanation")) if raw.get("explanation") is not None else None, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": True}, provenance={"provider": "external_genie", "operation_id": operation_id, "provider_sql_available": provider_sql_available, "canonical_sql_exposed": sql is not None, "safe_result_guard": "accepted"}, stats=stats, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
 
 
 class DatabricksGenieBackend(ExternalGenieBackend):

@@ -97,6 +97,19 @@ def test_each_canonical_case_has_a_reviewed_visual_route_and_audio_fallback() ->
         assert all(page.alt_text and page.accessible_transcript for pages in closing.variants.values() for page in pages)
 
 
+def test_case_package_fallback_assets_match_reviewed_visual_routes() -> None:
+    media = _media()
+    registry = CasePackageRegistry()
+
+    for case_id, case_media in media["cases"].items():
+        package = registry.require(case_id)
+        opening = _specs(case_media["opening"])
+        excellent = _specs(case_media["closing"].get("EXCELLENT"))
+        assert opening and excellent
+        assert package.assets["cover"] == opening[0]["asset"]
+        assert package.assets["infographic"] == excellent[0]["asset"]
+
+
 def test_empty_academy_case_uses_shipped_visual_assets() -> None:
     package = CasePackageRegistry().require("ACADEMY_001")
     assets_root = project_root() / "apps/web/public/assets"

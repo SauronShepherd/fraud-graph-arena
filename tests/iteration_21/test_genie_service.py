@@ -144,6 +144,69 @@ def test_external_provider_cannot_escape_the_round_scope() -> None:
     assert response.operations[0].sql is None
 
 
+def test_external_provider_protected_result_is_rejected_even_when_it_claims_to_be_safe() -> None:
+    provider = Provider(
+        {
+            "status": "SUCCEEDED",
+            "columns": ["case_id", "entity_id"],
+            "rows": [{"case_id": "FGA_CASE_01", "entity_id": "TRUTH-1"}],
+            "safety": {"truth_tables_queried": False, "player_safe_only": True},
+        }
+    )
+    response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
+        GenieRequest("Which records are connected?", case_id="FGA_CASE_01", request_id="provider-guard-1")
+    )
+
+    assert response.status == GenieStatus.REFUSED
+    operation = response.operations[0]
+    assert operation.error_code == "GENIE_PROVIDER_PROTECTED_RESPONSE"
+    assert operation.rows == ()
+    assert operation.sql is None
+
+
+def test_external_provider_protected_empty_column_is_rejected() -> None:
+    provider = Provider(
+        {
+            "status": "SUCCEEDED",
+            "columns": ["entity_id"],
+            "rows": [],
+        }
+    )
+    response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
+        GenieRequest("Which records are connected?", request_id="provider-guard-1b")
+    )
+
+    assert response.status == GenieStatus.REFUSED
+    assert response.operations[0].error_code == "GENIE_PROVIDER_PROTECTED_RESPONSE"
+    assert response.operations[0].columns == ()
+
+
+def test_external_provider_result_without_case_scope_is_rejected() -> None:
+    provider = Provider(
+        {
+            "status": "SUCCEEDED",
+            "columns": ["relationship_count"],
+            "rows": [{"relationship_count": 4}],
+        }
+    )
+    response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
+        GenieRequest("Which records have the largest number of relationships?", case_id="FGA_CASE_01", request_id="provider-guard-2")
+    )
+
+    assert response.status == GenieStatus.REFUSED
+    assert response.operations[0].error_code == "CASE_SCOPE_MISMATCH"
+
+
+def test_external_provider_failed_status_is_normalized_to_unavailable() -> None:
+    provider = Provider({"status": "FAILED", "explanation": "warehouse timeout"})
+    response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
+        GenieRequest("Which records have the largest number of relationships?", request_id="provider-failed-1")
+    )
+
+    assert response.status == GenieStatus.UNAVAILABLE
+    assert response.operations[0].status == GenieStatus.UNAVAILABLE
+
+
 def test_lakebase_backend_receives_the_canonical_statement() -> None:
     lakebase = RecordingExecutor()
     lakebase_response = GenieApplicationService(lakebase_backend=LakebaseSqlBackend(lakebase)).execute(

@@ -125,8 +125,13 @@ async function completeCaseAtHumanSpeed(page: Page, caseId: string, pathName: Re
     await claims.nth(index).check();
     await humanPause(page);
   }
-  await clickLikeAHuman(page, page.getByRole("button", { name: "Submit investigation" }));
-  await expect(page.locator("#resolution-title")).toBeVisible();
+  const submitButton = page.getByRole("button", { name: "Submit investigation" });
+  // The largest Senior package can still be completing an authoritative
+  // screen transition after its last board refresh.  Do not click a disabled
+  // button and then report a missing resolution as if submission had failed.
+  await expect(submitButton).toBeEnabled({ timeout: 30_000 });
+  await clickLikeAHuman(page, submitButton);
+  await expect(page.locator("#resolution-title")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".resolution-dialogue")).toBeVisible();
   await assertImagesAreRendered(page, `${caseId} closing`);
   await assertAudioIsReachable(page, `${caseId} closing`);

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { submitCase } from "../api/client";
+import { getWorkspace, submitCase } from "../api/client";
 import type { Graph, Workspace } from "../api/contracts";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 
@@ -45,7 +45,13 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
     const idempotencyKey = retryKey.current ?? newKey();
     retryKey.current = idempotencyKey;
     try {
-      await submitCase(workspace.round.id, { idempotency_key: idempotencyKey, suspect_record_ids: suspects, evidence_claim_ids: selectedClaims, expected_round_version: workspace.round.version });
+      // Paid investigation actions can advance the server-side round version
+      // while the board refresh is still rendering.  Read the authoritative
+      // version immediately before the immutable submission so a valid case
+      // is not rejected as stale merely because the panel held an older
+      // workspace snapshot.
+      const currentWorkspace = await getWorkspace(workspace.round.id);
+      await submitCase(workspace.round.id, { idempotency_key: idempotencyKey, suspect_record_ids: suspects, evidence_claim_ids: selectedClaims, expected_round_version: currentWorkspace.round.version });
       retryKey.current = null;
       await dispatchAction("OPEN_RESOLUTION");
     } catch {

@@ -32,6 +32,7 @@ CI_STAGES: tuple[dict[str, Any], ...] = (
     {"id": "contracts", "command": "python scripts/validate_fga19_release.py", "blocks": "merge"},
     {"id": "case-validation", "command": "python scripts/validate_case_packages.py", "blocks": "release"},
     {"id": "end-to-end", "command": "npm run test:e2e -- --workers=1", "blocks": "release"},
+    {"id": "container-build", "command": "docker compose --profile local-build build web", "blocks": "release"},
     {"id": "deployment-smoke", "command": "python scripts/fga19_release_smoke.py", "blocks": "promotion"},
 )
 

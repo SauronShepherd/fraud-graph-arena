@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CaseSubmissionPanel } from "./CaseSubmissionPanel";
 import type { Graph, Workspace } from "../api/contracts";
 
-const api = vi.hoisted(() => ({ submitCase: vi.fn() }));
+const api = vi.hoisted(() => ({ getWorkspace: vi.fn(), submitCase: vi.fn() }));
 vi.mock("../api/client", () => api);
 
 const workspace = {
@@ -17,7 +17,11 @@ const workspace = {
 const graph = { nodes: [{ record_id: "P1", label: "Cipher" }, { record_id: "P2", label: "Alias" }] } as unknown as Graph;
 
 describe("CaseSubmissionPanel", () => {
-  beforeEach(() => api.submitCase.mockReset());
+  beforeEach(() => {
+    api.getWorkspace.mockReset();
+    api.getWorkspace.mockResolvedValue({ round: { version: 11 } });
+    api.submitCase.mockReset();
+  });
 
   it("shows the economy and submits selected actors and claims with one retry key", async () => {
     api.submitCase.mockResolvedValue({ submission_id: "s1" });
@@ -29,6 +33,7 @@ describe("CaseSubmissionPanel", () => {
     await waitFor(() => expect(api.submitCase).toHaveBeenCalledOnce());
     expect(api.submitCase.mock.calls[0][1].suspect_record_ids).toEqual(["P1"]);
     expect(api.submitCase.mock.calls[0][1].evidence_claim_ids).toEqual(["IDENTITY_MERGE"]);
+    expect(api.submitCase.mock.calls[0][1].expected_round_version).toBe(11);
     expect(api.submitCase.mock.calls[0][1].idempotency_key).toBeTruthy();
   });
 

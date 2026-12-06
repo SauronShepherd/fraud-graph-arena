@@ -980,10 +980,10 @@ def main() -> int:
     }
     print(json.dumps(output, indent=2))
 
-    if report["status"] == "fail":
-        return 1
     if args.require_closure and closure:
         return 2
+    if report["status"] == "fail":
+        return 1
     return 0
 
 

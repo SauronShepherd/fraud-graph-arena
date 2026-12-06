@@ -1,6 +1,6 @@
 # Fraud Graph Arena
 
-This repository contains the Fraud Graph Arena implementation built across FGA 00–21. The final FGA-20 line is a playable, versioned and testable MVP; FGA-21 adds the local-first Genie contract, deterministic emulator and the prepared Databricks/Genie adapter boundary. The Databricks profile `fga` qualifies the published player-safe boundary in read-only mode; it is not presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
+This repository contains the Fraud Graph Arena implementation built across the cumulative FGA 00–22 branch line. FGA-20 is the playable, versioned and testable MVP; FGA-21 adds the local-first Genie contract and deterministic emulator; FGA-22 adds the real Databricks Genie client/backend contract. The stored Genie qualification uses profile `fga_sdg`; the older public-boundary receipt uses profile `fga`. Neither receipt is presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
@@ -54,6 +54,8 @@ The final acceptance receipt keeps delivered behaviour, deferred scope and unqua
 - immutable round/package version binding with forward-only SQLite migration and bind-or-freeze compatibility;
 - machine-readable release manifests, explicit CI stages and a local promotion/rollback drill that keeps data rollback separate;
 - FGA-20 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions;
+- FGA-21 local-first Genie routing, deterministic emulator, grouped English corpus and safe SQL contract;
+- FGA-22 Databricks Genie polling, attachment normalization, budget/error boundaries and qualification manifest;
 - Canonical Model v1 packages, typed registry, registered converters and strict package validation;
 - candidate-aware case-version-scoped persistence, typed DDL, active-pointer publication and recovery primitives;
 - registry-generated physical targets and least-privilege layer grants for Databricks deployment.
@@ -85,6 +87,7 @@ Vite proxies `/api` to the backend on port `8000`.
 ## Run the verification gates
 
 ```text
+$env:PYTHONPATH = "src"
 python -m pytest -q
 
 cd apps/web
@@ -95,7 +98,7 @@ npm run build
 
 cd ..
 python scripts/validate_screen_definitions.py
-python scripts/validate_all_canonical_packages.py
+python scripts/validate_all_canonical_packages.py case-data/canonical/v1 --report .fga/canonical-packages.json
 python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
 ```
 
@@ -227,4 +230,20 @@ Se puede ejecutar un grupo de forma aislada con `--genie-group count_records` o 
 El servicio común está en `fraud_graph_arena.genie`. Todas las consultas pasan primero por el emulador local y comparten el contrato `fga-genie-contract-v1`. Las intenciones seguras pueden ejecutarse mediante fixtures locales o renderizarse como el mismo SQL canónico para Lakebase y Databricks SQL. Una integración externa es un puerto opcional inyectable y no se configura ni se contacta en el runtime local por defecto; `DatabricksGenieBackend` queda preparado para Genie real y el SQL propietario que devuelva solo se expone si puede normalizarse a una intención canónica.
 
 El endpoint jugable es `POST /api/v1/rounds/{round_id}/investigations/genie`. Acepta una orden, un destino (`AUTO`, `LOCAL`, `LAKEBASE`, `DATABRICKS_SQL` o `GENIE`) y hasta ocho operaciones explícitas en una petición. La trazabilidad registra la decisión local, las llamadas externas que sí se hagan, el SQL generado y enviado, y las estadísticas de filas, columnas, tamaño y latencia, aplicando la política de redacción existente. La arquitectura detallada está en [`docs/architecture/GENIE_SERVICE.md`](docs/architecture/GENIE_SERVICE.md).
+
+## Run the remote Genie qualification
+
+The remote battery uses the separately authenticated `fga_sdg` profile and a
+player-safe Genie space. It writes a receipt that keeps transport success,
+semantic review and blocked provider cases distinct:
+
+```text
+databricks auth describe --profile fga_sdg
+$env:PYTHONPATH = "src"
+python scripts/run_genie_databricks_qualification.py --profile fga_sdg --space-id 01f19eb4ac691d2c88e7b18a6da39b3b --manifest tests/fixtures/genie/databricks_exhaustive.yaml --output reports/genie_databricks/qualification-YYYY-MM-DD
+```
+
+The browser never receives the Databricks token and never calls Genie
+directly. The endpoint and qualification runner are backend boundaries; the
+stored receipt is not a substitute for the local contract tests.
 

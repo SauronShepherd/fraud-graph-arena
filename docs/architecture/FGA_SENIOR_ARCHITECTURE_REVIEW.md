@@ -1,8 +1,8 @@
 # Fraud Graph Arena — revisión arquitectónica senior
 
-**Fecha:** 2026-12-05  
-**Alcance:** implementación completa del juego en el estado actual del worktree  
-**Audiencia:** autor, revisores técnicos y audiencia de PyData Global  
+**Fecha:** 2026-12-05
+**Alcance:** implementación completa del juego en el estado actual del worktree
+**Audiencia:** autor, revisores técnicos y audiencia de PyData Global
 **Decisión de contexto:** conservar Databricks, Genie y PostgreSQL como parte demostrable de la arquitectura; usar Docker únicamente para levantar PostgreSQL localmente. El backend Python y el frontend deben poder ejecutarse directamente en el host.
 
 ## 1. Resumen ejecutivo

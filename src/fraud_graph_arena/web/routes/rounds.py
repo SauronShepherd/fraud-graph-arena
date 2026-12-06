@@ -367,7 +367,13 @@ def workspace(round_id: str, request: Request) -> WorkspaceResponse:
 @router.post("/{round_id}/graph/initial", response_model=GraphResponse)
 def initial_graph(round_id: str, request: Request, payload: GraphViewRequest | None = None) -> GraphResponse:
     body = payload or GraphViewRequest()
-    return GraphResponse.model_validate(request.app.state.container.graph.initial(round_id, body.seeds, body.limit, body.edge_limit))
+    try:
+        result = request.app.state.container.graph.initial(round_id, body.seeds, body.limit, body.edge_limit)
+    except KeyError as error:
+        raise HTTPException(status_code=404, detail="graph seed was not found") from error
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    return GraphResponse.model_validate(result)
 
 @router.post("/{round_id}/graph/expand", response_model=GraphResponse)
 def expand_graph(round_id: str, request: Request, payload: GraphExpandRequest) -> GraphResponse:

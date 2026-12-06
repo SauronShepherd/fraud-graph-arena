@@ -3,23 +3,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
+from fraud_graph_arena.case_data.projection_contract import PLAYER_RESPONSE_PROTECTED_TOKENS, truth_leak_paths
 from fraud_graph_arena.case_data.graph_investigation import DEFAULT_INITIAL_EDGES, DEFAULT_INITIAL_NODES, MAX_GRAPH_EDGES, MAX_GRAPH_NODES, expand, filter_relationships, initial_subset
 
-_FORBIDDEN_PLAYER_KEYS = {"truth", "culpability", "protected_notes", "expected_classification", "scoring_rules", "ending_rules", "mastermind"}
-
 def _assert_safe(value: object) -> None:
-    if isinstance(value, str):
-        if "DO_NOT_SHOW_HERCULE_THIS" in value:
-            raise PermissionError("protected evaluator sentinel cannot enter the graph projection")
-    elif isinstance(value, dict):
-        forbidden = _FORBIDDEN_PLAYER_KEYS.intersection(str(key).lower() for key in value)
-        if forbidden:
-            raise PermissionError("protected evaluator fields cannot enter the graph projection")
-        for item in value.values():
-            _assert_safe(item)
-    elif isinstance(value, (list, tuple)):
-        for item in value:
-            _assert_safe(item)
+    if truth_leak_paths(value, protected_tokens=PLAYER_RESPONSE_PROTECTED_TOKENS):
+        raise PermissionError("protected evaluator data cannot enter the graph projection")
 
 
 @dataclass(frozen=True, slots=True)

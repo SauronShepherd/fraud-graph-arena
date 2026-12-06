@@ -658,7 +658,7 @@ class GraphFramesEmulator(GraphAnalyticsEngine):
                             "provenance": "FGA10:GRAPHFRAMES_LITE:SAFE_FIELD_SELF_JOIN",
                             "player_safe_summary": (
                                 f"Two visible records share a normalized {field} value; "
-                                "this is structural evidence, not identity or culpability."
+                                "this is structural evidence, not identity or blame."
                             ),
                             "event_time": "",
                         }

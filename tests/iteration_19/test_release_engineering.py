@@ -56,6 +56,7 @@ def test_ci_contract_keeps_blocking_stages_explicit() -> None:
         "contracts",
         "case-validation",
         "end-to-end",
+        "container-build",
         "deployment-smoke",
     ]
     assert contract["stages"][-1]["blocks"] == "promotion"

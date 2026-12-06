@@ -24,6 +24,13 @@ def test_graph_api_rejects_non_positive_limits(client):
         assert response.status_code == 422
 
 
+def test_graph_api_rejects_an_unknown_seed_without_returning_an_empty_view(client):
+    round_id = _active_t02(client)
+    response = client.post(f"/api/v1/rounds/{round_id}/graph/initial", json={"seeds": ["NOT-PUBLISHED"]})
+    assert response.status_code == 404
+    assert response.json()["code"] == "ROUTE_NOT_FOUND"
+
+
 def test_graph_api_rejects_expansion_of_hidden_node(client):
     round_id = _active_t02(client)
     visible = client.post(f"/api/v1/rounds/{round_id}/graph/initial", json={"seeds": ["T2-O-BAKERY"]}).json()
@@ -62,6 +69,18 @@ def test_graph_service_rejects_forbidden_truth_sentinel_in_value():
         pass
     else:
         raise AssertionError("forbidden evaluator sentinel crossed graph boundary")
+
+
+def test_graph_service_rejects_protected_fields_not_in_the_legacy_short_list():
+    from fraud_graph_arena.workspace.graph_service import GraphInvestigationService
+
+    service = GraphInvestigationService(lambda _: {"nodes": [], "edges": [], "truth": {"entity_id": "E-1"}})
+    try:
+        service.initial("round-1")
+    except PermissionError:
+        pass
+    else:
+        raise AssertionError("protected evaluator identifier crossed graph boundary")
 
 
 def test_graph_api_filter_preserves_nodes_and_changes_only_visible_edges(client):

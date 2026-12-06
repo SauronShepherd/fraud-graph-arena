@@ -46,12 +46,20 @@ def review_packages() -> list[dict[str, Any]]:
         errors = validate_case_package(package.package_dir)
         opening = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.OPENING)
         closing = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.CLOSING)
+        closure_sequences = (
+            {
+                variant: tuple(page.accessible_transcript for page in pages)
+                for variant, pages in closing.variants.items()
+            }
+            if closing is not None
+            else {}
+        )
         checks = {
             "manifest_valid": not errors,
             "opening_transcripts": opening is not None and all(page.accessible_transcript for page in opening.pages),
             "opening_alt_text": opening is not None and all(page.alt_text for page in opening.pages),
             "closure_variants": closing is not None and set(closing.variants) == set(CLOSURE_VARIANTS),
-            "closure_variants_are_distinct": closing is not None and len({page.accessible_transcript for pages in closing.variants.values() for page in pages}) == len(closing.variants),
+            "closure_variants_are_distinct": closing is not None and len(set(closure_sequences.values())) == len(closure_sequences),
             "fictionalization_boundary": bool(opening and closing and opening.fictionalization_statement == closing.fictionalization_statement),
             "optional_audio_is_safe": all(not item["enabled"] or (item["file"] and item["license"] == "APPROVED" and item["approval_status"] == "APPROVED") for item in package.narrative["audio"]["assets"]),
         }

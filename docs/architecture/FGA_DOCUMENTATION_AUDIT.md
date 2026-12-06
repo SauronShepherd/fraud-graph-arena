@@ -1,9 +1,9 @@
 # Fraud Graph Arena — auditoría de documentación vigente
 
-**Fecha:** 2026-12-05  
-**Estado:** diagnóstico completado; no se han modificado los documentos existentes  
-**Rama revisada:** `FGA-20`  
-**Commit base observado:** `c31c3ad`  
+**Fecha:** 2026-12-05
+**Estado:** diagnóstico completado; no se han modificado los documentos existentes
+**Rama revisada:** `FGA-20`
+**Commit base observado:** `c31c3ad`
 **Alcance:** documentación operativa, arquitectura, contratos, especificaciones, cualificación y README del worktree actual.
 
 ## 1. Conclusión ejecutiva
