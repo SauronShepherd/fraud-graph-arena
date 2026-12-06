@@ -26,6 +26,33 @@ def _truth_entities(package: CasePackage) -> list[dict[str, str]]:
     return package.rows("truth/entities.csv")
 
 
+def _entity_ids_for_records(package: CasePackage, record_ids: frozenset[str] | set[str]) -> frozenset[str]:
+    """Resolve player-facing published record IDs to truth entity IDs.
+
+    The original Academy packages use the entity ID directly, while the
+    canonical case packages expose several records for one entity (for
+    example PR-CHESTER-01 belongs to P-CHESTER. Evaluation must use
+    the same public record identifier that submission validates, but compare
+    it with the protected truth only after this explicit, deterministic
+    projection.
+    """
+    entity_ids = {row["entity_id"] for row in _truth_entities(package)}
+    resolved: set[str] = set()
+    for raw_record_id in record_ids:
+        record_id = str(raw_record_id)
+        if record_id in entity_ids:
+            resolved.add(record_id)
+            continue
+        parts = record_id.split("-")
+        if len(parts) >= 3 and parts[-1].isdigit():
+            prefix = {"PR": "P", "OR": "O"}.get(parts[0])
+            if prefix is not None:
+                candidate = "-".join([prefix, *parts[1:-1]])
+                if candidate in entity_ids:
+                    resolved.add(candidate)
+    return frozenset(resolved)
+
+
 def _protected_ids(package: CasePackage) -> frozenset[str]:
     return frozenset(
         row["entity_id"]
@@ -35,11 +62,14 @@ def _protected_ids(package: CasePackage) -> frozenset[str]:
 
 
 def _primary_ids(package: CasePackage) -> frozenset[str]:
+    primary_markers = ("PRIMARY", "PRINCIPAL", "CONTROLLER", "MASTERMIND", "CULPRIT")
     return frozenset(
         row["entity_id"]
         for row in _truth_entities(package)
-        if "PRIMARY" in row.get("expected_classification", "").upper()
-        or "PRIMARY" in row.get("operational_role", "").upper()
+        if any(
+            marker in f"{row.get('expected_classification', '')} {row.get('operational_role', '')}".upper()
+            for marker in primary_markers
+        )
     )
 
 
@@ -81,6 +111,12 @@ def _maxima(package: CasePackage) -> tuple[int, int, int, int, int]:
         row.get("component", "").strip().lower(): int(row.get("max_points", 0))
         for row in package.rows(package.scoring["rules_path"])
     }
+    if "conclusion accuracy" not in values or "evidence quality" not in values:
+        # Canonical FGA-00..10 packages use case-specific scoring components.
+        # Their total is still evaluated through the shared 1,000-point game
+        # contract; do not mix one similarly named legacy component into the
+        # five shared dimensions.
+        return (350, 250, 150, 150, 100)
     return (
         values.get("conclusion accuracy", 350),
         values.get("evidence quality", 250),
@@ -129,6 +165,20 @@ def _ending_from_rules(
         package.rows(package.scoring["ending_rules_path"]),
         key=lambda row: int(row.get("priority", 999)),
     )
+    if not rows:
+        if score >= 850 and primary and complete and false_accusations == 0:
+            return "CLEAN_COLLAR"
+        if score >= 700 and primary and complete and false_accusations == 1:
+            return "CASE_CLOSED_KENNEL_WRECKED"
+        if score >= 400 and not primary and complete:
+            return "THE_SCENT_WENT_COLD"
+        if credits_remaining == 0 and not complete:
+            return "BISCUIT_BUDGET_BLOWN"
+        if false_accusations >= 2 or len(selected) >= 6:
+            return "CHASED_EVERY_SQUIRREL"
+        if selected and not primary:
+            return "BARKING_UP_THE_WRONG_TREE"
+        return None
     for row in rows:
         minimum = int(row.get("min_score") or 0)
         maximum = row.get("max_score", "").strip()
@@ -138,6 +188,15 @@ def _ending_from_rules(
             continue
         condition = row.get("condition_expression", "").strip()
         if not condition:
+            if _legacy_rule_matches(
+                row["ending_code"],
+                selected=selected,
+                primary=primary,
+                complete=complete,
+                false_accusations=false_accusations,
+                credits_remaining=credits_remaining,
+            ):
+                return row["ending_code"]
             continue
         clauses = [item.strip() for item in condition.replace("(", "").replace(")", "").split("and")]
         matched = True
@@ -151,6 +210,39 @@ def _ending_from_rules(
         if matched:
             return row["ending_code"]
     return None
+
+
+def _legacy_rule_matches(
+    ending_code: str,
+    *,
+    selected: frozenset[str],
+    primary: bool,
+    complete: bool,
+    false_accusations: int,
+    credits_remaining: int,
+) -> bool:
+    """Interpret the pre-FGA12 gate vocabulary used by canonical packages.
+
+    Those packages declare the same six ending codes and score gates as the
+    Academy packages, but their condition_expression column is empty.
+    Treating an empty expression as "never matches" made every canonical
+    submission fall through to the wrong-tree ending. This compatibility
+    layer keeps the legacy data declarative while the package files migrate
+    to the newer expression vocabulary.
+    """
+    if ending_code == "CLEAN_COLLAR":
+        return primary and complete and false_accusations == 0
+    if ending_code == "CASE_CLOSED_KENNEL_WRECKED":
+        return primary and complete and false_accusations == 1
+    if ending_code == "THE_SCENT_WENT_COLD":
+        return not primary and complete
+    if ending_code == "BISCUIT_BUDGET_BLOWN":
+        return credits_remaining == 0 and not complete
+    if ending_code == "CHASED_EVERY_SQUIRREL":
+        return false_accusations >= 2 or len(selected) >= 6
+    if ending_code == "BARKING_UP_THE_WRONG_TREE":
+        return bool(selected) and not primary
+    return False
 
 
 def _rule_clause(clause: str, facts: dict[str, object]) -> bool:
@@ -220,10 +312,11 @@ def evaluate(
     use_qa_scenarios: bool = False,
 ) -> tuple[int, str, ScoreDimensions, int, bool, str, str]:
     selected = frozenset(str(item) for item in suspects)
+    selected_entities = _entity_ids_for_records(package, selected)
     submitted_claims = frozenset(str(item) for item in claims)
     required = required_claims(package)
     complete = required.issubset(submitted_claims)
-    false_accusations = len(selected & _protected_ids(package))
+    false_accusations = len(selected_entities & _protected_ids(package))
     paid = [entry for entry in ledger if entry.entry_type == LedgerEntryType.CHARGE and entry.status == "SETTLED"]
     scenario = _scenario_for(package, selected, complete, round_.credits_remaining) if use_qa_scenarios else None
     if scenario is not None:
@@ -232,7 +325,7 @@ def evaluate(
         false_accusations = int(scenario.get("false_accusations", false_accusations))
     else:
         maxima = _maxima(package)
-        primary = bool(selected & _primary_ids(package))
+        primary = bool(selected_entities & _primary_ids(package))
         score = maxima[0] if primary else 0
         score += maxima[1] if complete else min(maxima[1], len(submitted_claims & required) * 50)
         score += maxima[2] if paid else 0
@@ -242,7 +335,7 @@ def evaluate(
         ending = _ending_from_rules(
             package,
             score=score,
-            selected=selected,
+            selected=selected_entities,
             complete=complete,
             false_accusations=false_accusations,
             credits_remaining=round_.credits_remaining,
@@ -251,7 +344,7 @@ def evaluate(
     dimensions = _dimensions_for(
         package,
         score,
-        selected=selected,
+        selected=selected_entities,
         complete=complete,
         false_accusations=false_accusations,
         paid_count=len(paid),

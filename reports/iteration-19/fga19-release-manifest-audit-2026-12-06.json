@@ -62,13 +62,13 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-12-05T23:35:46.228035+00:00",
-  "release_id": "fga-audit-2026-12-06",
+  "generated_at_utc": "2026-12-06T16:21:30.051491+00:00",
+  "release_id": "fga19-mvp.1",
   "schema_version": "fga19-release-v1",
-  "source_revision": "working-tree",
+  "source_revision": "ea4b7f0389df10dfa441f62f755933d25cce57b0",
   "units": [
     {
-      "digest": "sha256:ec7ab4874a1feafc85eafedd546fdae2a840cd88e1d2572b9f198ead1a4d340b",
+      "digest": "sha256:7da88628d0098f6169add5911eadf69465e8ff768d75f3b85dafbfc1385a1aab",
       "digest_algorithm": "sha256-tree-v1",
       "id": "frontend",
       "immutable": true,
@@ -77,7 +77,7 @@
       "version": "fga19-web-v1"
     },
     {
-      "digest": "sha256:decf2908d5ff4c67b070ea6cbb5392e15d6ea59be8ac0d94e68b015a3259b07b",
+      "digest": "sha256:d4fd39e69e87cfe61885323b2f48f982f4a8a6fee988a289a1eaaf430c911b64",
       "digest_algorithm": "sha256-tree-v1",
       "id": "python_backend",
       "immutable": true,
@@ -95,7 +95,7 @@
       "version": "fga-local-sqlite-migration-v1"
     },
     {
-      "digest": "sha256:46259fbfc49e9f179f24db751ae1ea3a7de85de0bc66c1c075f24d5c90e9fde5",
+      "digest": "sha256:8e6dce1663bfd3e50fa785bb2e89cdd9c883898a7d4ae06dd9a4cfcf435a1257",
       "digest_algorithm": "sha256-tree-v1",
       "id": "case_packages",
       "immutable": true,
@@ -113,7 +113,7 @@
       "version": "fga02-board-assets-v1"
     },
     {
-      "digest": "sha256:273f3e507fc2f92006d1510e5b11c5166a1c36fefd72226b3a787259c2c26d14",
+      "digest": "sha256:b4ac588cc47277e9c7f7e9a0a53000c891e3cb275711272203831660bc52be6e",
       "digest_algorithm": "sha256-tree-v1",
       "id": "narrative_registry",
       "immutable": true,
@@ -122,7 +122,7 @@
       "version": "fga20-narrative-registry-v2"
     },
     {
-      "digest": "sha256:f6b3c5778f4d19a0c20f40a5e84b0075b856b941b728700cf17ce837efb08091",
+      "digest": "sha256:9caf5d794d8ec9efdca8b1af175b832d0c9c993fdcbe8050a327d5a5c3097478",
       "digest_algorithm": "sha256-tree-v1",
       "id": "narrative_media",
       "immutable": true,

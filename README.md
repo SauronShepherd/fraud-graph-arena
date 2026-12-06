@@ -1,6 +1,6 @@
 # Fraud Graph Arena
 
-This repository contains the Fraud Graph Arena implementation built across the cumulative FGA 00–22 branch line. FGA-20 is the playable, versioned and testable MVP; FGA-21 adds the local-first Genie contract and deterministic emulator; FGA-22 adds the real Databricks Genie client/backend contract. The stored Genie qualification uses profile `fga_sdg`; the older public-boundary receipt uses profile `fga`. Neither receipt is presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
+This repository contains the Fraud Graph Arena implementation built across the cumulative historical FGA-00…FGA-23 branch line. The published article sequence is FGA 00–20 and FGA 22–24: FGA 21 is a historical numbering gap, not an unimplemented case. The current editorial sequence places panel timing in FGA 16, Academy qualification in FGA 17, local Genie in FGA 18, Databricks Genie in FGA 19, SQLite in FGA 20, observability in FGA 22, release engineering in FGA 23 and the MVP retrospective in FGA 24. The stored Genie qualification uses profile `fga_sdg`; older receipts may retain their historical profile label. Neither receipt is presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
@@ -48,14 +48,14 @@ The final acceptance receipt keeps delivered behaviour, deferred scope and unqua
 - Python, React component, screen-system and Playwright qualification tests;
 - versioned declarative screen definitions with schema and graph validation;
 - centralized navigation, cancellable screen data loading, semantic actions, lifecycle hooks and transition effects.
-- FGA-18 structured observability with request correlation, safe traces, aggregate metrics, frontend error boundaries and declarative instrumentation selection;
+- FGA-22 structured observability with request correlation, safe traces, aggregate metrics, frontend error boundaries and declarative instrumentation selection (implemented in the historical FGA-18 test directory);
 - separate observability events from player-visible investigation history, with redaction and sync/async behaviour-preservation tests;
-- FGA-19 release bindings for frontend, backend, migrations, case packages, graph assets and analytics jobs;
+- FGA-23 release bindings for frontend, backend, migrations, case packages, graph assets and analytics jobs (implemented in the historical FGA-19 test directory);
 - immutable round/package version binding with forward-only SQLite migration and bind-or-freeze compatibility;
 - machine-readable release manifests, explicit CI stages and a local promotion/rollback drill that keeps data rollback separate;
-- FGA-20 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions;
-- FGA-21 local-first Genie routing, deterministic emulator, grouped English corpus and safe SQL contract;
-- FGA-22 Databricks Genie polling, attachment normalization, budget/error boundaries and qualification manifest;
+- FGA-24 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions (implemented by the historical FGA-20 acceptance scripts);
+- FGA-18 local-first Genie routing, deterministic emulator, grouped English corpus and safe SQL contract;
+- FGA-19 Databricks Genie polling, attachment normalization, budget/error boundaries and qualification manifest;
 - Canonical Model v1 packages, typed registry, registered converters and strict package validation;
 - candidate-aware case-version-scoped persistence, typed DDL, active-pointer publication and recovery primitives;
 - registry-generated physical targets and least-privilege layer grants for Databricks deployment.
@@ -102,7 +102,7 @@ python scripts/validate_all_canonical_packages.py case-data/canonical/v1 --repor
 python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
 ```
 
-The FGA-20 receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the FGA-19 release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
+The MVP acceptance receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
 ## Run locally
 
@@ -122,7 +122,7 @@ The Databricks deployment is the only remote persistence path: set
 `FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
 install the optional `lakebase` dependency group.
 
-## Run the FGA-18 observability smoke
+## Run the observability smoke (article FGA 22; historical implementation FGA-18)
 
 The observability recorder is deliberately local and in-process. It follows one
 training action through the HTTP boundary, selected domain methods, SQLite
@@ -133,7 +133,7 @@ in the trace:
 ```text
 python scripts/fga18_observability_smoke.py
 python -m pytest -q tests/iteration_18
-python scripts/qualify_fga18_observability.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --report reports/iteration-18/databricks-fga18-observability-current.json
+python scripts/qualify_fga18_observability.py --profile fga_sdg --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --report reports/iteration-18/databricks-fga18-observability-current.json
 ```
 
 The Databricks command is a read-only public-boundary qualification. It does
@@ -142,7 +142,7 @@ instrumentation catalogue selects registered instrumentation IDs; it never
 contains Python code or executable expressions. Logs, metrics, traces and
 game-event history remain separate surfaces.
 
-## Run the FGA-19 release candidate checks
+## Run the release candidate checks (article FGA 23; historical implementation FGA-19)
 
 FGA-19 treats a release as a compatible set of immutable units. The generated
 manifest hashes the frontend, Python backend, migration, case-package, graph
@@ -155,7 +155,7 @@ python scripts/generate_fga19_release_manifest.py --output reports/iteration-19/
 python scripts/validate_fga19_release.py --manifest reports/iteration-19/fga19-release-manifest-current.json
 python scripts/fga19_release_smoke.py
 python -m pytest -q tests/iteration_19
-python scripts/qualify_fga19_release.py --profile fga --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-19/fga19-release-manifest-current.json --report reports/iteration-19/databricks-fga19-release-current.json
+python scripts/qualify_fga19_release.py --profile fga_sdg --catalog sda_dev --schema sandbox --warehouse-id eded42c9d0a69b84 --manifest reports/iteration-19/fga19-release-manifest-current.json --report reports/iteration-19/databricks-fga19-release-current.json
 ```
 
 The CI contract is in `contracts/release/fga19-ci-pipeline.json`. It names the
@@ -165,14 +165,14 @@ round database, then rejects a deliberately corrupted digest, promotes a valid
 candidate and moves the application pointer back. It does not pretend that an
 application pointer rollback restores database state.
 
-The Databricks command uses profile `fga` only for the read-only public case
+The Databricks command uses profile `fga_sdg` only for the read-only public case
 boundary in `sda_dev.sandbox`. It does not mutate a publication or query
 protected truth. The local release manifest, SQLite
 migration and rollback pointer remain local evidence.
 
-## Run the FGA-20 MVP acceptance
+## Run the MVP acceptance (article FGA 24; historical implementation FGA-20)
 
-The epilogue turns the preceding receipts into one evidence-backed MVP report:
+The retrospective turns the preceding receipts into one evidence-backed MVP report:
 
 ```text
 python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acceptance-current.json
@@ -207,7 +207,7 @@ The MVP does not claim collaboration, an external authentication provider, a vis
 
 ## Release status
 
-The FGA-20 release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
+The MVP release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
 
 The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.
 # Genie in My Local
