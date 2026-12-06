@@ -10,6 +10,29 @@ Every production screen is resolved through the versioned screen set, closed reg
 
 The player-safe projection is deliberately separate from protected truth. The route, comic contract, state ownership, persistence boundary, composition root, tests and release receipts are real; the deterministic local adapters are labelled as fallbacks where a cloud engine is not qualified.
 
+## Repository state and maintenance
+
+The consolidated implementation is on `fga-18-genie-databricks` at commit
+`e7ea537`. The same commit was pushed to the active branch and fast-forwarded
+to the remote default branch `Iteration-02`; historical `FGA-*` and
+`archive/*` branches remain immutable snapshots used for iteration history and
+traceability. The repository has one main worktree and no temporary worktrees.
+
+Generated outputs are intentionally ignored and disposable. The production
+frontend build lives in `apps/web/dist` only after `npm run build`; local
+runtime state lives under `.fga`; test results, caches, bytecode and package
+build directories can be removed and regenerated. `apps/web/node_modules` and
+`.venv` are local dependencies, not source assets, so they are retained when
+the workspace is expected to run immediately.
+
+The large `apps/web/public/assets/legacy` tree is versioned game content, not a
+build cache: it contains the legacy image/audio catalogue used by the narrative
+and release manifests. Do not remove it as part of routine cleanup. The
+measured workspace after the 2026-12-06 cleanup was approximately 2.63 GB,
+including about 1.46 GB of versioned legacy media and 765 MB of compacted Git
+history. The complete cleanup record and the related repository refs are in
+[`docs/REPOSITORY_STATE_2026-12-06.md`](docs/REPOSITORY_STATE_2026-12-06.md).
+
 ## Case catalogue and qualification boundary
 
 The package catalogue contains fourteen manifests: the empty Academy shell plus thirteen canonical cases distributed across three Academy, three Puppy, four Adult and three Senior packages. The four paths are represented in the catalogue and share one engine. A package is playable only when its own publication and compatibility checks make it available; a path label is not permission to expose protected truth.
