@@ -5,6 +5,9 @@ test("Academy completes the real investigation loop from UI to persisted receipt
   await page.getByRole("link", { name: /choose your trench coat/i }).click();
   await page.getByRole("button", { name: /detective academy/i }).click();
   await page.getByRole("article").filter({ hasText: "ACADEMY_T02" }).getByRole("button", { name: /open training case/i }).click();
+  for (let panel = 0; panel < 3; panel += 1) {
+    await page.getByRole("button", { name: /next page/i }).click();
+  }
   await page.getByRole("button", { name: /enter the academy/i }).click();
 
   await expect(page.getByRole("heading", { name: "The Circular Collar" })).toBeVisible();
