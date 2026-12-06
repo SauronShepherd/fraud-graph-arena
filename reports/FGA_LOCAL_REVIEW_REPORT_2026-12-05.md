@@ -1,5 +1,7 @@
 # Informe final de revisión local de Fraud Graph Arena
 
+> **Nota de vigencia:** este informe es un snapshot histórico de 2026-12-05. Las correcciones y verificaciones posteriores están consolidadas en [FGA_FULL_REVIEW_REPORT_2026-12-06.md](FGA_FULL_REVIEW_REPORT_2026-12-06.md); sus cautelas se conservan aquí como contexto y no como lista de pendientes vigente.
+
 **Fecha:** 2026-12-05 (Europe/Madrid)  
 **Alcance:** implementación, ramas visibles, contratos, paquetes de casos, narrativa, imágenes, artículos, tests locales, app Databricks y walkthrough visible.  
 **Rama observada:** `fga-18-genie-databricks` (working tree con cambios de esta revisión y cambios previos del usuario).  

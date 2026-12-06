@@ -1,5 +1,7 @@
 # FGA — auditoría bidireccional artículo ↔ implementación
 
+> **Nota de vigencia:** este documento conserva la auditoría bidireccional histórica. El estado consolidado posterior, con la numeración editorial actual (FGA 16 = Panel by Panel, hueco histórico FGA 21 y retrospectiva FGA 24), los recibos finales y todas las correcciones de esta pasada está en [FGA_FULL_REVIEW_REPORT_2026-12-06.md](FGA_FULL_REVIEW_REPORT_2026-12-06.md). No usar las cifras o la matriz de este snapshot como estado operativo actual.
+
 Fecha: 2026-12-06  
 Repositorio: `fraud-graph-arena`  
 Rama de trabajo: `fga-18-genie-databricks`  

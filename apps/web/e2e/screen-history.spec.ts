@@ -18,5 +18,5 @@ test("intro page is addressable and browser history returns to the prior screen"
   await expect(page).toHaveURL(/\/intro\?page=2$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/intro\?page=1$/);
-  await expect(page.getByRole("heading", { name: "The Academy Door" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
 });

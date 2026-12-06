@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import hashlib
 import json
 from threading import RLock
@@ -83,7 +83,11 @@ class EconomyService:
             if refund:
                 current_round = self._rounds.refund(reservation.entry.round_id, reservation.entry.amount)
                 entry = replace(entry, balance_after=current_round.credits_remaining)
-                refund_entry = replace(entry, entry_id=self._new_id(), idempotency_key=f"{reservation.entry.idempotency_key}:refund", entry_type=LedgerEntryType.REFUND, status="SETTLED", amount=reservation.entry.amount, created_at=self._now().astimezone(UTC).isoformat())
+                refund_created_at = self._now().astimezone(UTC)
+                original_created_at = datetime.fromisoformat(reservation.entry.created_at)
+                if refund_created_at <= original_created_at:
+                    refund_created_at = original_created_at + timedelta(microseconds=1)
+                refund_entry = replace(entry, entry_id=self._new_id(), idempotency_key=f"{reservation.entry.idempotency_key}:refund", entry_type=LedgerEntryType.REFUND, status="SETTLED", amount=reservation.entry.amount, created_at=refund_created_at.isoformat())
                 self._repository.add(refund_entry)
             self._repository.update(entry)
             return entry

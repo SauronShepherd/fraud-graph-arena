@@ -306,6 +306,18 @@
             "title": "Position",
             "type": "integer"
           },
+          "timeline": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeline"
+          },
           "title": {
             "title": "Title",
             "type": "string"
@@ -345,6 +357,11 @@
           "case_version": {
             "title": "Case Version",
             "type": "string"
+          },
+          "comic": {
+            "additionalProperties": true,
+            "title": "Comic",
+            "type": "object"
           },
           "fictionalization_statement": {
             "default": "",

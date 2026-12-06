@@ -27,7 +27,7 @@ def test_selected_academy_case_reaches_opening_then_empty_board(client: TestClie
     opening_payload = opening.json()
     assert opening_payload["case"]["id"] == "ACADEMY_001"
     assert opening_payload["sequence"]["kind"] == "OPENING"
-    assert len(opening_payload["sequence"]["pages"]) == 2
+    assert len(opening_payload["sequence"]["pages"]) == 4
     assert all(page["alt_text"] for page in opening_payload["sequence"]["pages"])
 
     blocked_board = client.get(f"/api/v1/rounds/{created['id']}/workspace")

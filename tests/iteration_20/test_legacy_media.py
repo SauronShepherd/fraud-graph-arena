@@ -119,9 +119,10 @@ def test_empty_academy_case_uses_shipped_visual_assets() -> None:
     closing = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.CLOSING)
 
     assert opening is not None and closing is not None
-    assert len(opening.pages) == 2
-    assert opening.pages[0].image_url != opening.pages[1].image_url
-    assert opening.pages[1].image_url.endswith("academy-intro-02.svg")
+    assert len(opening.pages) == 4
+    assert len({page.image_url for page in opening.pages}) == 4
+    assert all(page.image_url.startswith("/assets/legacy/cases/fga16/") for page in opening.pages)
+    assert all(page.image_url.endswith(".png") for page in opening.pages)
     for page in [*opening.pages, *closing.pages]:
         assert page.image_url.startswith("/assets/")
         assert (assets_root / page.image_url.removeprefix("/assets/")).is_file(), page.image_url
