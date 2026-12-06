@@ -8,6 +8,8 @@ import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 import { AudioControls, useAudioManager, useAudioPreferences } from "../narrative/AudioControls";
 import { recordTranscriptOpen } from "../narrative/transcript";
+import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
+import { PanelByPanelComic } from "../narrative/PanelByPanelComic";
 
 export function OpeningComicPage() {
   const { context: routeContext } = useScreenLocation();
@@ -15,7 +17,6 @@ export function OpeningComicPage() {
   const { model: opening, problem: loadProblem, retry } = useScreenData<Opening>("ROUND_OPENING", { roundId }, roundId);
   const [problem, setProblem] = useState<ProblemDetails | null>(null);
   const [finishing, setFinishing] = useState(false);
-  const [imageFailed, setImageFailed] = useState(false);
   const { dispatchAction, transitionLocked } = useScreenRuntime();
   const audioManager = useAudioManager();
   const audioPreferences = useAudioPreferences(audioManager);
@@ -28,18 +29,6 @@ export function OpeningComicPage() {
     if (!Number.isInteger(pageNumber)) return 0;
     return Math.min(Math.max(pageNumber - 1, 0), opening.sequence.pages.length - 1);
   }, [opening, pageNumber]);
-
-  useEffect(() => {
-    setImageFailed(false);
-  }, [currentIndex]);
-
-  useEffect(() => {
-    if (!opening?.sequence.preload_next) return;
-    const next = opening.sequence.pages[currentIndex + 1];
-    if (!next) return;
-    const image = new Image();
-    image.src = next.image_url;
-  }, [currentIndex, opening]);
 
   async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") {
     setFinishing(true);
@@ -69,14 +58,7 @@ export function OpeningComicPage() {
       </p>
       <article className="comic-page" aria-labelledby="comic-page-title">
         <div className="comic-frame">
-          {imageFailed ? (
-            <div className="comic-fallback" role="img" aria-label={page.alt_text}>
-              <span aria-hidden="true">🐾</span>
-              <p>Illustration unavailable. The transcript remains available to read.</p>
-            </div>
-          ) : (
-            <img src={page.image_url} alt={page.alt_text} onError={() => { setImageFailed(true); audioManager.record("MISSING_ASSET", page.id); audioManager.record("FALLBACK_ACTIVATED", page.id); }} />
-          )}
+          <PanelByPanelComic pages={opening.sequence.pages} sequence={opening.sequence} currentIndex={currentIndex} onIndexChange={(index) => void dispatchAction("CHANGE_INTRO_PAGE", { page: index + 1 })} onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} />
         </div>
         <div className="comic-caption">
           <p className="eyebrow">{page.id}</p>
