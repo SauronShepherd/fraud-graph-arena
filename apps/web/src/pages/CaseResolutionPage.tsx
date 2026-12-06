@@ -21,7 +21,7 @@ interface ClosingNarrativeProps {
 function ClosingNarrative({ pages, sequence, variant, audioManager }: ClosingNarrativeProps) {
   return <section className="resolution-dialogue" aria-labelledby="closing-title">
     <h2 id="closing-title">The closing note · {variant.toLowerCase()}</h2>
-    <PanelByPanelComic pages={pages} sequence={sequence} showNavigation onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} />
+    <PanelByPanelComic pages={pages} sequence={sequence} showNavigation onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} audioManager={audioManager} />
   </section>;
 }
 

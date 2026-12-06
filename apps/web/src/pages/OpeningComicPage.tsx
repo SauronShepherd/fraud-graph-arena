@@ -58,7 +58,7 @@ export function OpeningComicPage() {
       </p>
       <article className="comic-page" aria-labelledby="comic-page-title">
         <div className="comic-frame">
-          <PanelByPanelComic pages={opening.sequence.pages} sequence={opening.sequence} currentIndex={currentIndex} onIndexChange={(index) => void dispatchAction("CHANGE_INTRO_PAGE", { page: index + 1 })} onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} />
+          <PanelByPanelComic pages={opening.sequence.pages} sequence={opening.sequence} currentIndex={currentIndex} onIndexChange={(index) => void dispatchAction("CHANGE_INTRO_PAGE", { page: index + 1 })} onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} audioManager={audioManager} />
         </div>
         <div className="comic-caption">
           <p className="eyebrow">{page.id}</p>

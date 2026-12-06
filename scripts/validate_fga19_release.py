@@ -30,6 +30,8 @@ def main() -> int:
     required = ["lint", "unit", "contracts", "case-validation", "end-to-end", "container-build", "deployment-smoke"]
     if stage_ids != required:
         errors.append(f"CI stages must be ordered as {required}")
+    if not (ROOT / "docker-compose.yml").is_file() or not (ROOT / "docker" / "web.Dockerfile").is_file():
+        errors.append("container-build stage requires docker-compose.yml and docker/web.Dockerfile")
     flag_ids = [flag["id"] for flag in manifest.get("feature_flags", [])]
     if len(flag_ids) != len(set(flag_ids)):
         errors.append("feature flag identifiers must be unique")

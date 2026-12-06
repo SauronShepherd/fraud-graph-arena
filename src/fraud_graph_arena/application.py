@@ -183,7 +183,6 @@ def build_web_container(settings: Settings) -> Container:
             economy,
             submission_repository,
             package_provider=package_for_round,
-            use_qa_scenarios=settings.environment == "test",
         ),
         genie=GenieApplicationService(),
     )

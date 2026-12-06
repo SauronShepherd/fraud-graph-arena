@@ -3,6 +3,6 @@ export interface LifecycleServices { focusPrimaryHeading: () => void; announce: 
 export const lifecycle: Record<LifecycleHookId, (services: LifecycleServices) => void> = {
   LOAD_SCREEN_MODEL: () => undefined,
   FOCUS_PRIMARY_HEADING: ({ focusPrimaryHeading }) => focusPrimaryHeading(),
-  ANNOUNCE_SCREEN: ({ announce }) => announce("Screen ready"),
+  ANNOUNCE_SCREEN: ({ announce }) => announce(document.querySelector<HTMLElement>("[data-screen-id] h1, [data-screen-id] h2")?.textContent?.trim() || "Screen ready"),
   ABORT_OBSOLETE_READS: ({ abortReads }) => abortReads()
 };

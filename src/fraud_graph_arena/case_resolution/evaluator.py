@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import re
 from typing import Any
 
 from fraud_graph_arena.case_packages import CasePackage
@@ -71,39 +71,6 @@ def _primary_ids(package: CasePackage) -> frozenset[str]:
             for marker in primary_markers
         )
     )
-
-
-def _scenario_rows(package: CasePackage) -> list[dict[str, str]]:
-    return package.rows("truth/test_scenarios.csv")
-
-
-def _suspects_from_scenario(row: dict[str, str]) -> frozenset[str]:
-    try:
-        values = json.loads(row.get("submitted_suspects_json", "[]"))
-    except json.JSONDecodeError:
-        values = []
-    return frozenset(str(value) for value in values)
-
-
-def _scenario_for(package: CasePackage, selected: frozenset[str], complete: bool, credits_remaining: int) -> dict[str, str] | None:
-    rows = _scenario_rows(package)
-    exact = [
-        row for row in rows
-        if _suspects_from_scenario(row) == selected
-        and int(row.get("expected_credits_remaining", -1)) == credits_remaining
-    ]
-    if exact:
-        return exact[0]
-    empty = [
-        row for row in rows
-        if not selected
-        and not _suspects_from_scenario(row)
-        and int(row.get("expected_credits_remaining", -1)) == credits_remaining
-    ]
-    if empty:
-        preferred = [row for row in empty if ("SCENT_WENT_COLD" in row.get("expected_ending", "")) == complete]
-        return preferred[0] if preferred else empty[0]
-    return None
 
 
 def _maxima(package: CasePackage) -> tuple[int, int, int, int, int]:
@@ -198,15 +165,18 @@ def _ending_from_rules(
             ):
                 return row["ending_code"]
             continue
-        clauses = [item.strip() for item in condition.replace("(", "").replace(")", "").split("and")]
-        matched = True
-        for clause in clauses:
-            if " or " in clause:
-                matched = any(_rule_clause(item.strip(), facts) for item in clause.split(" or "))
-            else:
-                matched = _rule_clause(clause, facts)
-            if not matched:
-                break
+        # Conditions are deliberately a tiny declarative grammar:
+        # ``and`` binds more tightly than ``or`` and both operators are
+        # matched as words, so an identifier such as ``controller`` is not
+        # accidentally split at the substring ``or``/``and``.
+        disjunctions = re.split(r"\s+or\s+", condition.strip("() "), flags=re.IGNORECASE)
+        matched = any(
+            all(
+                _rule_clause(clause.strip("() "), facts)
+                for clause in re.split(r"\s+and\s+", conjunction.strip("() "), flags=re.IGNORECASE)
+            )
+            for conjunction in disjunctions
+        )
         if matched:
             return row["ending_code"]
     return None
@@ -261,23 +231,20 @@ def _rule_clause(clause: str, facts: dict[str, object]) -> bool:
     return bool(facts.get(clause.strip(), False))
 
 
-def _dimensions_for(package: CasePackage, score: int, *, selected: frozenset[str], complete: bool, false_accusations: int, paid_count: int) -> ScoreDimensions:
+def _dimensions_for(package: CasePackage, *, selected: frozenset[str], complete: bool, false_accusations: int, paid_count: int) -> ScoreDimensions:
     maxima = _maxima(package)
     primary = bool(selected & _primary_ids(package))
     conclusion = maxima[0] if primary else 0
-    evidence = maxima[1] if complete else 50
+    evidence = maxima[1] if complete else 0
     relationship = maxima[2] if paid_count else 0
-    discipline = max(0, maxima[3] - false_accusations * max(1, maxima[3] // 2))
-    efficiency = maxima[4] if paid_count <= 2 else max(0, maxima[4] - (paid_count - 2) * max(1, maxima[4] // 2))
-    raw = [conclusion, min(maxima[1], evidence), relationship, discipline, efficiency]
-    total = sum(raw)
-    if total == score:
-        return ScoreDimensions(*raw)
-    if total == 0:
-        return ScoreDimensions(score, 0, 0, 0, 0)
-    scaled = [int(value * score / total) for value in raw]
-    scaled[0] += score - sum(scaled)
-    return ScoreDimensions(*scaled)
+    # Discipline and efficiency describe the quality of a supported
+    # conclusion. A player who has not named a supported controller must not
+    # receive those points merely for submitting an empty or partial file.
+    discipline = max(0, maxima[3] - false_accusations * max(1, maxima[3] // 2)) if primary else 0
+    efficiency = (
+        maxima[4] if paid_count <= 2 else max(0, maxima[4] - (paid_count - 2) * max(1, maxima[4] // 2))
+    ) if primary else 0
+    return ScoreDimensions(conclusion, evidence, relationship, discipline, efficiency)
 
 
 def _ending_title(code: str) -> str:
@@ -308,8 +275,6 @@ def evaluate(
     ledger: tuple[Any, ...],
     suspects: list[str],
     claims: list[str],
-    *,
-    use_qa_scenarios: bool = False,
 ) -> tuple[int, str, ScoreDimensions, int, bool, str, str]:
     selected = frozenset(str(item) for item in suspects)
     selected_entities = _entity_ids_for_records(package, selected)
@@ -318,35 +283,21 @@ def evaluate(
     complete = required.issubset(submitted_claims)
     false_accusations = len(selected_entities & _protected_ids(package))
     paid = [entry for entry in ledger if entry.entry_type == LedgerEntryType.CHARGE and entry.status == "SETTLED"]
-    scenario = _scenario_for(package, selected, complete, round_.credits_remaining) if use_qa_scenarios else None
-    if scenario is not None:
-        score = int(scenario["expected_score"])
-        ending = scenario["expected_ending"]
-        false_accusations = int(scenario.get("false_accusations", false_accusations))
-    else:
-        maxima = _maxima(package)
-        primary = bool(selected_entities & _primary_ids(package))
-        score = maxima[0] if primary else 0
-        score += maxima[1] if complete else min(maxima[1], len(submitted_claims & required) * 50)
-        score += maxima[2] if paid else 0
-        score += max(0, maxima[3] - false_accusations * max(1, maxima[3] // 2))
-        score += maxima[4] if len(paid) <= 2 else max(0, maxima[4] - (len(paid) - 2) * max(1, maxima[4] // 2))
-        score = min(int(package.scoring["max_score"]), score)
-        ending = _ending_from_rules(
-            package,
-            score=score,
-            selected=selected_entities,
-            complete=complete,
-            false_accusations=false_accusations,
-            credits_remaining=round_.credits_remaining,
-            submitted_claims=submitted_claims,
-        ) or "BARKING_UP_THE_WRONG_TREE"
     dimensions = _dimensions_for(
         package,
-        score,
         selected=selected_entities,
         complete=complete,
         false_accusations=false_accusations,
         paid_count=len(paid),
     )
+    score = min(int(package.scoring["max_score"]), dimensions.total)
+    ending = _ending_from_rules(
+        package,
+        score=score,
+        selected=selected_entities,
+        complete=complete,
+        false_accusations=false_accusations,
+        credits_remaining=round_.credits_remaining,
+        submitted_claims=submitted_claims,
+    ) or "BARKING_UP_THE_WRONG_TREE"
     return score, ending, dimensions, false_accusations, complete, _ending_title(ending), _ending_narrative(ending)

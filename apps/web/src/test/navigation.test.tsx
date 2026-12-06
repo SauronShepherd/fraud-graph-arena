@@ -139,7 +139,8 @@ describe("walking skeleton navigation", () => {
       .mockResolvedValueOnce(jsonResponse(pendingRound))
       .mockResolvedValueOnce(jsonResponse(opening))
       .mockResolvedValueOnce(jsonResponse(activeRound))
-      .mockResolvedValueOnce(jsonResponse(workspace));
+      .mockResolvedValueOnce(jsonResponse(workspace))
+      .mockResolvedValueOnce(jsonResponse({ commands: [] }));
 
     render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
 
@@ -154,7 +155,7 @@ describe("walking skeleton navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: /next page/i }));
     expect(await screen.findByRole("heading", { name: "A Board with Nothing to Hide" })).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /enter the academy/i }));
-    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(7));
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(8));
     expect(await screen.findByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
     expect(screen.getByText("ACADEMY_001")).toBeVisible();
     expect(screen.getAllByText(/no evidence has been revealed/i)).toHaveLength(2);

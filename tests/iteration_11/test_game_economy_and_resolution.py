@@ -30,14 +30,14 @@ def submit(client: TestClient, round_id: str, suspects: list[str], claims: list[
     return response
 
 
-def test_six_case_doors_have_explicit_scores_and_endings(client: TestClient) -> None:
+def test_six_case_doors_use_production_scores_and_endings(client: TestClient) -> None:
     cases = [
         ("clean", PRIMARY, CLAIMS, 2, 1000, "CLEAN_COLLAR", 3, 0),
-        ("wrecked", PRIMARY + ["T2-O-BAKERY"], [], 2, 760, "CASE_CLOSED_KENNEL_WRECKED", 3, 1),
-        ("cold", [], CLAIMS, 2, 520, "THE_SCENT_WENT_COLD", 3, 0),
-        ("budget", [], [], 3, 280, "BISCUIT_BUDGET_BLOWN", 0, 0),
-        ("squirrel", ["T2-P-CIPHER-A", "T2-P-CIPHER-B", "T2-P-CYPHER", "T2-O-ALPHA", "T2-O-BETA", "T2-O-GAMMA", "T2-O-BAKERY"], [], 2, 120, "CHASED_EVERY_SQUIRREL", 3, 2),
-        ("wrong-tree", ["T2-P-CYPHER"], [], 1, 40, "BARKING_UP_THE_WRONG_TREE", 6, 1),
+        ("wrecked", PRIMARY + ["T2-O-BAKERY"], [], 2, 675, "BARKING_UP_THE_WRONG_TREE", 3, 1),
+        ("cold", [], CLAIMS, 2, 400, "THE_SCENT_WENT_COLD", 3, 0),
+        ("budget", [], [], 3, 150, "BISCUIT_BUDGET_BLOWN", 0, 0),
+        ("squirrel", ["T2-P-CIPHER-A", "T2-P-CIPHER-B", "T2-P-CYPHER", "T2-O-ALPHA", "T2-O-BETA", "T2-O-GAMMA", "T2-O-BAKERY"], [], 2, 600, "CHASED_EVERY_SQUIRREL", 3, 2),
+        ("wrong-tree", ["T2-P-CYPHER"], [], 1, 150, "BARKING_UP_THE_WRONG_TREE", 6, 1),
     ]
     for label, suspects, claims, paid, expected_score, expected_ending, expected_credits, false_count in cases:
         round_id = active_t02(client)

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import csv
 from pathlib import Path
+import re
 from typing import Any
 
 from jsonschema import Draft202012Validator
@@ -16,6 +18,58 @@ from .models import PACKAGE_SCHEMA_VERSION
 
 def _error(check_id: str, location: str, message: str) -> dict[str, str]:
     return {"check_id": check_id, "location": location, "message": message}
+
+
+def _csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _entity_ids_for_records(records: list[dict[str, str]], entity_ids: set[str]) -> set[str]:
+    """Project public record identifiers onto the protected entity vocabulary."""
+    resolved: set[str] = set()
+    for row in records:
+        record_id = str(row.get("record_id", ""))
+        if record_id in entity_ids:
+            resolved.add(record_id)
+            continue
+        match = re.fullmatch(r"(PR|OR)-(.+)-\d+", record_id)
+        if match:
+            candidate = f"{'P' if match.group(1) == 'PR' else 'O'}-{match.group(2)}"
+            if candidate in entity_ids:
+                resolved.add(candidate)
+    return resolved
+
+
+def _validate_resolution_contract(manifest: dict[str, Any], root: Path) -> list[dict[str, str]]:
+    """Reject published packages whose clean ending is structurally unreachable."""
+    if manifest.get("kind") != "canonical" or manifest.get("publication", {}).get("state") != "PUBLISHED":
+        return []
+    entities = _csv_rows(root / "truth/entities.csv")
+    records = _csv_rows(root / "published/records.csv")
+    entity_ids = {row.get("entity_id", "") for row in entities}
+    primary_ids = {
+        row.get("entity_id", "")
+        for row in entities
+        if any(
+            marker in f"{row.get('expected_classification', '')} {row.get('operational_role', '')}".upper()
+            for marker in ("PRIMARY", "PRINCIPAL", "CONTROLLER", "MASTERMIND", "CULPRIT")
+        )
+    }
+    mapped_ids = _entity_ids_for_records(records, entity_ids)
+    errors: list[dict[str, str]] = []
+    if not primary_ids or not (mapped_ids & primary_ids):
+        errors.append(_error("PACKAGE.RESOLUTION.PRIMARY_RECORD", "published/records.csv", "A published package must expose at least one record that resolves to its protected primary entity."))
+    required_claims_path = manifest.get("evidence_rules", {}).get("required_claims_path", "truth/claims.csv")
+    if not any(row.get("required", "").strip().lower() == "true" for row in _csv_rows(root / required_claims_path)):
+        errors.append(_error("PACKAGE.RESOLUTION.REQUIRED_CLAIMS", required_claims_path, "A published package must declare at least one required claim."))
+    ending_rules_path = manifest.get("scoring", {}).get("ending_rules_path", "truth/ending_rules.csv")
+    ending_rules = _csv_rows(root / ending_rules_path)
+    if ending_rules and not any(row.get("ending_code") == "CLEAN_COLLAR" for row in ending_rules):
+        errors.append(_error("PACKAGE.RESOLUTION.CLEAN_ENDING", ending_rules_path, "A published package must declare a CLEAN_COLLAR ending or use the shared fallback rules."))
+    return errors
 
 
 def validate_case_package(package_dir: Path) -> list[dict[str, str]]:
@@ -59,6 +113,7 @@ def validate_case_package(package_dir: Path) -> list[dict[str, str]]:
                     _error(item["check_id"], f"canonical/{item.get('table', 'package')}", item["message"])
                     for item in validate_canonical_package(root)
                 )
+                errors.extend(_validate_resolution_contract(manifest, root))
                 canonical_manifest_path = root / "manifest.json"
                 if canonical_manifest_path.is_file():
                     canonical_manifest = json.loads(canonical_manifest_path.read_text(encoding="utf-8"))

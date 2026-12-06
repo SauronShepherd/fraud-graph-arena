@@ -11,4 +11,10 @@ describe("screen route codec", () => {
   it("fails unknown routes closed to launch", () => {
     expect(parseLocation("/not-a-screen", "", screenDefinitions)).toMatchObject({ screen: "LAUNCH", replace: true });
   });
+
+  it("falls back safely for malformed identifiers and invalid page numbers", () => {
+    expect(parseLocation("/rounds/%E0%A4%A/board", "", screenDefinitions)).toMatchObject({ screen: "LAUNCH", replace: true });
+    expect(parseLocation("/rounds/round-1/intro", "?page=1.5", screenDefinitions)).toMatchObject({ screen: "CASE_INTRODUCTION", context: { page: 1 } });
+    expect(parseLocation("/rounds/round-1/intro", "?page=1e9", screenDefinitions)).toMatchObject({ screen: "CASE_INTRODUCTION", context: { page: 1 } });
+  });
 });

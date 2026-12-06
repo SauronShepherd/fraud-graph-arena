@@ -23,12 +23,11 @@ KEY_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
 
 
 class CaseResolutionService:
-    def __init__(self, rounds: RoundService, economy: EconomyService, repository: SubmissionRepository, *, package_provider: Callable[[Any], Any] | None = None, use_qa_scenarios: bool = False, now: Callable[[], datetime] = lambda: datetime.now(UTC), new_id: Callable[[], str] = lambda: str(uuid4())) -> None:
+    def __init__(self, rounds: RoundService, economy: EconomyService, repository: SubmissionRepository, *, package_provider: Callable[[Any], Any] | None = None, now: Callable[[], datetime] = lambda: datetime.now(UTC), new_id: Callable[[], str] = lambda: str(uuid4())) -> None:
         self._rounds = rounds
         self._economy = economy
         self._repository = repository
         self._package_provider = package_provider
-        self._use_qa_scenarios = use_qa_scenarios
         self._now = now
         self._new_id = new_id
 
@@ -60,7 +59,7 @@ class CaseResolutionService:
         unknown_evidence = sorted(set(evidence_record_ids) - published_record_ids(package))
         if unknown_evidence:
             raise NotFoundError(code="EVIDENCE_NOT_AVAILABLE", title="An evidence anchor is unavailable", detail=f"The published case does not contain: {', '.join(unknown_evidence[:5])}.")
-        score, ending, dimensions, false_accusations, complete, title, narrative = evaluate(round_, package, self._economy.ledger(round_id), suspect_record_ids, evidence_claim_ids, use_qa_scenarios=self._use_qa_scenarios)
+        score, ending, dimensions, false_accusations, complete, title, narrative = evaluate(round_, package, self._economy.ledger(round_id), suspect_record_ids, evidence_claim_ids)
         ethics = assess_submission(
             package,
             suspect_record_ids=suspect_record_ids,

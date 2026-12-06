@@ -92,6 +92,7 @@ export class AudioManager {
   private preferences: AudioPreferences;
   private readonly listeners = new Set<(event: NarrativeEvent) => void>();
   private readonly activeByBus = new Map<Exclude<AudioBus, "master">, number>();
+  private readonly activeElements = new Map<HTMLAudioElement, Exclude<AudioBus, "master">>();
 
   constructor(private readonly storage: AudioStorage = fallbackStorage()) {
     this.preferences = readPreferences(storage);
@@ -122,6 +123,11 @@ export class AudioManager {
     };
     this.preferences = next;
     this.storage.setItem(AUDIO_PREFERENCES_KEY, JSON.stringify(next));
+    for (const [element, bus] of this.activeElements) {
+      element.volume = this.preferences.muted || this.preferences.reducedSensory
+        ? 0
+        : clamp(this.preferences.master * this.preferences[bus]);
+    }
     if (patch.muted !== undefined) this.record("MUTE_CHANGED");
     this.record("PREFERENCES_CHANGED");
     return this.snapshot();
@@ -153,23 +159,37 @@ export class AudioManager {
       return "SUPPRESSED";
     }
     const element = new Audio(asset.src);
-    const volume = this.preferences.master * this.preferences[asset.bus];
-    element.volume = clamp(volume);
+    element.volume = this.preferences.muted || this.preferences.reducedSensory
+      ? 0
+      : clamp(this.preferences.master * this.preferences[asset.bus]);
     this.activeByBus.set(asset.bus, active + 1);
+    this.activeElements.set(element, asset.bus);
     this.record("PLAYBACK_START", asset.id);
     try {
       await element.play();
       element.addEventListener("ended", () => {
+        this.activeElements.delete(element);
         this.activeByBus.set(asset.bus, Math.max(0, (this.activeByBus.get(asset.bus) ?? 1) - 1));
         this.record("PLAYBACK_STOP", asset.id);
         options.onEnded?.();
       }, { once: true });
       return "PLAYING";
     } catch {
+      this.activeElements.delete(element);
       this.activeByBus.set(asset.bus, Math.max(0, (this.activeByBus.get(asset.bus) ?? 1) - 1));
       this.record("AUTOPLAY_BLOCKED", asset.id);
       this.record("FALLBACK_ACTIVATED", asset.id);
       return "FALLBACK";
     }
+  }
+
+  stopAll(): void {
+    for (const element of this.activeElements.keys()) {
+      element.pause();
+      element.currentTime = 0;
+    }
+    this.activeElements.clear();
+    this.activeByBus.clear();
+    this.record("PLAYBACK_STOP");
   }
 }

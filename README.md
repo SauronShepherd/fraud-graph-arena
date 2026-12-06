@@ -141,6 +141,19 @@ The database file is `.fga/fga.sqlite3` by default. Override it with
 `FGA_SQLITE_PATH` when a test or a parallel local session needs an isolated
 file. Start the frontend separately with its native npm commands when needed.
 
+The reproducible local container build is declared in `docker/web.Dockerfile`
+and `docker-compose.yml`. It packages the React distribution with the FastAPI
+runtime and uses SQLite only for local play:
+
+```text
+docker compose --profile local-build build web
+docker compose --profile local-build up web
+```
+
+The container build is a release gate; it requires a running Docker Desktop
+Linux daemon. `docker compose config` is sufficient to inspect the rendered
+configuration without starting it.
+
 The Databricks deployment is the only remote persistence path: set
 `FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
 install the optional `lakebase` dependency group.

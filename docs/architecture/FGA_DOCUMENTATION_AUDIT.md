@@ -1,7 +1,7 @@
 # Fraud Graph Arena — auditoría de documentación vigente
 
 **Fecha:** 2026-12-05
-**Estado:** diagnóstico completado; no se han modificado los documentos existentes
+**Estado:** diagnóstico histórico; el seguimiento del 2026-12-06 está incorporado en los documentos de estado y en los repositorios revisados
 **Rama revisada:** `FGA-20`
 **Commit base observado:** `c31c3ad`
 **Alcance:** documentación operativa, arquitectura, contratos, especificaciones, cualificación y README del worktree actual.
@@ -58,6 +58,23 @@ La revisión se hizo sobre un worktree con cambios no comprometidos. Las conclus
 | 4 | `docs/architecture/*CURRENT*` | Estado `as-is`, límites y decisiones vigentes | Solo comandos verificados. |
 | 5 | `docs/architecture/*PLAN*` o `*REVIEW*` | Propuesta `to-be` y diagnóstico | No presentar propuestas como hechos implementados. |
 | 6 | `reports/**`, `docs/iteration-*`, `qualification/**` | Evidencia histórica o laboratorios especializados | Solo con fecha, commit, entorno y alcance. |
+
+## Seguimiento de la revisión 2026-12-06
+
+La auditoría se conserva como fotografía del estado que la originó. En la
+revisión posterior se corrigieron el camino HTTP que dependía de fixtures QA,
+la validación estructural de paquetes publicados, la limpieza de audio/TTS,
+el foco y el `ResizeObserver` del frontend, el codec de rutas y la definición
+reproducible del contenedor. La evidencia actual es `pytest -q` con 3396
+pasadas y 5 omitidas, 85 pruebas Vitest, 48 pruebas Playwright y build de
+artículos con 135 artículos canónicos.
+
+La definición Docker valida con `docker compose config`, pero el build de la
+imagen no se pudo ejecutar en este corte porque el daemon Linux de Docker
+Desktop no estaba iniciado. El perfil `fga_sdg` está autenticado; la
+cualificación FGA19 SELECT-only quedó bloqueada antes de consultar tablas
+porque el warehouse solicitado no existe en ese workspace. Ninguno de esos
+dos límites se presenta como un éxito remoto.
 
 El repositorio ya tiene una buena base de precedencia: `NORMATIVE_BASELINE.md` declara que v10.0 supera al pack modular v9.0. El problema es que README, planes y estados de ejecución no aplican esa separación de forma visible.
 
@@ -137,11 +154,11 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 
 #### D05. El plan de arquitectura mezcla findings ya corregidos con findings aún pendientes
 
-`FGA_ARCHITECTURE_IMPROVEMENT_PLAN.md` es útil y contiene una clasificación `Reproducido / Estático / Pendiente`, pero no se ha actualizado después de cambios recientes:
+`FGA_ARCHITECTURE_IMPROVEMENT_PLAN.md` es útil y contiene una clasificación `Reproducido / Estático / Pendiente`. El seguimiento actualizó los findings que ya tenían corrección verificable:
 
-- F01 describe que producción usa `truth/test_scenarios.csv` como autoridad; el código actual solo habilita escenarios QA con `use_qa_scenarios=settings.environment == "test"` y calcula reglas en el camino productivo.
-- F11 describe carreras de `ResizeObserver` y expansión como pendientes, mientras el estado de ejecución registra que se añadió `AbortController` y secuenciación; hay que verificar el código actual antes de mantenerlo como finding activo.
-- F06 y `POSTGRES_UNIFICATION_PLAN.md` siguen tratando la retirada de SQLite como plan, mientras `FGA_ARCHITECTURE_EXECUTION_STATUS.md` la declara terminada.
+- F01 describe que producción usa `truth/test_scenarios.csv` como autoridad; la corrección actual eliminó esa ruta del servicio y el evaluador usa las reglas del paquete. Los escenarios dorados siguen siendo fixtures del runner de cualificación, no una fuente de resultado HTTP.
+- F11 describe carreras de `ResizeObserver` y expansión como pendientes; la corrección actual ata el observador al elemento montado y mantiene la secuenciación de expansión. El finding se conserva como histórico hasta repetir la prueba de navegador completa.
+- F06 queda documentado como alcance explícito: SQLite sigue siendo el MVP local, Lakebase es el camino remoto y la unificación PostgreSQL multi-worker continúa pendiente. La definición Docker local ya existe, pero no se presenta como build ejecutado sin daemon.
 
 **Corrección:** añadir a cada finding `As-of commit`, `Estado actual` y `Siguiente prueba`. No cambiar un finding histórico a “resuelto” sin adjuntar la prueba que lo cerró; pero tampoco mantener un riesgo corregido dentro de P0/P1 activo.
 
@@ -164,9 +181,9 @@ El par normativo v10.0 define una arquitectura de producto mucho mayor: roles ai
 
 El README y los documentos de arquitectura deben declarar qué invariantes normativas están implementadas, qué slice de demo está habilitado, qué partes son target de producción y qué pruebas son locales, de Docker o de Databricks.
 
-#### D08. La documentación de cualificación del renderer usa comandos que no existen
+#### D08. La documentación de cualificación del renderer usaba comandos que no existían
 
-`qualification/README.md:7` prescribe `npm run qualification:dev`, `qualification:build`, `qualification:e2e` y `qualification:performance`, pero `apps/web/package.json` no contiene ninguno de esos scripts. Sí existen `vite.qualification.config.ts` y `playwright.qualification.config.ts`, por lo que la capacidad está presente, pero su entrada documentada no.
+**Estado posterior:** los cuatro scripts ya están declarados en `apps/web/package.json` y coinciden con `qualification/README.md`; el hallazgo queda cerrado para la línea actual.
 
 **Corrección:** añadir scripts reales al `package.json` o documentar los comandos reales de Vite/Playwright. La primera opción es mejor para la charla y reduce la carga cognitiva.
 

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { ComicPage, ComicSequence } from "../api/contracts";
+import { AudioManager } from "./audio";
 
 interface Props {
   pages: ComicPage[];
@@ -8,9 +9,13 @@ interface Props {
   onIndexChange?: (index: number) => void;
   showNavigation?: boolean;
   onImageError?: (pageId: string) => void;
+  audioManager?: AudioManager;
 }
 
-export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError }: Props) {
+export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError, audioManager }: Props) {
+  const [fallbackAudioManager] = useState(() => new AudioManager());
+  const manager = audioManager ?? fallbackAudioManager;
+  const [audioPreferences, setAudioPreferences] = useState(() => manager.snapshot());
   const [internalIndex, setInternalIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -19,8 +24,14 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   const lastSpokenBubble = useRef<string | null>(null);
   const index = currentIndex ?? internalIndex;
   const page = pages[Math.min(Math.max(index, 0), pages.length - 1)];
-  const timeline = page.timeline;
+  const timeline = page?.timeline;
   const music = sequence.comic?.music;
+  const audioEnabled = !audioPreferences.muted && !audioPreferences.reducedSensory && audioPreferences.master > 0;
+  const voiceEnabled = audioEnabled && audioPreferences.voice > 0;
+
+  useEffect(() => manager.subscribe((event) => {
+    if (event.type === "PREFERENCES_CHANGED" || event.type === "MUTE_CHANGED") setAudioPreferences(manager.snapshot());
+  }), [manager]);
 
   const setIndex = (next: number) => {
     const bounded = Math.min(Math.max(next, 0), pages.length - 1);
@@ -65,11 +76,12 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !music?.enabled) return;
-    audio.volume = music.volume;
+    audio.volume = audioEnabled ? Math.min(1, audioPreferences.master * audioPreferences.music * music.volume) : 0;
     audio.loop = music.loop;
-    if (playing) void audio.play().catch(() => undefined);
+    if (playing && audioEnabled) void audio.play().catch(() => undefined);
     else audio.pause();
-  }, [playing, music]);
+    return () => audio.pause();
+  }, [audioEnabled, audioPreferences.master, audioPreferences.music, music, playing]);
 
   const activeBubbles = useMemo(() => {
     const bubbles = timeline?.bubbles ?? [];
@@ -78,9 +90,13 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   }, [elapsed, playing, timeline]);
 
   useEffect(() => {
-    if (!playing || !sequence.comic?.voice.enabled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (!playing || !voiceEnabled || !sequence.comic?.voice.enabled) {
+      window.speechSynthesis.cancel();
+      return;
+    }
     const bubble = activeBubbles[activeBubbles.length - 1];
-    if (!bubble || !bubble.voice.enabled || lastSpokenBubble.current === bubble.id) return;
+    if (!bubble || !bubble.voice.enabled || lastSpokenBubble.current === bubble.id) return () => window.speechSynthesis.cancel();
     lastSpokenBubble.current = bubble.id;
     const utterance = new SpeechSynthesisUtterance(bubble.text);
     utterance.lang = bubble.voice.language || sequence.comic.voice.language;
@@ -88,7 +104,13 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     utterance.pitch = bubble.voice.pitch || sequence.comic.voice.pitch;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
-  }, [activeBubbles, playing, sequence.comic]);
+    return () => window.speechSynthesis.cancel();
+  }, [activeBubbles, playing, sequence.comic, voiceEnabled]);
+
+  useEffect(() => () => {
+    audioRef.current?.pause();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
 
   function visibleText(text: string, appearMs: number, charsPerSecond: number) {
     if (!playing) return text;

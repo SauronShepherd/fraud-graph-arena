@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { legacyAudioSource } from "./legacyAssets";
 import type { AudioManager } from "./audio";
 
@@ -12,6 +12,8 @@ export function OptionalAudioCue({ assetIds, manager }: Props) {
     .map((id) => ({ id, src: legacyAudioSource(id) }))
     .filter((asset): asset is { id: string; src: string } => Boolean(asset.src));
   const [status, setStatus] = useState<string | null>(null);
+
+  useEffect(() => () => manager.stopAll(), [manager]);
 
   if (available.length === 0) return null;
   const asset = available[0];
@@ -29,7 +31,7 @@ export function OptionalAudioCue({ assetIds, manager }: Props) {
       </div>
       <p>The case remains complete without sound. This historical track is optional and starts only after an explicit action.</p>
       <button className="button secondary" type="button" onClick={() => void play()}>Play optional soundtrack</button>
-      <audio data-audio-asset={asset.id} controls preload="none" src={asset.src} aria-label={`Optional soundtrack ${asset.id}`} />
+      <audio data-audio-asset={asset.id} preload="none" src={asset.src} aria-label={`Optional soundtrack ${asset.id}`} />
       {status ? <p className="audio-controls__status" role="status">{status}</p> : null}
     </section>
   );

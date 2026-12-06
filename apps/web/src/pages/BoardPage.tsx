@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Graph, Workspace } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
@@ -30,12 +30,13 @@ export function BoardPage() {
   const [expandingNodeId, setExpandingNodeId] = useState<string | null>(null);
   const [graphError, setGraphError] = useState("");
   const [relationshipFamilies, setRelationshipFamilies] = useState<string[] | null>(null);
-  const boardRef = useRef<HTMLElement>(null);
+  const [boardElement, setBoardElement] = useState<HTMLElement | null>(null);
+  const boardRef = useCallback((element: HTMLElement | null) => setBoardElement(element), []);
   const expansionSequence = useRef(0);
   const expansionAbort = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const element = boardRef.current;
+    const element = boardElement;
     if (!element || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
       setCompact(selectBoardMode(entry.contentRect.width, entry.contentRect.height) === "COMPACT");
@@ -43,7 +44,7 @@ export function BoardPage() {
     });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [boardElement]);
 
   useEffect(() => { if (workspace) rememberRound(workspace.round.id); else if (roundId) rememberRound(roundId); }, [workspace, roundId]);
   useEffect(() => { setSelectedNodeId(null); setSelectedEdgeId(null); setRelationshipFamilies(null); }, [workspace?.round.id]);

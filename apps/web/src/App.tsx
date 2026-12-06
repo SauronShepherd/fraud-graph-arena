@@ -64,7 +64,7 @@ export function App() {
   const loadCoordinator = useRef(new ScreenLoadCoordinator());
   const loadScreenModel = useCallback(async (source: DataSourceId, loadContext: typeof context) => {
     return loadCoordinator.current.load(source, loadContext);
-  }, [screen]);
+  }, []);
   const abortScreenLoad = useCallback(() => loadCoordinator.current.abort(), []);
   useEffect(() => {
     const audio = navigationMusic.current;

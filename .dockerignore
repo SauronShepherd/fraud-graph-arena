@@ -1,0 +1,16 @@
+.git
+.venv
+node_modules
+apps/web/node_modules
+apps/web/dist
+apps/web/test-results
+apps/web/playwright-report
+.pytest_cache
+.fga
+coverage
+dist
+build
+reports
+qualification/.dist
+qualification/.vite
+*.pyc
