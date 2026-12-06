@@ -13,6 +13,19 @@ import { ConfigurationFailurePage } from "./pages/ConfigurationFailurePage";
 import { useCallback, useRef, useState } from "react";
 import { ScreenLoadCoordinator } from "./screen-system/loadCoordinator";
 import type { DataSourceId } from "./screen-system/contracts";
+import { LaunchGate } from "./components/LaunchGate";
+import { LEGACY_AUDIO_SOURCES, LEGACY_SELECTION_ART } from "./narrative/legacyAssets";
+
+const DEFAULT_GAME_BACKGROUND = "/assets/legacy/cases/A1-COVER.png";
+
+function backgroundForScreen(screen: string, pathId: unknown): string {
+  if (screen === "PATH_SELECTION") return LEGACY_SELECTION_ART.path;
+  if (screen === "CASE_SELECTION") {
+    const selection = LEGACY_SELECTION_ART.cases[pathId as keyof typeof LEGACY_SELECTION_ART.cases];
+    return selection ?? LEGACY_SELECTION_ART.path;
+  }
+  return DEFAULT_GAME_BACKGROUND;
+}
 
 export function App() {
   if (screenConfigurationError) {
@@ -20,6 +33,8 @@ export function App() {
   }
   const { screen, context } = useScreenLocation();
   const navigate = useNavigate();
+  const navigationMusic = useRef<HTMLAudioElement>(null);
+  const [launchOpen, setLaunchOpen] = useState(screen !== "LAUNCH");
   const [transitionPlan, setTransitionPlan] = useState<TransitionPlan | null>(null);
   const [transitionLocked, setTransitionLocked] = useState(false);
   const loadCoordinator = useRef(new ScreenLoadCoordinator());
@@ -53,18 +68,34 @@ export function App() {
   } catch {
     return <div className="app-shell"><ConfigurationFailurePage code="SCREEN_COMPONENT_UNREGISTERED" /></div>;
   }
+  const background = backgroundForScreen(screen, context.pathId);
+  const enterGame = () => {
+    setLaunchOpen(true);
+    const audio = navigationMusic.current;
+    if (audio) {
+      audio.volume = 0.62;
+      void audio.play().catch(() => undefined);
+    }
+    if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.().catch(() => undefined);
+  };
   return (
-    <div className="app-shell">
-      <TransitionCoordinator plan={transitionPlan} onComplete={handleTransitionComplete} />
-      <header className="masthead">
-        <span className="paw" aria-hidden="true">🐾</span>
-        <span>The Dogtective Agency</span>
-      </header>
-      <ScreenRuntimeProvider value={{ context, dispatchAction, loadScreenModel, abortScreenLoad, transitionLocked }}>
-        <ScreenHost definition={screenDefinitions.get(screen)!} screen={screen}>
-          <Component />
-        </ScreenHost>
-      </ScreenRuntimeProvider>
+    <div className={`app-shell app-shell--${screen.toLowerCase()}`}>
+      <img className="game-background" src={background} alt="" aria-hidden="true" />
+      <div className="game-background__scrim" aria-hidden="true" />
+      <audio ref={navigationMusic} data-navigation-music src={LEGACY_AUDIO_SOURCES["legacy-navigation-theme"]} preload="auto" loop aria-label="Fraud Graph Arena navigation music" />
+      <div className="app-content">
+        <TransitionCoordinator plan={transitionPlan} onComplete={handleTransitionComplete} />
+        <header className="masthead">
+          <span className="paw" aria-hidden="true">🐾</span>
+          <span>The Dogtective Agency</span>
+        </header>
+        <ScreenRuntimeProvider value={{ context, dispatchAction, loadScreenModel, abortScreenLoad, transitionLocked }}>
+          <ScreenHost definition={screenDefinitions.get(screen)!} screen={screen}>
+            <Component />
+          </ScreenHost>
+        </ScreenRuntimeProvider>
+      </div>
+      {screen === "LAUNCH" && !launchOpen ? <LaunchGate onEnter={enterGame} /> : null}
     </div>
   );
 }

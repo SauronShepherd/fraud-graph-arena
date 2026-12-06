@@ -9,6 +9,7 @@ test("a graph action carries the browser trace into the API request", async ({ p
   });
 
   await page.goto("/");
+  await page.getByRole("button", { name: /click hercule to enter/i }).click();
   await page.getByRole("link", { name: /choose your trench coat/i }).click();
   await page.getByRole("button", { name: /detective academy/i }).click();
   await page.getByRole("article").filter({ hasText: "ACADEMY_T02" }).getByRole("button", { name: /open training case/i }).click();

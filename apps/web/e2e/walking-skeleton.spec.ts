@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("Academy walking skeleton preserves comic and board context across refresh", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: /click hercule to enter/i }).click();
   await page.getByRole("link", { name: /choose your trench coat/i }).click();
 
   await expect(page.getByRole("button", { name: /puppy/i })).toBeEnabled();

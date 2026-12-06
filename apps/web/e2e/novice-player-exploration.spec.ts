@@ -21,6 +21,7 @@ test("a high-intelligence novice recovers from wrong turns and still closes a ca
   await page.goto("/this-route-does-not-exist");
   await expect(page.getByRole("heading", { name: "Fraud Graph Arena" })).toBeVisible();
   await capture(page, "invalid-route-recovery");
+  await page.getByRole("button", { name: /click hercule to enter/i }).click();
   await page.getByRole("link", { name: /choose your trench coat/i }).click();
   await page.getByRole("button", { name: /puppy/i }).click();
 
