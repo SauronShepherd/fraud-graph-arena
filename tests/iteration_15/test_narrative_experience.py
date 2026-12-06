@@ -74,3 +74,5 @@ def test_closing_api_exposes_media_and_transcripts_for_each_variant(client) -> N
     assert set(variants) == set(CLOSURE_VARIANTS)
     for pages in variants.values():
         assert all(page["image_url"] and page["alt_text"] and page["caption"] and page["transcript"] for page in pages)
+        assert all(page["timeline"]["bubbles"] for page in pages)
+    assert response.json()["sequence"]["comic"]["version"] == "fga16-comic-v1"

@@ -111,6 +111,7 @@ class ComicPageResponse(ApiModel):
     caption: str
     transcript: str
     audio_asset_id: str | None = None
+    timeline: dict[str, Any] | None = None
 
 
 class ComicSequenceResponse(ApiModel):
@@ -125,6 +126,7 @@ class ComicSequenceResponse(ApiModel):
     reduced_motion_behavior: str = "Keep the current panel visible and remove transition motion."
     preload_next: bool = True
     audio_asset_ids: list[str] = Field(default_factory=list)
+    comic: dict[str, Any] = Field(default_factory=dict)
 
 
 class OpeningResponse(ApiModel):
