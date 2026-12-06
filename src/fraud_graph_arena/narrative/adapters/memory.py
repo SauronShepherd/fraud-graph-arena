@@ -5,6 +5,7 @@ from functools import lru_cache
 from typing import Any
 
 from fraud_graph_arena.case_packages import CasePackage, CasePackageRegistry
+from fraud_graph_arena.narrative.comic import load_comic_script, panel_timeline, sequence_comic_metadata
 from fraud_graph_arena.narrative.domain import ComicKind, ComicPage, ComicSequence
 from fraud_graph_arena.paths import project_root
 
@@ -56,8 +57,32 @@ def _legacy_pages(
     *,
     kind: ComicKind,
     variant: str | None = None,
+    comic_script: dict[str, Any] | None = None,
 ) -> tuple[ComicPage, ...]:
     """Project reviewed legacy visuals while retaining the package's spoiler-safe text contract."""
+
+    if comic_script:
+        sequence = comic_script["sequences"][kind.value.lower()]
+        if kind == ComicKind.CLOSING:
+            sequence = sequence["variants"][str(variant or "EXCELLENT").upper()]
+        scripted_pages: list[ComicPage] = []
+        for panel in sequence["panels"]:
+            caption = str(panel["caption"])
+            scripted_pages.append(
+                ComicPage(
+                    id=str(panel["id"]),
+                    position=int(panel["position"]),
+                    title=f"Panel {int(panel['position']):02d}",
+                    narration=caption,
+                    image_url=str(panel["image_url"]),
+                    alt_text=f"Noir comic panel {panel['position']} for {package.title}: {caption}",
+                    caption=caption,
+                    transcript=" ".join(f"{bubble['speaker']}: {bubble['text']}" for bubble in panel["bubbles"]),
+                    audio_asset_id=None,
+                    timeline=panel,
+                )
+            )
+        return tuple(scripted_pages)
 
     if not isinstance(specs, list) or not specs:
         return _pages(package, scope)
@@ -83,6 +108,7 @@ def _legacy_pages(
                 caption=caption,
                 transcript=str(spec.get("transcript") or caption),
                 audio_asset_id=spec.get("audio_asset_id") or raw.get("audio_asset_id"),
+                timeline=panel_timeline(comic_script, kind=kind.value, position=index, variant=variant),
             )
         )
     return tuple(pages)
@@ -99,17 +125,19 @@ def _from_manifest(package: CasePackage) -> tuple[ComicSequence, ComicSequence]:
     legacy_opening = legacy.get("opening")
     legacy_closing = legacy.get("closing", {})
     legacy_closing = legacy_closing if isinstance(legacy_closing, dict) else {}
+    comic_script = load_comic_script(package.package_dir, package.case_id)
     opening_sequence = ComicSequence(
         id=str(opening["sequence_id"]),
         case_id=package.case_id,
         case_version=package.case_version,
         kind=ComicKind.OPENING,
         skippable=bool(opening["skippable"]),
-        pages=_legacy_pages(package, opening, legacy_opening, kind=ComicKind.OPENING),
+        pages=_legacy_pages(package, opening, legacy_opening, kind=ComicKind.OPENING, comic_script=comic_script),
         fictionalization_statement=str(manifest["fictionalization_statement"]),
         reduced_motion_behavior=str(opening["reduced_motion_behavior"]),
         preload_next=bool(opening["preload_next"]),
         audio_asset_ids=opening_audio_ids,
+        comic=sequence_comic_metadata(comic_script),
     )
     variants = {
         str(name).upper(): _legacy_pages(
@@ -118,6 +146,7 @@ def _from_manifest(package: CasePackage) -> tuple[ComicSequence, ComicSequence]:
             legacy_closing.get(str(name).upper()),
             kind=ComicKind.CLOSING,
             variant=str(name).upper(),
+            comic_script=comic_script,
         )
         for name, scope in closing["variants"].items()
     }
@@ -127,12 +156,13 @@ def _from_manifest(package: CasePackage) -> tuple[ComicSequence, ComicSequence]:
         case_version=package.case_version,
         kind=ComicKind.CLOSING,
         skippable=bool(closing["skippable"]),
-        pages=_legacy_pages(package, closing, legacy_closing.get("EXCELLENT"), kind=ComicKind.CLOSING, variant="EXCELLENT"),
+        pages=_legacy_pages(package, closing, legacy_closing.get("EXCELLENT"), kind=ComicKind.CLOSING, variant="EXCELLENT", comic_script=comic_script),
         variants=variants,
         fictionalization_statement=str(manifest["fictionalization_statement"]),
         reduced_motion_behavior=str(closing["reduced_motion_behavior"]),
         preload_next=bool(closing["preload_next"]),
         audio_asset_ids=closing_audio_ids,
+        comic=sequence_comic_metadata(comic_script),
     )
     return opening_sequence, closing_sequence
 
