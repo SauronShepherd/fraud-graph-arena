@@ -3,9 +3,9 @@ case_id: ACADEMY_T03
 code: T3
 title: Two Collars, One Dog
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,19 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: T3_OPEN_ACADEMY_T03_01
+    - id: T3_OPENING_ACADEMY_T03_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T3_OPEN_ACADEMY_T03_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says Two Collars, One Dog. The rain says somebody
-        wants it forgotten.
+      caption: Two Collars, One Dog begins with timestamps that disagree.
       bubbles:
-      - id: t3-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says Two Collars, One Dog. The rain says somebody
-          wants it forgotten.
+      - id: t3_opening_academy_t03_01-detective
+        speaker: DETECTIVE
+        text: The event happened once. The records remember it twice.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +62,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3-1-partner
+      - id: t3_opening_academy_t03_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then chronology is our first witness.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +84,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T3_OPEN_ACADEMY_T03_02
+    - id: T3_OPENING_ACADEMY_T03_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T3_OPEN_ACADEMY_T03_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is timestamps that disagree until normalized. A clean
-        surface is not the same thing as a clean trail.
+      caption: A time-zone conversion makes a clean sequence look like a contradiction.
       bubbles:
-      - id: t3-2-hercule
-        speaker: HERCULE
-        text: The first scent is timestamps that disagree until normalized. A clean
-          surface is not the same thing as a clean trail.
+      - id: t3_opening_academy_t03_02-detective
+        speaker: DETECTIVE
+        text: Normalization is not cosmetic.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +114,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3-2-partner
+      - id: t3_opening_academy_t03_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: It decides which question arrives first.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +136,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T3_OPEN_ACADEMY_T03_03
+    - id: T3_OPENING_ACADEMY_T03_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T3_OPEN_ACADEMY_T03_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: The same account appears before and after the supposed action.
       bubbles:
-      - id: t3-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: t3_opening_academy_t03_03-detective
+        speaker: DETECTIVE
+        text: A clock can create a false lead without lying.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +166,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3-3-partner
+      - id: t3_opening_academy_t03_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: The records need a common frame.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -194,19 +188,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T3_OPEN_ACADEMY_T03_04
+    - id: T3_OPENING_ACADEMY_T03_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T3_OPEN_ACADEMY_T03_04.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_04.png
+      duration_ms: 5600
       transition: fade
       effect: rain
-      caption: Truth, patience, patterns. The case opens one panel at a time.
+      caption: The Academy assigns the timeline case.
       bubbles:
-      - id: t3-4-hercule
-        speaker: HERCULE
-        text: Truth, patience, patterns. The case opens one panel at a time.
+      - id: t3_opening_academy_t03_04-detective
+        speaker: DETECTIVE
+        text: We will repair the clock before we repair the story.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -224,11 +218,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3-4-partner
+      - id: t3_opening_academy_t03_04-partner
         speaker: PARTNER
-        text: Good. Let the graph do the talking.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Good. Even detectives need a time zone.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -253,21 +247,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T3_CLOSE_ACADEMY_T03_EXCELLENT_01
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The normalized timeline makes the query reproducible.
           bubbles:
-          - id: t3-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: t3_closing_academy_t03_excellent_01-detective
+            speaker: DETECTIVE
+            text: The records agree once the clock is honest.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -285,11 +277,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-1-partner
+          - id: t3_closing_academy_t03_excellent_01-partner
             speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: A rare victory for paperwork.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -307,21 +299,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_EXCELLENT_02
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_EXCELLENT_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
+          caption: The apparent contradiction becomes a bounded sequence.
           bubbles:
-          - id: t3-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
+          - id: t3_closing_academy_t03_excellent_02-detective
+            speaker: DETECTIVE
+            text: We can say what happened first without pretending to know why.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -339,11 +329,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-2-partner
+          - id: t3_closing_academy_t03_excellent_02-partner
             speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is enough for the next question.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -361,19 +351,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_EXCELLENT_03
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_EXCELLENT_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+          caption: The Academy closes the timeline file.
           bubbles:
-          - id: t3-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: t3_closing_academy_t03_excellent_03-detective
+            speaker: DETECTIVE
+            text: The query holds. The conclusion stays inside it.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -391,11 +381,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-3-partner
+          - id: t3_closing_academy_t03_excellent_03-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Stamp it before the clocks change again.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -418,21 +408,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T3_CLOSE_ACADEMY_T03_PARTIAL_01
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The clock is mostly repaired, but one record still resists.
           bubbles:
-          - id: t3-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: t3_closing_academy_t03_partial_01-detective
+            speaker: DETECTIVE
+            text: The direction is useful; the chronology is not complete.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -450,11 +438,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-1-partner
+          - id: t3_closing_academy_t03_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Leave the disputed timestamp visible.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -472,21 +460,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_PARTIAL_02
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The board refuses to turn a time-zone gap into intent.
           bubbles:
-          - id: t3-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: t3_closing_academy_t03_partial_02-detective
+            speaker: DETECTIVE
+            text: Uncertainty belongs in the report.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +490,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-2-partner
+          - id: t3_closing_academy_t03_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: It also belongs in the next query.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -526,19 +512,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_PARTIAL_03
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The timeline waits for one more source record.
           bubbles:
-          - id: t3-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: t3_closing_academy_t03_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial, but reproducible.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -556,11 +542,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-3-partner
+          - id: t3_closing_academy_t03_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is a respectable stopping point.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -583,21 +569,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T3_CLOSE_ACADEMY_T03_FAILED_01
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The unnormalized clock sends the investigation down the wrong corridor.
           bubbles:
-          - id: t3-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: t3_closing_academy_t03_failed_01-detective
+            speaker: DETECTIVE
+            text: A timestamp is not a motive.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -615,11 +599,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-1-partner
+          - id: t3_closing_academy_t03_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: And a contradiction is not permission to guess.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -637,21 +621,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_FAILED_02
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The dog is accused because the calendar was not.
           bubbles:
-          - id: t3-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: t3_closing_academy_t03_failed_02-detective
+            speaker: DETECTIVE
+            text: We need one time standard before we need one suspect.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -669,11 +651,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-2-partner
+          - id: t3_closing_academy_t03_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Back to the query desk.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -691,21 +673,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T3_CLOSE_ACADEMY_T03_FAILED_03
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSE_ACADEMY_T03_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The case remains open under the correct time zone.
           bubbles:
-          - id: t3-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: t3_closing_academy_t03_failed_03-detective
+            speaker: DETECTIVE
+            text: Preserve the records. Rebuild the sequence.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -723,11 +703,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3-3-partner
+          - id: t3_closing_academy_t03_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The clock has been warned.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8

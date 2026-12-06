@@ -3,9 +3,9 @@ case_id: PANAMA_PAWPERS
 code: S3
 title: The Panama Pawpers
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,20 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: S3_OPEN_PANAMA_PAWPERS_01
+    - id: S3_OPENING_PANAMA_PAWPERS_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/S3_OPEN_PANAMA_PAWPERS_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S3_OPENING_PANAMA_PAWPERS_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says The Panama Pawpers. The rain says somebody
-        wants it forgotten.
+      caption: The Panama Pawpers opens with a company, a nominee and a map too large
+        for one conclusion.
       bubbles:
-      - id: s3-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says The Panama Pawpers. The rain says somebody
-          wants it forgotten.
+      - id: s3_opening_panama_pawpers_01-detective
+        speaker: DETECTIVE
+        text: Offshore presence is a lead, not a verdict.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +63,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s3-1-partner
+      - id: s3_opening_panama_pawpers_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then we build the ownership chain carefully.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +85,20 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S3_OPEN_PANAMA_PAWPERS_02
+    - id: S3_OPENING_PANAMA_PAWPERS_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/S3_OPEN_PANAMA_PAWPERS_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S3_OPENING_PANAMA_PAWPERS_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is layered ownership and nominee companies. A clean
-        surface is not the same thing as a clean trail.
+      caption: Repeated addresses make the records look closer than the people may
+        be.
       bubbles:
-      - id: s3-2-hercule
-        speaker: HERCULE
-        text: The first scent is layered ownership and nominee companies. A clean
-          surface is not the same thing as a clean trail.
+      - id: s3_opening_panama_pawpers_02-detective
+        speaker: DETECTIVE
+        text: Association is visible. Control needs more.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +116,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s3-2-partner
+      - id: s3_opening_panama_pawpers_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: The archive has plenty of false certainty.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +138,20 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S3_OPEN_PANAMA_PAWPERS_03
+    - id: S3_OPENING_PANAMA_PAWPERS_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/S3_OPEN_PANAMA_PAWPERS_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S3_OPENING_PANAMA_PAWPERS_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: A professional intermediary appears beside a structure that may be
+        legitimate or abusive.
       bubbles:
-      - id: s3-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: s3_opening_panama_pawpers_03-detective
+        speaker: DETECTIVE
+        text: The role is not the crime.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +169,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s3-3-partner
+      - id: s3_opening_panama_pawpers_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Good. The case needs the missing economic link.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -194,19 +191,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S3_OPEN_PANAMA_PAWPERS_04
+    - id: S3_OPENING_PANAMA_PAWPERS_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/S3_OPEN_PANAMA_PAWPERS_04.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S3_OPENING_PANAMA_PAWPERS_04.png
+      duration_ms: 5600
       transition: fade
       effect: rain
-      caption: Truth, patience, patterns. The case opens one panel at a time.
+      caption: The case accepts a review of nominee ownership, chronology and benefit.
       bubbles:
-      - id: s3-4-hercule
-        speaker: HERCULE
-        text: Truth, patience, patterns. The case opens one panel at a time.
+      - id: s3_opening_panama_pawpers_04-detective
+        speaker: DETECTIVE
+        text: We will keep the map larger than the accusation.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -224,11 +221,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s3-4-partner
+      - id: s3_opening_panama_pawpers_04-partner
         speaker: PARTNER
-        text: Good. Let the graph do the talking.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: That is how the Pawpers avoid becoming a witch hunt.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -253,21 +250,20 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_01
+        - id: S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The supported ownership mechanism separates from the names the
+            records cannot establish.
           bubbles:
-          - id: s3-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: s3_closing_panama_pawpers_excellent_01-detective
+            speaker: DETECTIVE
+            text: The chain is legible without making offshore a synonym for crime.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -285,11 +281,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-1-partner
+          - id: s3_closing_panama_pawpers_excellent_01-partner
             speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: A careful map is still a map.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -307,21 +303,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_02
+        - id: S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
+          caption: Repeated addresses become leads, not verdicts.
           bubbles:
-          - id: s3-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
+          - id: s3_closing_panama_pawpers_excellent_02-detective
+            speaker: DETECTIVE
+            text: The evidence supports control only where the records meet.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -339,11 +333,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-2-partner
+          - id: s3_closing_panama_pawpers_excellent_02-partner
             speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is smaller than the island of suspicion.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -361,19 +355,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_03
+        - id: S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_EXCELLENT_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_EXCELLENT_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+          caption: The Panama file closes with its conclusion deliberately bounded.
           bubbles:
-          - id: s3-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: s3_closing_panama_pawpers_excellent_03-detective
+            speaker: DETECTIVE
+            text: Case closed. The map stays larger than the claim.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -391,11 +385,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-3-partner
+          - id: s3_closing_panama_pawpers_excellent_03-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: No paw prints on the innocent.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -418,21 +412,20 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S3_CLOSE_PANAMA_PAWPERS_PARTIAL_01
+        - id: S3_CLOSING_PANAMA_PAWPERS_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The ownership chain is plausible, but chronology leaves one open
+            link.
           bubbles:
-          - id: s3-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: s3_closing_panama_pawpers_partial_01-detective
+            speaker: DETECTIVE
+            text: The records show association and a useful next question.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -450,11 +443,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-1-partner
+          - id: s3_closing_panama_pawpers_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Do not fill the missing year with a hunch.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -472,21 +465,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_PARTIAL_02
+        - id: S3_CLOSING_PANAMA_PAWPERS_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The professional intermediary remains a legitimate comparator.
           bubbles:
-          - id: s3-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: s3_closing_panama_pawpers_partial_02-detective
+            speaker: DETECTIVE
+            text: Being in the structure is not the same as controlling it.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +495,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-2-partner
+          - id: s3_closing_panama_pawpers_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The archive keeps both possibilities visible.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -526,19 +517,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_PARTIAL_03
+        - id: S3_CLOSING_PANAMA_PAWPERS_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The case pauses with the offshore evidence intact.
           bubbles:
-          - id: s3-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: s3_closing_panama_pawpers_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial, and safer than a larger story.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -556,11 +547,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-3-partner
+          - id: s3_closing_panama_pawpers_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The map will still be there.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -583,21 +574,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S3_CLOSE_PANAMA_PAWPERS_FAILED_01
+        - id: S3_CLOSING_PANAMA_PAWPERS_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The first conclusion turns jurisdiction into culpability.
           bubbles:
-          - id: s3-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: s3_closing_panama_pawpers_failed_01-detective
+            speaker: DETECTIVE
+            text: A place cannot carry a verdict by itself.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -615,11 +604,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-1-partner
+          - id: s3_closing_panama_pawpers_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The records deserve a more exact accusation.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -637,21 +626,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_FAILED_02
+        - id: S3_CLOSING_PANAMA_PAWPERS_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The graph convicts the professional nearest to the shell company.
           bubbles:
-          - id: s3-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: s3_closing_panama_pawpers_failed_02-detective
+            speaker: DETECTIVE
+            text: Proximity is not control.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -669,11 +656,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-2-partner
+          - id: s3_closing_panama_pawpers_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That shortcut has already harmed enough files.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -691,21 +678,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S3_CLOSE_PANAMA_PAWPERS_FAILED_03
+        - id: S3_CLOSING_PANAMA_PAWPERS_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S3_CLOSE_PANAMA_PAWPERS_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S3_CLOSING_PANAMA_PAWPERS_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The Pawpers file goes cold without shrinking the evidence.
           bubbles:
-          - id: s3-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: s3_closing_panama_pawpers_failed_03-detective
+            speaker: DETECTIVE
+            text: Start again with ownership, chronology and benefit.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -723,11 +708,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s3-3-partner
+          - id: s3_closing_panama_pawpers_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The map stays open.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8

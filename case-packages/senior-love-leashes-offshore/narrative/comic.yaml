@@ -3,9 +3,9 @@ case_id: LOVE_LEASHES_OFFSHORE
 code: S2
 title: Love Leashes Offshore
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,20 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: S2_OPEN_LOVE_LEASHES_OFFSHORE_01
+    - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/S2_OPEN_LOVE_LEASHES_OFFSHORE_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says Love Leashes Offshore. The rain says somebody
-        wants it forgotten.
+      caption: Love Leashes Offshore opens with a profile, a promise and a distant
+        account.
       bubbles:
-      - id: s2-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says Love Leashes Offshore. The rain says somebody
-          wants it forgotten.
+      - id: s2_opening_love_leashes_offshore_01-detective
+        speaker: DETECTIVE
+        text: The relationship is real to the victim. The persona may not be.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +63,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s2-1-partner
+      - id: s2_opening_love_leashes_offshore_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then we separate trust from control.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +85,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S2_OPEN_LOVE_LEASHES_OFFSHORE_02
+    - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/S2_OPEN_LOVE_LEASHES_OFFSHORE_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is romance, money mules and a distant account. A clean
-        surface is not the same thing as a clean trail.
+      caption: A crisis arrives after weeks of careful attention.
       bubbles:
-      - id: s2-2-hercule
-        speaker: HERCULE
-        text: The first scent is romance, money mules and a distant account. A clean
-          surface is not the same thing as a clean trail.
+      - id: s2_opening_love_leashes_offshore_02-detective
+        speaker: DETECTIVE
+        text: The request is emotional, but the route is financial.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +115,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s2-2-partner
+      - id: s2_opening_love_leashes_offshore_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Follow both without making loneliness the punchline.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +137,20 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S2_OPEN_LOVE_LEASHES_OFFSHORE_03
+    - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/S2_OPEN_LOVE_LEASHES_OFFSHORE_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: A mule, a forwarder and a beneficiary occupy different points on the
+        same path.
       bubbles:
-      - id: s2-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: s2_opening_love_leashes_offshore_03-detective
+        speaker: DETECTIVE
+        text: Receiving funds is not the same as designing the scheme.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +168,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s2-3-partner
+      - id: s2_opening_love_leashes_offshore_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: The roles need their own evidence.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -194,19 +190,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: S2_OPEN_LOVE_LEASHES_OFFSHORE_04
+    - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/S2_OPEN_LOVE_LEASHES_OFFSHORE_04.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_04.png
+      duration_ms: 5600
       transition: fade
       effect: rain
-      caption: Truth, patience, patterns. The case opens one panel at a time.
+      caption: The case accepts a review of persona, pressure, movement and benefit.
       bubbles:
-      - id: s2-4-hercule
-        speaker: HERCULE
-        text: Truth, patience, patterns. The case opens one panel at a time.
+      - id: s2_opening_love_leashes_offshore_04-detective
+        speaker: DETECTIVE
+        text: We investigate how trust became a transfer.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -224,11 +220,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: s2-4-partner
+      - id: s2_opening_love_leashes_offshore_04-partner
         speaker: PARTNER
-        text: Good. Let the graph do the talking.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: And we leave the victim human in every panel.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -253,21 +249,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_01
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The relationship mechanism and offshore transfer route are supported.
           bubbles:
-          - id: s2-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: s2_closing_love_leashes_offshore_excellent_01-detective
+            speaker: DETECTIVE
+            text: The file distinguishes controller, mule and victim.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -285,11 +279,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-1-partner
+          - id: s2_closing_love_leashes_offshore_excellent_01-partner
             speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is the humane conclusion and the accurate one.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -307,21 +301,20 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_02
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
+          caption: The evidence shows movement without making every intermediary the
+            principal.
           bubbles:
-          - id: s2-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
+          - id: s2_closing_love_leashes_offshore_excellent_02-detective
+            speaker: DETECTIVE
+            text: Benefit, custody and pressure do not collapse into one role.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -339,11 +332,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-2-partner
+          - id: s2_closing_love_leashes_offshore_excellent_02-partner
             speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The map can remain complicated.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -361,19 +354,20 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_03
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_EXCELLENT_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+          caption: The offshore story closes with the harm and the mechanism both
+            visible.
           bubbles:
-          - id: s2-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: s2_closing_love_leashes_offshore_excellent_03-detective
+            speaker: DETECTIVE
+            text: Case closed. Loneliness was exploited, not mocked.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -391,11 +385,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-3-partner
+          - id: s2_closing_love_leashes_offshore_excellent_03-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: File it carefully.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -418,21 +412,20 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_01
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The persona and payment route are credible, but one intermediary
+            remains unresolved.
           bubbles:
-          - id: s2-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: s2_closing_love_leashes_offshore_partial_01-detective
+            speaker: DETECTIVE
+            text: The story is supported. The role map is not complete.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -450,11 +443,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-1-partner
+          - id: s2_closing_love_leashes_offshore_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Keep the uncertainty attached to the right dog.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -472,21 +465,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_02
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The board keeps pressure and participation separate.
           bubbles:
-          - id: s2-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: s2_closing_love_leashes_offshore_partial_02-detective
+            speaker: DETECTIVE
+            text: A victim can become a route without becoming the architect.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +495,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-2-partner
+          - id: s2_closing_love_leashes_offshore_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That distinction is the case.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -526,19 +517,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_03
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The file pauses with one honest next question.
           bubbles:
-          - id: s2-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: s2_closing_love_leashes_offshore_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial is better than a cruel shortcut.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -556,11 +547,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-3-partner
+          - id: s2_closing_love_leashes_offshore_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The rain can wait outside.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -583,21 +574,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_01
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The first conclusion mistakes the receiving account for the controller.
           bubbles:
-          - id: s2-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: s2_closing_love_leashes_offshore_failed_01-detective
+            speaker: DETECTIVE
+            text: A route is not an author.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -615,11 +604,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-1-partner
+          - id: s2_closing_love_leashes_offshore_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The relationship file needs a wider frame.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -637,21 +626,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_02
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The emotional story is used to convict the wrong participant.
           bubbles:
-          - id: s2-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: s2_closing_love_leashes_offshore_failed_02-detective
+            speaker: DETECTIVE
+            text: Victim and intermediary are not synonyms.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -669,11 +656,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-2-partner
+          - id: s2_closing_love_leashes_offshore_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The board owes them separate roles.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -691,21 +678,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_03
+        - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSE_LOVE_LEASHES_OFFSHORE_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The case goes cold without turning vulnerability into a joke.
           bubbles:
-          - id: s2-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: s2_closing_love_leashes_offshore_failed_03-detective
+            speaker: DETECTIVE
+            text: Start again with persona, pressure and benefit.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -723,11 +708,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: s2-3-partner
+          - id: s2_closing_love_leashes_offshore_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The file stays human.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8

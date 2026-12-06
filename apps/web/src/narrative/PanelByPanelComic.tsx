@@ -37,6 +37,15 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   }, [index]);
 
   useEffect(() => {
+    if (!sequence.preload_next || typeof window === "undefined") return;
+    const nextPage = pages[index + 1];
+    if (!nextPage) return;
+    const nextImage = new window.Image();
+    nextImage.decoding = "async";
+    nextImage.src = nextPage.timeline?.image_url ?? nextPage.image_url;
+  }, [index, pages, sequence.preload_next]);
+
+  useEffect(() => {
     if (!playing) return;
     const started = performance.now();
     const timer = window.setInterval(() => {

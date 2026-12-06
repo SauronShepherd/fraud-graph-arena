@@ -3,9 +3,9 @@ case_id: BISCUIT_RELIEF
 code: P3
 title: Biscuit Relief
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,19 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: P3_OPEN_BISCUIT_RELIEF_01
+    - id: P3_OPENING_BISCUIT_RELIEF_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/P3_OPEN_BISCUIT_RELIEF_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/P3_OPENING_BISCUIT_RELIEF_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says Biscuit Relief. The rain says somebody
-        wants it forgotten.
+      caption: Biscuit Relief opens with a crisis, a photograph and a payment link.
       bubbles:
-      - id: p3-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says Biscuit Relief. The rain says somebody wants
-          it forgotten.
+      - id: p3_opening_biscuit_relief_01-detective
+        speaker: DETECTIVE
+        text: Urgency is not proof of a charity.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +62,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p3-1-partner
+      - id: p3_opening_biscuit_relief_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then we help the cause by checking the route.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +84,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: P3_OPEN_BISCUIT_RELIEF_02
+    - id: P3_OPENING_BISCUIT_RELIEF_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/P3_OPEN_BISCUIT_RELIEF_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/P3_OPENING_BISCUIT_RELIEF_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is a charity appeal that takes a crooked turn. A clean
-        surface is not the same thing as a clean trail.
+      caption: A familiar name appears beside a new account.
       bubbles:
-      - id: p3-2-hercule
-        speaker: HERCULE
-        text: The first scent is a charity appeal that takes a crooked turn. A clean
-          surface is not the same thing as a clean trail.
+      - id: p3_opening_biscuit_relief_02-detective
+        speaker: DETECTIVE
+        text: A borrowed identity can look generous from a distance.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +114,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p3-2-partner
+      - id: p3_opening_biscuit_relief_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: We verify the organisation before we judge the volunteer.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +136,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: P3_OPEN_BISCUIT_RELIEF_03
+    - id: P3_OPENING_BISCUIT_RELIEF_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/P3_OPEN_BISCUIT_RELIEF_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/P3_OPENING_BISCUIT_RELIEF_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: The fundraiser asks for speed and treats questions as cruelty.
       bubbles:
-      - id: p3-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: p3_opening_biscuit_relief_03-detective
+        speaker: DETECTIVE
+        text: Pressure is part of the mechanism.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +166,63 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p3-3-partner
+      - id: p3_opening_biscuit_relief_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: And sympathy is not an evidence class.
+        appear_ms: 2600
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P3_OPENING_BISCUIT_RELIEF_04
+      position: 4
+      image_url: /assets/legacy/cases/fga16/P3_OPENING_BISCUIT_RELIEF_04.png
+      duration_ms: 5600
+      transition: fade
+      effect: rain
+      caption: The case accepts a review of charity identity, processor and beneficiary.
+      bubbles:
+      - id: p3_opening_biscuit_relief_04-detective
+        speaker: DETECTIVE
+        text: We protect donors and volunteers from the shortcut story.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+      - id: p3_opening_biscuit_relief_04-partner
+        speaker: PARTNER
+        text: The biscuit tin stays on the table until the receipt is clean.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -201,21 +247,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_01
+        - id: P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The false appeal separates from the legitimate relief infrastructure.
           bubbles:
-          - id: p3-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: p3_closing_biscuit_relief_excellent_01-detective
+            speaker: DETECTIVE
+            text: The mechanism is supported without turning concern into guilt.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -233,11 +277,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-1-partner
+          - id: p3_closing_biscuit_relief_excellent_01-partner
             speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is a useful kind of mercy.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -255,21 +299,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_02
+        - id: P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
+          caption: The receipt keeps the volunteer, donor and beneficiary roles distinct.
           bubbles:
-          - id: p3-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
+          - id: p3_closing_biscuit_relief_excellent_02-detective
+            speaker: DETECTIVE
+            text: A person can amplify a lie without controlling it.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -287,11 +329,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-2-partner
+          - id: p3_closing_biscuit_relief_excellent_02-partner
             speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The file remembers the difference.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -309,19 +351,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_03
+        - id: P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_EXCELLENT_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_EXCELLENT_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+          caption: The relief case closes with the payment route bounded.
           bubbles:
-          - id: p3-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: p3_closing_biscuit_relief_excellent_03-detective
+            speaker: DETECTIVE
+            text: The story asked for trust. The records asked for patience.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -339,11 +381,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-3-partner
+          - id: p3_closing_biscuit_relief_excellent_03-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Patience wins this round.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -366,21 +408,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: P3_CLOSE_BISCUIT_RELIEF_PARTIAL_01
+        - id: P3_CLOSING_BISCUIT_RELIEF_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The false appeal is likely, but the processor's role remains open.
           bubbles:
-          - id: p3-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: p3_closing_biscuit_relief_partial_01-detective
+            speaker: DETECTIVE
+            text: The crisis is real. The account still needs verification.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -398,11 +438,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-1-partner
+          - id: p3_closing_biscuit_relief_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Do not punish the infrastructure for being reusable.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -420,21 +460,20 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_PARTIAL_02
+        - id: P3_CLOSING_BISCUIT_RELIEF_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The board keeps the volunteer's intentions separate from the fraud
+            mechanism.
           bubbles:
-          - id: p3-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: p3_closing_biscuit_relief_partial_02-detective
+            speaker: DETECTIVE
+            text: A bad link can travel through a good motive.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -452,11 +491,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-2-partner
+          - id: p3_closing_biscuit_relief_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is why we keep the donor in frame.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -474,19 +513,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_PARTIAL_03
+        - id: P3_CLOSING_BISCUIT_RELIEF_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The case pauses with a clean next question.
           bubbles:
-          - id: p3-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: p3_closing_biscuit_relief_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial is safer than turning compassion into a verdict.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +543,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-3-partner
+          - id: p3_closing_biscuit_relief_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The biscuits are not evidence of control.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -531,21 +570,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: P3_CLOSE_BISCUIT_RELIEF_FAILED_01
+        - id: P3_CLOSING_BISCUIT_RELIEF_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The first conclusion treated every fundraiser as the same actor.
           bubbles:
-          - id: p3-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: p3_closing_biscuit_relief_failed_01-detective
+            speaker: DETECTIVE
+            text: Urgency is not identity.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -563,11 +600,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-1-partner
+          - id: p3_closing_biscuit_relief_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: And a donor is not a detective by accident.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -585,21 +622,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_FAILED_02
+        - id: P3_CLOSING_BISCUIT_RELIEF_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The emotional story overwhelms the payment records.
           bubbles:
-          - id: p3-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: p3_closing_biscuit_relief_failed_02-detective
+            speaker: DETECTIVE
+            text: Sympathy can open the file. It cannot close it.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -617,11 +652,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-2-partner
+          - id: p3_closing_biscuit_relief_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Read the account before the caption.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -639,21 +674,20 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: P3_CLOSE_BISCUIT_RELIEF_FAILED_03
+        - id: P3_CLOSING_BISCUIT_RELIEF_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P3_CLOSE_BISCUIT_RELIEF_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/P3_CLOSING_BISCUIT_RELIEF_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The relief file goes cold without mocking the people who wanted
+            to help.
           bubbles:
-          - id: p3-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: p3_closing_biscuit_relief_failed_03-detective
+            speaker: DETECTIVE
+            text: Start again with identity, payment and role.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -671,11 +705,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p3-3-partner
+          - id: p3_closing_biscuit_relief_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The tin stays open to honest questions.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8

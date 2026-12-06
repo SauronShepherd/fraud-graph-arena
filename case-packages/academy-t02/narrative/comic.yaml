@@ -3,9 +3,9 @@ case_id: ACADEMY_T02
 code: T2
 title: The Obvious Biscuit Thief
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,19 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: T2_OPEN_ACADEMY_T02_01
+    - id: T2_OPENING_ACADEMY_T02_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T2_OPEN_ACADEMY_T02_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says The Obvious Biscuit Thief. The rain says
-        somebody wants it forgotten.
+      caption: The Obvious Biscuit Thief begins with one tempting connection.
       bubbles:
-      - id: t2-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says The Obvious Biscuit Thief. The rain says
-          somebody wants it forgotten.
+      - id: t2_opening_academy_t02_01-detective
+        speaker: DETECTIVE
+        text: The address matches. That is all we know.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +62,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2-1-partner
+      - id: t2_opening_academy_t02_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then do not let the map write the confession.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +84,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T2_OPEN_ACADEMY_T02_02
+    - id: T2_OPENING_ACADEMY_T02_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T2_OPEN_ACADEMY_T02_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is a connection that may be only a coincidence. A clean
-        surface is not the same thing as a clean trail.
+      caption: A shared address puts two records in the same room and nowhere else.
       bubbles:
-      - id: t2-2-hercule
-        speaker: HERCULE
-        text: The first scent is a connection that may be only a coincidence. A clean
-          surface is not the same thing as a clean trail.
+      - id: t2_opening_academy_t02_02-detective
+        speaker: DETECTIVE
+        text: Co-location is a question.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +114,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2-2-partner
+      - id: t2_opening_academy_t02_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: And the answer needs a second evidence family.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +136,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T2_OPEN_ACADEMY_T02_03
+    - id: T2_OPENING_ACADEMY_T02_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T2_OPEN_ACADEMY_T02_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: The obvious suspect has a perfectly ordinary reason to be nearby.
       bubbles:
-      - id: t2-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: t2_opening_academy_t02_03-detective
+        speaker: DETECTIVE
+        text: A graph can be right about the edge and wrong about the story.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +166,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2-3-partner
+      - id: t2_opening_academy_t02_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: That is why we inspect the edge.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -194,19 +188,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: T2_OPEN_ACADEMY_T02_04
+    - id: T2_OPENING_ACADEMY_T02_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T2_OPEN_ACADEMY_T02_04.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_04.png
+      duration_ms: 5600
       transition: fade
       effect: rain
-      caption: Truth, patience, patterns. The case opens one panel at a time.
+      caption: The Academy assigns a case about coincidence with good posture.
       bubbles:
-      - id: t2-4-hercule
-        speaker: HERCULE
-        text: Truth, patience, patterns. The case opens one panel at a time.
+      - id: t2_opening_academy_t02_04-detective
+        speaker: DETECTIVE
+        text: We will test the link before we spend a conclusion.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -224,11 +218,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2-4-partner
+      - id: t2_opening_academy_t02_04-partner
         speaker: PARTNER
-        text: Good. Let the graph do the talking.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: The biscuit thief may be a biscuit-shaped problem.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -253,21 +247,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T2_CLOSE_ACADEMY_T02_EXCELLENT_01
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The supported relationship survives the second question.
           bubbles:
-          - id: t2-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: t2_closing_academy_t02_excellent_01-detective
+            speaker: DETECTIVE
+            text: The connection is real; the accusation is narrower.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -285,65 +277,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-1-partner
-            speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_EXCELLENT_02
-          position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_EXCELLENT_02.png
-          duration_ms: 5200
-          transition: zoom
-          effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
-          bubbles:
-          - id: t2-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
-            appear_ms: 300
-            visible_ms: 2200
-            position:
-              x: 5
-              y: 5
-              w: 37
-              h: 24
-            origin:
-              x: 72
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 0.96
-              pitch: 0.88
-          - id: t2-2-partner
+          - id: t2_closing_academy_t02_excellent_01-partner
             speaker: PARTNER
             text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -361,19 +299,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_EXCELLENT_03
-          position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_EXCELLENT_03.png
-          duration_ms: 5200
-          transition: cut
-          effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_02
+          position: 2
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_02.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The false positive is left on the board as a legitimate alternative.
           bubbles:
-          - id: t2-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: t2_closing_academy_t02_excellent_02-detective
+            speaker: DETECTIVE
+            text: We did not erase the innocent comparator.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -391,11 +329,63 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-3-partner
+          - id: t2_closing_academy_t02_excellent_02-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: A clean case file keeps its alternatives.
+            appear_ms: 2600
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_03
+          position: 3
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_03.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: The Academy stamps the connection lesson.
+          bubbles:
+          - id: t2_closing_academy_t02_excellent_03-detective
+            speaker: DETECTIVE
+            text: The obvious thief was not the obvious answer.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t2_closing_academy_t02_excellent_03-partner
+            speaker: PARTNER
+            text: A satisfying ending, and no stolen biscuits.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -418,21 +408,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T2_CLOSE_ACADEMY_T02_PARTIAL_01
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The connection is useful, but the identity claim is unfinished.
           bubbles:
-          - id: t2-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: t2_closing_academy_t02_partial_01-detective
+            speaker: DETECTIVE
+            text: The edge points somewhere. It does not settle who.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -450,11 +438,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-1-partner
+          - id: t2_closing_academy_t02_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Leave the candidate where review can find it.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -472,21 +460,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_PARTIAL_02
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The board keeps the ordinary explanation alive.
           bubbles:
-          - id: t2-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: t2_closing_academy_t02_partial_02-detective
+            speaker: DETECTIVE
+            text: A good investigator can carry two hypotheses.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +490,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-2-partner
+          - id: t2_closing_academy_t02_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Even when one of them is less entertaining.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -526,19 +512,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_PARTIAL_03
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The lesson closes without forcing the last step.
           bubbles:
-          - id: t2-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: t2_closing_academy_t02_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial means the evidence still has room to work.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -556,11 +542,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-3-partner
+          - id: t2_closing_academy_t02_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The biscuits remain unconvicted.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -583,21 +569,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: T2_CLOSE_ACADEMY_T02_FAILED_01
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The obvious connection becomes an unsupported verdict.
           bubbles:
-          - id: t2-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: t2_closing_academy_t02_failed_01-detective
+            speaker: DETECTIVE
+            text: The shared address did not prove control.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -615,11 +599,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-1-partner
+          - id: t2_closing_academy_t02_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The map is not a courtroom.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -637,21 +621,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_FAILED_02
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The false positive inherits the whole story.
           bubbles:
-          - id: t2-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: t2_closing_academy_t02_failed_02-detective
+            speaker: DETECTIVE
+            text: We accused proximity because it was easier than reading the record.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -669,11 +651,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-2-partner
+          - id: t2_closing_academy_t02_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Then the record gets its turn.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -691,21 +673,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T2_CLOSE_ACADEMY_T02_FAILED_03
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSE_ACADEMY_T02_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The case remains open for a more careful comparison.
           bubbles:
-          - id: t2-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: t2_closing_academy_t02_failed_03-detective
+            speaker: DETECTIVE
+            text: Remove the accusation. Keep the link.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -723,11 +703,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2-3-partner
+          - id: t2_closing_academy_t02_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is how the Academy teaches.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8

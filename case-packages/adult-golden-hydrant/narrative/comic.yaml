@@ -3,9 +3,9 @@ case_id: GOLDEN_HYDRANT
 code: A4
 title: The Golden Hydrant
 characters:
-  HERCULE:
-    name: Hercule Perrot
-    voice: detective
+  DETECTIVE:
+    name: The Detective
+    voice: noir-detective
   PARTNER:
     name: The case file
     voice: witness
@@ -20,7 +20,7 @@ voice:
   rate: 1.0
   pitch: 1.0
 defaults:
-  duration_ms: 5200
+  duration_ms: 5600
   transition: fade
   effect: still
   typewriter:
@@ -32,21 +32,19 @@ sequences:
     transition_in: ink-wash
     transition_out: fade
     panels:
-    - id: A4_OPEN_GOLDEN_HYDRANT_01
+    - id: A4_OPENING_GOLDEN_HYDRANT_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/A4_OPEN_GOLDEN_HYDRANT_01.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/A4_OPENING_GOLDEN_HYDRANT_01.png
+      duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The folder on the desk says The Golden Hydrant. The rain says somebody
-        wants it forgotten.
+      caption: The Golden Hydrant contract arrives with a bid that shines too brightly.
       bubbles:
-      - id: a4-1-hercule
-        speaker: HERCULE
-        text: The folder on the desk says The Golden Hydrant. The rain says somebody
-          wants it forgotten.
+      - id: a4_opening_golden_hydrant_01-detective
+        speaker: DETECTIVE
+        text: Competition is visible. Independence is not yet proven.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -64,11 +62,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a4-1-partner
+      - id: a4_opening_golden_hydrant_01-partner
         speaker: PARTNER
-        text: Then we read the records before we read the room.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Then we compare the bids, amendments and payments.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -86,21 +84,20 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: A4_OPEN_GOLDEN_HYDRANT_02
+    - id: A4_OPENING_GOLDEN_HYDRANT_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/A4_OPEN_GOLDEN_HYDRANT_02.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/A4_OPENING_GOLDEN_HYDRANT_02.png
+      duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The first scent is a procurement trail with a shine too bright. A clean
-        surface is not the same thing as a clean trail.
+      caption: The procurement office has three vendors and one unusually comfortable
+        winner.
       bubbles:
-      - id: a4-2-hercule
-        speaker: HERCULE
-        text: The first scent is a procurement trail with a shine too bright. A clean
-          surface is not the same thing as a clean trail.
+      - id: a4_opening_golden_hydrant_02-detective
+        speaker: DETECTIVE
+        text: A preferred vendor is a lead, not a conviction.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -118,11 +115,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a4-2-partner
+      - id: a4_opening_golden_hydrant_02-partner
         speaker: PARTNER
-        text: Follow the money, but keep the innocent in frame.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Good. The invoices still have to talk.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -140,21 +137,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: A4_OPEN_GOLDEN_HYDRANT_03
+    - id: A4_OPENING_GOLDEN_HYDRANT_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/A4_OPEN_GOLDEN_HYDRANT_03.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/A4_OPENING_GOLDEN_HYDRANT_03.png
+      duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: We pin the actors, the accounts and the clock to the board before we
-        name a suspect.
+      caption: Subcontractors and gifts move beyond the award itself.
       bubbles:
-      - id: a4-3-hercule
-        speaker: HERCULE
-        text: We pin the actors, the accounts and the clock to the board before we
-          name a suspect.
+      - id: a4_opening_golden_hydrant_03-detective
+        speaker: DETECTIVE
+        text: The contract is the centre of the map, not the whole map.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -172,11 +167,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a4-3-partner
+      - id: a4_opening_golden_hydrant_03-partner
         speaker: PARTNER
-        text: A link is a lead. Evidence is what survives the second question.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: Follow the benefit without punishing the plumbing.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -194,19 +189,19 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
-    - id: A4_OPEN_GOLDEN_HYDRANT_04
+    - id: A4_OPENING_GOLDEN_HYDRANT_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/A4_OPEN_GOLDEN_HYDRANT_04.png
-      duration_ms: 5200
+      image_url: /assets/legacy/cases/fga16/A4_OPENING_GOLDEN_HYDRANT_04.png
+      duration_ms: 5600
       transition: fade
       effect: rain
-      caption: Truth, patience, patterns. The case opens one panel at a time.
+      caption: The case accepts a review of steering, competition and kickbacks.
       bubbles:
-      - id: a4-4-hercule
-        speaker: HERCULE
-        text: Truth, patience, patterns. The case opens one panel at a time.
+      - id: a4_opening_golden_hydrant_04-detective
+        speaker: DETECTIVE
+        text: We will say who did what only when the evidence can carry it.
         appear_ms: 300
-        visible_ms: 2200
+        visible_ms: 2600
         position:
           x: 5
           y: 5
@@ -224,11 +219,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a4-4-partner
+      - id: a4_opening_golden_hydrant_04-partner
         speaker: PARTNER
-        text: Good. Let the graph do the talking.
-        appear_ms: 2500
-        visible_ms: 2200
+        text: The hydrant can wait for a proper inspection.
+        appear_ms: 2600
+        visible_ms: 2600
         position:
           x: 56
           y: 8
@@ -253,21 +248,20 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_01
+        - id: A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The trail holds. The supported conclusion can stand without borrowing
-            certainty.
+          caption: The supported procurement mechanism separates from ordinary vendor
+            proximity.
           bubbles:
-          - id: a4-1-hercule
-            speaker: HERCULE
-            text: The trail holds. The supported conclusion can stand without borrowing
-              certainty.
+          - id: a4_closing_golden_hydrant_excellent_01-detective
+            speaker: DETECTIVE
+            text: The award was steered through evidence, not colour.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -285,11 +279,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-1-partner
+          - id: a4_closing_golden_hydrant_excellent_01-partner
             speaker: PARTNER
-            text: Bounded confidence is still confidence.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: That is a contract worth filing.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -307,21 +301,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_02
+        - id: A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The records separate control from proximity, and the protected
-            actors stay protected.
+          caption: The money trail explains benefit without accusing every subcontractor.
           bubbles:
-          - id: a4-2-hercule
-            speaker: HERCULE
-            text: The records separate control from proximity, and the protected actors
-              stay protected.
+          - id: a4_closing_golden_hydrant_excellent_02-detective
+            speaker: DETECTIVE
+            text: Control, custody and performance remain separate.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -339,11 +331,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-2-partner
+          - id: a4_closing_golden_hydrant_excellent_02-partner
             speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The network keeps its legitimate edges.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -361,19 +353,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_03
+        - id: A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_EXCELLENT_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_EXCELLENT_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: Case closed. The file says what the evidence can carry—and no more.
+          caption: The golden contract closes with a bounded receipt.
           bubbles:
-          - id: a4-3-hercule
-            speaker: HERCULE
-            text: Case closed. The file says what the evidence can carry—and no more.
+          - id: a4_closing_golden_hydrant_excellent_03-detective
+            speaker: DETECTIVE
+            text: The shine came from the mechanism.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -391,11 +383,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-3-partner
+          - id: a4_closing_golden_hydrant_excellent_03-partner
             speaker: PARTNER
-            text: Stamp it, archive it, and keep the receipt.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Not from the dog who happened to be nearby.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -418,21 +410,20 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_01
+        - id: A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern points somewhere useful, but one edge of the trail
-            is still wet.
+          caption: The bid pattern is credible, but the benefit route has one open
+            link.
           bubbles:
-          - id: a4-1-hercule
-            speaker: HERCULE
-            text: The pattern points somewhere useful, but one edge of the trail is
-              still wet.
+          - id: a4_closing_golden_hydrant_partial_01-detective
+            speaker: DETECTIVE
+            text: We can support steering. We cannot fill the missing invoice.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -450,11 +441,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-1-partner
+          - id: a4_closing_golden_hydrant_partial_01-partner
             speaker: PARTNER
-            text: Leave the uncertainty where the next question can find it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Leave it open and keep digging.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -472,21 +463,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_02
+        - id: A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: We keep the unresolved link visible instead of turning a hunch
-            into a verdict.
+          caption: The board preserves legitimate vendors as comparators.
           bubbles:
-          - id: a4-2-hercule
-            speaker: HERCULE
-            text: We keep the unresolved link visible instead of turning a hunch into
-              a verdict.
+          - id: a4_closing_golden_hydrant_partial_02-detective
+            speaker: DETECTIVE
+            text: Competition requires a baseline, not a hunch.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -504,11 +493,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-2-partner
+          - id: a4_closing_golden_hydrant_partial_02-partner
             speaker: PARTNER
-            text: A lead is not a license to overstate it.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: A clean comparator is a stubborn witness.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -526,19 +515,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_03
+        - id: A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_PARTIAL_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_PARTIAL_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses here. A good detective leaves a clean next question.
+          caption: The contract closes with a precise next question.
           bubbles:
-          - id: a4-3-hercule
-            speaker: HERCULE
-            text: The case pauses here. A good detective leaves a clean next question.
+          - id: a4_closing_golden_hydrant_partial_03-detective
+            speaker: DETECTIVE
+            text: Partial, but no larger than the evidence.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -556,11 +545,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-3-partner
+          - id: a4_closing_golden_hydrant_partial_03-partner
             speaker: PARTNER
-            text: The rain can wait. The record will still be there.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The hydrant remains golden and unresolved.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -583,21 +572,19 @@ sequences:
         transition_in: film-burn
         transition_out: fade
         panels:
-        - id: A4_CLOSE_GOLDEN_HYDRANT_FAILED_01
+        - id: A4_CLOSING_GOLDEN_HYDRANT_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_FAILED_01.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_FAILED_01.png
+          duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The board rejects the conclusion. A neat story is not a substitute
-            for a connected trail.
+          caption: The first conclusion treated every vendor in the award as a conspirator.
           bubbles:
-          - id: a4-1-hercule
-            speaker: HERCULE
-            text: The board rejects the conclusion. A neat story is not a substitute
-              for a connected trail.
+          - id: a4_closing_golden_hydrant_failed_01-detective
+            speaker: DETECTIVE
+            text: Procurement proximity is not steering.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -615,11 +602,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-1-partner
+          - id: a4_closing_golden_hydrant_failed_01-partner
             speaker: PARTNER
-            text: The board is allowed to say not yet.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: The contract deserves better nouns.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -637,21 +624,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_FAILED_02
+        - id: A4_CLOSING_GOLDEN_HYDRANT_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_FAILED_02.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_FAILED_02.png
+          duration_ms: 5600
           transition: zoom
           effect: still
-          caption: No innocent actor gets promoted to culprit just because the clock
-            is impatient.
+          caption: The graph's density overwhelms the bid evidence.
           bubbles:
-          - id: a4-2-hercule
-            speaker: HERCULE
-            text: No innocent actor gets promoted to culprit just because the clock
-              is impatient.
+          - id: a4_closing_golden_hydrant_failed_02-detective
+            speaker: DETECTIVE
+            text: A busy network is not a guilty network.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -669,11 +654,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-2-partner
+          - id: a4_closing_golden_hydrant_failed_02-partner
             speaker: PARTNER
-            text: Protecting the innocent is part of solving the case.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: Then we return to the bids themselves.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
@@ -691,21 +676,19 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: A4_CLOSE_GOLDEN_HYDRANT_FAILED_03
+        - id: A4_CLOSING_GOLDEN_HYDRANT_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A4_CLOSE_GOLDEN_HYDRANT_FAILED_03.png
-          duration_ms: 5200
+          image_url: /assets/legacy/cases/fga16/A4_CLOSING_GOLDEN_HYDRANT_FAILED_03.png
+          duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file stays open. Start again, preserve the evidence, and follow
-            the pattern.
+          caption: The case goes cold without deleting the tender history.
           bubbles:
-          - id: a4-3-hercule
-            speaker: HERCULE
-            text: The file stays open. Start again, preserve the evidence, and follow
-              the pattern.
+          - id: a4_closing_golden_hydrant_failed_03-detective
+            speaker: DETECTIVE
+            text: Start with competition, authorisation and benefit.
             appear_ms: 300
-            visible_ms: 2200
+            visible_ms: 2600
             position:
               x: 5
               y: 5
@@ -723,11 +706,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a4-3-partner
+          - id: a4_closing_golden_hydrant_failed_03-partner
             speaker: PARTNER
-            text: No rewrite. No shortcut. One more careful pass.
-            appear_ms: 2500
-            visible_ms: 2200
+            text: No golden shortcuts.
+            appear_ms: 2600
+            visible_ms: 2600
             position:
               x: 56
               y: 8
