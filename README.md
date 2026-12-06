@@ -129,8 +129,8 @@ The MVP acceptance receipt runs the Academy scenarios, published-case regression
 
 ## Run locally
 
-The local application uses SQLite by default and does not require PostgreSQL,
-Docker or any database service:
+The local application uses SQLite by default and does not require any external
+database service:
 
 ```text
 $env:PYTHONPATH = "src"
@@ -140,19 +140,6 @@ python -m fraud_graph_arena.runtime
 The database file is `.fga/fga.sqlite3` by default. Override it with
 `FGA_SQLITE_PATH` when a test or a parallel local session needs an isolated
 file. Start the frontend separately with its native npm commands when needed.
-
-The reproducible local container build is declared in `docker/web.Dockerfile`
-and `docker-compose.yml`. It packages the React distribution with the FastAPI
-runtime and uses SQLite only for local play:
-
-```text
-docker compose --profile local-build build web
-docker compose --profile local-build up web
-```
-
-The container build is a release gate; it requires a running Docker Desktop
-Linux daemon. `docker compose config` is sufficient to inspect the rendered
-configuration without starting it.
 
 The Databricks deployment is the only remote persistence path: set
 `FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
@@ -243,7 +230,7 @@ The MVP does not claim collaboration, an external authentication provider, a vis
 
 ## Release status
 
-The MVP release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, container/startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
+The MVP release line records the player journey, fourteen package manifests, bounded public projections, SQLite recovery, release binding, native startup checks, observability and the read-only Databricks boundary. It remains an MVP: the receipts prove the qualified slice, not universal scale, player delight or production authorization.
 
 The skeleton walked into class. It learned to investigate, and it kept the unanswered questions in the report.
 # Genie in My Local

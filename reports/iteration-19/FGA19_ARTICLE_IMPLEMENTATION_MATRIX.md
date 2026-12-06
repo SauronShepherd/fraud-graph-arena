@@ -13,14 +13,14 @@
 | A bad release is rejected before promotion | Digest comparison in `ReleasePromotion` | Release smoke corrupts the frontend digest and records `REJECTED` | Part VI |
 | Rollback moves the application pointer without silently rewriting data | Local immutable promotion pointer and explicit rollback boundary | Release smoke records `ROLLED_BACK`; no Databricks mutation | Part VI, Case Closed? |
 | The real player path still works after the version binding | Application wiring passes `ReleaseContext`; TestClient journey exercises create/start/opening/complete/workspace | Release smoke and full backend regression | Part VII |
-| The container actually starts with the new release code | Existing Compose/Docker contract plus the FGA-19 manifest/release modules included in the image | Compose contract, image build, startup smoke on port `8019` | Part VII |
+| The native runtime actually starts with the new release code | FGA-19 manifest/release modules, Python runtime and `apps/web` native build | Release smoke, backend regression and Playwright E2E | Part VII |
 | Databricks qualification uses the requested profile honestly | `qualify_fga19_release.py` delegates to the canonical package public-boundary checks | `databricks-fga19-release-current.json`: `pass`, profile `fga`, 13 packages, read-only | Part VIII, The Arrest |
 | The article stays in the established FGA reading shape and budget | FGA-19 Markdown with the same headings/separators, 15-minute frontmatter and two image slots | 2878-word estimate; content validation; Astro build; link check; direct preview | Source Code, Release Receipt |
 | The visual story has the newspaper cover and final case-file infographic | `angelic-assets` FGA-19 `1.png`/`2.png`, commit-pinned in article frontmatter/body | Both jsDelivr asset URLs returned `200 image/png` | Cover, final infographic |
 
 ## Deliberate non-claims
 
-- The article does not claim that a SQL Warehouse executed GraphFrames, Docker or protected truth.
+- The article does not claim that a SQL Warehouse executed GraphFrames or protected truth.
 - The article does not claim a production registry signature, multi-region deployment, distributed migration coordinator or automatic data rollback.
 - The article does not claim that `MIGRATE` already transforms arbitrary old saved rounds; only exact replay and safe freeze are implemented and tested.
 - Dependency audit notices are recorded as environment/dependency debt, not hidden behind a claim of a perfectly clean install.

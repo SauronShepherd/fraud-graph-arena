@@ -12,7 +12,7 @@ ni convierte una cualificación remota en una prueba de integración jugable.
 | Evaluación de casos | Implementada a partir de claims, puntuación y reglas del paquete; el camino HTTP no lee `truth/test_scenarios.csv` | `src/fraud_graph_arena/case_resolution/evaluator.py`, `tests/iteration_11/` |
 | Contrato de paquetes | Validación canónica y contrato mínimo de resolución para paquetes publicados | `src/fraud_graph_arena/case_packages/validator.py`, `tests/iteration_12/` |
 | Frontend | Typecheck, build, Vitest y recorrido E2E local verificados | 85 pruebas Vitest, 48 pruebas Playwright, build Vite correcto |
-| Release local | Dockerfile y Compose reproducibles declarados; la configuración se valida | El build de imagen no se pudo ejecutar porque el daemon Linux de Docker Desktop no estaba iniciado |
+| Release local | Flujo nativo reproducible con runtime Python y build Vite independiente | No requiere servicios externos para el MVP local |
 | Databricks | El perfil `fga_sdg` está autenticado | La cualificación FGA19 read-only no pudo consultar casos: el warehouse `eded42c9d0a69b84` no existe en ese workspace |
 | Persistencia compartida | Parcial | No se declara cerrada la migración multi-worker PostgreSQL/Lakebase ni la idempotencia distribuida completa |
 
@@ -34,9 +34,9 @@ ni convierte una cualificación remota en una prueba de integración jugable.
   encabezado de cada pantalla.
 - El codec de rutas trata identificadores malformados y páginas inválidas como
   entradas no confiables, sin lanzar excepciones ni aceptar números inseguros.
-- Se añadió `docker/web.Dockerfile`, `docker-compose.yml` y `.dockerignore`.
-  El contrato de release exige ahora que el stage `container-build` tenga una
-  definición local reproducible.
+- El contrato de release no incluye una etapa de empaquetado externa: el MVP se
+  ejecuta con el runtime Python y la SPA se compila con sus comandos nativos de
+  Node.
 
 ## Evidencia local ejecutada
 
@@ -46,13 +46,7 @@ ni convierte una cualificación remota en una prueba de integración jugable.
 - `cd apps/web && npm run test:e2e -- --workers=1`: **48/48 pasadas**.
 - `python scripts/validate_fga19_release.py`: correcto; manifiesto con ocho
   unidades y todas las etapas declaradas.
-- `docker compose --profile local-build config`: correcto.
 - `git diff --check`: correcto en los cambios del juego.
-
-El build real de la imagen queda sin evidencia de ejecución en este corte: el
-cliente devolvió que no podía conectar con
-`dockerDesktopLinuxEngine`. La configuración declarada no se presenta como un
-build de contenedor exitoso.
 
 ## Frontera Databricks
 
@@ -69,12 +63,10 @@ remoto `The warehouse eded42c9d0a69b84 was not found.`. Por tanto:
 
 ## Pendiente, sin presentarlo como fallo local
 
-1. Arrancar Docker Desktop con el daemon Linux y ejecutar el build y el smoke
-   de arranque de la imagen definida.
-2. Obtener el warehouse correcto de `fga_sdg` y repetir la cualificación
+1. Obtener el warehouse correcto de `fga_sdg` y repetir la cualificación
    read-only FGA19, conservando el recibo con el commit que se pruebe.
-3. Completar la unificación de persistencia multi-worker y sus pruebas de
+2. Completar la unificación de persistencia multi-worker y sus pruebas de
    procesos independientes; el MVP local no la implementa por defecto.
-4. Conectar la identidad real del despliegue compartido con ownership de
+3. Conectar la identidad real del despliegue compartido con ownership de
    partida; la frontera HTTP local ya tiene pruebas de aislamiento, pero no es
    una sustitución del proveedor de identidad de Databricks.

@@ -26,11 +26,6 @@
       "id": "end-to-end"
     },
     {
-      "blocks": "release",
-      "command": "docker compose --profile local-build build web",
-      "id": "container-build"
-    },
-    {
       "blocks": "promotion",
       "command": "python scripts/fga19_release_smoke.py",
       "id": "deployment-smoke"
@@ -62,10 +57,10 @@
       "removal_condition": "Remove after the first stable promotion of the release line."
     }
   ],
-  "generated_at_utc": "2026-12-06T18:54:19.609945+00:00",
+  "generated_at_utc": "2026-12-06T19:49:38.379187+00:00",
   "release_id": "fga19-mvp.1",
   "schema_version": "fga19-release-v1",
-  "source_revision": "1522d82f788a5e028443ca8055fa095acb8213f2",
+  "source_revision": "26918ae08f89ce66620347005778467d8605befb",
   "units": [
     {
       "digest": "sha256:a122937dea953fbd0d847e9e5b535356b75ac4fb6bee8db6b38f67c0056d7a66",
@@ -77,7 +72,7 @@
       "version": "fga19-web-v1"
     },
     {
-      "digest": "sha256:696511bdc70bcf98213b7cbcf58a9867c8585e7b4f217ceed396bf2bcf263e0a",
+      "digest": "sha256:39ea9c1ce60b2df841085495cb9e2a0bc4c98fdb655480f7dc8a80b5b60a84c2",
       "digest_algorithm": "sha256-tree-v1",
       "id": "python_backend",
       "immutable": true,

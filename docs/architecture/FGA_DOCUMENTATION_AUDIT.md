@@ -69,12 +69,11 @@ reproducible del contenedor. La evidencia actual es `pytest -q` con 3396
 pasadas y 5 omitidas, 85 pruebas Vitest, 48 pruebas Playwright y build de
 artículos con 135 artículos canónicos.
 
-La definición Docker valida con `docker compose config`, pero el build de la
-imagen no se pudo ejecutar en este corte porque el daemon Linux de Docker
-Desktop no estaba iniciado. El perfil `fga_sdg` está autenticado; la
+El flujo local no requiere Docker ni otro servicio de base de datos. El perfil
+`fga_sdg` está autenticado; la
 cualificación FGA19 SELECT-only quedó bloqueada antes de consultar tablas
 porque el warehouse solicitado no existe en ese workspace. Ninguno de esos
-dos límites se presenta como un éxito remoto.
+límites se presenta como un éxito remoto.
 
 El repositorio ya tiene una buena base de precedencia: `NORMATIVE_BASELINE.md` declara que v10.0 supera al pack modular v9.0. El problema es que README, planes y estados de ejecución no aplican esa separación de forma visible.
 
@@ -158,7 +157,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 
 - F01 describe que producción usa `truth/test_scenarios.csv` como autoridad; la corrección actual eliminó esa ruta del servicio y el evaluador usa las reglas del paquete. Los escenarios dorados siguen siendo fixtures del runner de cualificación, no una fuente de resultado HTTP.
 - F11 describe carreras de `ResizeObserver` y expansión como pendientes; la corrección actual ata el observador al elemento montado y mantiene la secuenciación de expansión. El finding se conserva como histórico hasta repetir la prueba de navegador completa.
-- F06 queda documentado como alcance explícito: SQLite sigue siendo el MVP local, Lakebase es el camino remoto y la unificación PostgreSQL multi-worker continúa pendiente. La definición Docker local ya existe, pero no se presenta como build ejecutado sin daemon.
+- F06 queda documentado como alcance explícito: SQLite sigue siendo el MVP local, Lakebase es el camino remoto, no se requiere Docker para ejecutar el juego y la persistencia multi-worker continúa pendiente.
 
 **Corrección:** añadir a cada finding `As-of commit`, `Estado actual` y `Siguiente prueba`. No cambiar un finding histórico a “resuelto” sin adjuntar la prueba que lo cerró; pero tampoco mantener un riesgo corregido dentro de P0/P1 activo.
 

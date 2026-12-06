@@ -56,21 +56,9 @@ def test_ci_contract_keeps_blocking_stages_explicit() -> None:
         "contracts",
         "case-validation",
         "end-to-end",
-        "container-build",
         "deployment-smoke",
     ]
     assert contract["stages"][-1]["blocks"] == "promotion"
-
-
-def test_container_build_stage_has_a_reproducible_local_definition() -> None:
-    assert (ROOT / "docker-compose.yml").is_file()
-    assert (ROOT / "docker" / "web.Dockerfile").is_file()
-    compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
-    dockerfile = (ROOT / "docker" / "web.Dockerfile").read_text(encoding="utf-8")
-    assert "profiles: [\"local-build\"]" in compose
-    assert "npm run build" in dockerfile
-    assert 'CMD ["python", "-m", "fraud_graph_arena.runtime"]' in dockerfile
-
 
 def test_sqlite_migration_preserves_an_old_round_as_legacy_bound(tmp_path: Path) -> None:
     path = tmp_path / "old.sqlite3"

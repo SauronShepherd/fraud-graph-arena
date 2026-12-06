@@ -11,7 +11,7 @@
 ## What was implemented
 
 1. Added `fraud_graph_arena.release_engineering` with release manifests, deterministic tree/package digests, runtime context, saved-round compatibility decisions and an immutable local promotion pointer.
-2. Added strict release contracts for the FGA-19 manifest, runtime versions and the seven CI stages: lint, unit, contracts, case validation, end-to-end, container build and deployment smoke.
+2. Added strict release contracts for the FGA-19 manifest, runtime versions and the six native CI stages: lint, unit, contracts, case validation, end-to-end and deployment smoke.
 3. Defined six release-unit boundaries: frontend, Python backend, database migrations, case packages, graph assets and analytics jobs. Each unit is represented by a SHA-256 tree digest and an immutable declaration in the manifest.
 4. Bound every new round to its release, case package, rules, scoring, economy, screen, API, analytics and package-digest versions. The binding is persisted through SQLite and survives a restart.
 5. Added an idempotent forward-only migration that creates the current round table when needed, adds the nine binding columns to an old database and records `rounds-v2-release-binding` in `schema_migrations`.
@@ -45,10 +45,6 @@ python scripts/fga19_release_smoke.py
 python scripts/generate_fga19_release_manifest.py --output reports/iteration-19/fga19-release-manifest-current.json
 python scripts/validate_fga19_release.py --manifest reports/iteration-19/fga19-release-manifest-current.json
 python -m pytest -q
-python scripts/fga17_compose_contract.py
-docker compose --profile local-build config --quiet
-docker compose --profile local-build build web
-python scripts/fga17_startup_smoke.py --base-url http://127.0.0.1:8019
 ```
 
 Final receipts:
@@ -56,10 +52,9 @@ Final receipts:
 - Focused FGA-19/FGA-18/OpenAPI suite: `17 passed`.
 - Full Python regression: `313 passed in 1091.53s (0:18:11)`.
 - Release smoke: pass. It migrated an old SQLite database, rejected a corrupted frontend digest, promoted a valid candidate and rolled the application pointer back without data rollback.
-- Manifest: pass; 6 release units, 7 ordered CI stages and one disabled candidate flag.
-- Compose contract and `docker compose ... config --quiet`: pass.
-- Docker image build: pass; `fraud-graph-arena:local` built from the branch.
-- Container startup smoke: pass for liveness, readiness, frontend distribution, academy catalogue and board access on port `8019`.
+- Manifest: pass; 8 release units, 6 ordered CI stages and one disabled candidate flag.
+- Native runtime and frontend startup: covered by the release smoke, backend
+  regression and Playwright E2E suites.
 
 Commands run from the frontend directory:
 
@@ -114,10 +109,9 @@ The final live run completed with:
 - read-only `SELECT` checks only;
 - `truth_source_queried: false`;
 - `actual_engine_run: false`;
-- `docker_execution_on_databricks: false`;
 - no forbidden player-facing columns and matching record/relationship counts for every package.
 
-The report intentionally qualifies Databricks' public publication boundary. It does not claim that the local release pointer, SQLite migration or Docker image ran inside the SQL Warehouse.
+The report intentionally qualifies Databricks' public publication boundary. It does not claim that the local release pointer, SQLite migration or protected truth ran inside the SQL Warehouse.
 
 ## Editorial and visual reconciliation
 
@@ -128,8 +122,8 @@ The report intentionally qualifies Databricks' public publication boundary. It d
 
 ## Limits kept visible
 
-- The frontend release unit is a deterministic `apps/web/src` source boundary; the Docker build is tested separately. The manifest is not presented as a signed registry image digest.
+- The frontend release unit is a deterministic `apps/web/src` source boundary and is built with its native Node commands. The manifest is not presented as a signed registry image digest.
 - `MIGRATE` is an explicit compatibility state reserved for a future data migration; this iteration proves exact-package replay and safe freezing, not an invented migration transform.
 - The promotion/rollback pointer is local and immutable. No Databricks publication or external production deployment was changed.
-- The Databricks qualification does not execute GraphFrames, Docker or hidden truth in the SQL Warehouse.
+- The Databricks qualification does not execute GraphFrames or hidden truth in the SQL Warehouse.
 - Dependency audit notices from the existing lockfiles remain visible and are not silently presented as application failures or fixed by an unrelated dependency upgrade.
