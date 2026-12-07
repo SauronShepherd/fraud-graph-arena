@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import yaml
+from PIL import Image, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +20,155 @@ CASE_ROOT = ROOT / "case-packages"
 SOURCE_ROOT = ROOT / "apps" / "web" / "public" / "assets" / "legacy" / "cases"
 TARGET_ROOT = SOURCE_ROOT / "fga16"
 MUSIC_URL = "/assets/legacy/audio/other-navigation-theme.mp3"
+
+LEGACY_SHEETS: dict[str, dict[str, tuple[str, ...]]] = {
+    "P1": {"OPENING": ("P1_OPEN_1.png", "P1_OPEN_2.png"), "CLOSING": ("P1_CLOSE_1.png", "P1_CLOSE_2.png")},
+    "P2": {"OPENING": ("P2_OPEN_1.png",), "CLOSING": ("P2_CLOSE_1.png",)},
+    "T1": {"OPENING": ("T1_OPEN_1.png",), "CLOSING": ("T1_CLOSE_1.png",)},
+    "T2": {"OPENING": ("T2_OPEN_1.png",), "CLOSING": ("T2_CLOSE_1.png",)},
+    "T3": {"OPENING": ("T3_OPEN_1.png",), "CLOSING": ("T3_CLOSE_1.png",)},
+    "A1": {"OPENING": ("A1_OPEN_1.png",), "CLOSING": ("A1_CLOSE_1.png",)},
+}
+
+# The supplied legacy sheets are editorial pages made of two columns by three
+# rows.  The bottom title strip is part of the page, not part of a vignette.
+# T-series sheets end at the last vignette; the other supplied series have a
+# small title strip below the grid.
+LEGACY_VIGNETTE_COUNT = 6
+LEGACY_TITLE_STRIP_CODES = {"P1", "P2", "A1"}
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyVignetteScript:
+    caption: str
+    alt_text: str
+    dialogue: tuple[tuple[str, str], ...]
+
+
+def _legacy_script(caption: str, alt_text: str, *dialogue: tuple[str, str]) -> LegacyVignetteScript:
+    return LegacyVignetteScript(caption, alt_text, tuple(dialogue))
+
+
+# This is deliberately explicit data rather than a template. The wording is
+# transcribed from the supplied artwork, with a short scene description for
+# readers who use the transcript without the image. The artwork already has
+# its own balloons, so these lines are transcript material, not a second visual
+# layer.
+LEGACY_VIGNETTE_SCRIPTS: dict[str, tuple[LegacyVignetteScript, ...]] = {
+    "P1_OPEN_1.png": (
+        _legacy_script("Hercule arrives at the Maddogg Investment Kennel as city investors begin to worry.", "Rainy Maddogg Investment Kennel entrance with the detective reading the warning sign.", ("DETECTIVE", "Wealthy dogs across the city are worried. Withdrawals are slowing down at Maddogg Investment Kennel.")),
+        _legacy_script("Nina Newf separates administration from the ledgers while angry clients wait for answers.", "Nina Newf sits at the kennel desk while the detective listens to her administrative role.", ("NINA NEWF", "I'm only administration, Mr. D.O.G. I send out approved files and schedule meetings. I have no authority over payments or ledgers."), ("DETECTIVE", "Clients have been calling—angry. I just forward their concerns.")),
+        _legacy_script("Hazel Hound explains why she trusted the Hound Circle and why the withdrawals now feel personal.", "Hazel Hound describes her investment and the friends who cannot withdraw their money.", ("HAZEL HOUND", "I trusted the club. The Hound Circle Association vetted the opportunity."), ("HAZEL HOUND", "I brought friends in because I believed in it. I never took referral commissions. I invested my own money too. Now my friends can't get their money out. I feel terrible.")),
+        _legacy_script("Silas Setter keeps selling the exclusive opportunity while complaints accumulate.", "Silas Setter pitches an invitation-only investment opportunity to a group of dogs.", ("SILAS SETTER", "This isn't for everyone—it's by invite only. Spots are limited. Don't miss out on steady returns month after month.")),
+        _legacy_script("The statement and complaint boards put smooth returns beside delayed withdrawals and missing answers.", "The detective studies a Maddogg statement, a complaint list and an investigation plan.", ("NARRATOR", "The statement rises every month while withdrawals are delayed, answers are unclear and promises keep slipping.")),
+        _legacy_script("The first investigative question is whether new deposits are paying old investors.", "The detective sits beneath an investigation plan and identifies a possible new-money-for-old-money cycle.", ("DETECTIVE", "If the profits are fake—then someone is paying old investors with new money.")),
+    ),
+    "P1_OPEN_2.png": (
+        _legacy_script("The detective identifies Maddogg Investment Kennel and Blue Bone Partners as the core structure.", "The detective points to the two firms and the two central actors on a case board.", ("DETECTIVE", "These two firms—and these two dogs—sit at the center of this case.")),
+        _legacy_script("The board maps deposits into Blue Bone Partners and payout batches back to earlier investors.", "A pinned scheme diagram shows investors, account 7714, the bank and payout batches.", ("NARRATOR", "New money enters Blue Bone Partners account 7714. Payout batches go to earlier investors. New money in, old money out—that's the engine.")),
+        _legacy_script("Vera Vellum keeps the books smooth by carrying false balances forward.", "Vera Vellum writes in a ledger while investor statements promise steady returns and consistent growth.", ("VERA VELLUM", "I keep the books looking beautiful. I roll false balances forward so the statements always show gains and growth.")),
+        _legacy_script("A clean statement is compared with custody and settlement records that cannot find the trades.", "Two evidence boards contrast polished investor statements with missing custody and settlement activity.", ("NARRATOR", "The papers are real. The trades aren't.")),
+        _legacy_script("Silas Setter continues recruiting even as investors report delayed withdrawals.", "Silas Setter presents an exclusive investment opportunity beside pending investor messages.", ("SILAS SETTER", "I keep recruiting aggressively—even as complaints pile up. I know the signs. I keep selling.")),
+        _legacy_script("The opening closes with the goal of proving control, fabricated records and diverted money.", "The detective states the investigation goal beside a board of known actors and roles.", ("DETECTIVE", "Our goal is clear: prove who controlled the scheme, who fabricated the records, and who received the diverted money.")),
+    ),
+    "P1_CLOSE_1.png": (
+        _legacy_script("The detective confronts Maxwell Maddogg Mutt with the records that disprove a legitimate investment programme.", "Maxwell Maddogg Mutt sits behind the Maddogg desk as the detective presents the case.", ("DETECTIVE", "Mr. Maxwell Maddogg Mutt, the records now show that this was never a legitimate investment program.")),
+        _legacy_script("Later deposits entered account 7714 and earlier payouts followed from the same batch cycle.", "The detective points at a core fraud pattern showing later deposits funding earlier payouts.", ("DETECTIVE", "Later deposits flowed into the Blue Bone Partners account 7714, and earlier payouts went out soon after from the same batch cycle. That's Ponzi behavior. Earlier investors were paid with later investors' money.")),
+        _legacy_script("The financial operator made false reconciliations and routed payments to make the scheme look stable.", "Vera Vellum sits beside a board listing false reconciliations, smooth statements and payment routing.", ("DETECTIVE", "Vera Vellum created false reconciliations, smooth statement positions, and payment routing that made the scheme look stable.")),
+        _legacy_script("Silas Setter knew withdrawals were failing and continued recruiting.", "Silas Setter holds a phone while the board records that recruiting continued after withdrawal trouble.", ("DETECTIVE", "Silas Setter knew withdrawal trouble was working behind the scenes—and kept recruiting anyway.")),
+        _legacy_script("The money trail leads from Blue Bone Partners to Maxwell's personal account.", "The detective points through a diverted-money diagram ending at Maxwell Maddogg Mutt's personal account.", ("DETECTIVE", "The money trail doesn't lie. Diverted funds from Blue Bone Partners ended up in your personal account, Mr. Mutt. You received the diverted money personally.")),
+        _legacy_script("The detective assigns control, financial-operation and recruitment roles and closes the case.", "The detective identifies Maxwell, Vera and Silas beside the final fraud-pattern summary.", ("DETECTIVE", "Maxwell Maddogg Mutt—you were the principal, the controller. Vera Vellum—you were the knowing financial operator. Silas Setter—you were the knowing recruiter."), ("DETECTIVE", "The pattern of deposits, payouts, false statements, and diversion leaves no innocent explanation. This case is closed.")),
+    ),
+    "P1_CLOSE_2.png": (
+        _legacy_script("Hazel is cleared as an unwitting investor rather than a culprit.", "Hazel Hound listens as the detective explains why referral activity did not make her culpable.", ("DETECTIVE", "Hazel, you were an unwitting victim, not a culprit. You referred friends because you believed in the investment and never took referral commissions. Centrality and the Hound-Circle code did not make you culpable.")),
+        _legacy_script("Nina is cleared because she handled approved files without ledger or payment authority.", "Nina Newf sits behind the administration desk while the detective explains her limited permissions.", ("DETECTIVE", "Nina, you shared office infrastructure and sent approved files as directed. You had no ledger-edit or payment authority.")),
+        _legacy_script("The case summary separates the controller, false-book operator and recruiter from the protected actors.", "A case summary board lists Maxwell, Vera and Silas with their separate fraud roles.", ("NARRATOR", "The culprits are separated by role: controller and diversion, false books and routing, recruitment and pressure.")),
+        _legacy_script("The detective apologises to the investors whose losses were hidden by fabricated statements.", "The detective addresses a group of affected investors in the Maddogg office.", ("DETECTIVE", "To you—Bernard, Clara, Gideon, and too many others—I'm sorry. Fabricated statements and smooth returns hid the losses until the scheme became unsustainable.")),
+        _legacy_script("The final diagram explains the affinity referrals, later deposits, false statements and diverted transfers.", "A four-step board shows how referrals, later deposits, false statements and diverted transfers worked together.", ("NARRATOR", "No real investments. No real profits. Just a temporary lie.")),
+        _legacy_script("The detective closes the Maddogg file with a promise to follow the money and protect innocent people.", "The detective holds the closed Maddogg case beside a checklist confirming protection and diversion.", ("DETECTIVE", "The money never lies. Follow it, and the truth always surfaces. Innocent people deserve protection—and that's a promise I never break.")),
+    ),
+    "P2_OPEN_1.png": (
+        _legacy_script("Copper Paw Tools reports a missing payment for real goods and a real invoice.", "Rain falls outside Copper Paw Tools as the detective reads the missing-payment complaint.", ("DETECTIVE", "Copper Paw Tools says a payment went missing. Real goods, real invoice—but the money never arrived.")),
+        _legacy_script("Victor Hound confirms that the order and invoice were sent but the payment failed afterward.", "Victor Hound explains the unpaid Copper Paw Tools order at the customer-relations desk.", ("VICTOR HOUND", "We shipped the order. We sent the invoice. But we haven't been paid. Something went wrong after that.")),
+        _legacy_script("Bea Barkley denies authorising an exceptional payment while travelling.", "Bea Barkley says she did not authorise the urgent payment at an airport desk.", ("BEA BARKLEY", "I'm Bea Barkley. I'm the CEO and I'm travelling all week. I did not authorize any exceptional payment. I didn't even know there was an urgent request.")),
+        _legacy_script("Penny Pug followed an urgent email that appeared to come from Bea.", "Penny Pug describes the urgent payment email beside the accounts-payable records.", ("PENNY PUG", "I got an urgent email that looked like it was from Bea. It said pay today to meet a deadline. I followed our process.")),
+        _legacy_script("The real and forged invoices share an amount and invoice number but use different beneficiary accounts.", "A board compares the legitimate Copper Paw invoice ending 2207 with the forged invoice ending 8842.", ("NARRATOR", "Same numbers, different account. The lookalike domain and altered beneficiary account are the break in the trail.")),
+        _legacy_script("The opening points to CEO impersonation, a compromised mailbox and invoice substitution.", "The detective studies the investigation plan for the CEO-barked-twice case.", ("DETECTIVE", "Looks like CEO impersonation, a compromised mailbox, an invoice substitution. Time to follow the facts—and the money.")),
+    ),
+    "P2_CLOSE_1.png": (
+        _legacy_script("The investigation distinguishes a stolen conversation from a bad invoice.", "The detective studies the CEO impersonation scheme at the investigation office.", ("DETECTIVE", "The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.")),
+        _legacy_script("Rowan coordinated the impersonation, Ivy entered Penny's mailbox and Grant controlled the mule account.", "The detective points to the three culprits and the Nightjar Solutions account 8842.", ("DETECTIVE", "Rowan coordinated the impersonation. Ivy broke into Penny's mailbox. Grant controlled the mule account.")),
+        _legacy_script("Bea, Penny, Conrad and Victor are cleared as victims or properly exposed employees.", "Four protected actors give statements beneath a board marked wrongly exposed and properly cleared.", ("BEA BARKLEY", "I never approved the exceptional payment."), ("PENNY PUG", "My mailbox was compromised."), ("CONRAD CORGI", "I approved what looked like a valid exception."), ("VICTOR HOUND", "We sent the real invoice, not the forged one.")),
+        _legacy_script("The real and forged invoices prove that the account number changed while the identifying numbers stayed the same.", "Two clipped invoices show the same invoice and purchase numbers with accounts 2207 and 8842.", ("NARRATOR", "Lookalike domains hide the altered beneficiary account. The invoice numbers alone do not tell the whole story.")),
+        _legacy_script("The money flow traces the first payment into Nightjar Solutions and then through the mule accounts.", "A money-flow board shows the 420,000 BSC payment and the recovered, returned and stopped amounts.", ("NARRATOR", "The first payment reached Nightjar Solutions. Later payments were held, returned or stopped before disbursement.")),
+        _legacy_script("The close names the impersonation mechanism and clears the people who were used by it.", "The detective closes the CEO Barked Twice file beside the payment-flow evidence.", ("DETECTIVE", "CEO impersonation compromised the mailbox, forged the invoice and substituted the account. Nightjar received the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not culprits. Case closed.")),
+    ),
+    "T1_OPEN_1.png": (
+        _legacy_script("Biscuit Corner is closing when a register discrepancy is reported.", "Rainy Biscuit Corner storefront at closing time.", ("NARRATOR", "Biscuit Corner. Closing time.")),
+        _legacy_script("Nell Newf asks the detective to investigate Register 2.", "Nell Newf speaks with the detective beside the register at Biscuit Corner.", ("NELL NEWF", "Detective, thanks for coming so quickly. You said a register came up short?")),
+        _legacy_script("The register is short by 120 BSC, with 700 counted against an expected 820.", "Nell and the detective compare the Register 2 total and the counted amount.", ("NELL NEWF", "Register 2 is short by 120 BSC."), ("DETECTIVE", "How much should have been there?"), ("NELL NEWF", "820. We counted 700.")),
+        _legacy_script("The evening-shift access record names Buster but does not yet prove that he took the money.", "The detective and Nell discuss Buster Bulldog's access to Register 2.", ("DETECTIVE", "Who worked the drawer?"), ("NELL NEWF", "Buster Bulldog handled the evening shift. Do you know if he took it?"), ("DETECTIVE", "No. I only know the numbers don't match.")),
+        _legacy_script("Nell loads the opening records so the board can compare staff, register activity and the missing amount.", "Opening records for the employee roster, register audit, closing reconciliation and incident report lie on the desk.", ("NELL NEWF", "I loaded the opening records into the case. These tell us who worked, what the register did, and what was missing."), ("DETECTIVE", "Good. We start with what the board already shows.")),
+        _legacy_script("The detective refuses to make Buster a suspect before inspecting the graph.", "The detective asks whether Buster is already a suspect while the opening records remain visible.", ("DETECTIVE", "Is Buster already our suspect?"), ("NELL NEWF", "Not yet."), ("DETECTIVE", "Working Register 2 explains access. It does not prove guilt. Now we follow the graph.")),
+    ),
+    "T1_CLOSE_1.png": (
+        _legacy_script("The case opens with four records linking Buster, Nell, Biscuit Corner and Register 2.", "The detective and Nell stand beside the investigation board and the four opening records.", ("DETECTIVE", "All right. The case opens with four records."), ("DETECTIVE", "Buster Bulldog. Nell Newf. Biscuit Corner. Register 2. That tells you who was around the drawer.")),
+        _legacy_script("Nell agrees that the records show context, while the detective insists on records tied to the missing amount.", "The detective and Nell distinguish context from proof beside the case board.", ("NELL NEWF", "Yes, it shows context."), ("NELL NEWF", "But context is not proof."), ("DETECTIVE", "So we need records tied to the missing 120 BSC."), ("NELL NEWF", "Exactly.")),
+        _legacy_script("The detective asks Genie for records connected to the 120 BSC shortage.", "The detective types a precise Genie question at the case desk.", ("DETECTIVE", "Genie, show the records connected to the 120 BSC shortage."), ("NARRATOR", "A precise question.")),
+        _legacy_script("The records form a chain from login to drawer opening, shortage and admission.", "The detective and Nell inspect the four-record chain that turns access into a testable lead.", ("DETECTIVE", "Now we have a chain. Not just a suspect.")),
+        _legacy_script("Buster logs in, the drawer opens with no sale, the till closes short and a next-day message admits the theft.", "A timeline board connects Buster's login, the manual drawer opening, the shortage and his admission message.", ("DETECTIVE", "First, Buster logs into Register 2. Later, the drawer is opened with no sale. At closing, the till is 120 BSC short. The next morning, Buster sends a message admitting he took the 120.")),
+        _legacy_script("The graph exposes access, action, loss and admission, clearing Nell and supporting the Buster conclusion.", "The detective holds Buster's admission while Nell stands beside the connected records.", ("DETECTIVE", "The graph gives you access, action, loss and admission."), ("NELL NEWF", "Exactly."), ("DETECTIVE", "That makes Buster our culprit—and clears you. Case T1 begins.")),
+    ),
+    "T2_OPEN_1.png": (
+        _legacy_script("The Academy Records Wing introduces a lesson about connections.", "The detective arrives at the Fraud Graph Academy Records Wing in the rain.", ("DETECTIVE", "Academy Records Wing. Another lesson in the books.")),
+        _legacy_script("The analyst frames the lesson as a question about connections.", "The detective and an Academy analyst begin the lesson in the records room.", ("ANALYST", "Detective, tonight's lesson is about connections."), ("DETECTIVE", "What kind of connections?")),
+        _legacy_script("Alpha, Beta and Gamma pay one another in a circular pattern.", "Three company cards show Alpha paying Beta, Beta paying Gamma and Gamma paying Alpha.", ("ANALYST", "Three companies moved money in a circle this morning. Alpha paid Beta. Beta paid Gamma. Gamma paid Alpha."), ("DETECTIVE", "A loop is a pattern, not yet a verdict.")),
+        _legacy_script("Similar Corgi identities create one possible match and one dangerous false merge.", "Three identity cards compare Cypher Corgi, C. Corgi and Cypher Corgi.", ("ANALYST", "There's more. Cypher Corgi and C. Corgi may be the same identity. Cypher Corgi may only be a similar name."), ("DETECTIVE", "So one merge may be right, and another may be dangerously wrong.")),
+        _legacy_script("Blue Bowl Bakery shares infrastructure with the case without necessarily belonging to the fraud.", "Blue Bowl Bakery, a shared address and a circular collar appear as separate evidence cards.", ("ANALYST", "Blue Bowl Bakery shares infrastructure with part of the case, but it may be entirely legitimate."), ("NARRATOR", "Shared infrastructure does not equal fraud.")),
+        _legacy_script("The Academy lesson ends with identity, money and innocence as separate questions.", "The detective lists the investigation plan beside the bakery and identity cards.", ("DETECTIVE", "Confirm the real identity link. Reject the false one. Follow the money. Separate the innocent bakery from the fraud cycle. We test every connection before we trust it.")),
+    ),
+    "T2_CLOSE_1.png": (
+        _legacy_script("The detective explains why Cypher Corgi was merged with C. Corgi but not with the unrelated similar name.", "The detective compares three Corgi identity records with the Academy dog.", ("DETECTIVE", "I merged Cypher Corgi with C. Corgi. The records point to one dog, not two."), ("DETECTIVE", "And Cypher Corgi? A similar name, but a different identity. She stays out of this.")),
+        _legacy_script("The directed payment cycle shows Alpha, Beta and Gamma paying around a circle.", "A chalkboard displays the directed Alpha-Beta-Gamma payment cycle.", ("DETECTIVE", "Alpha paid Beta. Beta paid Gamma. Gamma paid Alpha. The money ran in a circle.")),
+        _legacy_script("Shared administrative device and IP evidence strengthens the identity link.", "Device and IP log boards show the same administrative device and shared logins.", ("DETECTIVE", "Your logins also shared the same administrative device and IP.")),
+        _legacy_script("Blue Bowl Bakery is investigated as shared infrastructure rather than as the fraud mechanism.", "The detective asks about Blue Bowl Bakery beside the bakery storefront.", ("DETECTIVE", "What about the bakery?"), ("DETECTIVE", "Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection, not a conviction.")),
+        _legacy_script("The bakery is cleared because it has no control, direct payments or benefit from the cycle.", "A bakery board marks infrastructure as present but the fraud mechanism as absent.", ("NARRATOR", "Shared address, kiosk and network are infrastructure. No control, no direct payments and no benefit: cleared.")),
+        _legacy_script("The close confirms the correct merge, prevents the false merge and establishes the directed cycle.", "The detective closes the circular-collar case beside the final checklist.", ("DETECTIVE", "Correct merge. False merge prevented. Directed cycle established. Cypher Corgi, you are the primary controller. The pattern is clear. The case is closed.")),
+    ),
+    "T3_OPEN_1.png": (
+        _legacy_script("The City Kennels Department receives a suspicious invoice from Moonlit Advisory.", "The detective stands outside the City Kennels Department Accounts Payable Office in the rain.", ("DETECTIVE", "Case T3 D.O.G. An invoice that may have been paid before it truly existed.")),
+        _legacy_script("Tara Terrier reports that Moonlit Advisory was paid 4,800 BSC while suspicion falls on her department.", "Tara Terrier explains the Moonlit Advisory payment beside the invoice files.", ("TARA TERRIER", "We paid Moonlit Advisory 4,800 BSC for invoice GI-404. Now suspicion is falling on my department.")),
+        _legacy_script("GI-401 is a normalized control example, while GI-404 has the impossible order payment, file and approval.", "Two timeline boards compare the legitimate GI-401 control with the suspicious GI-404 sequence.", ("DETECTIVE", "Not every odd date is fraud. Take invoice GI-401—it only looks strange because of time zones."), ("DETECTIVE", "But GI-404 is different. The payment happened before the file and approval existed.")),
+        _legacy_script("The GI-404 chronology shows payment before file creation, vendor login and approval.", "A chronology board marks the GI-404 payment before the file, login and approval.", ("DETECTIVE", "For GI-404, the payment precedes the file, login, and approval. This is an impossible business sequence.")),
+        _legacy_script("Statements and access records conflict, so the case protects Tara while it checks the independent evidence.", "Milo Mutt and Tara Terrier statements sit beside Tara's access records and a comparative-evidence folder.", ("MILO MUTT", "Tara requested backdating from them to get paid faster."), ("TARA TERRIER", "I did not request any backdating. I follow the process."), ("DETECTIVE", "We don't accuse. We verify. Let the records speak.")),
+        _legacy_script("The investigation plan asks Genie to normalize time, identify control and protect Tara unless evidence implicates her.", "The detective lists precise Genie questions, UTC normalization, control, missing documents and protection for Tara.", ("DETECTIVE", "Ask precise questions. Normalize the times. Check the sources. Don't jump to blame. Justice for the kennels depends on the truth.")),
+    ),
+    "T3_CLOSE_1.png": (
+        _legacy_script("The records establish who controlled Moonlit Advisory and where the 4,800 BSC went.", "The detective interviews Vera Vizsla beneath the Moonlit Advisory sign.", ("DETECTIVE", "The records have established who controlled Moonlit Advisory and where the 4,800 BSC payment went.")),
+        _legacy_script("The ownership and payment boards connect Vera Vizsla to Moonlit Advisory and the received payment.", "A control-and-payment board identifies Vera Vizsla and account 4040 as the payment destination.", ("DETECTIVE", "You, Vera Vizsla, controlled the company that received the money.")),
+        _legacy_script("The GI-404 chronology shows payment before file creation, vendor login and approval.", "The detective points at the GI-404 chronology with the impossible payment-first sequence.", ("DETECTIVE", "For GI-404, the payment precedes the file, login, and approval. This is an impossible business sequence.")),
+        _legacy_script("GI-401 remains a legitimate normalized control; GI-404 does not.", "A comparative board marks GI-401 legitimate and GI-404 an impossible sequence.", ("DETECTIVE", "Not every odd date is fraud. GI-401 was legitimate after normalization. GI-404 is not.")),
+        _legacy_script("Milo's statement is weighed against independent records that protect Tara.", "The detective compares Milo Mutt's statement with Tara Terrier's protected access records.", ("DETECTIVE", "Milo Mutt's statement was heard, but the independent records outweigh it.")),
+        _legacy_script("The case closes with Vera identified and Tara protected with high confidence.", "The detective presents the T3 summary checklist beside the protected Tara record.", ("DETECTIVE", "The facts lead to one conclusion. Vera Vizsla is the primary culprit. Tara Terrier is protected. This case is closed—with high confidence.")),
+    ),
+    "A1_OPEN_1.png": (
+        _legacy_script("Bone Ledger Capital looks polished from the sidewalk, but the complaint says the books are polished too.", "Rainy Bone Ledger Capital entrance with the detective studying the polished financial office.", ("DETECTIVE", "Bone Ledger Capital looked polished from the sidewalk. The complaint said the books were polished too.")),
+        _legacy_script("Nora Newf describes steady statements while lenders keep asking about obligations that never stay on the page.", "Nora Newf reviews quarterly statements while hidden liabilities become the question.", ("NORA NEWF", "The statements show steady strength, but lenders keep asking about obligations that never seem to stay on the page."), ("DETECTIVE", "Hidden liabilities? That's what it feels like.")),
+        _legacy_script("Custody records do not fully match the assets listed in the reports.", "Curtis Collie compares the assets schedule with the custody register.", ("CURTIS COLLIE", "Some assets listed in their reports do not fully match what custody records actually hold."), ("DETECTIVE", "So the statements may be claiming more than custody can verify.")),
+        _legacy_script("April Airedale distinguishes a legitimate River Kennel SPV from the Hollow Bone structure.", "April Airedale compares legitimate River Kennel Leasing with the debt-heavy Hollow Bone Funding SPV.", ("APRIL AIREDALE", "Not every SPV is a trick. River Kennel Leasing has a real asset and a real purpose."), ("APRIL AIREDALE", "But Hollow Bone Funding keeps absorbing debt, guarantees, and journals that don't make clean economic sense.")),
+        _legacy_script("The boardroom suggests false journals and shell-like entities are hiding the published picture.", "Bruno Bloodhound and Clara Cocker review journals and ledger entries in the accounting office.", ("NARRATOR", "Someone may be using false journals and shell-like entities to keep the published picture clean.")),
+        _legacy_script("The case is about hidden debt, polished numbers and accounting used as camouflage.", "The detective opens the Bone Ledger investigation plan beneath a lamp.", ("DETECTIVE", "This one isn't about a missing cash drawer. It's about hidden debt, polished numbers, and who turned accounting into camouflage.")),
+    ),
+    "A1_CLOSE_1.png": (
+        _legacy_script("The public numbers were polished while liabilities were pushed out of sight.", "The detective studies the polished-statements-to-hidden-liabilities flowchart.", ("DETECTIVE", "The pattern is clear now. The public numbers were polished, but the liabilities were pushed out of sight.")),
+        _legacy_script("The structure board identifies Bruno as controller and Clara as the bookkeeper who maintained the camouflage.", "A board lists Bruno Bloodhound as principal controller and Clara Cocker as chief bookkeeper.", ("DETECTIVE", "Bruno controlled the structure. Clara kept the ledger camouflage working.")),
+        _legacy_script("Protected actors are separated from sham structures and false journals.", "Nora, Curtis and April appear under a protected-actors heading beside the SPV comparison.", ("NARRATOR", "The reported, verified and reviewed actors did not control the scheme.")),
+        _legacy_script("The investigation distinguishes a legitimate SPV with purpose from a sham SPV hiding obligations.", "The detective compares River Kennel Leasing's legitimate purpose with Hollow Bone Funding's sham indicators.", ("DETECTIVE", "An SPV isn't guilty by existing. The question is whether it holds a real purpose—or hides a liability.")),
+        _legacy_script("The money and liability flow shows hidden loans, false journals and intercompany obligations moved out of view.", "A flowchart traces lenders through Bone Ledger Capital into Hollow Bone Funding and hidden obligations.", ("NARRATOR", "The ledger was used to move risk out of view, not out of existence.")),
+        _legacy_script("The case closes with Bruno and Clara responsible while Nora, Curtis and April are protected.", "The detective closes the Bone Ledger file beside the final case summary.", ("DETECTIVE", "Bruno Bloodhound and Clara Cocker used sham structures, false journals, and hidden guarantees to mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale are protected. Case closed.")),
+    ),
+}
+
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +178,12 @@ class PanelSpec:
     detective: str
     partner: str
     style: str = "speech"
+    sheet_page: int | None = None
+    vignette: int | None = None
+    embedded_dialogue: bool = False
+    alt_text: str | None = None
+    dialogue: tuple[tuple[str, str], ...] | None = None
+    branch_note: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,6 +198,34 @@ class CaseSpec:
 
 def p(source: str, caption: str, detective: str, partner: str, style: str = "speech") -> PanelSpec:
     return PanelSpec(source, caption, detective, partner, style)
+
+
+def _legacy_panel_specs(case: CaseSpec, kind: str, panels: tuple[PanelSpec, ...], variant: str | None = None) -> tuple[PanelSpec, ...]:
+    """Expand each supplied 2x3 sheet into six explicitly authored vignettes."""
+
+    expanded: list[PanelSpec] = []
+    for sheet_page, source in enumerate(LEGACY_SHEETS.get(case.code, {}).get(kind, ()), start=1):
+        base = panels[min(sheet_page - 1, len(panels) - 1)]
+        scripts = LEGACY_VIGNETTE_SCRIPTS.get(source)
+        if scripts is None or len(scripts) != LEGACY_VIGNETTE_COUNT:
+            raise KeyError(f"Missing explicit legacy vignette script for {source}")
+        for vignette, authored in enumerate(scripts, start=1):
+            expanded.append(
+                PanelSpec(
+                    source=source,
+                    caption=authored.caption,
+                    detective=authored.dialogue[0][1] if authored.dialogue else base.detective,
+                    partner=authored.dialogue[1][1] if len(authored.dialogue) > 1 else base.partner,
+                    style=base.style,
+                    sheet_page=sheet_page,
+                    vignette=vignette,
+                    embedded_dialogue=True,
+                    alt_text=authored.alt_text,
+                    dialogue=authored.dialogue,
+                    branch_note=(f"{variant.title()} outcome: {base.caption}" if variant else None),
+                )
+            )
+    return tuple(expanded)
 
 
 CASES: tuple[CaseSpec, ...] = (
@@ -411,8 +597,12 @@ CASES: tuple[CaseSpec, ...] = (
 
 
 def _bubble(panel: PanelSpec, panel_id: str, speaker: str, text: str, *, appear: int, x: int, y: int, w: int, h: int, origin_x: int, origin_y: int) -> dict[str, Any]:
+    # Bubble ids are contract identifiers, not display labels.  Some of the
+    # authored legacy dialogue uses a character name (for example ``NELL
+    # NEWF``), so normalize whitespace/punctuation before writing the id.
+    speaker_token = re.sub(r"[^a-z0-9_-]+", "-", speaker.lower()).strip("-")
     return {
-        "id": f"{panel_id.lower()}-{speaker.lower()}",
+        "id": f"{panel_id.lower()}-{speaker_token}",
         "speaker": speaker,
         "text": text,
         "appear_ms": appear,
@@ -425,15 +615,99 @@ def _bubble(panel: PanelSpec, panel_id: str, speaker: str, text: str, *, appear:
     }
 
 
-def _panel(case: CaseSpec, kind: str, variant: str | None, index: int, spec: PanelSpec) -> dict[str, Any]:
+def _crop_legacy_sheet(source_path: Path, target_path: Path, *, case_code: str, sheet_page: int, vignette: int) -> None:
+    """Write one deterministic vignette crop from a supplied comic sheet."""
+
+    if vignette < 1 or vignette > LEGACY_VIGNETTE_COUNT:
+        raise ValueError(f"Invalid legacy vignette index: {vignette}")
+    with Image.open(source_path) as source:
+        image = ImageOps.exif_transpose(source).convert("RGB")
+        width, height = image.size
+        if height <= width * 1.1:
+            raise ValueError(
+                f"Legacy source {source_path.name} is not a 2x3 portrait sheet; "
+                "pass --legacy-source-root pointing to the supplied composite sheets"
+            )
+        margin = max(2, round(min(width, height) * 0.004))
+        left, top, right = margin, margin, width - margin
+        bottom = round(height * (0.945 if case_code in LEGACY_TITLE_STRIP_CODES else 0.998))
+        bottom = max(top + 3, bottom - margin)
+        grid_width = right - left
+        grid_height = bottom - top
+        column = (vignette - 1) % 2
+        row = (vignette - 1) // 2
+        cell_width = grid_width / 2
+        cell_height = grid_height / 3
+        # Leave a deliberate safety gutter around every cell. The source
+        # sheets have dark editorial rules that are visually close to the
+        # artwork; a tiny crop margin leaks the next row/column into the
+        # playable vignette at the browser's image edge.
+        gap = max(14, round(min(width, height) * 0.02))
+        x0 = round(left + column * cell_width) + gap
+        x1 = round(left + (column + 1) * cell_width) - gap
+        y0 = round(top + row * cell_height) + gap
+        y1 = round(top + (row + 1) * cell_height) - gap
+        if x1 <= x0 or y1 <= y0:
+            raise ValueError(f"Could not crop vignette {vignette} from {source_path.name}")
+        target_path.parent.mkdir(parents=True, exist_ok=True)
+        image.crop((x0, y0, x1, y1)).save(target_path, format="PNG", optimize=True)
+
+
+def _source_path(source_name: str, *, legacy_source_root: Path) -> Path:
+    is_legacy_sheet = any(source_name in sheets[kind] for sheets in LEGACY_SHEETS.values() for kind in sheets)
+    if is_legacy_sheet:
+        candidate = legacy_source_root / source_name
+        if candidate.is_file():
+            return candidate
+        raise FileNotFoundError(
+            f"Missing legacy composite source: {candidate}. "
+            "Pass --legacy-source-root <folder containing P1_OPEN_1.png, ...> "
+            "or set FGA_LEGACY_SOURCE_ROOT before running the generator."
+        )
+    return SOURCE_ROOT / source_name
+
+
+def _art_metadata(spec: PanelSpec, *, kind: str, variant: str | None) -> tuple[str, str, bool]:
+    """Return auditable provenance, branch art and fallback status for a panel."""
+
+    if spec.sheet_page is not None:
+        return "legacy-sheet", "LEGACY_SHEET", False
+    source_token = spec.source.upper()
+    if source_token.startswith("ENV-"):
+        return "shared-environment", "ENVIRONMENT", True
+    match = re.search(r"-(OPEN|CLEAN|PARTIAL|COLD|BUDGET)-", source_token)
+    art_variant = match.group(1) if match else "AUTHORED"
+    expected_variant = {"EXCELLENT": "CLEAN", "PARTIAL": "PARTIAL", "FAILED": "COLD"}.get(variant)
+    fallback = kind == "CLOSING" and expected_variant is not None and art_variant != expected_variant
+    return "case-specific", art_variant, fallback
+
+
+def _panel(case: CaseSpec, kind: str, variant: str | None, index: int, spec: PanelSpec, *, legacy_source_root: Path) -> dict[str, Any]:
     variant_token = f"_{variant}" if variant else ""
-    target_name = f"{case.code}_{kind}_{case.case_id}{variant_token}_{index:02d}.png"
-    source_path = SOURCE_ROOT / spec.source
+    # A legacy source sheet is fixed artwork shared by the three possible
+    # closing outcomes. The branch-specific dialogue remains in YAML, while
+    # the crop itself is stored once instead of tripling the binary payload.
+    asset_variant_token = "" if spec.sheet_page is not None else variant_token
+    if spec.sheet_page is not None and spec.vignette is not None:
+        target_name = f"{case.code}_{kind}_{case.case_id}{asset_variant_token}_{spec.sheet_page:02d}_{spec.vignette:02d}.png"
+    else:
+        target_name = f"{case.code}_{kind}_{case.case_id}{asset_variant_token}_{index:02d}.png"
+    source_path = _source_path(spec.source, legacy_source_root=legacy_source_root)
     if not source_path.is_file():
         raise FileNotFoundError(f"Missing source panel asset: {source_path}")
     TARGET_ROOT.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source_path, TARGET_ROOT / target_name)
+    target_path = TARGET_ROOT / target_name
+    if spec.sheet_page is not None and spec.vignette is not None:
+        _crop_legacy_sheet(source_path, target_path, case_code=case.code, sheet_page=spec.sheet_page, vignette=spec.vignette)
+    else:
+        shutil.copy2(source_path, target_path)
     panel_id = f"{case.code}_{kind}_{case.case_id}{variant_token}_{index:02d}"
+    dialogue = spec.dialogue or (("DETECTIVE", spec.detective), ("PARTNER", spec.partner))
+    transcript_parts = [spec.caption, *(f"{speaker}: {text}" for speaker, text in dialogue)]
+    if spec.branch_note:
+        transcript_parts.append(spec.branch_note)
+    transcript = " ".join(transcript_parts)
+    art_source, art_variant, art_fallback = _art_metadata(spec, kind=kind, variant=variant)
     return {
         "id": panel_id,
         "position": index,
@@ -442,23 +716,43 @@ def _panel(case: CaseSpec, kind: str, variant: str | None, index: int, spec: Pan
         "transition": ("fade", "slide-left", "zoom", "cut")[index % 4],
         "effect": ("rain", "lamp-flicker", "still", "ink-wash")[index % 4],
         "caption": spec.caption,
+        "alt_text": spec.alt_text or f"{case.title}, {kind.lower()} vignette {index}: {spec.caption}",
+        "transcript": transcript,
+        "embedded_dialogue": spec.embedded_dialogue,
+        "art_source": art_source,
+        "art_variant": art_variant,
+        "art_fallback": art_fallback,
         "bubbles": [
-            _bubble(spec, panel_id, "DETECTIVE", spec.detective, appear=300, x=5, y=5, w=37, h=24, origin_x=72, origin_y=100),
-            _bubble(spec, panel_id, "PARTNER", spec.partner, appear=2600, x=56, y=8, w=37, h=24, origin_x=15, origin_y=100),
+            _bubble(
+                spec,
+                panel_id,
+                speaker,
+                text,
+                appear=300 + dialogue_index * 1800,
+                x=5 if dialogue_index % 2 == 0 else 56,
+                y=5 if dialogue_index % 2 == 0 else 8,
+                w=37,
+                h=24,
+                origin_x=72 if dialogue_index % 2 == 0 else 15,
+                origin_y=100,
+            )
+            for dialogue_index, (speaker, text) in enumerate(dialogue)
         ],
     }
 
 
-def _sequence(case: CaseSpec, kind: str, panels: tuple[PanelSpec, ...], variant: str | None = None) -> dict[str, Any]:
+def _sequence(case: CaseSpec, kind: str, panels: tuple[PanelSpec, ...], variant: str | None = None, *, legacy_source_root: Path) -> dict[str, Any]:
+    if LEGACY_SHEETS.get(case.code, {}).get(kind):
+        panels = _legacy_panel_specs(case, kind, panels, variant)
     return {
         "sequence_id": f"{case.case_id}_{kind}{f'_{variant}' if variant else ''}",
         "transition_in": "ink-wash" if kind == "OPENING" else "film-burn",
         "transition_out": "fade",
-        "panels": [_panel(case, kind, variant, index, spec) for index, spec in enumerate(panels, 1)],
+        "panels": [_panel(case, kind, variant, index, spec, legacy_source_root=legacy_source_root) for index, spec in enumerate(panels, 1)],
     }
 
 
-def _script(case: CaseSpec) -> dict[str, Any]:
+def _script(case: CaseSpec, *, legacy_source_root: Path) -> dict[str, Any]:
     return {
         "schema_version": "fga16-comic-v1",
         "case_id": case.case_id,
@@ -472,19 +766,30 @@ def _script(case: CaseSpec) -> dict[str, Any]:
         "voice": {"enabled": True, "language": "en-US", "rate": 1.0, "pitch": 1.0},
         "defaults": {"duration_ms": 5600, "transition": "fade", "effect": "still", "typewriter": {"chars_per_second": 38, "cursor": True}},
         "sequences": {
-            "opening": _sequence(case, "OPENING", case.opening),
-            "closing": {"variants": {variant: _sequence(case, "CLOSING", panels, variant) for variant, panels in case.closing.items()}},
+            "opening": _sequence(case, "OPENING", case.opening, legacy_source_root=legacy_source_root),
+            "closing": {"variants": {variant: _sequence(case, "CLOSING", panels, variant, legacy_source_root=legacy_source_root) for variant, panels in case.closing.items()}},
         },
     }
 
 
-def build(*, write: bool) -> dict[str, Any]:
+def _sequence_panel_count(case: CaseSpec, kind: str, panels: tuple[PanelSpec, ...]) -> int:
+    if LEGACY_SHEETS.get(case.code, {}).get(kind):
+        return len(LEGACY_SHEETS[case.code][kind]) * LEGACY_VIGNETTE_COUNT
+    return len(panels)
+
+
+def build(*, write: bool, legacy_source_root: Path | None = None) -> dict[str, Any]:
+    legacy_source_root = legacy_source_root or SOURCE_ROOT
     written: list[str] = []
-    panel_count = sum(len(case.opening) + sum(len(panels) for panels in case.closing.values()) for case in CASES)
+    panel_count = sum(
+        _sequence_panel_count(case, "OPENING", case.opening)
+        + sum(_sequence_panel_count(case, "CLOSING", panels) for panels in case.closing.values())
+        for case in CASES
+    )
     if write:
         TARGET_ROOT.mkdir(parents=True, exist_ok=True)
     for case in CASES:
-        script = _script(case) if write else None
+        script = _script(case, legacy_source_root=legacy_source_root) if write else None
         path = CASE_ROOT / case.package_slug / "narrative" / "comic.yaml"
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -496,8 +801,14 @@ def build(*, write: bool) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="write YAML scripts and copy every panel asset")
+    parser.add_argument(
+        "--legacy-source-root",
+        type=Path,
+        default=Path(os.environ.get("FGA_LEGACY_SOURCE_ROOT", str(SOURCE_ROOT))),
+        help="directory containing the supplied composite legacy sheets (P1_OPEN_1.png, etc.)",
+    )
     args = parser.parse_args()
-    print(json.dumps(build(write=args.write), indent=2))
+    print(json.dumps(build(write=args.write, legacy_source_root=args.legacy_source_root), indent=2))
     return 0
 
 
