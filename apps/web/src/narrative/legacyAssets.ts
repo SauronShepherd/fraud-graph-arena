@@ -9,11 +9,14 @@ export const LEGACY_SELECTION_ART = {
 } as const;
 
 export const LEGACY_AUDIO_SOURCES: Record<string, string> = {
-  "legacy-navigation-theme": "/assets/legacy/audio/legacy-navigation-theme.mp3",
-  "legacy-p1-opening": "/assets/legacy/audio/legacy-p1-opening.mp3",
-  "legacy-p1-closing": "/assets/legacy/audio/legacy-p1-closing.mp3",
-  "legacy-p2-opening": "/assets/legacy/audio/legacy-p2-opening.mp3",
-  "legacy-p2-closing": "/assets/legacy/audio/legacy-p2-closing.mp3",
+  "menu-selection": "/assets/legacy/audio/00-the-alibi-that-blinked.mp3",
+  "radio-case-open": "/assets/legacy/audio/05-the-witness-wore-plaid.mp3",
+  "radio-case-close": "/assets/legacy/audio/35-a-motive-in-three-easy-payments.mp3",
+  "other-navigation-theme": "/assets/legacy/audio/other-navigation-theme.mp3",
+  "case-open-p1": "/assets/legacy/audio/case-open-p1.mp3",
+  "case-close-p1": "/assets/legacy/audio/case-close-p1.mp3",
+  "case-open-p2": "/assets/legacy/audio/case-open-p2.mp3",
+  "case-close-p2": "/assets/legacy/audio/case-close-p2.mp3",
 };
 
 export function legacyAudioSource(assetId: string): string | null {

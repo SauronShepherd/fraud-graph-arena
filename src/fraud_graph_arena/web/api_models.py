@@ -87,6 +87,7 @@ class RoundResponse(ApiModel):
     started_at: datetime | None
     intro_completed_at: datetime | None
     credits_remaining: int = Field(ge=0)
+    time_remaining_seconds: int = Field(ge=0)
     version: int = Field(ge=1)
     submitted_at: datetime | None = None
     submission_id: str | None = None
@@ -104,6 +105,7 @@ class RoundResponse(ApiModel):
 class GenieQueryRequest(ApiModel):
     question: str = Field(min_length=1, max_length=4000)
     target: Literal["AUTO", "LOCAL", "LAKEBASE", "DATABRICKS_SQL", "GENIE"] = "AUTO"
+    mode: Literal["NORMAL", "GRAPHFRAMES", "ZINGG", "GENIE"] = "NORMAL"
     max_operations: int = Field(default=8, ge=1, le=16)
 
 
@@ -555,6 +557,8 @@ class WorkspaceResponse(ApiModel):
     action_costs: dict[str, int]
     claim_options: list[EvidenceClaimOption]
     submission_available: bool
+    coins_start: int = Field(ge=0)
+    time_start_seconds: int = Field(ge=0)
     graph: GraphResponse
 
 

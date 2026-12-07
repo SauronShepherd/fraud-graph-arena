@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from fraud_graph_arena.catalogue import CaseSummary, CatalogueService
-from fraud_graph_arena.rounds.domain import Round, RoundStatus
+from fraud_graph_arena.rounds.domain import DEFAULT_TIME_REMAINING_SECONDS, Round, RoundStatus
 from fraud_graph_arena.rounds.service import RoundService
 from fraud_graph_arena.shared.errors import ConflictError
 
@@ -30,6 +30,8 @@ class WorkspaceProjection:
     action_costs: dict[str, int]
     claim_options: tuple[dict[str, str | bool], ...]
     submission_available: bool
+    coins_start: int
+    time_start_seconds: int
     graph: dict
 
 
@@ -62,6 +64,18 @@ def _claim_options(package: "CasePackage | None") -> tuple[dict[str, str | bool]
             }
         )
     return tuple(options)
+
+
+def _published_suspect_count(package: "CasePackage | None") -> int:
+    """Expose only the authored count, never protected suspect identities."""
+    if package is None or package.kind != "canonical":
+        return 0
+    primary_markers = ("PRIMARY", "PRINCIPAL", "CONTROLLER", "MASTERMIND", "CULPRIT")
+    return sum(
+        1
+        for row in package.rows("truth/entities.csv")
+        if any(marker in f"{row.get('expected_classification', '')} {row.get('operational_role', '')}".upper() for marker in primary_markers)
+    )
 
 class WorkspaceService:
     def __init__(self, rounds: RoundService, catalogue: CatalogueService, *, graph_provider: object | None = None) -> None:
@@ -113,10 +127,12 @@ class WorkspaceService:
             path.name,
             "GRAPH_READY" if graph["nodes"] else "NO_EVIDENCE_REVEALED",
             len(graph["nodes"]),
-            0,
+            _published_suspect_count(package),
             tuple(actions),
             action_costs,
             _claim_options(package),
             submission_available,
+            int(package.initial_credits) if package is not None else int(round_.credits_remaining),
+            DEFAULT_TIME_REMAINING_SECONDS,
             graph,
         )

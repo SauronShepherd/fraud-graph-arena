@@ -32,6 +32,13 @@ function isNavigationScreen(screen: string): boolean {
   return screen === "LAUNCH" || screen === "PATH_SELECTION" || screen === "CASE_SELECTION";
 }
 
+function isGameMusicScreen(screen: string): boolean {
+  // The same user gesture that opens the game authorises the soundtrack for
+  // the persistent investigation board.  Keep it alive across the route
+  // transition instead of stopping the only music element at board entry.
+  return isNavigationScreen(screen);
+}
+
 function navigationAudioAllowed(): boolean {
   if (typeof window === "undefined") return true;
   try {
@@ -69,11 +76,29 @@ export function App() {
   useEffect(() => {
     const audio = navigationMusic.current;
     if (!audio || !navigationMusicStarted) return;
-    if (!isNavigationScreen(screen) || !navigationAudioAllowed()) {
+    if (!isGameMusicScreen(screen) || !navigationAudioAllowed()) {
       audio.pause();
       return;
     }
     playAudioSafely(audio);
+  }, [navigationMusicStarted, screen]);
+  useEffect(() => {
+    if (screen !== "INVESTIGATION_BOARD" || navigationMusicStarted) return;
+    const resumeGameMusic = () => {
+      if (!navigationAudioAllowed()) return;
+      setNavigationMusicStarted(true);
+      const audio = navigationMusic.current;
+      if (audio) {
+        audio.volume = 0.62;
+        playAudioSafely(audio);
+      }
+    };
+    window.addEventListener("pointerdown", resumeGameMusic, { once: true });
+    window.addEventListener("keydown", resumeGameMusic, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", resumeGameMusic);
+      window.removeEventListener("keydown", resumeGameMusic);
+    };
   }, [navigationMusicStarted, screen]);
   const handleTransitionComplete = useCallback((completedPlan: TransitionPlan) => {
     navigate(locationFor(screenDefinitions.get(completedPlan.target)!, completedPlan.context), { replace: completedPlan.history === "REPLACE" });
@@ -111,12 +136,16 @@ export function App() {
       playAudioSafely(audio);
     }
     if (!document.fullscreenElement) void document.documentElement.requestFullscreen?.().catch(() => undefined);
+    // The approved launch gate is the only landing screen.  Entering it goes
+    // straight to path selection; the obsolete empty-board interstitial is
+    // never rendered in the playable flow.
+    navigate("/paths", { replace: true });
   };
   return (
     <div className={`app-shell app-shell--${screen.toLowerCase()}`}>
       <img className="game-background" src={background} alt="" aria-hidden="true" />
       <div className="game-background__scrim" aria-hidden="true" />
-      <audio ref={navigationMusic} data-navigation-music src={LEGACY_AUDIO_SOURCES["legacy-navigation-theme"]} preload="auto" loop aria-label="Fraud Graph Arena navigation music" />
+      <audio ref={navigationMusic} data-game-music data-navigation-music src={LEGACY_AUDIO_SOURCES["menu-selection"]} preload="auto" loop aria-label="Fraud Graph Arena menu music" />
       <div className="app-content" aria-hidden={screen === "LAUNCH" && !launchOpen ? true : undefined}>
         <TransitionCoordinator plan={transitionPlan} onComplete={handleTransitionComplete} />
         <header className="masthead">
