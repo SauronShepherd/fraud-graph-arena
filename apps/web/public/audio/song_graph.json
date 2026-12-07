@@ -3,8 +3,8 @@
   "source_tags_schema": "fga-radio-song-tags-v1",
   "k": 4,
   "graph_weights": {
-    "music": 0.7,
-    "instruments": 0.3
+    "music": 1.0,
+    "instruments": 0.0
   },
   "nodes": [
     {
@@ -255,6 +255,58 @@
         0.48,
         0.35,
         0.09,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "legacy_audio_ac1eb77acea583ac42c0",
+      "title": "The Witness Wore Plaid",
+      "role": "case_open",
+      "memberships": {
+        "slow": 0.82,
+        "fast": 0.18,
+        "energetic": 0.7,
+        "sad": 0.84,
+        "melancholic": 0.7,
+        "joyful": 0.06,
+        "warm": 0.1,
+        "hopeful": 0.0,
+        "tense": 0.57,
+        "calm": 0.24,
+        "focused": 0.08
+      },
+      "vector": [
+        0.467,
+        0.358,
+        0.639,
+        0.191,
+        0.0,
+        0.896,
+        0.78,
+        0.283,
+        0.851,
+        0.889,
+        0.535,
+        0.82,
+        0.18,
+        0.7,
+        0.84,
+        0.7,
+        0.06,
+        0.1,
+        0.0,
+        0.57,
+        0.24,
+        0.08,
         0.0,
         0.0,
         0.0,
@@ -1776,6 +1828,58 @@
       ]
     },
     {
+      "id": "legacy_audio_269b910e0d8aaaf57258",
+      "title": "A Motive in Three Easy Payments",
+      "role": "case_close",
+      "memberships": {
+        "slow": 0.82,
+        "fast": 0.18,
+        "energetic": 0.11,
+        "sad": 0.0,
+        "melancholic": 0.17,
+        "joyful": 0.52,
+        "warm": 0.57,
+        "hopeful": 0.39,
+        "tense": 0.4,
+        "calm": 0.5,
+        "focused": 0.05
+      },
+      "vector": [
+        0.338,
+        0.67,
+        0.532,
+        0.244,
+        0.0,
+        0.433,
+        1.0,
+        0.053,
+        1.0,
+        1.0,
+        0.194,
+        0.82,
+        0.18,
+        0.11,
+        0.0,
+        0.17,
+        0.52,
+        0.57,
+        0.39,
+        0.4,
+        0.5,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
       "id": "legacy_audio_96dace29b7f313fa78fe",
       "title": "The Detective Charges by Clue",
       "role": "radio_gameplay",
@@ -3206,6 +3310,26 @@
       "weight": 0.994398
     },
     {
+      "source": "legacy_audio_269b910e0d8aaaf57258",
+      "target": "legacy_audio_386cc2059ee24f34411f",
+      "weight": 0.961169
+    },
+    {
+      "source": "legacy_audio_269b910e0d8aaaf57258",
+      "target": "legacy_audio_96dace29b7f313fa78fe",
+      "weight": 0.949755
+    },
+    {
+      "source": "legacy_audio_269b910e0d8aaaf57258",
+      "target": "legacy_audio_bc1031a81f1a4e25ca0c",
+      "weight": 0.959614
+    },
+    {
+      "source": "legacy_audio_269b910e0d8aaaf57258",
+      "target": "legacy_audio_d87577c90b952d3f948c",
+      "weight": 0.947481
+    },
+    {
       "source": "legacy_audio_2c9f859af66d80879e0a",
       "target": "legacy_audio_20b4946bf84e2a35642b",
       "weight": 0.947481
@@ -3247,8 +3371,8 @@
     },
     {
       "source": "legacy_audio_386cc2059ee24f34411f",
-      "target": "legacy_audio_20b4946bf84e2a35642b",
-      "weight": 0.932271
+      "target": "legacy_audio_269b910e0d8aaaf57258",
+      "weight": 0.961169
     },
     {
       "source": "legacy_audio_386cc2059ee24f34411f",
@@ -3632,6 +3756,11 @@
     },
     {
       "source": "legacy_audio_96dace29b7f313fa78fe",
+      "target": "legacy_audio_269b910e0d8aaaf57258",
+      "weight": 0.949755
+    },
+    {
+      "source": "legacy_audio_96dace29b7f313fa78fe",
       "target": "legacy_audio_386cc2059ee24f34411f",
       "weight": 0.94988
     },
@@ -3639,11 +3768,6 @@
       "source": "legacy_audio_96dace29b7f313fa78fe",
       "target": "legacy_audio_849bcc699c4eac01d288",
       "weight": 0.94252
-    },
-    {
-      "source": "legacy_audio_96dace29b7f313fa78fe",
-      "target": "legacy_audio_bc1031a81f1a4e25ca0c",
-      "weight": 0.940018
     },
     {
       "source": "legacy_audio_9b862685fc309554a6fb",
@@ -3704,6 +3828,26 @@
       "source": "legacy_audio_a43e15bcad9da7507d27",
       "target": "legacy_audio_bc1031a81f1a4e25ca0c",
       "weight": 0.956681
+    },
+    {
+      "source": "legacy_audio_ac1eb77acea583ac42c0",
+      "target": "legacy_audio_20b4946bf84e2a35642b",
+      "weight": 0.933738
+    },
+    {
+      "source": "legacy_audio_ac1eb77acea583ac42c0",
+      "target": "legacy_audio_849bcc699c4eac01d288",
+      "weight": 0.928999
+    },
+    {
+      "source": "legacy_audio_ac1eb77acea583ac42c0",
+      "target": "legacy_audio_d2fec3b6970f44a982c9",
+      "weight": 0.924231
+    },
+    {
+      "source": "legacy_audio_ac1eb77acea583ac42c0",
+      "target": "legacy_audio_d4f012622a8e9cf9498a",
+      "weight": 0.955841
     },
     {
       "source": "legacy_audio_ac7654b191aaaeaf6443",
@@ -3847,8 +3991,8 @@
     },
     {
       "source": "legacy_audio_bc1031a81f1a4e25ca0c",
-      "target": "legacy_audio_2c9f859af66d80879e0a",
-      "weight": 0.940223
+      "target": "legacy_audio_269b910e0d8aaaf57258",
+      "weight": 0.959614
     },
     {
       "source": "legacy_audio_bc1031a81f1a4e25ca0c",
@@ -4007,13 +4151,13 @@
     },
     {
       "source": "legacy_audio_d4f012622a8e9cf9498a",
-      "target": "legacy_audio_76f9db1307ca4bc7f568",
-      "weight": 0.887733
+      "target": "legacy_audio_269b910e0d8aaaf57258",
+      "weight": 0.894557
     },
     {
       "source": "legacy_audio_d4f012622a8e9cf9498a",
-      "target": "legacy_audio_9b862685fc309554a6fb",
-      "weight": 0.891044
+      "target": "legacy_audio_ac1eb77acea583ac42c0",
+      "weight": 0.955841
     },
     {
       "source": "legacy_audio_d4f012622a8e9cf9498a",
@@ -4067,8 +4211,8 @@
     },
     {
       "source": "legacy_audio_d87577c90b952d3f948c",
-      "target": "legacy_audio_386cc2059ee24f34411f",
-      "weight": 0.932538
+      "target": "legacy_audio_269b910e0d8aaaf57258",
+      "weight": 0.947481
     },
     {
       "source": "legacy_audio_d87577c90b952d3f948c",

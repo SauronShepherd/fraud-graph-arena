@@ -43,25 +43,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 224.96,
         "tempo_bpm": 129.2,
         "rms_db": -16.93,
-        "centroid_hz": 756.44,
         "spectral_flux": 0.2605,
         "spectral_flatness": 0.22372,
         "dynamic_range": 0.14405,
         "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.006,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.046,
           "brightness": 0.411,
-          "flux": 0.79,
+          "dynamics": 0.0,
+          "energy": 0.046,
           "flatness": 0.586,
+          "flux": 0.79,
           "onsets": 0.389,
-          "dynamics": 0.0
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.453,
@@ -88,16 +84,16 @@
         "focused": 0.5
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.466,
@@ -132,7 +128,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_4b339da715029837461e",
@@ -173,25 +170,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 154.96,
         "tempo_bpm": 107.67,
         "rms_db": -13.96,
-        "centroid_hz": 854.35,
         "spectral_flux": 0.30102,
         "spectral_flatness": 0.24573,
         "dynamic_range": 0.17409,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.007,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.788,
           "brightness": 0.61,
-          "flux": 1.0,
+          "dynamics": 0.242,
+          "energy": 0.788,
           "flatness": 0.691,
+          "flux": 1.0,
           "onsets": 0.0,
-          "dynamics": 0.242
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.453,
@@ -218,16 +211,16 @@
         "focused": 0.71
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.613,
@@ -262,7 +255,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_fcbe83fbbdf1e8233ece",
@@ -303,25 +297,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 232.4,
         "tempo_bpm": 161.5,
         "rms_db": -13.2,
-        "centroid_hz": 697.9,
         "spectral_flux": 0.2383,
         "spectral_flatness": 0.19992,
         "dynamic_range": 0.12456,
         "onsets_per_min": 158.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.978,
           "brightness": 0.292,
-          "flux": 0.329,
+          "dynamics": 0.0,
+          "energy": 0.978,
           "flatness": 0.473,
+          "flux": 0.329,
           "onsets": 1.0,
-          "dynamics": 0.0
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.451,
@@ -348,16 +338,16 @@
         "focused": 0.03
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.751,
@@ -392,7 +382,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_b9625734ccec345bb4a4",
@@ -433,25 +424,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 154.0,
         "tempo_bpm": 117.45,
         "rms_db": -13.5,
-        "centroid_hz": 1045.97,
         "spectral_flux": 0.24078,
         "spectral_flatness": 0.3186,
         "dynamic_range": 0.24332,
         "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.01,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.903,
           "brightness": 1.0,
-          "flux": 0.381,
+          "dynamics": 0.877,
+          "energy": 0.903,
           "flatness": 1.0,
+          "flux": 0.381,
           "onsets": 0.167,
-          "dynamics": 0.877
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.455,
@@ -478,16 +465,16 @@
         "focused": 0.28
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.7,
@@ -522,7 +509,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_20b4946bf84e2a35642b",
@@ -563,25 +551,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 152.72,
         "tempo_bpm": 92.29,
         "rms_db": -13.13,
-        "centroid_hz": 798.09,
         "spectral_flux": 0.24049,
         "spectral_flatness": 0.235,
         "dynamic_range": 0.35288,
         "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.004,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.996,
           "brightness": 0.496,
-          "flux": 0.375,
+          "dynamics": 1.0,
+          "energy": 0.996,
           "flatness": 0.64,
+          "flux": 0.375,
           "onsets": 0.833,
-          "dynamics": 1.0
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.452,
@@ -608,16 +592,16 @@
         "focused": 0.09
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.454,
@@ -652,7 +636,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_ac1eb77acea583ac42c0",
@@ -693,25 +678,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 174.96,
         "tempo_bpm": 92.29,
         "rms_db": -13.53,
-        "centroid_hz": 937.75,
         "spectral_flux": 0.23608,
         "spectral_flatness": 0.27916,
         "dynamic_range": 0.20603,
         "onsets_per_min": 144.0,
         "mode": "minor",
-        "mode_confidence": 0.004,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.896,
           "brightness": 0.78,
-          "flux": 0.283,
+          "dynamics": 0.535,
+          "energy": 0.896,
           "flatness": 0.851,
+          "flux": 0.283,
           "onsets": 0.889,
-          "dynamics": 0.535
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.452,
@@ -738,16 +719,16 @@
         "focused": 0.08
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.467,
@@ -782,7 +763,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_21b2c83e0c4bc0e3a615",
@@ -823,25 +805,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 145.82,
         "tempo_bpm": 107.67,
         "rms_db": -12.72,
-        "centroid_hz": 1144.08,
         "spectral_flux": 0.26714,
         "spectral_flatness": 0.37368,
         "dynamic_range": 0.24547,
         "onsets_per_min": 114.0,
         "mode": "major",
-        "mode_confidence": 0.017,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 1.0,
           "brightness": 1.0,
-          "flux": 0.927,
+          "dynamics": 0.897,
+          "energy": 1.0,
           "flatness": 1.0,
+          "flux": 0.927,
           "onsets": 0.056,
-          "dynamics": 0.897
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.458,
@@ -868,16 +846,16 @@
         "focused": 0.36
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.744,
@@ -912,7 +890,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_431e1e290131e8c8eec5",
@@ -953,25 +932,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 85.76,
         "tempo_bpm": 143.55,
         "rms_db": -15.82,
-        "centroid_hz": 968.68,
         "spectral_flux": 0.25662,
         "spectral_flatness": 0.2944,
         "dynamic_range": 0.16168,
         "onsets_per_min": 134.0,
         "mode": "major",
-        "mode_confidence": 0.017,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.323,
           "brightness": 0.842,
-          "flux": 0.709,
+          "dynamics": 0.128,
+          "energy": 0.323,
           "flatness": 0.923,
+          "flux": 0.709,
           "onsets": 0.611,
-          "dynamics": 0.128
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.458,
@@ -998,16 +973,16 @@
         "focused": 0.26
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.722,
@@ -1042,7 +1017,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_15fb1cdab2d9b4f27c7f",
@@ -1083,25 +1059,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 207.24,
         "tempo_bpm": 123.05,
         "rms_db": -14.13,
-        "centroid_hz": 731.96,
         "spectral_flux": 0.2513,
         "spectral_flatness": 0.22097,
         "dynamic_range": 0.21891,
         "onsets_per_min": 122.0,
         "mode": "major",
-        "mode_confidence": 0.0,
         "normalized": {
-          "tempo": 0.6,
-          "energy": 0.746,
           "brightness": 0.361,
-          "flux": 0.599,
+          "dynamics": 0.653,
+          "energy": 0.746,
           "flatness": 0.573,
+          "flux": 0.599,
           "onsets": 0.278,
-          "dynamics": 0.653
+          "tempo": 0.6
         }
       },
       "analysis_confidence": 0.45,
@@ -1128,16 +1100,16 @@
         "focused": 0.28
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.596,
@@ -1172,7 +1144,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d5712d7a0a21acd287a8",
@@ -1213,25 +1186,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 226.32,
         "tempo_bpm": 117.45,
         "rms_db": -13.71,
-        "centroid_hz": 422.19,
         "spectral_flux": 0.21288,
         "spectral_flatness": 0.07155,
         "dynamic_range": 0.22964,
         "onsets_per_min": 124.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.851,
           "brightness": 0.0,
-          "flux": 0.0,
+          "dynamics": 0.752,
+          "energy": 0.851,
           "flatness": 0.0,
+          "flux": 0.0,
           "onsets": 0.333,
-          "dynamics": 0.752
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.451,
@@ -1258,16 +1227,16 @@
         "focused": 0.19
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.427,
@@ -1302,7 +1271,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_f2d0bc36c2515474364c",
@@ -1343,25 +1313,21 @@
         "role-recovery"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 165.6,
         "tempo_bpm": 107.67,
         "rms_db": -21.57,
-        "centroid_hz": 729.8,
         "spectral_flux": 0.20637,
         "spectral_flatness": 0.16937,
         "dynamic_range": 0.22669,
         "onsets_per_min": 106.0,
         "mode": "major",
-        "mode_confidence": 0.003,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.0,
           "brightness": 0.357,
-          "flux": 0.0,
+          "dynamics": 0.725,
+          "energy": 0.0,
           "flatness": 0.327,
+          "flux": 0.0,
           "onsets": 0.0,
-          "dynamics": 0.725
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.451,
@@ -1388,16 +1354,16 @@
         "focused": 0.51
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.176,
@@ -1432,7 +1398,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_69ff452795e1f433926a",
@@ -1473,25 +1440,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 144.2,
         "tempo_bpm": 99.38,
         "rms_db": -13.88,
-        "centroid_hz": 1004.95,
         "spectral_flux": 0.25742,
         "spectral_flatness": 0.29516,
         "dynamic_range": 0.18959,
         "onsets_per_min": 108.0,
         "mode": "major",
-        "mode_confidence": 0.008,
         "normalized": {
-          "tempo": 0.138,
-          "energy": 0.808,
           "brightness": 0.916,
-          "flux": 0.726,
+          "dynamics": 0.384,
+          "energy": 0.808,
           "flatness": 0.927,
+          "flux": 0.726,
           "onsets": 0.0,
-          "dynamics": 0.384
+          "tempo": 0.138
         }
       },
       "analysis_confidence": 0.454,
@@ -1518,16 +1481,16 @@
         "focused": 0.66
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.583,
@@ -1562,7 +1525,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
@@ -1603,25 +1567,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 168.28,
         "tempo_bpm": 99.38,
         "rms_db": -15.67,
-        "centroid_hz": 792.43,
         "spectral_flux": 0.22298,
         "spectral_flatness": 0.21298,
         "dynamic_range": 0.17051,
         "onsets_per_min": 116.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.138,
-          "energy": 0.361,
           "brightness": 0.484,
-          "flux": 0.011,
+          "dynamics": 0.209,
+          "energy": 0.361,
           "flatness": 0.535,
+          "flux": 0.011,
           "onsets": 0.111,
-          "dynamics": 0.209
+          "tempo": 0.138
         }
       },
       "analysis_confidence": 0.451,
@@ -1648,16 +1608,16 @@
         "focused": 0.63
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.255,
@@ -1692,7 +1652,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_7e0ef4f7a7867ccf1a55",
@@ -1733,25 +1694,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 282.4,
         "tempo_bpm": 123.05,
         "rms_db": -19.42,
-        "centroid_hz": 408.58,
         "spectral_flux": 0.26602,
         "spectral_flatness": 0.0222,
         "dynamic_range": 0.16285,
         "onsets_per_min": 122.0,
         "mode": "minor",
-        "mode_confidence": 0.009,
         "normalized": {
-          "tempo": 0.6,
-          "energy": 0.0,
           "brightness": 0.0,
-          "flux": 0.904,
+          "dynamics": 0.139,
+          "energy": 0.0,
           "flatness": 0.0,
+          "flux": 0.904,
           "onsets": 0.278,
-          "dynamics": 0.139
+          "tempo": 0.6
         }
       },
       "analysis_confidence": 0.454,
@@ -1778,16 +1735,16 @@
         "focused": 0.53
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.346,
@@ -1822,7 +1779,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_7ae5dd906ae7253b8556",
@@ -1863,25 +1821,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 198.56,
         "tempo_bpm": 107.67,
         "rms_db": -12.35,
-        "centroid_hz": 578.77,
         "spectral_flux": 0.23828,
         "spectral_flatness": 0.17546,
         "dynamic_range": 0.18468,
         "onsets_per_min": 114.0,
         "mode": "major",
-        "mode_confidence": 0.012,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 1.0,
           "brightness": 0.05,
-          "flux": 0.329,
+          "dynamics": 0.339,
+          "energy": 1.0,
           "flatness": 0.356,
+          "flux": 0.329,
           "onsets": 0.056,
-          "dynamics": 0.339
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.455,
@@ -1908,16 +1862,16 @@
         "focused": 0.62
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.464,
@@ -1952,7 +1906,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_6e077f3dbb15d051b356",
@@ -1993,25 +1948,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 156.12,
         "tempo_bpm": 117.45,
         "rms_db": -12.62,
-        "centroid_hz": 826.6,
         "spectral_flux": 0.27092,
         "spectral_flatness": 0.25329,
         "dynamic_range": 0.16636,
         "onsets_per_min": 116.0,
         "mode": "major",
-        "mode_confidence": 0.0,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 1.0,
           "brightness": 0.554,
-          "flux": 1.0,
+          "dynamics": 0.171,
+          "energy": 1.0,
           "flatness": 0.727,
+          "flux": 1.0,
           "onsets": 0.111,
-          "dynamics": 0.171
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.45,
@@ -2038,16 +1989,16 @@
         "focused": 0.65
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.733,
@@ -2082,7 +2033,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d125c990542d0fa557ea",
@@ -2123,25 +2075,21 @@
         "role-recovery"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 202.48,
         "tempo_bpm": 117.45,
         "rms_db": -15.91,
-        "centroid_hz": 437.3,
         "spectral_flux": 0.23518,
         "spectral_flatness": 0.04197,
         "dynamic_range": 0.31724,
         "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.301,
           "brightness": 0.0,
-          "flux": 0.264,
+          "dynamics": 1.0,
+          "energy": 0.301,
           "flatness": 0.0,
+          "flux": 0.264,
           "onsets": 0.389,
-          "dynamics": 1.0
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.451,
@@ -2168,16 +2116,16 @@
         "focused": 0.15
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.302,
@@ -2212,7 +2160,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_bb1d80a8c0caa04c28c6",
@@ -2253,25 +2202,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 276.92,
         "tempo_bpm": 161.5,
         "rms_db": -20.17,
-        "centroid_hz": 561.98,
         "spectral_flux": 0.26211,
         "spectral_flatness": 0.08965,
         "dynamic_range": 0.11675,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.014,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.0,
           "brightness": 0.016,
-          "flux": 0.823,
+          "dynamics": 0.0,
+          "energy": 0.0,
           "flatness": 0.0,
+          "flux": 0.823,
           "onsets": 0.944,
-          "dynamics": 0.0
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.456,
@@ -2298,16 +2243,16 @@
         "focused": 0.07
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.477,
@@ -2342,7 +2287,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_54fcf4ba03691cfd84be",
@@ -2383,25 +2329,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 181.52,
         "tempo_bpm": 143.55,
         "rms_db": -13.45,
-        "centroid_hz": 691.64,
         "spectral_flux": 0.23174,
         "spectral_flatness": 0.17107,
         "dynamic_range": 0.20058,
         "onsets_per_min": 130.0,
         "mode": "minor",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.916,
           "brightness": 0.279,
-          "flux": 0.193,
+          "dynamics": 0.485,
+          "energy": 0.916,
           "flatness": 0.335,
+          "flux": 0.193,
           "onsets": 0.5,
-          "dynamics": 0.485
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.45,
@@ -2428,16 +2370,16 @@
         "focused": 0.18
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.71,
@@ -2472,7 +2414,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_3c0a6f9565558d419c6b",
@@ -2513,25 +2456,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 248.36,
         "tempo_bpm": 161.5,
         "rms_db": -14.24,
-        "centroid_hz": 650.24,
         "spectral_flux": 0.25346,
         "spectral_flatness": 0.15782,
         "dynamic_range": 0.23842,
         "onsets_per_min": 140.0,
         "mode": "minor",
-        "mode_confidence": 0.011,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.718,
           "brightness": 0.195,
-          "flux": 0.644,
+          "dynamics": 0.832,
+          "energy": 0.718,
           "flatness": 0.272,
+          "flux": 0.644,
           "onsets": 0.778,
-          "dynamics": 0.832
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.455,
@@ -2558,16 +2497,16 @@
         "focused": 0.09
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.701,
@@ -2602,7 +2541,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_c4084fb1778fdcec0c81",
@@ -2643,25 +2583,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 163.04,
         "tempo_bpm": 161.5,
         "rms_db": -15.01,
-        "centroid_hz": 629.61,
         "spectral_flux": 0.19944,
         "spectral_flatness": 0.17753,
         "dynamic_range": 0.13858,
         "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.006,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.526,
           "brightness": 0.153,
-          "flux": 0.0,
+          "dynamics": 0.0,
+          "energy": 0.526,
           "flatness": 0.366,
+          "flux": 0.0,
           "onsets": 0.833,
-          "dynamics": 0.0
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.453,
@@ -2688,16 +2624,16 @@
         "focused": 0.13
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.538,
@@ -2732,7 +2668,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_671885aac6c687cd1395",
@@ -2773,25 +2710,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 220.0,
         "tempo_bpm": 129.2,
         "rms_db": -15.58,
-        "centroid_hz": 773.32,
         "spectral_flux": 0.24886,
         "spectral_flatness": 0.17071,
         "dynamic_range": 0.19115,
         "onsets_per_min": 136.0,
         "mode": "minor",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.383,
           "brightness": 0.445,
-          "flux": 0.548,
+          "dynamics": 0.398,
+          "energy": 0.383,
           "flatness": 0.333,
+          "flux": 0.548,
           "onsets": 0.667,
-          "dynamics": 0.398
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.451,
@@ -2818,16 +2751,16 @@
         "focused": 0.11
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.538,
@@ -2862,7 +2795,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_386cc2059ee24f34411f",
@@ -2903,25 +2837,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 188.56,
         "tempo_bpm": 92.29,
         "rms_db": -16.78,
-        "centroid_hz": 1106.86,
         "spectral_flux": 0.23907,
         "spectral_flatness": 0.30965,
         "dynamic_range": 0.27006,
         "onsets_per_min": 142.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.083,
           "brightness": 1.0,
-          "flux": 0.345,
+          "dynamics": 1.0,
+          "energy": 0.083,
           "flatness": 0.996,
+          "flux": 0.345,
           "onsets": 0.833,
-          "dynamics": 1.0
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.45,
@@ -2948,16 +2878,16 @@
         "focused": 0.09
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.277,
@@ -2992,7 +2922,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_5c3b1a1cd8eb35151811",
@@ -3033,25 +2964,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 202.2,
         "tempo_bpm": 143.55,
         "rms_db": -15.22,
-        "centroid_hz": 849.03,
         "spectral_flux": 0.26192,
         "spectral_flatness": 0.23048,
         "dynamic_range": 0.22455,
         "onsets_per_min": 126.0,
         "mode": "minor",
-        "mode_confidence": 0.013,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.473,
           "brightness": 0.599,
-          "flux": 0.819,
+          "dynamics": 0.705,
+          "energy": 0.473,
           "flatness": 0.618,
+          "flux": 0.819,
           "onsets": 0.389,
-          "dynamics": 0.705
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.456,
@@ -3078,16 +3005,16 @@
         "focused": 0.17
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.735,
@@ -3122,7 +3049,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_fb5012c08fb229953419",
@@ -3163,25 +3091,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 219.72,
         "tempo_bpm": 143.55,
         "rms_db": -13.61,
-        "centroid_hz": 643.51,
         "spectral_flux": 0.22389,
         "spectral_flatness": 0.18552,
         "dynamic_range": 0.25387,
         "onsets_per_min": 134.0,
         "mode": "minor",
-        "mode_confidence": 0.005,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.876,
           "brightness": 0.181,
-          "flux": 0.03,
+          "dynamics": 0.974,
+          "energy": 0.876,
           "flatness": 0.404,
+          "flux": 0.03,
           "onsets": 0.611,
-          "dynamics": 0.974
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.452,
@@ -3208,16 +3132,16 @@
         "focused": 0.12
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.654,
@@ -3252,7 +3176,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_17a8055858eb26c8abd7",
@@ -3293,25 +3218,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 144.4,
         "tempo_bpm": 129.2,
         "rms_db": -14.33,
-        "centroid_hz": 879.57,
         "spectral_flux": 0.23098,
         "spectral_flatness": 0.26783,
         "dynamic_range": 0.22196,
         "onsets_per_min": 130.0,
         "mode": "major",
-        "mode_confidence": 0.019,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.696,
           "brightness": 0.661,
-          "flux": 0.177,
+          "dynamics": 0.681,
+          "energy": 0.696,
           "flatness": 0.797,
+          "flux": 0.177,
           "onsets": 0.5,
-          "dynamics": 0.681
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.459,
@@ -3338,16 +3259,16 @@
         "focused": 0.13
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.62,
@@ -3382,7 +3303,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_7924a5d6780fcf785008",
@@ -3423,25 +3345,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 172.88,
         "tempo_bpm": 161.5,
         "rms_db": -14.03,
-        "centroid_hz": 885.49,
         "spectral_flux": 0.24417,
         "spectral_flatness": 0.23144,
         "dynamic_range": 0.22424,
         "onsets_per_min": 138.0,
         "mode": "major",
-        "mode_confidence": 0.022,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.771,
           "brightness": 0.673,
-          "flux": 0.451,
+          "dynamics": 0.702,
+          "energy": 0.771,
           "flatness": 0.623,
+          "flux": 0.451,
           "onsets": 0.722,
-          "dynamics": 0.702
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.46,
@@ -3468,16 +3386,16 @@
         "focused": 0.1
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.784,
@@ -3512,7 +3430,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_849bcc699c4eac01d288",
@@ -3553,25 +3472,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 235.0,
         "tempo_bpm": 92.29,
         "rms_db": -12.95,
-        "centroid_hz": 738.11,
         "spectral_flux": 0.26491,
         "spectral_flatness": 0.23078,
         "dynamic_range": 0.32271,
         "onsets_per_min": 162.0,
         "mode": "major",
-        "mode_confidence": 0.006,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 1.0,
           "brightness": 0.374,
-          "flux": 0.881,
+          "dynamics": 1.0,
+          "energy": 1.0,
           "flatness": 0.62,
+          "flux": 0.881,
           "onsets": 1.0,
-          "dynamics": 1.0
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.453,
@@ -3598,16 +3513,16 @@
         "focused": 0.01
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.507,
@@ -3642,7 +3557,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_9db38e3f2350689512e5",
@@ -3683,25 +3599,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 218.68,
         "tempo_bpm": 89.1,
         "rms_db": -15.35,
-        "centroid_hz": 684.46,
         "spectral_flux": 0.23888,
         "spectral_flatness": 0.16884,
         "dynamic_range": 0.18559,
         "onsets_per_min": 102.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.441,
           "brightness": 0.265,
-          "flux": 0.341,
+          "dynamics": 0.347,
+          "energy": 0.441,
           "flatness": 0.325,
+          "flux": 0.341,
           "onsets": 0.0,
-          "dynamics": 0.347
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.451,
@@ -3728,16 +3640,16 @@
         "focused": 0.7
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.236,
@@ -3772,7 +3684,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_60f1561e052769bab76e",
@@ -3813,25 +3726,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 168.08,
         "tempo_bpm": 117.45,
         "rms_db": -13.91,
-        "centroid_hz": 779.32,
         "spectral_flux": 0.25527,
         "spectral_flatness": 0.19317,
         "dynamic_range": 0.2203,
         "onsets_per_min": 126.0,
         "mode": "major",
-        "mode_confidence": 0.009,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.801,
           "brightness": 0.457,
-          "flux": 0.681,
+          "dynamics": 0.666,
+          "energy": 0.801,
           "flatness": 0.441,
+          "flux": 0.681,
           "onsets": 0.389,
-          "dynamics": 0.666
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.454,
@@ -3858,16 +3767,16 @@
         "focused": 0.19
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.606,
@@ -3902,7 +3811,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_fe6add842d4d9cf942fc",
@@ -3943,25 +3853,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 195.44,
         "tempo_bpm": 129.2,
         "rms_db": -14.34,
-        "centroid_hz": 849.72,
         "spectral_flux": 0.2511,
         "spectral_flatness": 0.26163,
         "dynamic_range": 0.24584,
         "onsets_per_min": 128.0,
         "mode": "major",
-        "mode_confidence": 0.01,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.693,
           "brightness": 0.601,
-          "flux": 0.595,
+          "dynamics": 0.9,
+          "energy": 0.693,
           "flatness": 0.767,
+          "flux": 0.595,
           "onsets": 0.444,
-          "dynamics": 0.9
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.455,
@@ -3988,16 +3894,16 @@
         "focused": 0.14
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.669,
@@ -4032,7 +3938,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d2fec3b6970f44a982c9",
@@ -4073,25 +3980,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 137.6,
         "tempo_bpm": 92.29,
         "rms_db": -14.06,
-        "centroid_hz": 878.36,
         "spectral_flux": 0.26191,
         "spectral_flatness": 0.20441,
         "dynamic_range": 0.16648,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.012,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.763,
           "brightness": 0.659,
-          "flux": 0.819,
+          "dynamics": 0.172,
+          "energy": 0.763,
           "flatness": 0.494,
+          "flux": 0.819,
           "onsets": 0.944,
-          "dynamics": 0.172
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.455,
@@ -4118,16 +4021,16 @@
         "focused": 0.07
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.484,
@@ -4162,7 +4065,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_ad04da8c9cb9fe177e78",
@@ -4203,25 +4107,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 174.52,
         "tempo_bpm": 117.45,
         "rms_db": -12.04,
-        "centroid_hz": 1085.25,
         "spectral_flux": 0.26901,
         "spectral_flatness": 0.35855,
         "dynamic_range": 0.27579,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.014,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 1.0,
           "brightness": 1.0,
-          "flux": 0.966,
+          "dynamics": 1.0,
+          "energy": 1.0,
           "flatness": 1.0,
+          "flux": 0.966,
           "onsets": 0.0,
-          "dynamics": 1.0
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.456,
@@ -4248,16 +4148,16 @@
         "focused": 0.36
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.817,
@@ -4292,7 +4192,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_c5361efd33a44237d10d",
@@ -4333,25 +4234,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 129.88,
         "tempo_bpm": 129.2,
         "rms_db": -14.26,
-        "centroid_hz": 708.41,
         "spectral_flux": 0.20101,
         "spectral_flatness": 0.19167,
         "dynamic_range": 0.20984,
         "onsets_per_min": 128.0,
         "mode": "major",
-        "mode_confidence": 0.013,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.713,
           "brightness": 0.313,
-          "flux": 0.0,
+          "dynamics": 0.57,
+          "energy": 0.713,
           "flatness": 0.433,
+          "flux": 0.0,
           "onsets": 0.444,
-          "dynamics": 0.57
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.456,
@@ -4378,16 +4275,16 @@
         "focused": 0.19
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.529,
@@ -4422,7 +4319,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_e6d1d6e50a32134297e9",
@@ -4463,25 +4361,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 139.36,
         "tempo_bpm": 117.45,
         "rms_db": -15.36,
-        "centroid_hz": 1209.43,
         "spectral_flux": 0.27061,
         "spectral_flatness": 0.3736,
         "dynamic_range": 0.13122,
         "onsets_per_min": 112.0,
         "mode": "major",
-        "mode_confidence": 0.003,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.438,
           "brightness": 1.0,
-          "flux": 0.999,
+          "dynamics": 0.0,
+          "energy": 0.438,
           "flatness": 1.0,
+          "flux": 0.999,
           "onsets": 0.0,
-          "dynamics": 0.0
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.451,
@@ -4508,16 +4402,16 @@
         "focused": 0.82
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.653,
@@ -4552,7 +4446,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_269b910e0d8aaaf57258",
@@ -4593,25 +4488,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 139.96,
         "tempo_bpm": 92.29,
         "rms_db": -15.38,
-        "centroid_hz": 1048.06,
         "spectral_flux": 0.22497,
         "spectral_flatness": 0.31795,
         "dynamic_range": 0.1689,
         "onsets_per_min": 152.0,
         "mode": "major",
-        "mode_confidence": 0.01,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.433,
           "brightness": 1.0,
-          "flux": 0.053,
+          "dynamics": 0.194,
+          "energy": 0.433,
           "flatness": 1.0,
+          "flux": 0.053,
           "onsets": 1.0,
-          "dynamics": 0.194
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.455,
@@ -4638,16 +4529,16 @@
         "focused": 0.05
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.338,
@@ -4682,7 +4573,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_96dace29b7f313fa78fe",
@@ -4723,25 +4615,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 224.96,
         "tempo_bpm": 92.29,
         "rms_db": -13.78,
-        "centroid_hz": 920.62,
         "spectral_flux": 0.21749,
         "spectral_flatness": 0.27597,
         "dynamic_range": 0.27888,
         "onsets_per_min": 140.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.833,
           "brightness": 0.745,
-          "flux": 0.0,
+          "dynamics": 1.0,
+          "energy": 0.833,
           "flatness": 0.835,
+          "flux": 0.0,
           "onsets": 0.778,
-          "dynamics": 1.0
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.45,
@@ -4768,16 +4656,16 @@
         "focused": 0.09
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.399,
@@ -4812,7 +4700,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_b274902a2a370b872086",
@@ -4853,25 +4742,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 150.64,
         "tempo_bpm": 117.45,
         "rms_db": -16.16,
-        "centroid_hz": 1024.82,
         "spectral_flux": 0.17692,
         "spectral_flatness": 0.32605,
         "dynamic_range": 0.19481,
         "onsets_per_min": 110.0,
         "mode": "major",
-        "mode_confidence": 0.018,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.238,
           "brightness": 0.957,
-          "flux": 0.0,
+          "dynamics": 0.432,
+          "energy": 0.238,
           "flatness": 1.0,
+          "flux": 0.0,
           "onsets": 0.0,
-          "dynamics": 0.432
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.458,
@@ -4898,16 +4783,16 @@
         "focused": 0.63
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.435,
@@ -4942,7 +4827,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d4f012622a8e9cf9498a",
@@ -4983,25 +4869,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 98.16,
         "tempo_bpm": 92.29,
         "rms_db": -15.52,
-        "centroid_hz": 937.86,
         "spectral_flux": 0.25561,
         "spectral_flatness": 0.28521,
         "dynamic_range": 0.12886,
         "onsets_per_min": 150.0,
         "mode": "minor",
-        "mode_confidence": 0.0,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.398,
           "brightness": 0.78,
-          "flux": 0.688,
+          "dynamics": 0.0,
+          "energy": 0.398,
           "flatness": 0.879,
+          "flux": 0.688,
           "onsets": 1.0,
-          "dynamics": 0.0
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.45,
@@ -5028,16 +4910,16 @@
         "focused": 0.06
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.379,
@@ -5072,7 +4954,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_ccd663526d640d8b331b",
@@ -5113,25 +4996,21 @@
         "role-investigation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 185.13,
         "tempo_bpm": 107.67,
         "rms_db": -15.34,
-        "centroid_hz": 854.02,
         "spectral_flux": 0.23355,
         "spectral_flatness": 0.18246,
         "dynamic_range": 0.14816,
         "onsets_per_min": 110.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.443,
           "brightness": 0.609,
-          "flux": 0.231,
+          "dynamics": 0.004,
+          "energy": 0.443,
           "flatness": 0.389,
+          "flux": 0.231,
           "onsets": 0.0,
-          "dynamics": 0.004
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.451,
@@ -5158,16 +5037,16 @@
         "focused": 0.83
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.394,
@@ -5202,7 +5081,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_033393de09e84fbb33b1",
@@ -5243,25 +5123,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 180.81,
         "tempo_bpm": 107.67,
         "rms_db": -14.12,
-        "centroid_hz": 910.48,
         "spectral_flux": 0.23576,
         "spectral_flatness": 0.25671,
         "dynamic_range": 0.18916,
         "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.005,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.748,
           "brightness": 0.724,
-          "flux": 0.276,
+          "dynamics": 0.38,
+          "energy": 0.748,
           "flatness": 0.744,
+          "flux": 0.276,
           "onsets": 0.167,
-          "dynamics": 0.38
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.452,
@@ -5288,16 +5164,16 @@
         "focused": 0.51
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.516,
@@ -5332,7 +5208,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d7ca3a9851fb7eb2ce0c",
@@ -5373,25 +5250,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 286.21,
         "tempo_bpm": 143.55,
         "rms_db": -16.15,
-        "centroid_hz": 775.1,
         "spectral_flux": 0.26759,
         "spectral_flatness": 0.18536,
         "dynamic_range": 0.25522,
         "onsets_per_min": 132.0,
         "mode": "major",
-        "mode_confidence": 0.014,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.241,
           "brightness": 0.449,
-          "flux": 0.937,
+          "dynamics": 0.986,
+          "energy": 0.241,
           "flatness": 0.403,
+          "flux": 0.937,
           "onsets": 0.556,
-          "dynamics": 0.986
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.456,
@@ -5418,16 +5291,16 @@
         "focused": 0.12
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.652,
@@ -5462,7 +5335,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_08f86a135d454eca4c8c",
@@ -5503,25 +5377,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 248.89,
         "tempo_bpm": 143.55,
         "rms_db": -17.52,
-        "centroid_hz": 781.42,
         "spectral_flux": 0.27734,
         "spectral_flatness": 0.18387,
         "dynamic_range": 0.19944,
         "onsets_per_min": 134.0,
         "mode": "major",
-        "mode_confidence": 0.003,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.0,
           "brightness": 0.462,
-          "flux": 1.0,
+          "dynamics": 0.474,
+          "energy": 0.0,
           "flatness": 0.396,
+          "flux": 1.0,
           "onsets": 0.611,
-          "dynamics": 0.474
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.451,
@@ -5548,16 +5418,16 @@
         "focused": 0.12
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.592,
@@ -5592,7 +5462,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_831137f8889af579e22e",
@@ -5633,25 +5504,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 216.37,
         "tempo_bpm": 99.38,
         "rms_db": -18.6,
-        "centroid_hz": 829.41,
         "spectral_flux": 0.24612,
         "spectral_flatness": 0.23285,
         "dynamic_range": 0.20873,
         "onsets_per_min": 116.0,
         "mode": "major",
-        "mode_confidence": 0.004,
         "normalized": {
-          "tempo": 0.138,
-          "energy": 0.0,
           "brightness": 0.559,
-          "flux": 0.491,
+          "dynamics": 0.56,
+          "energy": 0.0,
           "flatness": 0.63,
+          "flux": 0.491,
           "onsets": 0.111,
-          "dynamics": 0.56
+          "tempo": 0.138
         }
       },
       "analysis_confidence": 0.452,
@@ -5678,16 +5545,16 @@
         "focused": 0.47
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.234,
@@ -5722,7 +5589,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_bfd075962dd8143abf5c",
@@ -5763,25 +5631,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 183.01,
         "tempo_bpm": 117.45,
         "rms_db": -14.42,
-        "centroid_hz": 823.31,
         "spectral_flux": 0.27038,
         "spectral_flatness": 0.23431,
         "dynamic_range": 0.16673,
         "onsets_per_min": 124.0,
         "mode": "major",
-        "mode_confidence": 0.005,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.673,
           "brightness": 0.547,
-          "flux": 0.995,
+          "dynamics": 0.174,
+          "energy": 0.673,
           "flatness": 0.637,
+          "flux": 0.995,
           "onsets": 0.333,
-          "dynamics": 0.174
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.452,
@@ -5808,16 +5672,16 @@
         "focused": 0.46
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.632,
@@ -5852,7 +5716,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_d87577c90b952d3f948c",
@@ -5893,25 +5758,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 216.61,
         "tempo_bpm": 92.29,
         "rms_db": -15.28,
-        "centroid_hz": 995.19,
         "spectral_flux": 0.26824,
         "spectral_flatness": 0.27571,
         "dynamic_range": 0.15307,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.458,
           "brightness": 0.896,
-          "flux": 0.95,
+          "dynamics": 0.049,
+          "energy": 0.458,
           "flatness": 0.834,
+          "flux": 0.95,
           "onsets": 0.944,
-          "dynamics": 0.049
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.45,
@@ -5938,16 +5799,16 @@
         "focused": 0.07
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.459,
@@ -5982,7 +5843,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_b81bc0c531eb29ca41b0",
@@ -6023,25 +5885,21 @@
         "role-pursuit"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 157.57,
         "tempo_bpm": 107.67,
         "rms_db": -13.23,
-        "centroid_hz": 1048.16,
         "spectral_flux": 0.29174,
         "spectral_flatness": 0.2546,
         "dynamic_range": 0.18743,
         "onsets_per_min": 114.0,
         "mode": "major",
-        "mode_confidence": 0.002,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.971,
           "brightness": 1.0,
-          "flux": 1.0,
+          "dynamics": 0.364,
+          "energy": 0.971,
           "flatness": 0.734,
+          "flux": 1.0,
           "onsets": 0.056,
-          "dynamics": 0.364
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.451,
@@ -6068,16 +5926,16 @@
         "focused": 0.61
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.746,
@@ -6112,7 +5970,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_0d196331ac3e55f9e761",
@@ -6153,25 +6012,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 185.65,
         "tempo_bpm": 117.45,
         "rms_db": -17.13,
-        "centroid_hz": 718.66,
         "spectral_flux": 0.23889,
         "spectral_flatness": 0.19689,
         "dynamic_range": 0.22701,
         "onsets_per_min": 120.0,
         "mode": "major",
-        "mode_confidence": 0.007,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.0,
           "brightness": 0.334,
-          "flux": 0.341,
+          "dynamics": 0.727,
+          "energy": 0.0,
           "flatness": 0.458,
+          "flux": 0.341,
           "onsets": 0.222,
-          "dynamics": 0.727
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.453,
@@ -6198,16 +6053,16 @@
         "focused": 0.3
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.29,
@@ -6242,7 +6097,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_9b862685fc309554a6fb",
@@ -6283,25 +6139,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 221.13,
         "tempo_bpm": 117.45,
         "rms_db": -14.48,
-        "centroid_hz": 982.43,
         "spectral_flux": 0.2481,
         "spectral_flatness": 0.26049,
         "dynamic_range": 0.17319,
         "onsets_per_min": 124.0,
         "mode": "minor",
-        "mode_confidence": 0.005,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.658,
           "brightness": 0.87,
-          "flux": 0.532,
+          "dynamics": 0.234,
+          "energy": 0.658,
           "flatness": 0.762,
+          "flux": 0.532,
           "onsets": 0.333,
-          "dynamics": 0.234
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.452,
@@ -6328,16 +6180,16 @@
         "focused": 0.44
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.623,
@@ -6372,7 +6224,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_bc1031a81f1a4e25ca0c",
@@ -6413,25 +6266,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 134.21,
         "tempo_bpm": 92.29,
         "rms_db": -15.57,
-        "centroid_hz": 738.48,
         "spectral_flux": 0.22685,
         "spectral_flatness": 0.18388,
         "dynamic_range": 0.18324,
         "onsets_per_min": 144.0,
         "mode": "major",
-        "mode_confidence": 0.01,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.386,
           "brightness": 0.374,
-          "flux": 0.092,
+          "dynamics": 0.326,
+          "energy": 0.386,
           "flatness": 0.396,
+          "flux": 0.092,
           "onsets": 0.889,
-          "dynamics": 0.326
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.455,
@@ -6458,16 +6307,16 @@
         "focused": 0.08
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.204,
@@ -6502,7 +6351,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_2c9f859af66d80879e0a",
@@ -6543,25 +6393,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 148.73,
         "tempo_bpm": 92.29,
         "rms_db": -12.96,
-        "centroid_hz": 647.21,
         "spectral_flux": 0.24109,
         "spectral_flatness": 0.17432,
         "dynamic_range": 0.14954,
         "onsets_per_min": 148.0,
         "mode": "major",
-        "mode_confidence": 0.006,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 1.0,
           "brightness": 0.189,
-          "flux": 0.387,
+          "dynamics": 0.016,
+          "energy": 1.0,
           "flatness": 0.351,
+          "flux": 0.387,
           "onsets": 1.0,
-          "dynamics": 0.016
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.453,
@@ -6588,16 +6434,16 @@
         "focused": 0.06
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.396,
@@ -6632,7 +6478,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_225f25cd399ba4087924",
@@ -6673,25 +6520,21 @@
         "role-interrogation"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 163.65,
         "tempo_bpm": 107.67,
         "rms_db": -15.47,
-        "centroid_hz": 994.73,
         "spectral_flux": 0.25649,
         "spectral_flatness": 0.27763,
         "dynamic_range": 0.15627,
         "onsets_per_min": 118.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 0.3,
-          "energy": 0.411,
           "brightness": 0.895,
-          "flux": 0.706,
+          "dynamics": 0.078,
+          "energy": 0.411,
           "flatness": 0.843,
+          "flux": 0.706,
           "onsets": 0.167,
-          "dynamics": 0.078
+          "tempo": 0.3
         }
       },
       "analysis_confidence": 0.45,
@@ -6718,16 +6561,16 @@
         "focused": 0.65
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.513,
@@ -6762,7 +6605,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_70c70fa6f1f7bb0f4188",
@@ -6803,25 +6647,21 @@
         "role-recovery"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 156.41,
         "tempo_bpm": 92.29,
         "rms_db": -15.06,
-        "centroid_hz": 405.59,
         "spectral_flux": 0.22826,
         "spectral_flatness": 0.09509,
         "dynamic_range": 0.21009,
         "onsets_per_min": 166.0,
         "mode": "major",
-        "mode_confidence": 0.005,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.513,
           "brightness": 0.0,
-          "flux": 0.121,
+          "dynamics": 0.572,
+          "energy": 0.513,
           "flatness": 0.0,
+          "flux": 0.121,
           "onsets": 1.0,
-          "dynamics": 0.572
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.452,
@@ -6848,16 +6688,16 @@
         "focused": 0.0
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.172,
@@ -6892,7 +6732,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_3349fd2ea3927c37de6c",
@@ -6933,25 +6774,21 @@
         "role-recovery"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 164.49,
         "tempo_bpm": 92.29,
         "rms_db": -15.78,
-        "centroid_hz": 485.67,
         "spectral_flux": 0.23552,
         "spectral_flatness": 0.09,
         "dynamic_range": 0.22054,
         "onsets_per_min": 146.0,
         "mode": "major",
-        "mode_confidence": 0.008,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.333,
           "brightness": 0.0,
-          "flux": 0.271,
+          "dynamics": 0.668,
+          "energy": 0.333,
           "flatness": 0.0,
+          "flux": 0.271,
           "onsets": 0.944,
-          "dynamics": 0.668
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.454,
@@ -6978,16 +6815,16 @@
         "focused": 0.07
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.141,
@@ -7022,7 +6859,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_a43e15bcad9da7507d27",
@@ -7063,25 +6901,21 @@
         "role-transition"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 133.89,
         "tempo_bpm": 92.29,
         "rms_db": -15.9,
-        "centroid_hz": 471.8,
         "spectral_flux": 0.24333,
         "spectral_flatness": 0.10143,
         "dynamic_range": 0.23503,
         "onsets_per_min": 148.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 0.0,
-          "energy": 0.303,
           "brightness": 0.0,
-          "flux": 0.433,
+          "dynamics": 0.801,
+          "energy": 0.303,
           "flatness": 0.003,
+          "flux": 0.433,
           "onsets": 1.0,
-          "dynamics": 0.801
+          "tempo": 0.0
         }
       },
       "analysis_confidence": 0.45,
@@ -7108,16 +6942,16 @@
         "focused": 0.06
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.156,
@@ -7152,7 +6986,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_cd33e580b55542c0da1d",
@@ -7195,25 +7030,21 @@
         "opening"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 224.16,
         "tempo_bpm": 129.2,
         "rms_db": -17.11,
-        "centroid_hz": 761.68,
         "spectral_flux": 0.26003,
         "spectral_flatness": 0.21065,
         "dynamic_range": 0.22048,
         "onsets_per_min": 130.0,
         "mode": "major",
-        "mode_confidence": 0.018,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.001,
           "brightness": 0.422,
-          "flux": 0.78,
+          "dynamics": 0.668,
+          "energy": 0.001,
           "flatness": 0.524,
+          "flux": 0.78,
           "onsets": 0.5,
-          "dynamics": 0.668
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.458,
@@ -7240,16 +7071,16 @@
         "focused": 0.13
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.453,
@@ -7284,7 +7115,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_64fb3dbf690dc8eaa378",
@@ -7327,25 +7159,21 @@
         "closing"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 253.0,
         "tempo_bpm": 143.55,
         "rms_db": -16.24,
-        "centroid_hz": 788.58,
         "spectral_flux": 0.27101,
         "spectral_flatness": 0.21607,
         "dynamic_range": 0.19354,
         "onsets_per_min": 132.0,
         "mode": "major",
-        "mode_confidence": 0.001,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.218,
           "brightness": 0.476,
-          "flux": 1.0,
+          "dynamics": 0.42,
+          "energy": 0.218,
           "flatness": 0.55,
+          "flux": 1.0,
           "onsets": 0.556,
-          "dynamics": 0.42
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.45,
@@ -7372,16 +7200,16 @@
         "focused": 0.16
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.661,
@@ -7416,7 +7244,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_44f059cedba33bfcec95",
@@ -7459,25 +7288,21 @@
         "opening"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 302.76,
         "tempo_bpm": 117.45,
         "rms_db": -16.93,
-        "centroid_hz": 700.07,
         "spectral_flux": 0.26667,
         "spectral_flatness": 0.19892,
         "dynamic_range": 0.24174,
         "onsets_per_min": 122.0,
         "mode": "major",
-        "mode_confidence": 0.004,
         "normalized": {
-          "tempo": 0.491,
-          "energy": 0.046,
           "brightness": 0.296,
-          "flux": 0.918,
+          "dynamics": 0.863,
+          "energy": 0.046,
           "flatness": 0.468,
+          "flux": 0.918,
           "onsets": 0.278,
-          "dynamics": 0.863
+          "tempo": 0.491
         }
       },
       "analysis_confidence": 0.452,
@@ -7504,16 +7329,16 @@
         "focused": 0.19
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.382,
@@ -7548,7 +7373,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_76f9db1307ca4bc7f568",
@@ -7591,25 +7417,21 @@
         "closing"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 198.72,
         "tempo_bpm": 129.2,
         "rms_db": -16.56,
-        "centroid_hz": 869.73,
         "spectral_flux": 0.27275,
         "spectral_flatness": 0.22708,
         "dynamic_range": 0.2183,
         "onsets_per_min": 126.0,
         "mode": "minor",
-        "mode_confidence": 0.008,
         "normalized": {
-          "tempo": 0.72,
-          "energy": 0.138,
           "brightness": 0.641,
-          "flux": 1.0,
+          "dynamics": 0.648,
+          "energy": 0.138,
           "flatness": 0.602,
+          "flux": 1.0,
           "onsets": 0.389,
-          "dynamics": 0.648
+          "tempo": 0.72
         }
       },
       "analysis_confidence": 0.454,
@@ -7636,16 +7458,16 @@
         "focused": 0.2
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.572,
@@ -7680,7 +7502,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     },
     {
       "id": "legacy_audio_ac7654b191aaaeaf6443",
@@ -7723,25 +7546,21 @@
         "opening"
       ],
       "descriptors": {
-        "analysis_window_s": 30,
-        "duration_s": 215.4,
         "tempo_bpm": 143.55,
         "rms_db": -13.25,
-        "centroid_hz": 711.7,
         "spectral_flux": 0.25064,
         "spectral_flatness": 0.21003,
         "dynamic_range": 0.20357,
         "onsets_per_min": 134.0,
         "mode": "major",
-        "mode_confidence": 0.015,
         "normalized": {
-          "tempo": 1.0,
-          "energy": 0.966,
           "brightness": 0.32,
-          "flux": 0.585,
+          "dynamics": 0.512,
+          "energy": 0.966,
           "flatness": 0.521,
+          "flux": 0.585,
           "onsets": 0.611,
-          "dynamics": 0.512
+          "tempo": 1.0
         }
       },
       "analysis_confidence": 0.457,
@@ -7768,16 +7587,16 @@
         "focused": 0.12
       },
       "instrument_memberships": {
-        "inst_piano": 0.0,
-        "inst_acoustic_guitar": 0.0,
-        "inst_electric_guitar": 0.0,
-        "inst_bass": 0.0,
-        "inst_drums": 0.0,
-        "inst_strings": 0.0,
-        "inst_brass": 0.0,
-        "inst_woodwind": 0.0,
-        "inst_synth": 0.0,
-        "inst_voice": 0.0
+        "inst_piano": null,
+        "inst_acoustic_guitar": null,
+        "inst_electric_guitar": null,
+        "inst_bass": null,
+        "inst_drums": null,
+        "inst_strings": null,
+        "inst_brass": null,
+        "inst_woodwind": null,
+        "inst_synth": null,
+        "inst_voice": null
       },
       "vector": [
         0.791,
@@ -7812,7 +7631,8 @@
         0.0,
         0.0,
         0.0
-      ]
+      ],
+      "override": null
     }
   ]
 }

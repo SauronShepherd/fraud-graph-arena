@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AdaptiveRadioModel, AdaptiveRadioPlayer, buildSongGraph, DEFAULT_RADIO_POLICY, pressureFromCase, targetForPressure, type SongProfile } from "./adaptiveRadio";
-import { rankRadioCandidates } from "./radioSelectorCore.js";
 
-function song(id: string, tempo: number, energy: number, tension: number, role: "menu" | "radio_gameplay" = "radio_gameplay"): SongProfile {
+function song(id: string, tempo: number, energy: number, tension: number, role: "menu" | "case_open" | "case_close" | "radio_gameplay" = "radio_gameplay"): SongProfile {
   return {
     id, title: id, source_file: `${id}.mp3`, prepared_file: `${id}.mp3`, path: `/audio/${id}.mp3`, duration_s: 120, tempo_bpm: tempo * 180,
     features: { arousal: energy, valence: 0.5, tension, focus: 0.5 },
@@ -43,7 +42,7 @@ describe("FGA pressure-aware radio model", () => {
     const plan = model.planNext(1, { coinsLeft: 0, coinsStart: 10, timeLeftSeconds: 0, timeStartSeconds: 1200 });
     const neighbours = graph.edges.filter((edge) => edge.source === "slow").map((edge) => edge.target);
     expect(neighbours).toContain(plan.track.id);
-    expect(plan.explanation.factors.map((factor) => factor.factor)).toEqual(["target_fit", "graph_affinity", "novelty", "personal_preference", "role_weight", "exploration"]);
+    expect(plan.explanation.factors.map((factor) => factor.factor)).toEqual(["target_fit", "graph_affinity", "novelty", "role_weight", "exploration"]);
     expect(plan.explanation.factors.reduce((sum, factor) => sum + factor.contribution, 0)).toBeCloseTo(plan.score, 5);
   });
 
@@ -77,6 +76,20 @@ describe("FGA pressure-aware radio model", () => {
     expect(plan.track.id).not.toBe("other");
   });
 
+  it("keeps narrative cues available at lower gameplay weights", () => {
+    expect(DEFAULT_RADIO_POLICY.role_weights.case_open).toBeGreaterThan(0);
+    expect(DEFAULT_RADIO_POLICY.role_weights.case_close).toBeGreaterThan(0);
+    expect(DEFAULT_RADIO_POLICY.role_weights.case_open).toBeLessThan(DEFAULT_RADIO_POLICY.role_weights.radio_gameplay);
+    expect(DEFAULT_RADIO_POLICY.role_weights.case_close).toBeLessThan(DEFAULT_RADIO_POLICY.role_weights.radio_gameplay);
+    const graph = buildSongGraph([
+      song("menu", 0.2, 0.2, 0.2, "menu"),
+      song("open", 0.2, 0.2, 0.2, "case_open"),
+      song("close", 0.8, 0.8, 0.2, "case_close"),
+      song("game", 0.5, 0.5, 0.5),
+    ], 2);
+    expect(graph.nodes.map((node) => node.role)).toEqual(expect.arrayContaining(["menu", "case_open", "case_close", "radio_gameplay"]));
+  });
+
   it("advances only from ended and never changes the active track during planning", async () => {
     const calls: Array<{ id: string; onEnded?: () => void }> = [];
     const audio = { play: async (asset: { id: string }, options: { onEnded?: () => void }) => { calls.push({ id: asset.id, onEnded: options.onEnded }); return "PLAYING" as const; } };
@@ -94,24 +107,14 @@ describe("FGA pressure-aware radio model", () => {
     expect(model.activeTrackId).toBe(calls[1].id);
   });
 
-  it("queues a station advance without changing the current track and lowers the skipped song later", () => {
+  it("queues a station advance without changing the current track or learning a skip", () => {
     const model = new AdaptiveRadioModel(catalogue, { random: () => 0, graphEnabled: false, policy: { ...DEFAULT_RADIO_POLICY, cooldown_ms: 0 } });
     model.startTrack("slow", 0);
     const next = model.changeStation(1000);
     expect(next.track.id).not.toBe("slow");
     expect(model.activeTrackId).toBe("slow");
-    expect(model.stationChangeCounts.get("slow")).toBe(1);
+    expect(model.policyConfig.factor_weights).not.toHaveProperty("personal_preference");
     model.finishTrack(120_000);
-    const afterOneChange = model.planNext(121_000).explanation.distribution.find((item) => item.trackId === "slow");
-    expect(afterOneChange?.probability).toBeGreaterThan(0);
-    expect(JSON.stringify(model)).not.toContain("liked");
-  });
-
-  it("lowers a song's probability monotonically as station changes accumulate", () => {
-    const graph = buildSongGraph(catalogue, 2);
-    const input = { songs: catalogue, graph, policy: { ...DEFAULT_RADIO_POLICY, cooldown_ms: 0 }, currentTrackId: "steady", target: targetForPressure(0), graphEnabled: false, explorationEnabled: false };
-    const probability = (stationChanges: ReadonlyMap<string, number>) => rankRadioCandidates({ ...input, stationChanges }).find((item) => item.track.id === "slow")?.probability ?? 0;
-    expect(probability(new Map([ ["slow", 1] ]))).toBeLessThan(probability(new Map()));
-    expect(probability(new Map([ ["slow", 2] ]))).toBeLessThan(probability(new Map([ ["slow", 1] ])));
+    expect(JSON.stringify(model)).not.toContain("stationChanges");
   });
 });

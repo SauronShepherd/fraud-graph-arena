@@ -19,8 +19,8 @@ This document refines the Fraud Graph Arena v9.0 functional specification for **
 
 **Purpose:** Provide optional pressure-aware noir-radio playback with a deterministic
 catalogue, a seeded similarity graph, browser-safe activation, and complete
-gameplay independence. The selector responds to case coins and time plus a
-small, session-local personal-preference signal derived from station changes.
+gameplay independence. The selector responds only to the case's objective
+coins and time state.
 
 The module is independently implementable and testable behind its public contracts. Other modules may depend on those contracts, but MUST NOT depend on this module's internal classes, tables, files, caches, or implementation-specific error messages.
 
@@ -95,18 +95,18 @@ State transitions MUST be deterministic, authorization-aware, revision-safe wher
 2. Route changes MUST NOT restart the current track.
 3. Pressure MUST be computed only from current and initial case coins and time.
 4. The menu role MUST select song `00`; `case_open` and `case_close` roles MUST
-   be used for comic openings and closings.
+   be used for comic openings and closings, and remain eligible in the graph
+   with a lower non-zero initial role weight than `radio_gameplay`.
 5. At track end, the selector MUST choose among eligible graph neighbours with
-   target fit, graph affinity, novelty, personal preference, role weight and
-   exploration factors. A station change increments only the current case's
-   in-memory count for that song; the preference signal is `1 / (1 + changes)`.
+   target fit, graph affinity, novelty, role weight and exploration factors.
+   A station change is a plain manual request for another selection and does
+   not update a player profile or any future candidate score.
 6. Probabilities MUST be positive for eligible songs and sum to approximately
    one; injected seed and state MUST reproduce the same choice.
 7. The current track MUST NOT be replaced mid-play; the next track starts only
    from the audio `ended` event.
 8. The selector MUST NOT read or write a persistent radio profile, server-side
-   listening history or bandit state. Session-local station-change counts are
-   allowed only to rank later candidates in the current case.
+   listening history, station-change counters or bandit state.
 9. All-track failure MUST degrade to a clear off/unavailable state.
 
 ## 6. Player-visible and operator-visible failure behavior

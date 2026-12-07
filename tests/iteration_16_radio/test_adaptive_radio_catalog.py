@@ -77,9 +77,17 @@ def test_generated_tag_document_is_bounded_and_instrument_status_is_honest() -> 
 
     assert document["instrument_detection"]["status"] == "not_available"
     assert all(
+        value is None
+        for song in document["songs"]
+        for value in song["instrument_memberships"].values()
+    )
+    assert all(
         0 <= value <= 1
         for song in document["songs"]
         for value in song["memberships"].values()
     )
     details = json.loads((ROOT / "apps/web/public/audio/song_tag_details.json").read_text(encoding="utf-8"))
-    assert all(value == 0 for song in details["songs"].values() for value in song["instrument_time_percent"].values())
+    assert all(value is None for song in details["songs"].values() for value in song["instrument_time_percent"].values())
+
+    graph = json.loads((ROOT / "apps/web/public/audio/song_graph.json").read_text(encoding="utf-8"))
+    assert graph["graph_weights"] == {"music": 1.0, "instruments": 0.0}

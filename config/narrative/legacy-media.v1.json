@@ -22,27 +22,27 @@
     "other-navigation-theme": {
       "source": "legacy/audio/other-navigation-theme.mp3",
       "bus": "music",
-      "purpose": "Optional navigation and shared case ambience"
+      "purpose": "Compatibility alias only; not a menu or radio role cue"
     },
     "case-open-p1": {
       "source": "legacy/audio/case-open-p1.mp3",
       "bus": "music",
-      "purpose": "Optional P1 opening music"
+      "purpose": "Compatibility alias only; active opening cue is canonical song 05"
     },
     "case-close-p1": {
       "source": "legacy/audio/case-close-p1.mp3",
       "bus": "music",
-      "purpose": "Optional P1 closing music"
+      "purpose": "Compatibility alias only; active closing cue is canonical song 35"
     },
     "case-open-p2": {
       "source": "legacy/audio/case-open-p2.mp3",
       "bus": "music",
-      "purpose": "Optional P2 opening music"
+      "purpose": "Compatibility alias only; active opening cue is canonical song 05"
     },
     "case-close-p2": {
       "source": "legacy/audio/case-close-p2.mp3",
       "bus": "music",
-      "purpose": "Optional P2 closing music"
+      "purpose": "Compatibility alias only; active closing cue is canonical song 35"
     }
   },
   "cases": {

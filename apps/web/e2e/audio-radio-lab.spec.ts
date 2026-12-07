@@ -11,7 +11,7 @@ test("radio lab exposes pressure, graph explanations and tagging checks", async 
   await page.getByRole("button", { name: "Track ended" }).click();
   await expect(page.locator("#radio-current")).not.toHaveText("—");
   await page.getByRole("button", { name: "Change station" }).click();
-  await expect(page.locator("#radio-metrics")).toContainText("station changes");
+  await expect(page.locator("#radio-metrics")).toContainText("candidates");
   await page.getByRole("button", { name: "Run radio checks" }).click();
   await expect(page.locator("#radio-tests .check")).toHaveCount(4);
 

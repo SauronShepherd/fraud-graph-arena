@@ -4,7 +4,7 @@ FGA keeps the 65 project-owned/licensed MP3s flat in
 `apps/web/public/assets/legacy/audio/`: songs `00..59` plus the explicit
 special files `other-navigation-theme.mp3`, `case-open-p1.mp3`,
 `case-close-p1.mp3`, `case-open-p2.mp3` and `case-close-p2.mp3`. There is no
-audio subfolder used as an archive.
+audio subfolder.
 
 ## Source of truth
 
@@ -30,7 +30,11 @@ The migration manifest records the SHA-256 receipt. The first radio song is
 and case selection screens. Opening and closing comics use the `case_open` and
 `case_close` role tracks. The old navigation theme is retained only as an
 explicit `other-navigation-theme.mp3` fallback asset and is not part of radio
-selection.
+selection. The five non-numbered files are compatibility aliases from the old
+narrative registry, not five additional role cues: the active comic player
+resolves opening and closing music to the canonical 05 and 35 tracks. Their
+bytes are preserved because the migration is rename-only; the emotional role
+contract is tested against the tracks that the game actually plays.
 
 ## Tags, rules and instruments
 
@@ -48,9 +52,11 @@ descriptors are calculated offline once; the browser never analyses MP3s.
 Instrument memberships are percentages of analysed time after unioning
 overlapping, confidence-qualified time segments. The checked-in instrument
 contract currently says `not_available`: no approved detector weights are
-shipped, so no instrument percentage is invented. A future detector must be a
-small, CPU-compatible, checksum-pinned and licensed development input, outside
-the game bundle.
+shipped, so instrument memberships and time percentages are emitted as `null`,
+not zero. A future detector must be a small, CPU-compatible, checksum-pinned
+and licensed development input, outside the game bundle. Until then the graph
+uses music weight `1.0` and instrument weight `0.0`; missing evidence is never
+treated as evidence of absence.
 
 ## Runtime radio and lab
 
@@ -63,14 +69,14 @@ max(1 - coins_left / coins_start,
 
 It is clamped to `[0, 1]` and mapped through the configured tempo/energy/
 tension curve. At track end, the shared selector ranks graph neighbours by
-target fit, graph affinity, novelty/cooldown, a session-local personal
-preference signal, role weight and exploration, then samples a seeded softmax
-distribution. One station change gives a song a preference signal of
-`1 / (1 + changes)`: it remains eligible, but moves down; repeated changes
-lower its probability further. The current track is not replaced mid-play; a
-manual station advance queues the next selection. The signal is held only in
-the in-memory case radio and is not persisted, sent to a server or turned into
-a bandit/profile.
+target fit, graph affinity, novelty/cooldown, role weight and exploration,
+then samples a seeded softmax distribution. A station change is only a manual
+request for another selection; it does not update a player profile or change
+future probabilities. The current track is not replaced mid-play.
+The graph includes the menu track and the two canonical narrative cues; their
+role weights are low but non-zero (`0.18` for menu and `0.08` for each
+open/close cue versus `1.0` for normal gameplay), so those songs can recur
+without dominating the initial rotation.
 
 The generated offline demo is
 `/interactive/fga-radio-lab.html`. It has Radio and Tagging tabs, graph

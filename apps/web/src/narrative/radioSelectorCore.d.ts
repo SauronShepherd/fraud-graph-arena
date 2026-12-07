@@ -5,7 +5,6 @@ export interface RankedRadioCandidate {
   score: number;
   probability: number;
   factors: SelectionFactor[];
-  stationChanges: number;
   neighbours: Array<{ id: string; weight: number }>;
 }
 
@@ -16,7 +15,6 @@ export function rankRadioCandidates(input: {
   currentTrackId: string | null;
   target: TargetVector;
   lastPlayedAt?: ReadonlyMap<string, number>;
-  stationChanges?: ReadonlyMap<string, number>;
   atMs?: number;
   explorationEnabled?: boolean;
   graphEnabled?: boolean;

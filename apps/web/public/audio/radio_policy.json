@@ -7,16 +7,15 @@
   "exploration": 0.08,
   "role_weights": {
     "menu": 0.18,
-    "case_open": 0.0,
-    "case_close": 0.0,
+    "case_open": 0.08,
+    "case_close": 0.08,
     "radio_gameplay": 1.0,
     "other": 0.0
   },
   "factor_weights": {
     "target_fit": 0.44,
     "graph_affinity": 0.22,
-    "novelty": 0.12,
-    "personal_preference": 0.12,
+    "novelty": 0.24,
     "role_weight": 0.06,
     "exploration": 0.04
   },

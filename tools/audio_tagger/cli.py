@@ -106,13 +106,17 @@ def _descriptors(song: dict[str, Any], audio_dir: Path, cache: dict[str, Any]) -
     return descriptor
 
 
-def _feature_vector(song: dict[str, Any], memberships: dict[str, float]) -> list[float]:
+def _feature_vector(song: dict[str, Any], memberships: dict[str, float | None]) -> list[float]:
     descriptor = song["descriptors"]
     normalized = descriptor.get("normalized", {})
     base = song["features"]
     values = [base[key] for key in ("arousal", "valence", "tension", "focus")]
     values.extend(float(normalized.get(key, 0.5)) for key in ("tempo", "energy", "brightness", "flux", "flatness", "onsets", "dynamics"))
-    values.extend(memberships[key] for key in memberships)
+    # Missing instrument evidence is represented as null in the public
+    # contract. The numeric vector keeps a stable shape for consumers, but
+    # unavailable instrument dimensions are neutral and receive zero graph
+    # weight below; they are never interpreted as detected absence.
+    values.extend(0.0 if memberships[key] is None else memberships[key] for key in memberships)
     return [round(_clamp(value), 6) for value in values]
 
 
@@ -193,13 +197,18 @@ def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, outp
                     raise ValueError(f"override for unknown membership {key}")
                 memberships[key] = round(_clamp(float(value)), 2)
         instrument_record = _instrument_record(instrument_document, song)
-        instrument_memberships, instrument_time_percent = aggregate_instrument_segments(
-            list(instrument_record.get("segments", [])), float(song.get("duration_s", 0.0)),
-            min_confidence=float(instrument_record.get("min_confidence", instrument_document.get("min_confidence", 0.5))),
-        )
-        for instrument in instrument_vocabulary:
-            instrument_memberships.setdefault(instrument, 0.0)
-            instrument_time_percent.setdefault(instrument, 0.0)
+        instrument_available = str(instrument_document.get("status", "not_available")).lower() == "available"
+        if instrument_available:
+            instrument_memberships, instrument_time_percent = aggregate_instrument_segments(
+                list(instrument_record.get("segments", [])), float(song.get("duration_s", 0.0)),
+                min_confidence=float(instrument_record.get("min_confidence", instrument_document.get("min_confidence", 0.5))),
+            )
+            for instrument in instrument_vocabulary:
+                instrument_memberships.setdefault(instrument, 0.0)
+                instrument_time_percent.setdefault(instrument, 0.0)
+        else:
+            instrument_memberships = {instrument: None for instrument in instrument_vocabulary}
+            instrument_time_percent = {instrument: None for instrument in instrument_vocabulary}
         song["instrument_memberships"] = instrument_memberships
         details["songs"][song["id"]] = {
             "prepared_file": song["prepared_file"],
@@ -273,10 +282,12 @@ def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, outp
     return document
 
 
-def _cosine(left: list[float], right: list[float]) -> float:
-    dot = sum(a * b for a, b in zip(left, right))
-    left_norm = math.sqrt(sum(a * a for a in left))
-    right_norm = math.sqrt(sum(b * b for b in right))
+def _cosine(left: list[float], right: list[float], *, music_weight: float = 1.0, instrument_weight: float = 0.0) -> float:
+    instrument_start = max(0, min(len(left), len(right)) - 10) if instrument_weight > 0 else min(len(left), len(right))
+    weights = [music_weight if index < instrument_start else instrument_weight for index in range(min(len(left), len(right)))]
+    dot = sum(weight * a * b for weight, a, b in zip(weights, left, right))
+    left_norm = math.sqrt(sum(weight * a * a for weight, a in zip(weights, left)))
+    right_norm = math.sqrt(sum(weight * b * b for weight, b in zip(weights, right)))
     if left_norm == 0 or right_norm == 0:
         return 0.0
     return _clamp((dot / (left_norm * right_norm) + 1) / 2)
@@ -284,17 +295,19 @@ def _cosine(left: list[float], right: list[float]) -> float:
 
 def build_graph(tags_path: Path, output_path: Path, k: int) -> dict[str, Any]:
     document = _load_yaml(tags_path)
-    songs = [song for song in document.get("songs", []) if song.get("role") in {"radio_gameplay", "menu"}]
+    songs = [song for song in document.get("songs", []) if song.get("role") != "other"]
+    instrument_status = str(document.get("instrument_detection", {}).get("status", "not_available")).lower()
+    graph_weights = {"music": 0.7, "instruments": 0.3} if instrument_status == "available" else {"music": 1.0, "instruments": 0.0}
     nodes = [{"id": song["id"], "title": song["title"], "role": song["role"], "memberships": song["memberships"], "vector": song["vector"]} for song in songs]
     edges: list[dict[str, Any]] = []
     for source in nodes:
         candidates = sorted(
-            ((round(_cosine(source["vector"], target["vector"]), 6), target["id"]) for target in nodes if target["id"] != source["id"]),
+            ((round(_cosine(source["vector"], target["vector"], music_weight=graph_weights["music"], instrument_weight=graph_weights["instruments"]), 6), target["id"]) for target in nodes if target["id"] != source["id"]),
             key=lambda item: (-item[0], item[1]),
         )[:max(1, k)]
         for weight, target_id in candidates:
             edges.append({"source": source["id"], "target": target_id, "weight": weight})
-    graph = {"schema_version": "fga-radio-song-graph-v2", "source_tags_schema": document["schema_version"], "k": k, "graph_weights": {"music": 0.7, "instruments": 0.3}, "nodes": nodes, "edges": sorted(edges, key=lambda edge: (edge["source"], edge["target"]))}
+    graph = {"schema_version": "fga-radio-song-graph-v2", "source_tags_schema": document["schema_version"], "k": k, "graph_weights": graph_weights, "nodes": nodes, "edges": sorted(edges, key=lambda edge: (edge["source"], edge["target"]))}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(graph, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return graph

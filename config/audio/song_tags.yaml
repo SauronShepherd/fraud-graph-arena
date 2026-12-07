@@ -88,16 +88,16 @@ songs:
     calm: 0.18
     focused: 0.5
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.05
@@ -191,16 +191,16 @@ songs:
     calm: 0.03
     focused: 0.71
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.79
@@ -294,16 +294,16 @@ songs:
     calm: 0.27
     focused: 0.03
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.98
@@ -397,16 +397,16 @@ songs:
     calm: 0.08
     focused: 0.28
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.9
@@ -500,16 +500,16 @@ songs:
     calm: 0.35
     focused: 0.09
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 1.0
@@ -603,16 +603,16 @@ songs:
     calm: 0.24
     focused: 0.08
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.9
@@ -706,16 +706,16 @@ songs:
     calm: 0.0
     focused: 0.36
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 1.0
@@ -809,16 +809,16 @@ songs:
     calm: 0.0
     focused: 0.26
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.32
@@ -912,16 +912,16 @@ songs:
     calm: 0.15
     focused: 0.28
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.6
     energy: 0.75
@@ -1015,16 +1015,16 @@ songs:
     calm: 0.76
     focused: 0.19
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.85
@@ -1118,16 +1118,16 @@ songs:
     calm: 0.86
     focused: 0.51
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.0
@@ -1221,16 +1221,16 @@ songs:
     calm: 0.06
     focused: 0.66
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.14
     energy: 0.81
@@ -1324,16 +1324,16 @@ songs:
     calm: 0.74
     focused: 0.63
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.14
     energy: 0.36
@@ -1427,16 +1427,16 @@ songs:
     calm: 0.34
     focused: 0.53
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.6
     energy: 0.0
@@ -1530,16 +1530,16 @@ songs:
     calm: 0.46
     focused: 0.62
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 1.0
@@ -1633,16 +1633,16 @@ songs:
     calm: 0.0
     focused: 0.65
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 1.0
@@ -1736,16 +1736,16 @@ songs:
     calm: 0.75
     focused: 0.15
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.3
@@ -1839,16 +1839,16 @@ songs:
     calm: 0.35
     focused: 0.07
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.0
@@ -1942,16 +1942,16 @@ songs:
     calm: 0.3
     focused: 0.18
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.92
@@ -2045,16 +2045,16 @@ songs:
     calm: 0.11
     focused: 0.09
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.72
@@ -2148,16 +2148,16 @@ songs:
     calm: 0.56
     focused: 0.13
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.53
@@ -2251,16 +2251,16 @@ songs:
     calm: 0.24
     focused: 0.11
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.38
@@ -2354,16 +2354,16 @@ songs:
     calm: 0.42
     focused: 0.09
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.08
@@ -2457,16 +2457,16 @@ songs:
     calm: 0.0
     focused: 0.17
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.47
@@ -2560,16 +2560,16 @@ songs:
     calm: 0.35
     focused: 0.12
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.88
@@ -2663,16 +2663,16 @@ songs:
     calm: 0.27
     focused: 0.13
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.7
@@ -2766,16 +2766,16 @@ songs:
     calm: 0.18
     focused: 0.1
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.77
@@ -2869,16 +2869,16 @@ songs:
     calm: 0.13
     focused: 0.01
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 1.0
@@ -2972,16 +2972,16 @@ songs:
     calm: 0.66
     focused: 0.7
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.44
@@ -3075,16 +3075,16 @@ songs:
     calm: 0.15
     focused: 0.19
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.8
@@ -3178,16 +3178,16 @@ songs:
     calm: 0.05
     focused: 0.14
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.69
@@ -3281,16 +3281,16 @@ songs:
     calm: 0.17
     focused: 0.07
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.76
@@ -3384,16 +3384,16 @@ songs:
     calm: 0.0
     focused: 0.36
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 1.0
@@ -3487,16 +3487,16 @@ songs:
     calm: 0.54
     focused: 0.19
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.71
@@ -3590,16 +3590,16 @@ songs:
     calm: 0.0
     focused: 0.82
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.44
@@ -3693,16 +3693,16 @@ songs:
     calm: 0.5
     focused: 0.05
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.43
@@ -3796,16 +3796,16 @@ songs:
     calm: 0.52
     focused: 0.09
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.83
@@ -3899,16 +3899,16 @@ songs:
     calm: 0.45
     focused: 0.63
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.24
@@ -4002,16 +4002,16 @@ songs:
     calm: 0.24
     focused: 0.06
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.4
@@ -4105,16 +4105,16 @@ songs:
     calm: 0.56
     focused: 0.83
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.44
@@ -4208,16 +4208,16 @@ songs:
     calm: 0.32
     focused: 0.51
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.75
@@ -4311,16 +4311,16 @@ songs:
     calm: 0.02
     focused: 0.12
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.24
@@ -4414,16 +4414,16 @@ songs:
     calm: 0.05
     focused: 0.12
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.0
@@ -4517,16 +4517,16 @@ songs:
     calm: 0.5
     focused: 0.47
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.14
     energy: 0.0
@@ -4620,16 +4620,16 @@ songs:
     calm: 0.02
     focused: 0.46
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.67
@@ -4723,16 +4723,16 @@ songs:
     calm: 0.17
     focused: 0.07
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.46
@@ -4826,16 +4826,16 @@ songs:
     calm: 0.0
     focused: 0.61
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.97
@@ -4929,16 +4929,16 @@ songs:
     calm: 0.58
     focused: 0.3
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.0
@@ -5032,16 +5032,16 @@ songs:
     calm: 0.03
     focused: 0.44
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.66
@@ -5135,16 +5135,16 @@ songs:
     calm: 0.79
     focused: 0.08
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.39
@@ -5238,16 +5238,16 @@ songs:
     calm: 0.49
     focused: 0.06
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 1.0
@@ -5341,16 +5341,16 @@ songs:
     calm: 0.12
     focused: 0.65
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.3
     energy: 0.41
@@ -5444,16 +5444,16 @@ songs:
     calm: 0.9
     focused: 0.0
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.51
@@ -5547,16 +5547,16 @@ songs:
     calm: 0.83
     focused: 0.07
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.33
@@ -5650,16 +5650,16 @@ songs:
     calm: 0.75
     focused: 0.06
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.0
     energy: 0.3
@@ -5755,16 +5755,16 @@ songs:
     calm: 0.22
     focused: 0.13
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.0
@@ -5860,16 +5860,16 @@ songs:
     calm: 0.0
     focused: 0.16
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.22
@@ -5965,16 +5965,16 @@ songs:
     calm: 0.24
     focused: 0.19
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.49
     energy: 0.05
@@ -6070,16 +6070,16 @@ songs:
     calm: 0.07
     focused: 0.2
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 0.72
     energy: 0.14
@@ -6175,16 +6175,16 @@ songs:
     calm: 0.14
     focused: 0.12
   instrument_memberships:
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
-    inst_woodwind: 0.0
-    inst_synth: 0.0
-    inst_voice: 0.0
+    inst_piano: null
+    inst_acoustic_guitar: null
+    inst_electric_guitar: null
+    inst_bass: null
+    inst_drums: null
+    inst_strings: null
+    inst_brass: null
+    inst_woodwind: null
+    inst_synth: null
+    inst_voice: null
   target:
     tempo: 1.0
     energy: 0.97

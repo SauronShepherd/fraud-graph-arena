@@ -15,13 +15,8 @@ function targetForSong(song) {
   };
 }
 
-function personalPreferenceForSong(song, stationChanges) {
-  const changes = Math.max(0, Number(stationChanges?.get(song.id) ?? 0));
-  return 1 / (1 + changes);
-}
-
 /** The one shared ranking implementation used by the game and the offline lab. */
-export function rankRadioCandidates({ songs, graph, policy, currentTrackId, target, lastPlayedAt = new Map(), stationChanges = new Map(), atMs = 0, explorationEnabled = true, graphEnabled = true }) {
+export function rankRadioCandidates({ songs, graph, policy, currentTrackId, target, lastPlayedAt = new Map(), atMs = 0, explorationEnabled = true, graphEnabled = true }) {
   let pool = songs.filter((song) => (policy.role_weights[song.role ?? "radio_gameplay"] ?? 0) > 0 && song.id !== currentTrackId);
   const neighbours = currentTrackId ? new Set(graph.edges.filter((edge) => edge.source === currentTrackId).map((edge) => edge.target)) : new Set();
   const graphPool = graphEnabled && currentTrackId ? pool.filter((song) => neighbours.has(song.id)) : [];
@@ -33,19 +28,17 @@ export function rankRadioCandidates({ songs, graph, policy, currentTrackId, targ
     const graphAffinity = edge?.weight ?? 0.25;
     const lastPlayed = lastPlayedAt.get(track.id);
     const novelty = lastPlayed === undefined ? 1 : clamp((atMs - lastPlayed) / Math.max(policy.cooldown_ms, 1));
-    const personalPreference = personalPreferenceForSong(track, stationChanges);
     const roleWeight = clamp(policy.role_weights[track.role ?? "radio_gameplay"] ?? 0);
     const exploration = explorationEnabled ? (lastPlayed === undefined ? 1 : 0.5) : 0;
     const values = [
       ["target_fit", targetFit, policy.factor_weights.target_fit],
       ["graph_affinity", graphAffinity, policy.factor_weights.graph_affinity],
       ["novelty", novelty, policy.factor_weights.novelty],
-      ["personal_preference", personalPreference, policy.factor_weights.personal_preference],
       ["role_weight", roleWeight, policy.factor_weights.role_weight],
       ["exploration", exploration, policy.factor_weights.exploration],
     ];
     const factors = values.map(([factor, value, weight]) => ({ factor, value: round(value), contribution: round(value * weight) }));
-    return { track, score: round(factors.reduce((sum, factor) => sum + factor.contribution, 0)), factors, stationChanges: Math.max(0, Number(stationChanges.get(track.id) ?? 0)), neighbours: edge ? [{ id: edge.target, weight: edge.weight }] : [] };
+    return { track, score: round(factors.reduce((sum, factor) => sum + factor.contribution, 0)), factors, neighbours: edge ? [{ id: edge.target, weight: edge.weight }] : [] };
   });
   if (!scored.length) return [];
   const maximum = Math.max(...scored.map((item) => item.score));

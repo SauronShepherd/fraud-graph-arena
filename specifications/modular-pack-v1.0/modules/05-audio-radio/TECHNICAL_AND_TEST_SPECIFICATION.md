@@ -18,8 +18,8 @@
 
 Provide optional pressure-aware noir-radio playback with a deterministic
 catalogue, generated numeric tags, a k-NN similarity graph and complete
-gameplay independence. The runtime keeps only a bounded, in-memory
-station-change signal for the current case; it has no persistent player model.
+gameplay independence. The runtime has no player model or station-change
+learning state.
 
 M05 is a separately versioned module in a modular monolith. It MUST compile/build and run its automated tests independently. Runtime composition is performed only in application composition roots; independence does not imply a separately deployed network service.
 
@@ -55,7 +55,6 @@ Framework bootstrapping, route registration, database migrations, and provider c
 - canonical song catalogue and generated tag projection
 - pressure and target-vector policy
 - playlist traversal state for the current case
-- session-local station-change counts for the current case
 - current approved track reference
 - safe audio availability state
 
@@ -99,7 +98,7 @@ The implementation depends only on public contract packages. Cycles between impl
 ## 6. Persistence and transaction design
 
 - The module owns no server persistence or radio-specific browser-storage namespace.
-- Mutable traversal state and station-change counts exist only in the in-memory case session.
+- Mutable traversal state exists only in the in-memory case session.
 - Append-only histories remain append-only.
 - External network, provider, filesystem, or audio I/O MUST NOT occur inside a database transaction.
 - Cross-module atomic invariants use the project `UnitOfWorkPort` and public transaction-participant interfaces; participants never access one another's tables.
@@ -120,8 +119,7 @@ Selection invariants:
 - The configured pressure curve produces normalized tempo, energy and tension
   targets.
 - The shared selector uses graph neighbours, target fit, graph affinity,
-  novelty/cooldown, `1 / (1 + station_changes)` personal preference, role
-  weight and exploration in a seeded softmax.
+  novelty/cooldown, role weight and exploration in a seeded softmax.
 - A current track remains active until `ended`; a station button only queues the
   next selection. `AudioManager` owns playback, mute, volume, reduced sensory,
   autoplay and fallback behavior.
