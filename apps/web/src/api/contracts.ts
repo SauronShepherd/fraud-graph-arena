@@ -110,9 +110,6 @@ export interface ComicPanelTimeline {
   transition: string;
   effect: string;
   caption: string;
-  alt_text?: string;
-  transcript?: string;
-  embedded_dialogue?: boolean;
   bubbles: ComicBubble[];
 }
 
@@ -162,7 +159,6 @@ export interface Workspace {
   graph: Graph;
 }
 export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "DATABRICKS_SQL" | "GENIE";
-export type GenieQueryMode = "NORMAL" | "GRAPHFRAMES" | "ZINGG" | "GENIE";
 export interface GenieOperation {
   operation_id: string;
   command: string;
