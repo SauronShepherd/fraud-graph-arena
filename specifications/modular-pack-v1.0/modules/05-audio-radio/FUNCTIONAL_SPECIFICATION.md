@@ -17,7 +17,10 @@
 
 This document refines the Fraud Graph Arena v9.0 functional specification for **M05 — Audio and Radio**. It is subordinate to the parent normative pair and cannot weaken hidden-truth isolation, deterministic ranked evidence, monotonic ranked state, exact ledger semantics, accessibility equivalence, immutable submission/evaluation, or signed publication rules.
 
-**Purpose:** Provide optional persistent noir-radio playback with deterministic policy, browser-safe activation, multi-tab coordination, and complete gameplay independence.
+**Purpose:** Provide optional pressure-aware noir-radio playback with a deterministic
+catalogue, a seeded similarity graph, browser-safe activation, and complete
+gameplay independence. The selector responds to case coins and time plus a
+small, session-local personal-preference signal derived from station changes.
 
 The module is independently implementable and testable behind its public contracts. Other modules may depend on those contracts, but MUST NOT depend on this module's internal classes, tables, files, caches, or implementation-specific error messages.
 
@@ -25,20 +28,21 @@ The module is independently implementable and testable behind its public contrac
 
 ### 2.1 Owned concepts
 
-- radio preference
-- playlist traversal state
-- playback-leader state
+- canonical song catalogue and generated tags
+- pressure-to-target policy
+- playlist traversal state for the current case
 - current approved track reference
 - safe audio availability state
 
 ### 2.2 Capabilities
 
 - start only after a valid user gesture
-- play an approved randomized nonrepeating playlist
-- persist playback across SPA routes
-- coordinate tabs so one tab leads playback
+- play an approved probabilistic playlist with graph continuity, cooldown and repetition control
+- map `max(1 - coins_left/coins_start, 1 - time_left/time_start)` to tempo, energy and tension
+- explain every decision with its candidate distribution and scoring factors
 - handle track load/decode failures and skip safely
-- provide on/off-only player control
+- queue a manual station advance without replacing a track mid-play
+- provide on/off and station-advance controls
 - work with audio disabled or unavailable
 - exclude playback from score, hints, timing, and evidence
 
@@ -48,7 +52,7 @@ The module is independently implementable and testable behind its public contrac
 - game timing
 - route navigation
 - credit or scoring effects
-- persistent server-side player profiling
+- stable player profiling, persistent listening history, per-song model training or bandits
 
 ## 3. Actors and collaborators
 
@@ -57,20 +61,20 @@ The primary actors are the player, authorized operator where applicable, automat
 ### 3.1 Inbound functional contracts
 
 - RadioController
-- RadioPreferencePort
-- PlaybackLeadershipPort
+- SongCatalogPort
+- AudioPlaybackPort
 
 ### 3.2 Required outbound collaborations
 
 - AssetResolver for approved audio files
-- ClientStateCoordinator for safe local preference persistence
+- AudioManager for mute, volume, reduced sensory mode, autoplay and fallback
 
 ### 3.3 Domain events
 
 - RadioEnabled
 - RadioDisabled
 - PlaybackLeaderChanged
-- TrackSkipped
+- TrackPlaybackFailed
 - RadioUnavailable
 
 ## 4. State model
@@ -89,9 +93,21 @@ State transitions MUST be deterministic, authorization-aware, revision-safe wher
 
 1. Audio MUST be optional.
 2. Route changes MUST NOT restart the current track.
-3. Multiple tabs MUST NOT produce uncontrolled simultaneous playback.
-4. Track identity and timing MUST NOT affect gameplay.
-5. All-track failure MUST degrade to a clear off/unavailable state.
+3. Pressure MUST be computed only from current and initial case coins and time.
+4. The menu role MUST select song `00`; `case_open` and `case_close` roles MUST
+   be used for comic openings and closings.
+5. At track end, the selector MUST choose among eligible graph neighbours with
+   target fit, graph affinity, novelty, personal preference, role weight and
+   exploration factors. A station change increments only the current case's
+   in-memory count for that song; the preference signal is `1 / (1 + changes)`.
+6. Probabilities MUST be positive for eligible songs and sum to approximately
+   one; injected seed and state MUST reproduce the same choice.
+7. The current track MUST NOT be replaced mid-play; the next track starts only
+   from the audio `ended` event.
+8. The selector MUST NOT read or write a persistent radio profile, server-side
+   listening history or bandit state. Session-local station-change counts are
+   allowed only to rank later candidates in the current case.
+9. All-track failure MUST degrade to a clear off/unavailable state.
 
 ## 6. Player-visible and operator-visible failure behavior
 

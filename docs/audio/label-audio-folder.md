@@ -1,61 +1,89 @@
-# Deterministic audio labelling
+# Audio catalogue and deterministic tagging
 
-FGA 16 keeps song analysis offline. The browser consumes the checked-in JSON catalogue; it does not decode MP3s to infer a mood while a case is running.
+FGA keeps the 65 project-owned/licensed MP3s flat in
+`apps/web/public/assets/legacy/audio/`: songs `00..59` plus the explicit
+special files `other-navigation-theme.mp3`, `case-open-p1.mp3`,
+`case-close-p1.mp3`, `case-open-p2.mp3` and `case-close-p2.mp3`. There is no
+audio subfolder used as an archive.
 
-## Requirements
+## Source of truth
 
-The authoring utility needs Python with `numpy`, `PyYAML` and `imageio-ffmpeg`:
+`config/audio/song_catalog.yaml` is the canonical 60-song catalogue. Every
+record has a stable `id`, title, slug, served file, duration, SHA-256,
+original source filename and a role: `menu`, `case_open`, `case_close`,
+`radio_gameplay` or `other`. Runtime logic uses the ID and role, never a
+filename. `apps/web/public/audio/song_catalog.json` is its browser projection;
+`song_profiles.yaml/json` is generated compatibility output.
 
-```powershell
-python -m pip install numpy PyYAML imageio-ffmpeg
-```
-
-The game runtime does not need these packages.
-
-## Label a folder
-
-The wrapper analyses every `*.mp3` file in case-insensitive filename order, writes the YAML source and JSON browser projection, and leaves the input folder untouched:
-
-```powershell
-python scripts/label_audio_folder.py `
-  --input-dir "C:\path\to\songs" `
-  --yaml-output "config/audio/song_profiles.yaml" `
-  --json-output "apps/web/public/audio/song_profiles.json"
-```
-
-For a game-ready archive, explicitly provide a different output directory. `--replace-output` removes only existing MP3 files in that directory before copying the prepared files:
+The migration and projection commands are deterministic:
 
 ```powershell
-python scripts/label_audio_folder.py `
-  --input-dir "C:\path\to\songs" `
-  --audio-output-dir "apps/web/public/assets/legacy/audio/archive" `
-  --replace-output `
-  --expected-count 60 `
-  --yaml-output "config/audio/song_profiles.yaml" `
-  --json-output "apps/web/public/audio/song_profiles.json"
+python scripts/audio/migrate_audio_layout.py --dry-run
+python scripts/audio/build_song_catalog.py
+python -m tools.audio_tagger generate
+python scripts/audio/build_profile_projection.py
+python -m tools.audio_tagger check
 ```
 
-The command refuses an empty folder, a wrong `--expected-count`, or an input/output directory that resolves to the same location. The source filenames and SHA-256 digests remain in the catalogue; the prepared files receive stable numbered noir titles such as `01-the-alibi-that-blinked.mp3`.
+The migration manifest records the SHA-256 receipt. The first radio song is
+`00-the-alibi-that-blinked.mp3`; it is the only menu song and is used on path
+and case selection screens. Opening and closing comics use the `case_open` and
+`case_close` role tracks. The old navigation theme is retained only as an
+explicit `other-navigation-theme.mp3` fallback asset and is not part of radio
+selection.
 
-## What is measured
+## Tags, rules and instruments
 
-The deterministic classifier decodes the first 30 seconds to mono at 11,025 Hz and records duration, approximate tempo, RMS energy, spectral centroid, spectral flux, spectral flatness, dynamic range, onset density and a conservative chroma-template mode estimate. The four radio dimensions are bounded to `[0, 1]`:
+The local CPU-only tagger reads `config/audio/tagging_rules.yaml` and emits:
 
-- `arousal`: tempo, energy, brightness and spectral change;
-- `valence`: a weak mode/brightness/tempo prior;
-- `tension`: spectral change, flatness, mode uncertainty and inverse valence;
-- `focus`: low onset density, stable dynamics and mode confidence.
+- `config/audio/song_tags.yaml` and `apps/web/public/audio/song_tags.json`;
+- `apps/web/public/audio/song_graph.json`, a deterministic k-NN graph;
+- `apps/web/public/audio/song_tag_details.json`, including instrument timelines;
+- `config/audio/.descriptor-cache.json`, which is development-only.
 
-Each profile also receives `tempo_band`, `energy_band`, `valence_band`, `tension_band`, `focus_band`, `mode`, `dynamic_band`, `texture_band` and `role`, plus mirrored searchable tags. Energy and texture use robust p10–p90 normalization within the input folder. Bands use `0.33` and `0.67` cut points; tempo uses absolute `slow < 90`, `mid 90–109.99`, `fast >= 110` BPM. This is a deterministic musical description, not a diagnosis of a listener.
+Emotional and tempo tags are numeric memberships in `[0, 1]`, not literal
+labels. Rules are declarative and can be tested for monotonic ramps. Audio
+descriptors are calculated offline once; the browser never analyses MP3s.
 
-The catalogue records `fga16-radio-labeler-v1` and the `fga16-radio-song-profile-v2` schema. If a track is replaced, rerun the utility, review the diff and run the FGA 16 tests before committing the new catalogue.
+Instrument memberships are percentages of analysed time after unioning
+overlapping, confidence-qualified time segments. The checked-in instrument
+contract currently says `not_available`: no approved detector weights are
+shipped, so no instrument percentage is invented. A future detector must be a
+small, CPU-compatible, checksum-pinned and licensed development input, outside
+the game bundle.
 
-## Verification
+## Runtime radio and lab
 
-From the repository root:
+Pressure depends only on objective case state:
+
+```text
+max(1 - coins_left / coins_start,
+    1 - time_left / time_start)
+```
+
+It is clamped to `[0, 1]` and mapped through the configured tempo/energy/
+tension curve. At track end, the shared selector ranks graph neighbours by
+target fit, graph affinity, novelty/cooldown, a session-local personal
+preference signal, role weight and exploration, then samples a seeded softmax
+distribution. One station change gives a song a preference signal of
+`1 / (1 + changes)`: it remains eligible, but moves down; repeated changes
+lower its probability further. The current track is not replaced mid-play; a
+manual station advance queues the next selection. The signal is held only in
+the in-memory case radio and is not persisted, sent to a server or turned into
+a bandit/profile.
+
+The generated offline demo is
+`/interactive/fga-radio-lab.html`. It has Radio and Tagging tabs, graph
+visualisation, three test modes per tab, what-if rule controls, real audio
+previews and the same selector core used by the game. It does not load
+development tools or model weights. Open it through the Vite app or inspect the
+generated standalone HTML offline.
+
+Run the focused checks with:
 
 ```powershell
-python -m pytest tests/iteration_16_radio/test_adaptive_radio_catalog.py -q
+python -m pytest tests/iteration_16_radio -q
+cd apps/web
+npm run typecheck
+npm test -- --run src/narrative/adaptiveRadio.test.ts
 ```
-
-The browser-side `AdaptiveRadioModel` consumes the four continuous dimensions, keeps the attributes available for future playlist rules, evaluates the next candidate during playback and advances only after the current track emits `ended`.

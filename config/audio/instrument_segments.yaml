@@ -1,0 +1,9 @@
+schema_version: fga-instrument-segments-v1
+status: not_available
+method: none
+model_id: none
+model_sha256: ""
+source: ""
+min_confidence: 0.5
+note: "Instrument percentages require approved time-segment detections; no heuristic estimate is emitted."
+songs: {}

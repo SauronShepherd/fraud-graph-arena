@@ -101,8 +101,8 @@ def _legacy_media_evidence() -> dict[str, Any]:
     audio_aliases = int(source.get("legacy_alias_audio_count", 0))
     physical_audio_files = int(source.get("physical_audio_file_count", 0))
     visual_library = media.get("visual_library", [])
-    audio_archive = media.get("audio_archive", [])
-    status = "PASS" if images == 174 and audio == 60 and audio_aliases == 5 and physical_audio_files == 65 and len(visual_library) == 174 and len(audio_archive) == 60 else "FAIL"
+    radio_catalog = media.get("radio_catalog", [])
+    status = "PASS" if images == 174 and audio == 60 and audio_aliases == 5 and physical_audio_files == 65 and len(visual_library) == 174 and len(radio_catalog) == 60 else "FAIL"
     return {
         "status": status,
         "manifest": str(LEGACY_MEDIA_MANIFEST),

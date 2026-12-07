@@ -16,7 +16,10 @@
 
 ## 1. Architectural intent
 
-Provide optional persistent noir-radio playback with deterministic policy, browser-safe activation, multi-tab coordination, and complete gameplay independence.
+Provide optional pressure-aware noir-radio playback with a deterministic
+catalogue, generated numeric tags, a k-NN similarity graph and complete
+gameplay independence. The runtime keeps only a bounded, in-memory
+station-change signal for the current case; it has no persistent player model.
 
 M05 is a separately versioned module in a modular monolith. It MUST compile/build and run its automated tests independently. Runtime composition is performed only in application composition roots; independence does not imply a separately deployed network service.
 
@@ -49,9 +52,10 @@ Framework bootstrapping, route registration, database migrations, and provider c
 
 ## 3. Owned data and encapsulation
 
-- radio preference
-- playlist traversal state
-- playback-leader state
+- canonical song catalogue and generated tag projection
+- pressure and target-vector policy
+- playlist traversal state for the current case
+- session-local station-change counts for the current case
 - current approved track reference
 - safe audio availability state
 
@@ -65,20 +69,20 @@ Framework bootstrapping, route registration, database migrations, and provider c
 ### 4.1 Inbound ports
 
 - RadioController
-- RadioPreferencePort
-- PlaybackLeadershipPort
+- SongCatalogPort
+- AudioPlaybackPort
 
 ### 4.2 Outbound ports
 
 - AssetResolver for approved audio files
-- ClientStateCoordinator for safe local preference persistence
+- AudioManager for the browser playback boundary and fallback behavior
 
 ### 4.3 Published events
 
 - RadioEnabled
 - RadioDisabled
 - PlaybackLeaderChanged
-- TrackSkipped
+- TrackPlaybackFailed
 - RadioUnavailable
 
 Contracts MUST use stable opaque identifiers, explicit versions, exact numeric/time semantics, typed enums, and player-safe error codes. Contract changes follow the parent N-1/N compatibility policy.
@@ -94,8 +98,8 @@ The implementation depends only on public contract packages. Cycles between impl
 
 ## 6. Persistence and transaction design
 
-- The module owns its schema/table namespace or browser-storage namespace.
-- Mutable aggregates use explicit revisions or equivalent compare-and-swap semantics.
+- The module owns no server persistence or radio-specific browser-storage namespace.
+- Mutable traversal state and station-change counts exist only in the in-memory case session.
 - Append-only histories remain append-only.
 - External network, provider, filesystem, or audio I/O MUST NOT occur inside a database transaction.
 - Cross-module atomic invariants use the project `UnitOfWorkPort` and public transaction-participant interfaces; participants never access one another's tables.
@@ -108,6 +112,19 @@ Module-specific states:
 - PLAYING_LEADER
 - FOLLOWER_SILENT
 - UNAVAILABLE
+
+Selection invariants:
+
+- `pressure = max(1 - coins_left/coins_start, 1 - time_left/time_start)` with
+  safe zero-start handling and clamping to `[0, 1]`.
+- The configured pressure curve produces normalized tempo, energy and tension
+  targets.
+- The shared selector uses graph neighbours, target fit, graph affinity,
+  novelty/cooldown, `1 / (1 + station_changes)` personal preference, role
+  weight and exploration in a seeded softmax.
+- A current track remains active until `ended`; a station button only queues the
+  next selection. `AudioManager` owns playback, mute, volume, reduced sensory,
+  autoplay and fallback behavior.
 
 ## 7. Failure, resilience, and observability
 

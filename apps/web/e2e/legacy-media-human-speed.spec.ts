@@ -35,7 +35,7 @@ test.describe("visual catalogue and media registry", () => {
     const registryPath = path.resolve(process.cwd(), "../../config/narrative/legacy-media.v2.json");
     const media = JSON.parse(await readFile(registryPath, "utf8")) as {
       visual_library: Array<{ path: string }>;
-      audio_archive: Array<{ path: string }>;
+      radio_catalog: Array<{ path: string }>;
       audio: Record<string, { source: string }>;
     };
     await page.goto("/paths");
@@ -47,7 +47,7 @@ test.describe("visual catalogue and media registry", () => {
     expect(imageFailures.filter(Boolean)).toEqual([]);
 
     const audioUrls = [
-      ...media.audio_archive.map((item) => `/assets/${item.path}`),
+      ...media.radio_catalog.map((item) => `/assets/${item.path}`),
       ...Object.values(media.audio).map((item) => `/assets/${item.source}`),
     ];
     const audioFailures = await Promise.all(audioUrls.map(async (url) => {

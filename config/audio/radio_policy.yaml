@@ -1,0 +1,29 @@
+schema_version: fga-radio-policy-v2
+graph_k: 4
+cooldown_ms: 600000
+recent_limit: 4
+temperature: 0.16
+exploration: 0.08
+role_weights:
+  menu: 0.18
+  case_open: 0.0
+  case_close: 0.0
+  radio_gameplay: 1.0
+  other: 0.0
+factor_weights:
+  target_fit: 0.44
+  graph_affinity: 0.22
+  novelty: 0.12
+  personal_preference: 0.12
+  role_weight: 0.06
+  exploration: 0.04
+pressure_curve:
+  tempo:
+    start: 0.18
+    end: 0.88
+  energy:
+    start: 0.16
+    end: 0.84
+  tension:
+    start: 0.22
+    end: 0.88

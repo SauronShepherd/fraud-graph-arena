@@ -19,36 +19,36 @@
     }
   },
   "audio": {
-    "legacy-navigation-theme": {
-      "source": "legacy/audio/legacy-navigation-theme.mp3",
+    "other-navigation-theme": {
+      "source": "legacy/audio/other-navigation-theme.mp3",
       "bus": "music",
       "purpose": "Optional navigation and shared case ambience"
     },
-    "legacy-p1-opening": {
-      "source": "legacy/audio/legacy-p1-opening.mp3",
+    "case-open-p1": {
+      "source": "legacy/audio/case-open-p1.mp3",
       "bus": "music",
       "purpose": "Optional P1 opening music"
     },
-    "legacy-p1-closing": {
-      "source": "legacy/audio/legacy-p1-closing.mp3",
+    "case-close-p1": {
+      "source": "legacy/audio/case-close-p1.mp3",
       "bus": "music",
       "purpose": "Optional P1 closing music"
     },
-    "legacy-p2-opening": {
-      "source": "legacy/audio/legacy-p2-opening.mp3",
+    "case-open-p2": {
+      "source": "legacy/audio/case-open-p2.mp3",
       "bus": "music",
       "purpose": "Optional P2 opening music"
     },
-    "legacy-p2-closing": {
-      "source": "legacy/audio/legacy-p2-closing.mp3",
+    "case-close-p2": {
+      "source": "legacy/audio/case-close-p2.mp3",
       "bus": "music",
       "purpose": "Optional P2 closing music"
     }
   },
   "cases": {
     "ACADEMY_T01": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [
         {"asset": "legacy/cases/T1_OPEN_1.png", "title": "The first lesson", "caption": "The academy opens with a small file: observe the board, read the links and resist the urge to name a culprit before the records agree.", "alt_text": "Legacy Academy comic panel for T1: the first lesson begins."}
       ],
@@ -59,8 +59,8 @@
       }
     },
     "ACADEMY_T02": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [
         {"asset": "legacy/cases/T2_OPEN_1.png", "title": "Connections lab", "caption": "The second lesson asks the player to distinguish a useful connection from a tempting coincidence before spending a credit.", "alt_text": "Legacy Academy comic panel for T2: the connections lab begins."}
       ],
@@ -71,8 +71,8 @@
       }
     },
     "ACADEMY_T03": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [
         {"asset": "legacy/cases/T3_OPEN_1.png", "title": "The query desk", "caption": "The third lesson turns the case into a precise question: compare records, respect chronology and keep the budget visible.", "alt_text": "Legacy Academy comic panel for T3: the query desk opens."}
       ],
@@ -83,8 +83,8 @@
       }
     },
     "BISCUIT_RELIEF": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/P3-BUDGET-01.png", "title": "The relief file arrives", "caption": "The relief file arrives with an emotional story and a practical question: follow the money without confusing sympathy with proof.", "alt_text": "Legacy Puppy scene for the Biscuit Relief case: the file arrives."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/P3-PARTIAL-01.png", "title": "The relief file is bounded", "caption": "The relief file closes with a supported mechanism and no larger accusation than the evidence can carry.", "alt_text": "Legacy Puppy scene for the Biscuit Relief case: a bounded receipt."}],
@@ -93,8 +93,8 @@
       }
     },
     "CEO_BARKED_TWICE": {
-      "opening_audio": ["legacy-p2-opening"],
-      "closing_audio": ["legacy-p2-closing"],
+      "opening_audio": ["case-open-p2"],
+      "closing_audio": ["case-close-p2"],
       "opening": [{"asset": "legacy/cases/P2_OPEN_1.png", "title": "The second bark", "caption": "The CEO file arrives with a duplicated voice and a trail of invoices that must be separated before the story becomes a conclusion.", "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: the file opens."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/P2_CLOSE_1.png", "title": "The voice is bounded", "caption": "The duplicated voice is placed in context and the supported mechanism is kept separate from speculation.", "alt_text": "Legacy Puppy comic panel for the CEO Who Barked Twice case: a bounded conclusion."}],
@@ -103,8 +103,8 @@
       }
     },
     "MADDOG": {
-      "opening_audio": ["legacy-p1-opening"],
-      "closing_audio": ["legacy-p1-closing"],
+      "opening_audio": ["case-open-p1"],
+      "closing_audio": ["case-close-p1"],
       "opening": [
         {"asset": "legacy/cases/P1_OPEN_1.png", "title": "The kennel opens", "caption": "The Maddog Investment Kennel arrives as a polished opportunity. The first job is to notice what the folder promises and what it leaves unstated.", "alt_text": "Legacy Puppy comic panel for Maddog: the investment kennel opens."},
         {"asset": "legacy/cases/P1_OPEN_2.png", "title": "Follow the deposits", "caption": "The second panel moves the question from the promise of returns to the relationships and transactions that could support them.", "alt_text": "Legacy Puppy comic panel for Maddog: the player follows the deposits."}
@@ -119,8 +119,8 @@
       }
     },
     "BONE_LEDGER": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/A1_OPEN_1.png", "title": "The ledger opens", "caption": "The Bone Ledger case starts with a tidy set of books and a less tidy set of relationships behind them.", "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: the ledger opens."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/A1_CLOSE_1.png", "title": "The ledger reconciles", "caption": "The ledger closes with the supported accounting mechanism separated from the names the evidence cannot establish.", "alt_text": "Legacy Adult Dog comic panel for the Bone Ledger case: the ledger reconciles."}],
@@ -129,8 +129,8 @@
       }
     },
     "DOWNLINE": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/A2-OPEN-01.png", "title": "The downline opens", "caption": "The downline case begins with a busy social surface. The investigation must distinguish activity from recruitment and association from proof.", "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: the case opens."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/A2-CLEAN-01.png", "title": "The downline is separated", "caption": "The supported recruitment pattern is separated from ordinary sales activity and the receipt stays bounded.", "alt_text": "Legacy Adult Dog scene for Every Dog Gets a Downline: the pattern is separated."}],
@@ -139,8 +139,8 @@
       }
     },
     "PHANTOM_VET": {
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/A3-OPEN-01.png", "title": "The clinic opens", "caption": "The Phantom Veterinary Clinic case starts with claims that look ordinary until provider identity, ownership and timing are placed on one board.", "alt_text": "Legacy Adult Dog scene for the Phantom Veterinary Clinic case: the file opens."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/A3-CLEAN-01.png", "title": "The clinic is bounded", "caption": "The supported provider pattern is documented without treating every connected actor as responsible.", "alt_text": "Legacy Adult Dog scene for the Phantom Veterinary Clinic case: the pattern is bounded."}],
@@ -150,8 +150,8 @@
     },
     "GOLDEN_HYDRANT": {
       "shared_scene_library": true,
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/ENV-NEON-TRADING.png", "title": "The contract opens", "caption": "The Golden Fire Hydrant contract enters through the shared historical scene library; the board now carries the procurement question into the playable case.", "alt_text": "Legacy shared scene used for the Golden Fire Hydrant contract opening."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/ENV-CLOSURE-ROOM.png", "title": "The contract is bounded", "caption": "The contract closes with the supported procurement mechanism separated from unsupported attribution.", "alt_text": "Legacy shared closure scene used for the Golden Fire Hydrant contract."}],
@@ -161,8 +161,8 @@
     },
     "CRYPTO_KENNEL_LONG_CON": {
       "shared_scene_library": true,
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/ENV-NEON-TRADING.png", "title": "The long con opens", "caption": "The Crypto Kennel file starts in the shared historical scene library; the investigation must turn a persuasive surface into a bounded graph.", "alt_text": "Legacy shared scene used for the Crypto Kennel Long Con opening."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/ENV-CLOSURE-ROOM.png", "title": "The long con is bounded", "caption": "The long con closes with the supported mechanism documented and the conclusion kept inside the visible records.", "alt_text": "Legacy shared closure scene used for the Crypto Kennel Long Con."}],
@@ -172,8 +172,8 @@
     },
     "LOVE_LEASHES_OFFSHORE": {
       "shared_scene_library": true,
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/ENV-OFFSHORE-ARCHIVE.png", "title": "The offshore file opens", "caption": "The offshore file enters through the shared historical scene library; the board separates distance, ownership and control.", "alt_text": "Legacy shared scene used for the Love Leashes Offshore Transfers opening."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/ENV-OVERSEAS-PORT.png", "title": "The offshore path is bounded", "caption": "The supported path is documented without treating every cross-border connection as a conclusion.", "alt_text": "Legacy shared overseas port scene used for the Love Leashes Offshore Transfers receipt."}],
@@ -183,8 +183,8 @@
     },
     "PANAMA_PAWPERS": {
       "shared_scene_library": true,
-      "opening_audio": ["legacy-navigation-theme"],
-      "closing_audio": ["legacy-navigation-theme"],
+      "opening_audio": ["other-navigation-theme"],
+      "closing_audio": ["other-navigation-theme"],
       "opening": [{"asset": "legacy/cases/ENV-OVERSEAS-PORT.png", "title": "The Panama file opens", "caption": "The Panama file opens in the shared historical scene library; the investigation begins by linking records, not by guessing at a destination.", "alt_text": "Legacy shared overseas port scene used for the Panama Pawpers opening."}],
       "closing": {
         "EXCELLENT": [{"asset": "legacy/cases/ENV-CLOSURE-ROOM.png", "title": "The Panama path is bounded", "caption": "The Panama path closes with the supported mechanism separated from the people and places the evidence does not establish.", "alt_text": "Legacy shared closure scene used for the Panama Pawpers receipt."}],

@@ -250,8 +250,8 @@ def main() -> int:
     target_assets = args.root / "apps" / "web" / "public" / "assets" / "legacy"
     target_cases = target_assets / "cases"
     target_selection = target_assets / "selection"
-    target_audio_archive = target_assets / "audio" / "archive"
-    for directory in (target_cases, target_selection, target_audio_archive):
+    target_audio = target_assets / "audio"
+    for directory in (target_cases, target_selection, target_audio):
         directory.mkdir(parents=True, exist_ok=True)
 
     image_files = sorted(source_images.glob("*.png"), key=lambda path: path.name.lower())
@@ -291,14 +291,14 @@ def main() -> int:
         if served_name in audio_names:
             raise SystemExit(f"normalised audio name collision: {served_name}")
         audio_names.add(served_name)
-        target = target_audio_archive / served_name
+        target = target_audio / served_name
         shutil.copy2(source, target)
         purpose, case_ids = audio_purpose(source.name)
         copied_audio.append(
             {
                 "id": f"legacy_audio_{digest(target)[:20]}",
                 "source_file": source.name,
-                "path": f"legacy/audio/archive/{served_name}",
+                "path": f"legacy/audio/{served_name}",
                 "purpose": purpose,
                 "case_ids": case_ids,
                 "bytes": target.stat().st_size,
@@ -326,7 +326,7 @@ def main() -> int:
     base["source"]["physical_audio_file_count"] = len(copied_audio) + len(base.get("audio", {}))
     base["source"]["import_policy"] = "COPY_WITH_TRIMMED_WHITESPACE_AND_SHA256_RECEIPT"
     base["visual_library"] = copied_images
-    base["audio_archive"] = copied_audio
+    base["radio_catalog"] = copied_audio
     base["legacy_planned_cases"] = {
         "DETECTIVE_ACADEMY": {
             "declared_by_old_catalogue": [f"ACADEMY_T{i:02d}" for i in range(1, 13)],

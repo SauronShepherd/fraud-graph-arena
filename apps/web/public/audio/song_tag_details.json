@@ -1,0 +1,1086 @@
+{
+  "schema_version": "fga-radio-song-tag-details-v1",
+  "songs": {
+    "legacy_audio_033393de09e84fbb33b1": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "40-a-suspicion-with-benefits.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_08f86a135d454eca4c8c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "42-the-informant-wants-a-receipt.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_0d196331ac3e55f9e761": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "47-the-murder-was-poorly-proofread.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_15fb1cdab2d9b4f27c7f": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "08-no-body-no-problem.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_17a8055858eb26c8abd7": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "25-witness-protection-budget-edition.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_1f25d8f19e4b95541e4d": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "00-the-alibi-that-blinked.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_20b4946bf84e2a35642b": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "04-dead-men-tell-bad-jokes.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_21b2c83e0c4bc0e3a615": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "06-rain-checks-the-crime-scene.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_225f25cd399ba4087924": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "51-a-corpse-with-excellent-manners.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_269b910e0d8aaaf57258": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "35-a-motive-in-three-easy-payments.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_2c9f859af66d80879e0a": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "50-the-detective-s-expenses-are-alive.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_3349fd2ea3927c37de6c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "53-the-alibi-is-on-hold.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_386cc2059ee24f34411f": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "22-the-victim-hated-jazz.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_3c0a6f9565558d419c6b": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "19-a-dark-alley-and-a-worse-plan.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_431e1e290131e8c8eec5": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "07-the-knife-takes-notes.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_44f059cedba33bfcec95": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "57-a-dead-quiet-panic.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_4b339da715029837461e": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "01-murder-by-small-talk.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_54fcf4ba03691cfd84be": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "18-the-suspect-has-left-the-building.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_5c3b1a1cd8eb35151811": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "23-nobody-asked-the-knife.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_60f1561e052769bab76e": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "29-the-gumshoe-has-shoe-problems.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_64fb3dbf690dc8eaa378": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "56-the-case-refuses-to-behave.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_671885aac6c687cd1395": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "21-case-closed-wallet-open.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_69ff452795e1f433926a": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "11-guilty-until-further-snacks.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_6e077f3dbb15d051b356": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "15-clues-in-a-cheap-suit.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_70c70fa6f1f7bb0f4188": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "52-the-motive-fell-downstairs.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_76f9db1307ca4bc7f568": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "58-the-culprit-hired-an-accountant.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_7924a5d6780fcf785008": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "26-the-corpse-was-a-little-late.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_7ae5dd906ae7253b8556": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "14-the-corpse-missed-its-deadline.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_7e0ef4f7a7867ccf1a55": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "13-a-body-in-the-bookkeeping.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_831137f8889af579e22e": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "43-the-suspect-is-technically-soup.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_849bcc699c4eac01d288": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "27-an-envelope-full-of-trouble.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_96dace29b7f313fa78fe": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "36-the-detective-charges-by-clue.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_9b862685fc309554a6fb": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "48-the-cold-case-has-a-fever.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_9db38e3f2350689512e5": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "28-the-missing-link-went-missing.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_a43e15bcad9da7507d27": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "54-a-knife-a-note-and-no-refund.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_ac1eb77acea583ac42c0": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "05-the-witness-wore-plaid.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_ac7654b191aaaeaf6443": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "59-the-final-clue-has-parking.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_ad04da8c9cb9fe177e78": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "32-the-culprit-was-overbooked.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_b274902a2a370b872086": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "37-the-body-had-a-backup-plan.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_b81bc0c531eb29ca41b0": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "46-the-evidence-is-feeling-moody.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_b939f7b5a3e8eca7d2fe": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "12-the-shadow-owes-rent.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_b9625734ccec345bb4a4": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "03-a-very-suspicious-umbrella.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_bb1d80a8c0caa04c28c6": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "17-motive-pending-coffee-hot.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_bc1031a81f1a4e25ca0c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "49-the-last-witness-forgot-why.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_bfd075962dd8143abf5c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "44-a-clue-with-poor-timing.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_c4084fb1778fdcec0c81": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "20-the-fingerprint-has-an-alibi.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_c5361efd33a44237d10d": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "33-dead-end-with-customer-service.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_ccd663526d640d8b331b": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "39-the-case-of-the-nervous-lamp.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_cd33e580b55542c0da1d": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "55-the-shadow-has-a-union.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d125c990542d0fa557ea": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "16-the-detective-s-last-biscuit.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d2fec3b6970f44a982c9": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "31-the-bloodstain-needs-editing.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d4f012622a8e9cf9498a": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "38-a-hunch-in-a-trench-coat.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d5712d7a0a21acd287a8": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "09-evidence-with-a-pulse.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d7ca3a9851fb7eb2ce0c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "41-the-crime-scene-needs-mopping.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_d87577c90b952d3f948c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "45-the-night-shift-found-a-body.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_e6d1d6e50a32134297e9": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "34-the-alibi-came-in-paperback.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_f2d0bc36c2515474364c": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "10-the-alibi-needs-coffee.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_fb5012c08fb229953419": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "24-the-rain-knows-too-much.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_fcbe83fbbdf1e8233ece": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "02-the-corpse-had-receipts.mp3",
+      "segments": [],
+      "status": "not_available"
+    },
+    "legacy_audio_fe6add842d4d9cf942fc": {
+      "instrument_time_percent": {
+        "inst_acoustic_guitar": 0.0,
+        "inst_bass": 0.0,
+        "inst_brass": 0.0,
+        "inst_drums": 0.0,
+        "inst_electric_guitar": 0.0,
+        "inst_piano": 0.0,
+        "inst_strings": 0.0,
+        "inst_synth": 0.0,
+        "inst_voice": 0.0,
+        "inst_woodwind": 0.0
+      },
+      "method": "none",
+      "prepared_file": "30-a-briefcase-of-bad-decisions.mp3",
+      "segments": [],
+      "status": "not_available"
+    }
+  },
+  "tool_version": "fga-radio-tagger-v1"
+}

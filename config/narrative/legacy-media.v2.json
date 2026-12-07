@@ -3,11 +3,11 @@
   "source": {
     "repository": "fraud-graph-arena-old",
     "asset_directory": "images",
-    "audio_directory": "audios/songs",
+    "audio_directory": "legacy/audio",
     "rights_status": "PROJECT_OWNED_OR_LICENSED",
     "license_record_id": "fga-jazz-development-fixture",
     "approval_status": "APPROVED_FOR_DEVELOPMENT",
-    "coverage_note": "The complete legacy images/ and audios/songs/ inventory is shipped and hashed. Active narrative panels use reviewed case-specific material where it exists; remaining branch, debrief and generic scene art is catalogued explicitly and never treated as evidence. T4-T12 remain historical catalogue declarations without current case packages, so they are not silently presented as playable cases.",
+    "coverage_note": "The complete legacy images/ and audios/songs/ inventory is shipped and hashed. Active narrative panels use reviewed case-specific material where it exists; remaining branch, debrief and generic scene art is catalogued explicitly and never treated as evidence. T4-T12 remain historical catalogue declarations without current case packages, so they are not silently presented as playable cases. All audio is flat in legacy/audio; the radio catalog is 00-based and narrative roles are explicit.",
     "source_image_count": 174,
     "source_audio_count": 60,
     "served_image_count": 174,
@@ -26,28 +26,28 @@
     }
   },
   "audio": {
-    "legacy-navigation-theme": {
-      "source": "legacy/audio/legacy-navigation-theme.mp3",
+    "other-navigation-theme": {
+      "source": "legacy/audio/other-navigation-theme.mp3",
       "bus": "music",
       "purpose": "Optional navigation and shared case ambience"
     },
-    "legacy-p1-opening": {
-      "source": "legacy/audio/legacy-p1-opening.mp3",
+    "case-open-p1": {
+      "source": "legacy/audio/case-open-p1.mp3",
       "bus": "music",
       "purpose": "Optional P1 opening music"
     },
-    "legacy-p1-closing": {
-      "source": "legacy/audio/legacy-p1-closing.mp3",
+    "case-close-p1": {
+      "source": "legacy/audio/case-close-p1.mp3",
       "bus": "music",
       "purpose": "Optional P1 closing music"
     },
-    "legacy-p2-opening": {
-      "source": "legacy/audio/legacy-p2-opening.mp3",
+    "case-open-p2": {
+      "source": "legacy/audio/case-open-p2.mp3",
       "bus": "music",
       "purpose": "Optional P2 opening music"
     },
-    "legacy-p2-closing": {
-      "source": "legacy/audio/legacy-p2-closing.mp3",
+    "case-close-p2": {
+      "source": "legacy/audio/case-close-p2.mp3",
       "bus": "music",
       "purpose": "Optional P2 closing music"
     }
@@ -55,10 +55,10 @@
   "cases": {
     "ACADEMY_T01": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -98,10 +98,10 @@
     },
     "ACADEMY_T02": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -141,10 +141,10 @@
     },
     "ACADEMY_T03": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -184,10 +184,10 @@
     },
     "BISCUIT_RELIEF": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -346,10 +346,10 @@
     },
     "CEO_BARKED_TWICE": {
       "opening_audio": [
-        "legacy-p2-opening"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-p2-closing"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -481,10 +481,10 @@
     },
     "MADDOG": {
       "opening_audio": [
-        "legacy-p1-opening"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-p1-closing"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -748,10 +748,10 @@
     },
     "BONE_LEDGER": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1010,10 +1010,10 @@
     },
     "DOWNLINE": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1248,10 +1248,10 @@
     },
     "PHANTOM_VET": {
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1378,10 +1378,10 @@
     "GOLDEN_HYDRANT": {
       "shared_scene_library": true,
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1422,10 +1422,10 @@
     "CRYPTO_KENNEL_LONG_CON": {
       "shared_scene_library": true,
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1466,10 +1466,10 @@
     "LOVE_LEASHES_OFFSHORE": {
       "shared_scene_library": true,
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -1510,10 +1510,10 @@
     "PANAMA_PAWPERS": {
       "shared_scene_library": true,
       "opening_audio": [
-        "legacy-navigation-theme"
+        "radio-case-open"
       ],
       "closing_audio": [
-        "legacy-navigation-theme"
+        "radio-case-close"
       ],
       "opening": [
         {
@@ -2946,12 +2946,12 @@
       "sha256": "e88ab1830d9a59bf338e5b365c566e9cf6b8fffcd6c21713cf8adf09819f0988"
     }
   ],
-  "audio_archive": [
+  "radio_catalog": [
     {
       "id": "legacy_audio_1f25d8f19e4b95541e4d",
       "source_file": "00_.mp3",
-      "path": "legacy/audio/archive/01-the-alibi-that-blinked.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/00-the-alibi-that-blinked.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2700407,
       "sha256": "1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697",
@@ -2961,8 +2961,8 @@
     {
       "id": "legacy_audio_4b339da715029837461e",
       "source_file": "01_.mp3",
-      "path": "legacy/audio/archive/02-murder-by-small-talk.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/01-murder-by-small-talk.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1860311,
       "sha256": "4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321",
@@ -2972,8 +2972,8 @@
     {
       "id": "legacy_audio_fcbe83fbbdf1e8233ece",
       "source_file": "02_.mp3",
-      "path": "legacy/audio/archive/03-the-corpse-had-receipts.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/02-the-corpse-had-receipts.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2789687,
       "sha256": "fcbe83fbbdf1e8233ece383d2f69ef7cae869f47965b1e15c5954505fdda131d",
@@ -2983,8 +2983,8 @@
     {
       "id": "legacy_audio_b9625734ccec345bb4a4",
       "source_file": "03_.mp3",
-      "path": "legacy/audio/archive/04-a-very-suspicious-umbrella.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/03-a-very-suspicious-umbrella.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1848754,
       "sha256": "b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54",
@@ -2994,8 +2994,8 @@
     {
       "id": "legacy_audio_20b4946bf84e2a35642b",
       "source_file": "04_.mp3",
-      "path": "legacy/audio/archive/05-dead-men-tell-bad-jokes.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/04-dead-men-tell-bad-jokes.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1833527,
       "sha256": "20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6",
@@ -3005,8 +3005,8 @@
     {
       "id": "legacy_audio_ac1eb77acea583ac42c0",
       "source_file": "05_.mp3",
-      "path": "legacy/audio/archive/06-the-witness-wore-plaid.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/05-the-witness-wore-plaid.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2100215,
       "sha256": "ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1",
@@ -3016,8 +3016,8 @@
     {
       "id": "legacy_audio_21b2c83e0c4bc0e3a615",
       "source_file": "06_.mp3",
-      "path": "legacy/audio/archive/07-rain-checks-the-crime-scene.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/06-rain-checks-the-crime-scene.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 827703,
       "sha256": "21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d",
@@ -3027,8 +3027,8 @@
     {
       "id": "legacy_audio_431e1e290131e8c8eec5",
       "source_file": "07_.mp3",
-      "path": "legacy/audio/archive/08-the-knife-takes-notes.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/07-the-knife-takes-notes.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1030007,
       "sha256": "431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436",
@@ -3038,8 +3038,8 @@
     {
       "id": "legacy_audio_15fb1cdab2d9b4f27c7f",
       "source_file": "08_.mp3",
-      "path": "legacy/audio/archive/09-no-body-no-problem.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/08-no-body-no-problem.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2487575,
       "sha256": "15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c",
@@ -3049,8 +3049,8 @@
     {
       "id": "legacy_audio_d5712d7a0a21acd287a8",
       "source_file": "09_.mp3",
-      "path": "legacy/audio/archive/10-evidence-with-a-pulse.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/09-evidence-with-a-pulse.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2716535,
       "sha256": "d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674",
@@ -3060,8 +3060,8 @@
     {
       "id": "legacy_audio_f2d0bc36c2515474364c",
       "source_file": "10_.mp3",
-      "path": "legacy/audio/archive/11-the-alibi-needs-coffee.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/10-the-alibi-needs-coffee.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1987895,
       "sha256": "f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107",
@@ -3071,8 +3071,8 @@
     {
       "id": "legacy_audio_69ff452795e1f433926a",
       "source_file": "11_.mp3",
-      "path": "legacy/audio/archive/12-guilty-until-further-snacks.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/11-guilty-until-further-snacks.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1731250,
       "sha256": "69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03",
@@ -3082,8 +3082,8 @@
     {
       "id": "legacy_audio_b939f7b5a3e8eca7d2fe",
       "source_file": "12_.mp3",
-      "path": "legacy/audio/archive/13-the-shadow-owes-rent.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/12-the-shadow-owes-rent.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2020114,
       "sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
@@ -3093,8 +3093,8 @@
     {
       "id": "legacy_audio_7e0ef4f7a7867ccf1a55",
       "source_file": "13_.mp3",
-      "path": "legacy/audio/archive/14-a-body-in-the-bookkeeping.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/13-a-body-in-the-bookkeeping.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3389591,
       "sha256": "7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27",
@@ -3104,8 +3104,8 @@
     {
       "id": "legacy_audio_7ae5dd906ae7253b8556",
       "source_file": "14_.mp3",
-      "path": "legacy/audio/archive/15-the-corpse-missed-its-deadline.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/14-the-corpse-missed-its-deadline.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2383607,
       "sha256": "7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd",
@@ -3115,8 +3115,8 @@
     {
       "id": "legacy_audio_6e077f3dbb15d051b356",
       "source_file": "15.mp3",
-      "path": "legacy/audio/archive/16-clues-in-a-cheap-suit.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/15-clues-in-a-cheap-suit.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1874135,
       "sha256": "6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515",
@@ -3126,8 +3126,8 @@
     {
       "id": "legacy_audio_d125c990542d0fa557ea",
       "source_file": "16_.mp3",
-      "path": "legacy/audio/archive/17-the-detective-s-last-biscuit.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/16-the-detective-s-last-biscuit.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2430551,
       "sha256": "d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4",
@@ -3137,8 +3137,8 @@
     {
       "id": "legacy_audio_bb1d80a8c0caa04c28c6",
       "source_file": "17_.mp3",
-      "path": "legacy/audio/archive/18-motive-pending-coffee-hot.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/17-motive-pending-coffee-hot.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3323927,
       "sha256": "bb1d80a8c0caa04c28c6eadbffbcc43f408ad032855169a6e31eca4cd3a97748",
@@ -3148,8 +3148,8 @@
     {
       "id": "legacy_audio_54fcf4ba03691cfd84be",
       "source_file": "18_.mp3",
-      "path": "legacy/audio/archive/19-the-suspect-has-left-the-building.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/18-the-suspect-has-left-the-building.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2179127,
       "sha256": "54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d",
@@ -3159,8 +3159,8 @@
     {
       "id": "legacy_audio_3c0a6f9565558d419c6b",
       "source_file": "19_.mp3",
-      "path": "legacy/audio/archive/20-a-dark-alley-and-a-worse-plan.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/19-a-dark-alley-and-a-worse-plan.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2981207,
       "sha256": "3c0a6f9565558d419c6b2baf380d89fa5673310d4a6ace16835d19a0d30cf842",
@@ -3170,8 +3170,8 @@
     {
       "id": "legacy_audio_c4084fb1778fdcec0c81",
       "source_file": "20.mp3",
-      "path": "legacy/audio/archive/21-the-fingerprint-has-an-alibi.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/20-the-fingerprint-has-an-alibi.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1957367,
       "sha256": "c4084fb1778fdcec0c81a5e586554cea2b4e63562afdc66507451341b6e5466d",
@@ -3181,8 +3181,8 @@
     {
       "id": "legacy_audio_671885aac6c687cd1395",
       "source_file": "21_.mp3",
-      "path": "legacy/audio/archive/22-case-closed-wallet-open.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/21-case-closed-wallet-open.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2640791,
       "sha256": "671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d",
@@ -3192,8 +3192,8 @@
     {
       "id": "legacy_audio_386cc2059ee24f34411f",
       "source_file": "22_.mp3",
-      "path": "legacy/audio/archive/23-the-victim-hated-jazz.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/22-the-victim-hated-jazz.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2263474,
       "sha256": "386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1",
@@ -3203,8 +3203,8 @@
     {
       "id": "legacy_audio_5c3b1a1cd8eb35151811",
       "source_file": "24_.mp3",
-      "path": "legacy/audio/archive/24-nobody-asked-the-knife.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/23-nobody-asked-the-knife.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2427095,
       "sha256": "5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee",
@@ -3214,8 +3214,8 @@
     {
       "id": "legacy_audio_fb5012c08fb229953419",
       "source_file": "25_.mp3",
-      "path": "legacy/audio/archive/25-the-rain-knows-too-much.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/24-the-rain-knows-too-much.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2637335,
       "sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
@@ -3225,8 +3225,8 @@
     {
       "id": "legacy_audio_17a8055858eb26c8abd7",
       "source_file": "26_.mp3",
-      "path": "legacy/audio/archive/26-witness-protection-budget-edition.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/25-witness-protection-budget-edition.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1733554,
       "sha256": "17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453",
@@ -3236,8 +3236,8 @@
     {
       "id": "legacy_audio_7924a5d6780fcf785008",
       "source_file": "27_.mp3",
-      "path": "legacy/audio/archive/27-the-corpse-was-a-little-late.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/26-the-corpse-was-a-little-late.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2075410,
       "sha256": "7924a5d6780fcf785008ab400835826c0342282997c22c271566a6b1f94205c7",
@@ -3247,8 +3247,8 @@
     {
       "id": "legacy_audio_849bcc699c4eac01d288",
       "source_file": "28_.mp3",
-      "path": "legacy/audio/archive/28-an-envelope-full-of-trouble.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/27-an-envelope-full-of-trouble.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2820754,
       "sha256": "849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde",
@@ -3258,8 +3258,8 @@
     {
       "id": "legacy_audio_9db38e3f2350689512e5",
       "source_file": "29_.mp3",
-      "path": "legacy/audio/archive/29-the-missing-link-went-missing.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/28-the-missing-link-went-missing.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2624914,
       "sha256": "9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d",
@@ -3269,8 +3269,8 @@
     {
       "id": "legacy_audio_60f1561e052769bab76e",
       "source_file": "30_.mp3",
-      "path": "legacy/audio/archive/30-the-gumshoe-has-shoe-problems.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/29-the-gumshoe-has-shoe-problems.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2017810,
       "sha256": "60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2",
@@ -3280,8 +3280,8 @@
     {
       "id": "legacy_audio_fe6add842d4d9cf942fc",
       "source_file": "31_.mp3",
-      "path": "legacy/audio/archive/31-a-briefcase-of-bad-decisions.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/30-a-briefcase-of-bad-decisions.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2346130,
       "sha256": "fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a",
@@ -3291,8 +3291,8 @@
     {
       "id": "legacy_audio_d2fec3b6970f44a982c9",
       "source_file": "32_.mp3",
-      "path": "legacy/audio/archive/32-the-bloodstain-needs-editing.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/31-the-bloodstain-needs-editing.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1652050,
       "sha256": "d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3",
@@ -3302,8 +3302,8 @@
     {
       "id": "legacy_audio_ad04da8c9cb9fe177e78",
       "source_file": "33_.mp3",
-      "path": "legacy/audio/archive/33-the-culprit-was-overbooked.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/32-the-culprit-was-overbooked.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2094994,
       "sha256": "ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8",
@@ -3313,8 +3313,8 @@
     {
       "id": "legacy_audio_c5361efd33a44237d10d",
       "source_file": "34_.mp3",
-      "path": "legacy/audio/archive/34-dead-end-with-customer-service.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/33-dead-end-with-customer-service.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1559314,
       "sha256": "c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012",
@@ -3324,8 +3324,8 @@
     {
       "id": "legacy_audio_e6d1d6e50a32134297e9",
       "source_file": "35_.mp3",
-      "path": "legacy/audio/archive/35-the-alibi-came-in-paperback.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/34-the-alibi-came-in-paperback.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1673074,
       "sha256": "e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13",
@@ -3335,8 +3335,8 @@
     {
       "id": "legacy_audio_269b910e0d8aaaf57258",
       "source_file": "36_.mp3",
-      "path": "legacy/audio/archive/36-a-motive-in-three-easy-payments.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/35-a-motive-in-three-easy-payments.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1680274,
       "sha256": "269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a",
@@ -3346,8 +3346,8 @@
     {
       "id": "legacy_audio_96dace29b7f313fa78fe",
       "source_file": "37_.mp3",
-      "path": "legacy/audio/archive/37-the-detective-charges-by-clue.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/36-the-detective-charges-by-clue.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 2700370,
       "sha256": "96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f",
@@ -3357,8 +3357,8 @@
     {
       "id": "legacy_audio_b274902a2a370b872086",
       "source_file": "38_.mp3",
-      "path": "legacy/audio/archive/38-the-body-had-a-backup-plan.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/37-the-body-had-a-backup-plan.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1808434,
       "sha256": "b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5",
@@ -3368,8 +3368,8 @@
     {
       "id": "legacy_audio_d4f012622a8e9cf9498a",
       "source_file": "39_.mp3",
-      "path": "legacy/audio/archive/39-a-hunch-in-a-trench-coat.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/38-a-hunch-in-a-trench-coat.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 1178578,
       "sha256": "d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae",
@@ -3379,8 +3379,8 @@
     {
       "id": "legacy_audio_ccd663526d640d8b331b",
       "source_file": "Baton Under Neon (1).mp3",
-      "path": "legacy/audio/archive/40-the-case-of-the-nervous-lamp.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/39-the-case-of-the-nervous-lamp.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 4435032,
       "sha256": "ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935",
@@ -3390,8 +3390,8 @@
     {
       "id": "legacy_audio_033393de09e84fbb33b1",
       "source_file": "Baton Under Neon.mp3",
-      "path": "legacy/audio/archive/41-a-suspicion-with-benefits.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/40-a-suspicion-with-benefits.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 4190648,
       "sha256": "033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b",
@@ -3401,8 +3401,8 @@
     {
       "id": "legacy_audio_d7ca3a9851fb7eb2ce0c",
       "source_file": "Case of the Kipper (1).mp3",
-      "path": "legacy/audio/archive/42-the-crime-scene-needs-mopping.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/41-the-crime-scene-needs-mopping.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 6656395,
       "sha256": "d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2",
@@ -3412,8 +3412,8 @@
     {
       "id": "legacy_audio_08f86a135d454eca4c8c",
       "source_file": "Case of the Kipper.mp3",
-      "path": "legacy/audio/archive/43-the-informant-wants-a-receipt.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/42-the-informant-wants-a-receipt.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 5894630,
       "sha256": "08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89",
@@ -3423,8 +3423,8 @@
     {
       "id": "legacy_audio_831137f8889af579e22e",
       "source_file": "Case of the Missing Cat (1).mp3",
-      "path": "legacy/audio/archive/44-the-suspect-is-technically-soup.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/43-the-suspect-is-technically-soup.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 5074499,
       "sha256": "831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63",
@@ -3434,8 +3434,8 @@
     {
       "id": "legacy_audio_bfd075962dd8143abf5c",
       "source_file": "Case of the Missing Cat.mp3",
-      "path": "legacy/audio/archive/45-a-clue-with-poor-timing.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/44-a-clue-with-poor-timing.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 4044250,
       "sha256": "bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b",
@@ -3445,8 +3445,8 @@
     {
       "id": "legacy_audio_d87577c90b952d3f948c",
       "source_file": "Inkblot Case (1).mp3",
-      "path": "legacy/audio/archive/46-the-night-shift-found-a-body.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/45-the-night-shift-found-a-body.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 4873695,
       "sha256": "d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036",
@@ -3456,8 +3456,8 @@
     {
       "id": "legacy_audio_b81bc0c531eb29ca41b0",
       "source_file": "Inkblot Case.mp3",
-      "path": "legacy/audio/archive/47-the-evidence-is-feeling-moody.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/46-the-evidence-is-feeling-moody.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3779188,
       "sha256": "b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf",
@@ -3467,8 +3467,8 @@
     {
       "id": "legacy_audio_0d196331ac3e55f9e761",
       "source_file": "Midnight Gumshoe (1).mp3",
-      "path": "legacy/audio/archive/48-the-murder-was-poorly-proofread.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/47-the-murder-was-poorly-proofread.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3932943,
       "sha256": "0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f",
@@ -3478,8 +3478,8 @@
     {
       "id": "legacy_audio_9b862685fc309554a6fb",
       "source_file": "Midnight Gumshoe.mp3",
-      "path": "legacy/audio/archive/49-the-cold-case-has-a-fever.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/48-the-cold-case-has-a-fever.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 5228388,
       "sha256": "9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7",
@@ -3489,8 +3489,8 @@
     {
       "id": "legacy_audio_bc1031a81f1a4e25ca0c",
       "source_file": "Midnight in the Rain (1).mp3",
-      "path": "legacy/audio/archive/50-the-last-witness-forgot-why.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/49-the-last-witness-forgot-why.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3134556,
       "sha256": "bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df",
@@ -3500,8 +3500,8 @@
     {
       "id": "legacy_audio_2c9f859af66d80879e0a",
       "source_file": "Midnight in the Rain (4).mp3",
-      "path": "legacy/audio/archive/51-the-detective-s-expenses-are-alive.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/50-the-detective-s-expenses-are-alive.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3535624,
       "sha256": "2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad",
@@ -3511,8 +3511,8 @@
     {
       "id": "legacy_audio_225f25cd399ba4087924",
       "source_file": "Midnight in the Rain (5).mp3",
-      "path": "legacy/audio/archive/52-a-corpse-with-excellent-manners.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/51-a-corpse-with-excellent-manners.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 4050663,
       "sha256": "225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763",
@@ -3522,8 +3522,8 @@
     {
       "id": "legacy_audio_70c70fa6f1f7bb0f4188",
       "source_file": "Midnight in the Rain (6).mp3",
-      "path": "legacy/audio/archive/53-the-motive-fell-downstairs.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/52-the-motive-fell-downstairs.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3680852,
       "sha256": "70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877",
@@ -3533,8 +3533,8 @@
     {
       "id": "legacy_audio_3349fd2ea3927c37de6c",
       "source_file": "Midnight in the Rain (7).mp3",
-      "path": "legacy/audio/archive/54-the-alibi-is-on-hold.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/53-the-alibi-is-on-hold.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3781489,
       "sha256": "3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9",
@@ -3544,8 +3544,8 @@
     {
       "id": "legacy_audio_a43e15bcad9da7507d27",
       "source_file": "Midnight in the Rain.mp3",
-      "path": "legacy/audio/archive/55-a-knife-a-note-and-no-refund.mp3",
-      "purpose": "legacy radio archive",
+      "path": "legacy/audio/54-a-knife-a-note-and-no-refund.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 3061635,
       "sha256": "a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391",
@@ -3555,8 +3555,8 @@
     {
       "id": "legacy_audio_cd33e580b55542c0da1d",
       "source_file": "SONG-INITIAL-NAVIGATION.mp3",
-      "path": "legacy/audio/archive/56-the-shadow-has-a-union.mp3",
-      "purpose": "navigation",
+      "path": "legacy/audio/55-the-shadow-has-a-union.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [],
       "bytes": 5159921,
       "sha256": "cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e",
@@ -3566,8 +3566,8 @@
     {
       "id": "legacy_audio_64fb3dbf690dc8eaa378",
       "source_file": "SONG-P1-CONCLUSION.mp3",
-      "path": "legacy/audio/archive/57-the-case-refuses-to-behave.mp3",
-      "purpose": "MADDOG soundtrack",
+      "path": "legacy/audio/56-the-case-refuses-to-behave.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [
         "MADDOG"
       ],
@@ -3579,8 +3579,8 @@
     {
       "id": "legacy_audio_44f059cedba33bfcec95",
       "source_file": "SONG-P1-PRESENTATION .mp3",
-      "path": "legacy/audio/archive/58-a-dead-quiet-panic.mp3",
-      "purpose": "MADDOG soundtrack",
+      "path": "legacy/audio/57-a-dead-quiet-panic.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [
         "MADDOG"
       ],
@@ -3592,8 +3592,8 @@
     {
       "id": "legacy_audio_76f9db1307ca4bc7f568",
       "source_file": "SONG-P2-CONCLUSION.mp3",
-      "path": "legacy/audio/archive/59-the-culprit-hired-an-accountant.mp3",
-      "purpose": "CEO Who Barked Twice soundtrack",
+      "path": "legacy/audio/58-the-culprit-hired-an-accountant.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [
         "CEO_BARKED_TWICE"
       ],
@@ -3605,8 +3605,8 @@
     {
       "id": "legacy_audio_ac7654b191aaaeaf6443",
       "source_file": "SONG-P2-PRESENTATION.mp3",
-      "path": "legacy/audio/archive/60-the-final-clue-has-parking.mp3",
-      "purpose": "CEO Who Barked Twice soundtrack",
+      "path": "legacy/audio/59-the-final-clue-has-parking.mp3",
+      "purpose": "radio gameplay catalogue",
       "case_ids": [
         "CEO_BARKED_TWICE"
       ],
@@ -3649,5 +3649,10 @@
         "ACADEMY_T12"
       ]
     }
+  },
+  "narrative_audio_roles": {
+    "menu": "menu-selection",
+    "case_open": "radio-case-open",
+    "case_close": "radio-case-close"
   }
 }

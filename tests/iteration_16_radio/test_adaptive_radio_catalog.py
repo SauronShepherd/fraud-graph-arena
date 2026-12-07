@@ -9,7 +9,7 @@ import yaml
 ROOT = Path(__file__).parents[2]
 YAML_PATH = ROOT / "config/audio/song_profiles.yaml"
 JSON_PATH = ROOT / "apps/web/public/audio/song_profiles.json"
-AUDIO_DIR = ROOT / "apps/web/public/assets/legacy/audio/archive"
+AUDIO_DIR = ROOT / "apps/web/public/assets/legacy/audio"
 
 
 def test_static_catalog_has_one_profile_for_each_canonical_track() -> None:
@@ -28,7 +28,8 @@ def test_static_catalog_points_only_to_existing_audio_and_bounded_features() -> 
     songs = document["songs"]
 
     assert len({song["id"] for song in songs}) == len(songs)
-    assert {song["prepared_file"] for song in songs} == {path.name for path in AUDIO_DIR.glob("*.mp3")}
+    radio_files = {path.name for path in AUDIO_DIR.glob("*.mp3") if path.name[:2].isdigit()}
+    assert {song["prepared_file"] for song in songs} == radio_files
     assert len({song["title"] for song in songs}) == len(songs)
     assert all(len(song["tags"]) >= 10 for song in songs)
     for song in songs:
@@ -48,5 +49,37 @@ def test_static_catalog_points_only_to_existing_audio_and_bounded_features() -> 
             "texture_band",
             "role",
         }
-        assert song["path"].startswith("/assets/legacy/audio/archive/")
+        assert song["path"].startswith("/assets/legacy/audio/")
         assert song["path"].endswith(song["prepared_file"])
+        expected_role = {
+            "00-the-alibi-that-blinked.mp3": "menu",
+            "05-the-witness-wore-plaid.mp3": "case_open",
+            "35-a-motive-in-three-easy-payments.mp3": "case_close",
+        }.get(song["prepared_file"], "radio_gameplay")
+        assert song["role"] == expected_role
+
+
+def test_narrative_audio_roles_have_their_declared_emotional_contracts() -> None:
+    document = yaml.safe_load((ROOT / "config/audio/song_tags.yaml").read_text(encoding="utf-8"))
+    songs = {song["role"]: song for song in document["songs"]}
+
+    assert songs["menu"]["prepared_file"].startswith("00-")
+    assert songs["case_open"]["memberships"]["slow"] >= 0.75
+    assert songs["case_open"]["memberships"]["sad"] >= 0.75
+    assert songs["case_close"]["memberships"]["slow"] >= 0.75
+    assert songs["case_close"]["memberships"]["joyful"] >= 0.45
+    assert songs["case_open"]["memberships"]["joyful"] < 0.25
+    assert songs["case_close"]["memberships"]["sad"] < 0.25
+
+
+def test_generated_tag_document_is_bounded_and_instrument_status_is_honest() -> None:
+    document = yaml.safe_load((ROOT / "config/audio/song_tags.yaml").read_text(encoding="utf-8"))
+
+    assert document["instrument_detection"]["status"] == "not_available"
+    assert all(
+        0 <= value <= 1
+        for song in document["songs"]
+        for value in song["memberships"].values()
+    )
+    details = json.loads((ROOT / "apps/web/public/audio/song_tag_details.json").read_text(encoding="utf-8"))
+    assert all(value == 0 for song in details["songs"].values() for value in song["instrument_time_percent"].values())

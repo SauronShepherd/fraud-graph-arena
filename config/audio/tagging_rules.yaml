@@ -1,0 +1,194 @@
+schema_version: fga-radio-tagging-rules-v1
+tool_version: fga-radio-tagger-v1
+vocabulary:
+  - slow
+  - fast
+  - energetic
+  - sad
+  - melancholic
+  - joyful
+  - warm
+  - hopeful
+  - tense
+  - calm
+  - focused
+instrument_vocabulary:
+  - inst_piano
+  - inst_acoustic_guitar
+  - inst_electric_guitar
+  - inst_bass
+  - inst_drums
+  - inst_strings
+  - inst_brass
+  - inst_woodwind
+  - inst_synth
+  - inst_voice
+rules:
+  slow:
+    type: ramp
+    source: descriptors.tempo_bpm
+    start: 112
+    end: 88
+    direction: descending
+  fast:
+    type: ramp
+    source: descriptors.tempo_bpm
+    start: 88
+    end: 112
+    direction: ascending
+  energetic:
+    type: mean
+    inputs:
+      - weight: 0.6
+        rule:
+          type: ramp
+          source: descriptors.normalized.energy
+          start: 0.35
+          end: 0.8
+          direction: ascending
+      - weight: 0.4
+        rule:
+          type: ramp
+          source: features.arousal
+          start: 0.35
+          end: 0.8
+          direction: ascending
+  sad:
+    type: mean
+    inputs:
+      - weight: 0.7
+        rule:
+          type: ramp
+          source: features.valence
+          start: 0.62
+          end: 0.28
+          direction: descending
+      - weight: 0.3
+        rule:
+          type: categorical
+          source: descriptors.mode
+          value: minor
+  melancholic:
+    type: mean
+    inputs:
+      - weight: 0.55
+        rule:
+          type: ramp
+          source: features.valence
+          start: 0.68
+          end: 0.25
+          direction: descending
+      - weight: 0.25
+        rule:
+          type: ramp
+          source: features.arousal
+          start: 0.62
+          end: 0.18
+          direction: descending
+      - weight: 0.2
+        rule:
+          type: categorical
+          source: descriptors.mode
+          value: minor
+  joyful:
+    type: mean
+    inputs:
+      - weight: 0.7
+        rule:
+          type: ramp
+          source: features.valence
+          start: 0.48
+          end: 0.82
+          direction: ascending
+      - weight: 0.3
+        rule:
+          type: ramp
+          source: features.tension
+          start: 0.72
+          end: 0.28
+          direction: descending
+  warm:
+    type: mean
+    inputs:
+      - weight: 0.6
+        rule:
+          type: ramp
+          source: features.valence
+          start: 0.45
+          end: 0.8
+          direction: ascending
+      - weight: 0.4
+        rule:
+          type: ramp
+          source: features.tension
+          start: 0.75
+          end: 0.3
+          direction: descending
+  hopeful:
+    type: mean
+    inputs:
+      - weight: 0.65
+        rule:
+          type: ramp
+          source: features.valence
+          start: 0.5
+          end: 0.78
+          direction: ascending
+      - weight: 0.35
+        rule:
+          type: ramp
+          source: features.focus
+          start: 0.35
+          end: 0.75
+          direction: ascending
+  tense:
+    type: mean
+    inputs:
+      - weight: 0.65
+        rule:
+          type: ramp
+          source: features.tension
+          start: 0.35
+          end: 0.85
+          direction: ascending
+      - weight: 0.35
+        rule:
+          type: ramp
+          source: descriptors.spectral_flux
+          start: 0.16
+          end: 0.3
+          direction: ascending
+  calm:
+    type: mean
+    inputs:
+      - weight: 0.6
+        rule:
+          type: ramp
+          source: features.tension
+          start: 0.7
+          end: 0.25
+          direction: descending
+      - weight: 0.4
+        rule:
+          type: ramp
+          source: features.arousal
+          start: 0.65
+          end: 0.2
+          direction: descending
+  focused:
+    type: mean
+    inputs:
+      - weight: 0.7
+        rule:
+          type: ramp
+          source: features.focus
+          start: 0.35
+          end: 0.8
+          direction: ascending
+      - weight: 0.3
+        rule:
+          type: ramp
+          source: descriptors.onsets_per_min
+          start: 165
+          end: 85
+          direction: descending

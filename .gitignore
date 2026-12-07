@@ -17,6 +17,8 @@ apps/web/dist/
 apps/web/test-results/
 apps/web/playwright-report/
 apps/web/*.tsbuildinfo
+config/audio/.descriptor-cache.json
+tools/audio_tagger/.venv/
 coverage/
 
 qualification/.dist/

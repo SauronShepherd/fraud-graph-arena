@@ -6219,13 +6219,14 @@ Each module must satisfy its module-pair specification in addition to the iterat
 
 ### M05 — Audio and Radio
 
-**Architectural intent:** Provide optional persistent noir-radio playback with deterministic policy, browser-safe activation, multi-tab coordination, and complete gameplay independence.
+**Architectural intent:** Provide optional pressure-aware noir-radio playback with deterministic numeric tags, a similarity graph, browser-safe activation and complete gameplay independence. The selector responds only to case coins and time.
 
 **Owned state/data:**
 
-- radio preference
+- canonical song catalogue and generated tags
+- pressure-to-target policy
 - playlist traversal state
-- playback-leader state
+- current graph path
 - current approved track reference
 - safe audio availability state
 

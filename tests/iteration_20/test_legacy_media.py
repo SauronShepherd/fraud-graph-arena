@@ -49,7 +49,7 @@ def test_complete_old_repository_inventory_is_shipped_and_hashed() -> None:
         assert path.stat().st_size == item["bytes"], item["path"]
         assert item["sha256"] and len(item["sha256"]) == 64
 
-    audio_library = media["audio_archive"]
+    audio_library = media["radio_catalog"]
     assert len(audio_library) == 60
     assert len({item["path"] for item in audio_library}) == 60
     for item in audio_library:

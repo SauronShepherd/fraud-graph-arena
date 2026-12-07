@@ -1,0 +1,6 @@
+# Development-only, local CPU environment. Never installed by the web/runtime bundle.
+numpy==2.4.0
+PyYAML==6.0.3
+imageio-ffmpeg==0.6.0
+# Optional future detector: approve a fixed model, license and SHA-256 first.
+# onnxruntime==1.23.2

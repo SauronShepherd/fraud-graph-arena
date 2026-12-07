@@ -27,7 +27,7 @@ The original dirty game worktree (now on branch `FGA-21`), article-main and asse
 
 ## Scientific boundary
 
-The implementation is an interpretable adaptive-selection model, not a trained personality classifier. Its priors are musical descriptors and bounded play-state signals. The offline labeler is deterministic feature engineering with a versioned v2 schema; the article cites the tempo/emotion, musical-structure, physiological response, music/time, music/personality and player-modelling literature while preserving the mixed or preliminary status of the evidence.
+The implementation is an interpretable adaptive-selection model, not a trained personality classifier. Its priors are musical descriptors, bounded play-state signals and an ephemeral station-change count for the current case. The offline labeler is deterministic feature engineering with a versioned v2 schema; the article cites the tempo/emotion, musical-structure, physiological response, music/time, music/personality and player-modelling literature while preserving the mixed or preliminary status of the evidence.
 
 ## Qualification commands
 
