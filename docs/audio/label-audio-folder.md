@@ -1,9 +1,9 @@
 # Audio catalogue and deterministic tagging
 
 FGA keeps the 65 project-owned/licensed MP3s flat in
-`apps/web/public/assets/legacy/audio/`: songs `00..59` plus the explicit
-special files `other-navigation-theme.mp3`, `case-open-p1.mp3`,
-`case-close-p1.mp3`, `case-open-p2.mp3` and `case-close-p2.mp3`. There is no
+`apps/web/public/assets/legacy/audio/`: numbered files `00..64`, with the
+numbered compatibility files `60-navigation-theme.mp3`, `61-case-open-p1.mp3`,
+`62-case-close-p1.mp3`, `63-case-open-p2.mp3` and `64-case-close-p2.mp3`. There is no
 audio subfolder.
 
 ## Source of truth
@@ -29,8 +29,8 @@ The migration manifest records the SHA-256 receipt. The first radio song is
 `00-the-alibi-that-blinked.mp3`; it is the only menu song and is used on path
 and case selection screens. Opening and closing comics use the `case_open` and
 `case_close` role tracks. The old navigation theme is retained only as an
-explicit `other-navigation-theme.mp3` fallback asset and is not part of radio
-selection. The five non-numbered files are compatibility aliases from the old
+explicit `60-navigation-theme.mp3` fallback asset and is not part of radio
+selection. Tracks `60..64` are compatibility aliases from the old
 narrative registry, not five additional role cues: the active comic player
 resolves opening and closing music to the canonical 05 and 35 tracks. Their
 bytes are preserved because the migration is rename-only; the emotional role

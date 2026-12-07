@@ -24,11 +24,11 @@ CATALOG_JSON = ROOT / "apps/web/public/audio/song_profiles.json"
 MANIFEST = ROOT / "reports/audio-migration/00-audio-manifest.json"
 
 SPECIAL_NAMES = {
-    "legacy-navigation-theme.mp3": "other-navigation-theme.mp3",
-    "legacy-p1-opening.mp3": "case-open-p1.mp3",
-    "legacy-p1-closing.mp3": "case-close-p1.mp3",
-    "legacy-p2-opening.mp3": "case-open-p2.mp3",
-    "legacy-p2-closing.mp3": "case-close-p2.mp3",
+    "legacy-navigation-theme.mp3": "60-navigation-theme.mp3",
+    "legacy-p1-opening.mp3": "61-case-open-p1.mp3",
+    "legacy-p1-closing.mp3": "62-case-close-p1.mp3",
+    "legacy-p2-opening.mp3": "63-case-open-p2.mp3",
+    "legacy-p2-closing.mp3": "64-case-close-p2.mp3",
 }
 
 

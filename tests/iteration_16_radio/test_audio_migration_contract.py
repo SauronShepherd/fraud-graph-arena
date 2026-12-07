@@ -17,13 +17,10 @@ def digest(path: Path) -> str:
 
 def test_audio_layout_is_flat_zero_based_and_hashed() -> None:
     numbered = sorted(path.name for path in AUDIO.glob("*.mp3") if path.name[:2].isdigit())
-    assert len(numbered) == 60
-    assert [int(name[:2]) for name in numbered] == list(range(60))
+    assert len(numbered) == 65
+    assert [int(name[:2]) for name in numbered] == list(range(65))
     assert not (AUDIO / "archive").exists()
-    assert {path.name for path in AUDIO.glob("*.mp3")} >= {
-        "other-navigation-theme.mp3", "case-open-p1.mp3", "case-close-p1.mp3",
-        "case-open-p2.mp3", "case-close-p2.mp3",
-    }
+    assert all(path.name[:2].isdigit() for path in AUDIO.glob("*.mp3"))
     manifest = json.loads((ROOT / "reports/audio-migration/00-audio-manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["entries"]) == 65
     for entry in manifest["entries"]:

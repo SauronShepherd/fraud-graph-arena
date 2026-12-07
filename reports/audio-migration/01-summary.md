@@ -3,14 +3,14 @@
 ## Result
 
 - 65 MP3s are served directly from `apps/web/public/assets/legacy/audio/`:
-  60 numbered radio tracks (`00..59`) and five explicitly named special files.
+  60 canonical radio tracks (`00..59`) and five numbered compatibility files.
 - The first track is `00-the-alibi-that-blinked.mp3`, the only menu cue and the
   fixed music for path and case selection screens.
 - `case_open` and `case_close` roles are used by opening and closing comics;
   the generated role tests require slow/sad and slow/joyful memberships.
-- `other-navigation-theme.mp3` remains catalogued as `other` and is excluded
+- `60-navigation-theme.mp3` remains catalogued as `other` and is excluded
   from radio selection.
-- The five non-numbered files are byte-preserving compatibility aliases. They
+- Tracks `60..64` are byte-preserving compatibility aliases. They
   are not the active opening/closing cues; the comic player uses canonical
   tracks 05 and 35, whose generated role memberships satisfy the slow/sad and
   slow/joyful contracts.

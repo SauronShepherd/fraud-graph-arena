@@ -485,41 +485,41 @@
       "kind": "special",
       "id": "legacy-navigation-theme",
       "source": "apps\\web\\public\\assets\\legacy\\audio\\legacy-navigation-theme.mp3",
-      "destination": "apps\\web\\public\\assets\\legacy\\audio\\other-navigation-theme.mp3",
+      "destination": "apps\\web\\public\\assets\\legacy\\audio\\60-navigation-theme.mp3",
       "sha256": "cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e",
-      "new_name": "other-navigation-theme.mp3"
+      "new_name": "60-navigation-theme.mp3"
     },
     {
       "kind": "special",
       "id": "legacy-p1-opening",
       "source": "apps\\web\\public\\assets\\legacy\\audio\\legacy-p1-opening.mp3",
-      "destination": "apps\\web\\public\\assets\\legacy\\audio\\case-open-p1.mp3",
+      "destination": "apps\\web\\public\\assets\\legacy\\audio\\61-case-open-p1.mp3",
       "sha256": "44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f",
-      "new_name": "case-open-p1.mp3"
+      "new_name": "61-case-open-p1.mp3"
     },
     {
       "kind": "special",
       "id": "legacy-p1-closing",
       "source": "apps\\web\\public\\assets\\legacy\\audio\\legacy-p1-closing.mp3",
-      "destination": "apps\\web\\public\\assets\\legacy\\audio\\case-close-p1.mp3",
+      "destination": "apps\\web\\public\\assets\\legacy\\audio\\62-case-close-p1.mp3",
       "sha256": "64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5",
-      "new_name": "case-close-p1.mp3"
+      "new_name": "62-case-close-p1.mp3"
     },
     {
       "kind": "special",
       "id": "legacy-p2-opening",
       "source": "apps\\web\\public\\assets\\legacy\\audio\\legacy-p2-opening.mp3",
-      "destination": "apps\\web\\public\\assets\\legacy\\audio\\case-open-p2.mp3",
+      "destination": "apps\\web\\public\\assets\\legacy\\audio\\63-case-open-p2.mp3",
       "sha256": "ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27",
-      "new_name": "case-open-p2.mp3"
+      "new_name": "63-case-open-p2.mp3"
     },
     {
       "kind": "special",
       "id": "legacy-p2-closing",
       "source": "apps\\web\\public\\assets\\legacy\\audio\\legacy-p2-closing.mp3",
-      "destination": "apps\\web\\public\\assets\\legacy\\audio\\case-close-p2.mp3",
+      "destination": "apps\\web\\public\\assets\\legacy\\audio\\64-case-close-p2.mp3",
       "sha256": "76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a",
-      "new_name": "case-close-p2.mp3"
+      "new_name": "64-case-close-p2.mp3"
     }
   ]
 }

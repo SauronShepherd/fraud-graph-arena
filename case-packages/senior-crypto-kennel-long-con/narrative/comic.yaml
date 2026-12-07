@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/other-navigation-theme.mp3
+  url: /assets/legacy/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:

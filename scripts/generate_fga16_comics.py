@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CASE_ROOT = ROOT / "case-packages"
 SOURCE_ROOT = ROOT / "apps" / "web" / "public" / "assets" / "legacy" / "cases"
 TARGET_ROOT = SOURCE_ROOT / "fga16"
-MUSIC_URL = "/assets/legacy/audio/other-navigation-theme.mp3"
+MUSIC_URL = "/assets/legacy/audio/60-navigation-theme.mp3"
 
 LEGACY_SHEETS: dict[str, dict[str, tuple[str, ...]]] = {
     "P1": {"OPENING": ("P1_OPEN_1.png", "P1_OPEN_2.png"), "CLOSING": ("P1_CLOSE_1.png", "P1_CLOSE_2.png")},
