@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,15 +34,25 @@ sequences:
     panels:
     - id: T3_OPENING_ACADEMY_T03_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01.png
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: Two Collars, One Dog begins with timestamps that disagree.
+      caption: The City Kennels Department receives a suspicious invoice from Moonlit
+        Advisory.
+      alt_text: The detective stands outside the City Kennels Department Accounts
+        Payable Office in the rain.
+      transcript: 'The City Kennels Department receives a suspicious invoice from
+        Moonlit Advisory. DETECTIVE: Case T3 D.O.G. An invoice that may have been
+        paid before it truly existed.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_01-detective
         speaker: DETECTIVE
-        text: The event happened once. The records remember it twice.
+        text: Case T3 D.O.G. An invoice that may have been paid before it truly existed.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -62,39 +72,28 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3_opening_academy_t03_01-partner
-        speaker: PARTNER
-        text: Then chronology is our first witness.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
     - id: T3_OPENING_ACADEMY_T03_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_02.png
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: A time-zone conversion makes a clean sequence look like a contradiction.
+      caption: Tara Terrier reports that Moonlit Advisory was paid 4,800 BSC while
+        suspicion falls on her department.
+      alt_text: Tara Terrier explains the Moonlit Advisory payment beside the invoice
+        files.
+      transcript: 'Tara Terrier reports that Moonlit Advisory was paid 4,800 BSC while
+        suspicion falls on her department. TARA TERRIER: We paid Moonlit Advisory
+        4,800 BSC for invoice GI-404. Now suspicion is falling on my department.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t3_opening_academy_t03_02-detective
-        speaker: DETECTIVE
-        text: Normalization is not cosmetic.
+      - id: t3_opening_academy_t03_02-tara-terrier
+        speaker: TARA TERRIER
+        text: We paid Moonlit Advisory 4,800 BSC for invoice GI-404. Now suspicion
+          is falling on my department.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -104,28 +103,6 @@ sequences:
           h: 24
         origin:
           x: 72
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t3_opening_academy_t03_02-partner
-        speaker: PARTNER
-        text: It decides which question arrives first.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
           y: 100
         style: speech
         typewriter:
@@ -138,15 +115,28 @@ sequences:
           pitch: 1.08
     - id: T3_OPENING_ACADEMY_T03_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_03.png
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: The same account appears before and after the supposed action.
+      caption: GI-401 is a normalized control example, while GI-404 has the impossible
+        order payment, file and approval.
+      alt_text: Two timeline boards compare the legitimate GI-401 control with the
+        suspicious GI-404 sequence.
+      transcript: 'GI-401 is a normalized control example, while GI-404 has the impossible
+        order payment, file and approval. DETECTIVE: Not every odd date is fraud.
+        Take invoice GI-401—it only looks strange because of time zones. DETECTIVE:
+        But GI-404 is different. The payment happened before the file and approval
+        existed.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_03-detective
         speaker: DETECTIVE
-        text: A clock can create a false lead without lying.
+        text: Not every odd date is fraud. Take invoice GI-401—it only looks strange
+          because of time zones.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -166,10 +156,11 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3_opening_academy_t03_03-partner
-        speaker: PARTNER
-        text: The records need a common frame.
-        appear_ms: 2600
+      - id: t3_opening_academy_t03_03-detective
+        speaker: DETECTIVE
+        text: But GI-404 is different. The payment happened before the file and approval
+          existed.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -181,24 +172,35 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: T3_OPENING_ACADEMY_T03_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_04.png
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The Academy assigns the timeline case.
+      caption: The GI-404 chronology shows payment before file creation, vendor login
+        and approval.
+      alt_text: A chronology board marks the GI-404 payment before the file, login
+        and approval.
+      transcript: 'The GI-404 chronology shows payment before file creation, vendor
+        login and approval. DETECTIVE: For GI-404, the payment precedes the file,
+        login, and approval. This is an impossible business sequence.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_04-detective
         speaker: DETECTIVE
-        text: We will repair the clock before we repair the story.
+        text: For GI-404, the payment precedes the file, login, and approval. This
+          is an impossible business sequence.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -218,10 +220,52 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t3_opening_academy_t03_04-partner
-        speaker: PARTNER
-        text: Good. Even detectives need a time zone.
-        appear_ms: 2600
+    - id: T3_OPENING_ACADEMY_T03_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: Statements and access records conflict, so the case protects Tara while
+        it checks the independent evidence.
+      alt_text: Milo Mutt and Tara Terrier statements sit beside Tara's access records
+        and a comparative-evidence folder.
+      transcript: 'Statements and access records conflict, so the case protects Tara
+        while it checks the independent evidence. MILO MUTT: Tara requested backdating
+        from them to get paid faster. TARA TERRIER: I did not request any backdating.
+        I follow the process. DETECTIVE: We don''t accuse. We verify. Let the records
+        speak.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t3_opening_academy_t03_05-milo-mutt
+        speaker: MILO MUTT
+        text: Tara requested backdating from them to get paid faster.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+      - id: t3_opening_academy_t03_05-tara-terrier
+        speaker: TARA TERRIER
+        text: I did not request any backdating. I follow the process.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -240,6 +284,70 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
+      - id: t3_opening_academy_t03_05-detective
+        speaker: DETECTIVE
+        text: We don't accuse. We verify. Let the records speak.
+        appear_ms: 3900
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+    - id: T3_OPENING_ACADEMY_T03_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The investigation plan asks Genie to normalize time, identify control
+        and protect Tara unless evidence implicates her.
+      alt_text: The detective lists precise Genie questions, UTC normalization, control,
+        missing documents and protection for Tara.
+      transcript: 'The investigation plan asks Genie to normalize time, identify control
+        and protect Tara unless evidence implicates her. DETECTIVE: Ask precise questions.
+        Normalize the times. Check the sources. Don''t jump to blame. Justice for
+        the kennels depends on the truth.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t3_opening_academy_t03_06-detective
+        speaker: DETECTIVE
+        text: Ask precise questions. Normalize the times. Check the sources. Don't
+          jump to blame. Justice for the kennels depends on the truth.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
   closing:
     variants:
       EXCELLENT:
@@ -249,15 +357,27 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The normalized timeline makes the query reproducible.
+          caption: The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went.
+          alt_text: The detective interviews Vera Vizsla beneath the Moonlit Advisory
+            sign.
+          transcript: 'The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went. DETECTIVE: The records have established who controlled
+            Moonlit Advisory and where the 4,800 BSC payment went. Excellent outcome:
+            The normalized timeline makes the query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_01-detective
             speaker: DETECTIVE
-            text: The records agree once the clock is honest.
+            text: The records have established who controlled Moonlit Advisory and
+              where the 4,800 BSC payment went.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -277,39 +397,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_excellent_01-partner
-            speaker: PARTNER
-            text: A rare victory for paperwork.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_02.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The apparent contradiction becomes a bounded sequence.
+          caption: The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment.
+          alt_text: A control-and-payment board identifies Vera Vizsla and account
+            4040 as the payment destination.
+          transcript: 'The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
+            the company that received the money. Excellent outcome: The normalized
+            timeline makes the query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_02-detective
             speaker: DETECTIVE
-            text: We can say what happened first without pretending to know why.
+            text: You, Vera Vizsla, controlled the company that received the money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -329,39 +438,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_excellent_02-partner
-            speaker: PARTNER
-            text: That is enough for the next question.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The Academy closes the timeline file.
+          caption: The GI-404 chronology shows payment before file creation, vendor
+            login and approval.
+          alt_text: The detective points at the GI-404 chronology with the impossible
+            payment-first sequence.
+          transcript: 'The GI-404 chronology shows payment before file creation, vendor
+            login and approval. DETECTIVE: For GI-404, the payment precedes the file,
+            login, and approval. This is an impossible business sequence. Excellent
+            outcome: The normalized timeline makes the query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_03-detective
             speaker: DETECTIVE
-            text: The query holds. The conclusion stays inside it.
+            text: For GI-404, the payment precedes the file, login, and approval.
+              This is an impossible business sequence.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -381,28 +480,132 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_excellent_03-partner
-            speaker: PARTNER
-            text: Stamp it before the clocks change again.
-            appear_ms: 2600
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: GI-401 remains a legitimate normalized control; GI-404 does not.
+          alt_text: A comparative board marks GI-401 legitimate and GI-404 an impossible
+            sequence.
+          transcript: 'GI-401 remains a legitimate normalized control; GI-404 does
+            not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
+            normalization. GI-404 is not. Excellent outcome: The normalized timeline
+            makes the query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_excellent_04-detective
+            speaker: DETECTIVE
+            text: Not every odd date is fraud. GI-401 was legitimate after normalization.
+              GI-404 is not.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Milo's statement is weighed against independent records that protect
+            Tara.
+          alt_text: The detective compares Milo Mutt's statement with Tara Terrier's
+            protected access records.
+          transcript: 'Milo''s statement is weighed against independent records that
+            protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
+            records outweigh it. Excellent outcome: The normalized timeline makes
+            the query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_excellent_05-detective
+            speaker: DETECTIVE
+            text: Milo Mutt's statement was heard, but the independent records outweigh
+              it.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Vera identified and Tara protected with high
+            confidence.
+          alt_text: The detective presents the T3 summary checklist beside the protected
+            Tara record.
+          transcript: 'The case closes with Vera identified and Tara protected with
+            high confidence. DETECTIVE: The facts lead to one conclusion. Vera Vizsla
+            is the primary culprit. Tara Terrier is protected. This case is closed—with
+            high confidence. Excellent outcome: The normalized timeline makes the
+            query reproducible.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_excellent_06-detective
+            speaker: DETECTIVE
+            text: The facts lead to one conclusion. Vera Vizsla is the primary culprit.
+              Tara Terrier is protected. This case is closed—with high confidence.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       PARTIAL:
         sequence_id: ACADEMY_T03_CLOSING_PARTIAL
         transition_in: film-burn
@@ -410,15 +613,27 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The clock is mostly repaired, but one record still resists.
+          caption: The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went.
+          alt_text: The detective interviews Vera Vizsla beneath the Moonlit Advisory
+            sign.
+          transcript: 'The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went. DETECTIVE: The records have established who controlled
+            Moonlit Advisory and where the 4,800 BSC payment went. Partial outcome:
+            The clock is mostly repaired, but one record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_01-detective
             speaker: DETECTIVE
-            text: The direction is useful; the chronology is not complete.
+            text: The records have established who controlled Moonlit Advisory and
+              where the 4,800 BSC payment went.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -438,39 +653,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_partial_01-partner
-            speaker: PARTNER
-            text: Leave the disputed timestamp visible.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_02.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The board refuses to turn a time-zone gap into intent.
+          caption: The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment.
+          alt_text: A control-and-payment board identifies Vera Vizsla and account
+            4040 as the payment destination.
+          transcript: 'The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
+            the company that received the money. Partial outcome: The clock is mostly
+            repaired, but one record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_02-detective
             speaker: DETECTIVE
-            text: Uncertainty belongs in the report.
+            text: You, Vera Vizsla, controlled the company that received the money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -490,39 +694,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_partial_02-partner
-            speaker: PARTNER
-            text: It also belongs in the next query.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The timeline waits for one more source record.
+          caption: The GI-404 chronology shows payment before file creation, vendor
+            login and approval.
+          alt_text: The detective points at the GI-404 chronology with the impossible
+            payment-first sequence.
+          transcript: 'The GI-404 chronology shows payment before file creation, vendor
+            login and approval. DETECTIVE: For GI-404, the payment precedes the file,
+            login, and approval. This is an impossible business sequence. Partial
+            outcome: The clock is mostly repaired, but one record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_03-detective
             speaker: DETECTIVE
-            text: Partial, but reproducible.
+            text: For GI-404, the payment precedes the file, login, and approval.
+              This is an impossible business sequence.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -542,28 +736,132 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_partial_03-partner
-            speaker: PARTNER
-            text: That is a respectable stopping point.
-            appear_ms: 2600
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: GI-401 remains a legitimate normalized control; GI-404 does not.
+          alt_text: A comparative board marks GI-401 legitimate and GI-404 an impossible
+            sequence.
+          transcript: 'GI-401 remains a legitimate normalized control; GI-404 does
+            not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
+            normalization. GI-404 is not. Partial outcome: The clock is mostly repaired,
+            but one record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_partial_04-detective
+            speaker: DETECTIVE
+            text: Not every odd date is fraud. GI-401 was legitimate after normalization.
+              GI-404 is not.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Milo's statement is weighed against independent records that protect
+            Tara.
+          alt_text: The detective compares Milo Mutt's statement with Tara Terrier's
+            protected access records.
+          transcript: 'Milo''s statement is weighed against independent records that
+            protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
+            records outweigh it. Partial outcome: The clock is mostly repaired, but
+            one record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_partial_05-detective
+            speaker: DETECTIVE
+            text: Milo Mutt's statement was heard, but the independent records outweigh
+              it.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Vera identified and Tara protected with high
+            confidence.
+          alt_text: The detective presents the T3 summary checklist beside the protected
+            Tara record.
+          transcript: 'The case closes with Vera identified and Tara protected with
+            high confidence. DETECTIVE: The facts lead to one conclusion. Vera Vizsla
+            is the primary culprit. Tara Terrier is protected. This case is closed—with
+            high confidence. Partial outcome: The clock is mostly repaired, but one
+            record still resists.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_partial_06-detective
+            speaker: DETECTIVE
+            text: The facts lead to one conclusion. Vera Vizsla is the primary culprit.
+              Tara Terrier is protected. This case is closed—with high confidence.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       FAILED:
         sequence_id: ACADEMY_T03_CLOSING_FAILED
         transition_in: film-burn
@@ -571,15 +869,27 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The unnormalized clock sends the investigation down the wrong corridor.
+          caption: The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went.
+          alt_text: The detective interviews Vera Vizsla beneath the Moonlit Advisory
+            sign.
+          transcript: 'The records establish who controlled Moonlit Advisory and where
+            the 4,800 BSC went. DETECTIVE: The records have established who controlled
+            Moonlit Advisory and where the 4,800 BSC payment went. Failed outcome:
+            The unnormalized clock sends the investigation down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_01-detective
             speaker: DETECTIVE
-            text: A timestamp is not a motive.
+            text: The records have established who controlled Moonlit Advisory and
+              where the 4,800 BSC payment went.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -599,39 +909,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_failed_01-partner
-            speaker: PARTNER
-            text: And a contradiction is not permission to guess.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_02.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The dog is accused because the calendar was not.
+          caption: The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment.
+          alt_text: A control-and-payment board identifies Vera Vizsla and account
+            4040 as the payment destination.
+          transcript: 'The ownership and payment boards connect Vera Vizsla to Moonlit
+            Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
+            the company that received the money. Failed outcome: The unnormalized
+            clock sends the investigation down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_02-detective
             speaker: DETECTIVE
-            text: We need one time standard before we need one suspect.
+            text: You, Vera Vizsla, controlled the company that received the money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -651,39 +950,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_failed_02-partner
-            speaker: PARTNER
-            text: Back to the query desk.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T3_CLOSING_ACADEMY_T03_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case remains open under the correct time zone.
+          caption: The GI-404 chronology shows payment before file creation, vendor
+            login and approval.
+          alt_text: The detective points at the GI-404 chronology with the impossible
+            payment-first sequence.
+          transcript: 'The GI-404 chronology shows payment before file creation, vendor
+            login and approval. DETECTIVE: For GI-404, the payment precedes the file,
+            login, and approval. This is an impossible business sequence. Failed outcome:
+            The unnormalized clock sends the investigation down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_03-detective
             speaker: DETECTIVE
-            text: Preserve the records. Rebuild the sequence.
+            text: For GI-404, the payment precedes the file, login, and approval.
+              This is an impossible business sequence.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -703,25 +992,129 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t3_closing_academy_t03_failed_03-partner
-            speaker: PARTNER
-            text: The clock has been warned.
-            appear_ms: 2600
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: GI-401 remains a legitimate normalized control; GI-404 does not.
+          alt_text: A comparative board marks GI-401 legitimate and GI-404 an impossible
+            sequence.
+          transcript: 'GI-401 remains a legitimate normalized control; GI-404 does
+            not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
+            normalization. GI-404 is not. Failed outcome: The unnormalized clock sends
+            the investigation down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_failed_04-detective
+            speaker: DETECTIVE
+            text: Not every odd date is fraud. GI-401 was legitimate after normalization.
+              GI-404 is not.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Milo's statement is weighed against independent records that protect
+            Tara.
+          alt_text: The detective compares Milo Mutt's statement with Tara Terrier's
+            protected access records.
+          transcript: 'Milo''s statement is weighed against independent records that
+            protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
+            records outweigh it. Failed outcome: The unnormalized clock sends the
+            investigation down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_failed_05-detective
+            speaker: DETECTIVE
+            text: Milo Mutt's statement was heard, but the independent records outweigh
+              it.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T3_CLOSING_ACADEMY_T03_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Vera identified and Tara protected with high
+            confidence.
+          alt_text: The detective presents the T3 summary checklist beside the protected
+            Tara record.
+          transcript: 'The case closes with Vera identified and Tara protected with
+            high confidence. DETECTIVE: The facts lead to one conclusion. Vera Vizsla
+            is the primary culprit. Tara Terrier is protected. This case is closed—with
+            high confidence. Failed outcome: The unnormalized clock sends the investigation
+            down the wrong corridor.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t3_closing_academy_t03_failed_06-detective
+            speaker: DETECTIVE
+            text: The facts lead to one conclusion. Vera Vizsla is the primary culprit.
+              Tara Terrier is protected. This case is closed—with high confidence.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88

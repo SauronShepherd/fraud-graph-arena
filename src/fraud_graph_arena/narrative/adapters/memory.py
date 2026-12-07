@@ -75,9 +75,9 @@ def _legacy_pages(
                     title=f"Panel {int(panel['position']):02d}",
                     narration=caption,
                     image_url=str(panel["image_url"]),
-                    alt_text=f"Noir comic panel {panel['position']} for {package.title}: {caption}",
+                    alt_text=str(panel.get("alt_text") or f"Noir comic panel {panel['position']} for {package.title}: {caption}"),
                     caption=caption,
-                    transcript=" ".join(f"{bubble['speaker']}: {bubble['text']}" for bubble in panel["bubbles"]),
+                    transcript=str(panel.get("transcript") or " ".join(f"{bubble['speaker']}: {bubble['text']}" for bubble in panel["bubbles"])),
                     audio_asset_id=None,
                     timeline=panel,
                 )

@@ -9,7 +9,7 @@ from typing import Any
 from fraud_graph_arena.observability import current_recorder
 
 from .adapters import GenieBackend, LocalGenieBackend
-from .contract import CONTRACT_VERSION, BackendResult, ExecutionTarget, GenieOperationResult, GenieRequest, GenieResponse, GenieStatus
+from .contract import CONTRACT_VERSION, BackendResult, ExecutionTarget, GenieMode, GenieOperationResult, GenieRequest, GenieResponse, GenieStatus
 
 
 _OPERATION_SEPARATOR = re.compile(r"\s*(?:;|\n+|\b(?:and then|then|despues|después)\b|\?\s+|\b(?:and|y)\s+(?=(?:how many|count|list|show|listar|muestra|mostrar|cuant[oa]s?)\b))\s*", re.IGNORECASE)
@@ -66,15 +66,34 @@ class GenieApplicationService:
         genie_calls = 0
         for index, command in enumerate(commands, start=1):
             operation_id = f"{request.request_id}:{index}"
-            local = self._run_backend(self.local_backend, request, command, operation_id)
-            _emit("genie.route.decided", {"request_id": request.request_id, "operation_id": operation_id, "route": local.route, "backend": local.backend, "reason": local.provenance.get("reason") if local.provenance else None, "local_status": local.status}, status="ok" if local.status in {GenieStatus.COMPLETED, GenieStatus.REFUSED, GenieStatus.UNSAFE} else "deferred")
-            chosen = self._select_backend(request, command, operation_id, local)
+            if request.mode == GenieMode.GENIE:
+                local = None
+                chosen = self._run_remote(request, command, operation_id)
+            else:
+                local = self._run_backend(self.local_backend, request, command, operation_id)
+                _emit("genie.route.decided", {"request_id": request.request_id, "operation_id": operation_id, "route": local.route, "backend": local.backend, "reason": local.provenance.get("reason") if local.provenance else None, "local_status": local.status, "query_mode": request.mode}, status="ok" if local.status in {GenieStatus.COMPLETED, GenieStatus.REFUSED, GenieStatus.UNSAFE} else "deferred")
+                # The three local modes are explicit player choices. They can
+                # use all capabilities below them, but never silently jump to
+                # the paid remote Genie mode.
+                chosen = local if request.mode != GenieMode.NORMAL else self._select_backend(request, command, operation_id, local)
             if self.live_genie_backend is not None and chosen.backend == self.live_genie_backend.name:
                 genie_calls += 1
             operations.append(GenieOperationResult.from_backend(operation_id, command, chosen))
         response = self._aggregate(request, tuple(operations), genie_calls=genie_calls)
         _emit("genie.response.completed", {"request_id": request.request_id, "status": response.status, "operation_count": len(response.operations), "completed_operation_count": sum(item.status == GenieStatus.COMPLETED for item in response.operations), "genie_call_count": genie_calls, "row_count": sum(item.stats.row_count for item in response.operations), "duration_ms": round((perf_counter() - started) * 1000, 3)}, status="ok" if response.status == GenieStatus.COMPLETED else str(response.status).lower())
         return response
+
+    def _run_remote(self, request: GenieRequest, command: str, operation_id: str) -> BackendResult:
+        if self.live_genie_backend is None:
+            return BackendResult(
+                status=GenieStatus.UNAVAILABLE,
+                route="LIVE_GENIE_REQUIRED",
+                backend="NONE",
+                explanation="Genie remoto no está disponible en este entorno.",
+                error_code="GENIE_BACKEND_NOT_CONFIGURED",
+                provenance={"reason": "live_genie_not_configured", "query_mode": request.mode},
+            )
+        return self._run_backend(self.live_genie_backend, request, command, operation_id)
 
     def _run_backend(self, backend: GenieBackend, request: GenieRequest, command: str, operation_id: str) -> BackendResult:
         try:

@@ -8,7 +8,7 @@ test("public screen URLs reconstruct semantic screens and malformed URLs recover
   await page.goto("/not-a-screen");
   await expect(page.locator("button.launch-gate__button")).toBeVisible();
   await page.locator("button.launch-gate__button").click();
-  await expect(page.getByRole("link", { name: /choose your trench coat/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /choose your investigation path/i })).toBeVisible();
 });
 
 test("board URL is refresh-safe after the opening comic", async ({ page }) => {

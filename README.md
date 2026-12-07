@@ -136,6 +136,40 @@ python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acce
 
 The MVP acceptance receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
+## Run the visual player engine
+
+The first player-engine version opens a separate visible Chrome window and a
+visual control panel at `http://127.0.0.1:8787`. The panel is the user-facing
+interface: it lets you choose one, several or all independent cases, select the
+human profile and speed, and inspect the live movement log:
+
+```text
+cd apps/web
+npm run test:engine
+```
+
+Use the panel's `Play`, `Pause`, `Step` and `Reset` controls. `Step` executes
+one movement and shows its case, reason, target and result in the live navigation
+bar and timeline; the JSONL event log is stored under `.fga/player-engine/runs`.
+The `Fullscreen` control expands the test center to the browser viewport.
+
+The `Media capture` section is optional. `Take screenshot now` saves a PNG
+checkpoint immediately; `Screenshot after each movement` saves one after every
+engine step. `Record video` records the visible Chrome session as a WebM file
+under `.fga/player-engine/media`; the video is finalized when the engine
+closes Chrome.
+
+The panel can run several independent cases or the complete 13-case matrix. The
+same engine can also be pointed at another environment through its startup
+options, but the normal workflow is visual and panel-driven.
+
+```text
+npm run test:engine -- --base-url http://127.0.0.1:8010
+```
+
+The command only boots the local control service; all case selection and
+execution decisions are made in the panel.
+
 The local application does not require any external database service. Override
 the SQLite file with
 `FGA_SQLITE_PATH` when a test or a parallel local session needs an isolated

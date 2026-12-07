@@ -140,12 +140,11 @@ describe("walking skeleton navigation", () => {
       .mockResolvedValueOnce(jsonResponse(opening))
       .mockResolvedValueOnce(jsonResponse(activeRound))
       .mockResolvedValueOnce(jsonResponse(workspace))
-      .mockResolvedValueOnce(jsonResponse({ commands: [] }));
+      ;
 
     render(<MemoryRouter initialEntries={["/"]}><App /></MemoryRouter>);
 
     fireEvent.click(screen.getByRole("button", { name: /click hercule to enter/i }));
-    fireEvent.click(screen.getByRole("link", { name: /choose your trench coat/i }));
     expect(await screen.findByRole("button", { name: /puppy/i })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /detective academy/i }));
     expect(await screen.findByRole("heading", { name: /academy qualification track/i })).toBeVisible();
@@ -157,12 +156,13 @@ describe("walking skeleton navigation", () => {
     expect(await screen.findByRole("img", { name: "Hercule facing an empty training board." })).toBeVisible();
     fireEvent.click(screen.getByRole("img", { name: "Hercule facing an empty training board." }));
     fireEvent.keyDown(window, { key: " " });
-    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(8));
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(7));
     expect(await screen.findByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
     expect(screen.getByText("ACADEMY_001")).toBeVisible();
     expect(screen.getAllByText(/no evidence has been revealed/i)).toHaveLength(1);
     expect(screen.getByRole("region", { name: "Investigation graph region" })).toBeVisible();
-    expect(screen.getByRole("button", { name: /compare identities/i })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByLabelText("Genie command")).toBeVisible();
+    expect(document.querySelectorAll("select, input[type='checkbox']")).toHaveLength(0);
   });
 
   it("reconstructs an active Academy board directly from its round route", async () => {

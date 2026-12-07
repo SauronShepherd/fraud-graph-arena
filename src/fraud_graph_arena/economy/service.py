@@ -45,7 +45,7 @@ class EconomyService:
         self._lock = RLock()
 
     @instrumented("repository.economy.reserve")
-    def reserve(self, round_id: str, action: str, idempotency_key: str, request_hash: str, cost: int | None = None) -> EconomyReservation:
+    def reserve(self, round_id: str, action: str, idempotency_key: str, request_hash: str, cost: int | None = None, minutes: int = 0) -> EconomyReservation:
         amount = (self._cost_provider(round_id, action) if self._cost_provider is not None else ACTION_COSTS.get(action)) if cost is None else cost
         if amount is None or amount <= 0:
             raise ValueError(f"unknown economy action: {action}")
@@ -57,7 +57,7 @@ class EconomyService:
                 if existing.status == "REFUNDED" and existing.result_json is None:
                     raise ConflictError(code="PAID_ACTION_RETRY_REQUIRES_NEW_KEY", title="The failed paid action was refunded", detail="This failed attempt is already recorded and refunded; a new attempt needs a new idempotency key.", recovery="Keep the request unchanged and generate a fresh key for a new attempt.")
                 return EconomyReservation(existing, False, existing.result_json)
-            updated_round = self._rounds.charge(round_id, amount)
+            updated_round = self._rounds.charge(round_id, amount, minutes)
             entry = LedgerEntry(
                 entry_id=self._new_id(), round_id=round_id, idempotency_key=idempotency_key,
                 request_hash=request_hash, action=action, entry_type=LedgerEntryType.CHARGE,
@@ -103,9 +103,10 @@ class EconomyService:
         serialize: Callable[[T], str] | None = None,
         deserialize: Callable[[str], T] | None = None,
         refund_if: Callable[[T], bool] = lambda result: False,
+        minutes: int = 0,
     ) -> tuple[T, bool]:
         with self._lock:
-            reservation = self.reserve(round_id, action, idempotency_key, request_hash)
+            reservation = self.reserve(round_id, action, idempotency_key, request_hash, minutes=minutes)
             if not reservation.created and reservation.replay_json is not None:
                 if deserialize is None:
                     raise RuntimeError("a replayable economy result needs a deserializer")

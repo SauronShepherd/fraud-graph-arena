@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,16 +34,26 @@ sequences:
     panels:
     - id: A1_OPENING_BONE_LEDGER_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01.png
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The Bone Ledger opens with polished books and a liability that refuses
-        to sit still.
+      caption: Bone Ledger Capital looks polished from the sidewalk, but the complaint
+        says the books are polished too.
+      alt_text: Rainy Bone Ledger Capital entrance with the detective studying the
+        polished financial office.
+      transcript: 'Bone Ledger Capital looks polished from the sidewalk, but the complaint
+        says the books are polished too. DETECTIVE: Bone Ledger Capital looked polished
+        from the sidewalk. The complaint said the books were polished too.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: a1_opening_bone_ledger_01-detective
         speaker: DETECTIVE
-        text: The numbers are tidy. The ownership is not.
+        text: Bone Ledger Capital looked polished from the sidewalk. The complaint
+          said the books were polished too.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -63,39 +73,30 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a1_opening_bone_ledger_01-partner
-        speaker: PARTNER
-        text: Then we read the structure behind the page.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
     - id: A1_OPENING_BONE_LEDGER_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_02.png
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: A special-purpose entity appears to carry the risk at arm's length.
+      caption: Nora Newf describes steady statements while lenders keep asking about
+        obligations that never stay on the page.
+      alt_text: Nora Newf reviews quarterly statements while hidden liabilities become
+        the question.
+      transcript: 'Nora Newf describes steady statements while lenders keep asking
+        about obligations that never stay on the page. NORA NEWF: The statements show
+        steady strength, but lenders keep asking about obligations that never seem
+        to stay on the page. DETECTIVE: Hidden liabilities? That''s what it feels
+        like.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: a1_opening_bone_ledger_02-detective
-        speaker: DETECTIVE
-        text: Distance on paper is not independence in fact.
+      - id: a1_opening_bone_ledger_02-nora-newf
+        speaker: NORA NEWF
+        text: The statements show steady strength, but lenders keep asking about obligations
+          that never seem to stay on the page.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -108,17 +109,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: a1_opening_bone_ledger_02-partner
-        speaker: PARTNER
-        text: Show me the approvals, the benefit and the control.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: a1_opening_bone_ledger_02-detective
+        speaker: DETECTIVE
+        text: Hidden liabilities? That's what it feels like.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -130,24 +131,34 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_03.png
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: The boardroom has signatures, but signatures are not the whole ledger.
+      caption: Custody records do not fully match the assets listed in the reports.
+      alt_text: Curtis Collie compares the assets schedule with the custody register.
+      transcript: 'Custody records do not fully match the assets listed in the reports.
+        CURTIS COLLIE: Some assets listed in their reports do not fully match what
+        custody records actually hold. DETECTIVE: So the statements may be claiming
+        more than custody can verify.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: a1_opening_bone_ledger_03-detective
-        speaker: DETECTIVE
-        text: A transaction can be authorised and still hide its economic centre.
+      - id: a1_opening_bone_ledger_03-curtis-collie
+        speaker: CURTIS COLLIE
+        text: Some assets listed in their reports do not fully match what custody
+          records actually hold.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -160,17 +171,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: a1_opening_bone_ledger_03-partner
-        speaker: PARTNER
-        text: That is where the bones usually rattle.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: a1_opening_bone_ledger_03-detective
+        speaker: DETECTIVE
+        text: So the statements may be claiming more than custody can verify.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -182,24 +193,142 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_04.png
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The case accepts an investigation into where the risk went.
+      caption: April Airedale distinguishes a legitimate River Kennel SPV from the
+        Hollow Bone structure.
+      alt_text: April Airedale compares legitimate River Kennel Leasing with the debt-heavy
+        Hollow Bone Funding SPV.
+      transcript: 'April Airedale distinguishes a legitimate River Kennel SPV from
+        the Hollow Bone structure. APRIL AIREDALE: Not every SPV is a trick. River
+        Kennel Leasing has a real asset and a real purpose. APRIL AIREDALE: But Hollow
+        Bone Funding keeps absorbing debt, guarantees, and journals that don''t make
+        clean economic sense.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: a1_opening_bone_ledger_04-detective
+      - id: a1_opening_bone_ledger_04-april-airedale
+        speaker: APRIL AIREDALE
+        text: Not every SPV is a trick. River Kennel Leasing has a real asset and
+          a real purpose.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+      - id: a1_opening_bone_ledger_04-april-airedale
+        speaker: APRIL AIREDALE
+        text: But Hollow Bone Funding keeps absorbing debt, guarantees, and journals
+          that don't make clean economic sense.
+        appear_ms: 2100
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: A1_OPENING_BONE_LEDGER_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: The boardroom suggests false journals and shell-like entities are hiding
+        the published picture.
+      alt_text: Bruno Bloodhound and Clara Cocker review journals and ledger entries
+        in the accounting office.
+      transcript: 'The boardroom suggests false journals and shell-like entities are
+        hiding the published picture. NARRATOR: Someone may be using false journals
+        and shell-like entities to keep the published picture clean.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: a1_opening_bone_ledger_05-narrator
+        speaker: NARRATOR
+        text: Someone may be using false journals and shell-like entities to keep
+          the published picture clean.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: A1_OPENING_BONE_LEDGER_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/A1_OPENING_BONE_LEDGER_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The case is about hidden debt, polished numbers and accounting used
+        as camouflage.
+      alt_text: The detective opens the Bone Ledger investigation plan beneath a lamp.
+      transcript: 'The case is about hidden debt, polished numbers and accounting
+        used as camouflage. DETECTIVE: This one isn''t about a missing cash drawer.
+        It''s about hidden debt, polished numbers, and who turned accounting into
+        camouflage.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: a1_opening_bone_ledger_06-detective
         speaker: DETECTIVE
-        text: We follow the liability until the paperwork stops pretending.
+        text: This one isn't about a missing cash drawer. It's about hidden debt,
+          polished numbers, and who turned accounting into camouflage.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -219,28 +348,6 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: a1_opening_bone_ledger_04-partner
-        speaker: PARTNER
-        text: No red nodes. Just records.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
   closing:
     variants:
       EXCELLENT:
@@ -250,15 +357,27 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The ledger's supported mechanism survives the independent records.
+          caption: The public numbers were polished while liabilities were pushed
+            out of sight.
+          alt_text: The detective studies the polished-statements-to-hidden-liabilities
+            flowchart.
+          transcript: 'The public numbers were polished while liabilities were pushed
+            out of sight. DETECTIVE: The pattern is clear now. The public numbers
+            were polished, but the liabilities were pushed out of sight. Excellent
+            outcome: The ledger''s supported mechanism survives the independent records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_excellent_01-detective
             speaker: DETECTIVE
-            text: Control and custody separate cleanly.
+            text: The pattern is clear now. The public numbers were polished, but
+              the liabilities were pushed out of sight.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -278,40 +397,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_excellent_01-partner
-            speaker: PARTNER
-            text: The books can be tidy without being innocent.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_EXCELLENT_02.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The related-party structure explains the movement without naming
-            everyone nearby.
+          caption: The structure board identifies Bruno as controller and Clara as
+            the bookkeeper who maintained the camouflage.
+          alt_text: A board lists Bruno Bloodhound as principal controller and Clara
+            Cocker as chief bookkeeper.
+          transcript: 'The structure board identifies Bruno as controller and Clara
+            as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
+            the structure. Clara kept the ledger camouflage working. Excellent outcome:
+            The ledger''s supported mechanism survives the independent records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_excellent_02-detective
             speaker: DETECTIVE
-            text: The claim is about the mechanism, not the room full of professionals.
+            text: Bruno controlled the structure. Clara kept the ledger camouflage
+              working.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -331,40 +439,70 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_excellent_02-partner
-            speaker: PARTNER
-            text: That boundary is the point.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The final receipt says where the liability went and where the evidence
-            stops.
+          caption: Protected actors are separated from sham structures and false journals.
+          alt_text: Nora, Curtis and April appear under a protected-actors heading
+            beside the SPV comparison.
+          transcript: 'Protected actors are separated from sham structures and false
+            journals. NARRATOR: The reported, verified and reviewed actors did not
+            control the scheme. Excellent outcome: The ledger''s supported mechanism
+            survives the independent records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: a1_closing_bone_ledger_excellent_03-detective
+          - id: a1_closing_bone_ledger_excellent_03-narrator
+            speaker: NARRATOR
+            text: The reported, verified and reviewed actors did not control the scheme.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The investigation distinguishes a legitimate SPV with purpose from
+            a sham SPV hiding obligations.
+          alt_text: The detective compares River Kennel Leasing's legitimate purpose
+            with Hollow Bone Funding's sham indicators.
+          transcript: 'The investigation distinguishes a legitimate SPV with purpose
+            from a sham SPV hiding obligations. DETECTIVE: An SPV isn''t guilty by
+            existing. The question is whether it holds a real purpose—or hides a liability.
+            Excellent outcome: The ledger''s supported mechanism survives the independent
+            records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_excellent_04-detective
             speaker: DETECTIVE
-            text: Case closed. No accounting ghost promoted to culprit.
+            text: An SPV isn't guilty by existing. The question is whether it holds
+              a real purpose—or hides a liability.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -384,18 +522,37 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_excellent_03-partner
-            speaker: PARTNER
-            text: File the bones under controlled inference.
-            appear_ms: 2600
+        - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view.
+          alt_text: A flowchart traces lenders through Bone Ledger Capital into Hollow
+            Bone Funding and hidden obligations.
+          transcript: 'The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view. NARRATOR: The ledger was
+            used to move risk out of view, not out of existence. Excellent outcome:
+            The ledger''s supported mechanism survives the independent records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_excellent_05-narrator
+            speaker: NARRATOR
+            text: The ledger was used to move risk out of view, not out of existence.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
@@ -406,6 +563,51 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Bruno and Clara responsible while Nora, Curtis
+            and April are protected.
+          alt_text: The detective closes the Bone Ledger file beside the final case
+            summary.
+          transcript: 'The case closes with Bruno and Clara responsible while Nora,
+            Curtis and April are protected. DETECTIVE: Bruno Bloodhound and Clara
+            Cocker used sham structures, false journals, and hidden guarantees to
+            mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
+            are protected. Case closed. Excellent outcome: The ledger''s supported
+            mechanism survives the independent records.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_excellent_06-detective
+            speaker: DETECTIVE
+            text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
+              and hidden guarantees to mislead lenders and investors. Nora Newf, Curtis
+              Collie, and April Airedale are protected. Case closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       PARTIAL:
         sequence_id: BONE_LEDGER_CLOSING_PARTIAL
         transition_in: film-burn
@@ -413,16 +615,27 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The structure is visible, but one beneficial-control edge remains
-            open.
+          caption: The public numbers were polished while liabilities were pushed
+            out of sight.
+          alt_text: The detective studies the polished-statements-to-hidden-liabilities
+            flowchart.
+          transcript: 'The public numbers were polished while liabilities were pushed
+            out of sight. DETECTIVE: The pattern is clear now. The public numbers
+            were polished, but the liabilities were pushed out of sight. Partial outcome:
+            The structure is visible, but one beneficial-control edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_partial_01-detective
             speaker: DETECTIVE
-            text: We have a strong pattern, not a complete owner map.
+            text: The pattern is clear now. The public numbers were polished, but
+              the liabilities were pushed out of sight.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -442,39 +655,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_partial_01-partner
-            speaker: PARTNER
-            text: Keep the unresolved edge explicit.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_PARTIAL_02.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The ledger supports review of the transaction family.
+          caption: The structure board identifies Bruno as controller and Clara as
+            the bookkeeper who maintained the camouflage.
+          alt_text: A board lists Bruno Bloodhound as principal controller and Clara
+            Cocker as chief bookkeeper.
+          transcript: 'The structure board identifies Bruno as controller and Clara
+            as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
+            the structure. Clara kept the ledger camouflage working. Partial outcome:
+            The structure is visible, but one beneficial-control edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_partial_02-detective
             speaker: DETECTIVE
-            text: It does not support every conclusion the first graph suggested.
+            text: Bruno controlled the structure. Clara kept the ledger camouflage
+              working.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -494,39 +697,70 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_partial_02-partner
-            speaker: PARTNER
-            text: A good report can be smaller than its diagram.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file closes with a bounded question for the next pass.
+          caption: Protected actors are separated from sham structures and false journals.
+          alt_text: Nora, Curtis and April appear under a protected-actors heading
+            beside the SPV comparison.
+          transcript: 'Protected actors are separated from sham structures and false
+            journals. NARRATOR: The reported, verified and reviewed actors did not
+            control the scheme. Partial outcome: The structure is visible, but one
+            beneficial-control edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: a1_closing_bone_ledger_partial_03-detective
+          - id: a1_closing_bone_ledger_partial_03-narrator
+            speaker: NARRATOR
+            text: The reported, verified and reviewed actors did not control the scheme.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The investigation distinguishes a legitimate SPV with purpose from
+            a sham SPV hiding obligations.
+          alt_text: The detective compares River Kennel Leasing's legitimate purpose
+            with Hollow Bone Funding's sham indicators.
+          transcript: 'The investigation distinguishes a legitimate SPV with purpose
+            from a sham SPV hiding obligations. DETECTIVE: An SPV isn''t guilty by
+            existing. The question is whether it holds a real purpose—or hides a liability.
+            Partial outcome: The structure is visible, but one beneficial-control
+            edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_partial_04-detective
             speaker: DETECTIVE
-            text: Partial is safer than a polished falsehood.
+            text: An SPV isn't guilty by existing. The question is whether it holds
+              a real purpose—or hides a liability.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -546,18 +780,37 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_partial_03-partner
-            speaker: PARTNER
-            text: The ledger will keep its secrets for now.
-            appear_ms: 2600
+        - id: A1_CLOSING_BONE_LEDGER_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view.
+          alt_text: A flowchart traces lenders through Bone Ledger Capital into Hollow
+            Bone Funding and hidden obligations.
+          transcript: 'The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view. NARRATOR: The ledger was
+            used to move risk out of view, not out of existence. Partial outcome:
+            The structure is visible, but one beneficial-control edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_partial_05-narrator
+            speaker: NARRATOR
+            text: The ledger was used to move risk out of view, not out of existence.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
@@ -568,6 +821,51 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Bruno and Clara responsible while Nora, Curtis
+            and April are protected.
+          alt_text: The detective closes the Bone Ledger file beside the final case
+            summary.
+          transcript: 'The case closes with Bruno and Clara responsible while Nora,
+            Curtis and April are protected. DETECTIVE: Bruno Bloodhound and Clara
+            Cocker used sham structures, false journals, and hidden guarantees to
+            mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
+            are protected. Case closed. Partial outcome: The structure is visible,
+            but one beneficial-control edge remains open.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_partial_06-detective
+            speaker: DETECTIVE
+            text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
+              and hidden guarantees to mislead lenders and investors. Nora Newf, Curtis
+              Collie, and April Airedale are protected. Case closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       FAILED:
         sequence_id: BONE_LEDGER_CLOSING_FAILED
         transition_in: film-burn
@@ -575,15 +873,27 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The first account of the ledger treated paperwork as proof of independence.
+          caption: The public numbers were polished while liabilities were pushed
+            out of sight.
+          alt_text: The detective studies the polished-statements-to-hidden-liabilities
+            flowchart.
+          transcript: 'The public numbers were polished while liabilities were pushed
+            out of sight. DETECTIVE: The pattern is clear now. The public numbers
+            were polished, but the liabilities were pushed out of sight. Failed outcome:
+            The first account of the ledger treated paperwork as proof of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_failed_01-detective
             speaker: DETECTIVE
-            text: A signed document is evidence of a signature.
+            text: The pattern is clear now. The public numbers were polished, but
+              the liabilities were pushed out of sight.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -603,39 +913,29 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_failed_01-partner
-            speaker: PARTNER
-            text: Not a certificate of innocence.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_FAILED_02.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The unsupported accusation spreads across the board.
+          caption: The structure board identifies Bruno as controller and Clara as
+            the bookkeeper who maintained the camouflage.
+          alt_text: A board lists Bruno Bloodhound as principal controller and Clara
+            Cocker as chief bookkeeper.
+          transcript: 'The structure board identifies Bruno as controller and Clara
+            as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
+            the structure. Clara kept the ledger camouflage working. Failed outcome:
+            The first account of the ledger treated paperwork as proof of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: a1_closing_bone_ledger_failed_02-detective
             speaker: DETECTIVE
-            text: We named proximity instead of control.
+            text: Bruno controlled the structure. Clara kept the ledger camouflage
+              working.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -655,39 +955,70 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_failed_02-partner
-            speaker: PARTNER
-            text: Then the board gets a correction, not a scapegoat.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The ledger returns to the archive with its evidence intact.
+          caption: Protected actors are separated from sham structures and false journals.
+          alt_text: Nora, Curtis and April appear under a protected-actors heading
+            beside the SPV comparison.
+          transcript: 'Protected actors are separated from sham structures and false
+            journals. NARRATOR: The reported, verified and reviewed actors did not
+            control the scheme. Failed outcome: The first account of the ledger treated
+            paperwork as proof of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: a1_closing_bone_ledger_failed_03-detective
+          - id: a1_closing_bone_ledger_failed_03-narrator
+            speaker: NARRATOR
+            text: The reported, verified and reviewed actors did not control the scheme.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The investigation distinguishes a legitimate SPV with purpose from
+            a sham SPV hiding obligations.
+          alt_text: The detective compares River Kennel Leasing's legitimate purpose
+            with Hollow Bone Funding's sham indicators.
+          transcript: 'The investigation distinguishes a legitimate SPV with purpose
+            from a sham SPV hiding obligations. DETECTIVE: An SPV isn''t guilty by
+            existing. The question is whether it holds a real purpose—or hides a liability.
+            Failed outcome: The first account of the ledger treated paperwork as proof
+            of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_failed_04-detective
             speaker: DETECTIVE
-            text: Start with the liability. Follow the benefit.
+            text: An SPV isn't guilty by existing. The question is whether it holds
+              a real purpose—or hides a liability.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -707,18 +1038,37 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: a1_closing_bone_ledger_failed_03-partner
-            speaker: PARTNER
-            text: The bones are patient.
-            appear_ms: 2600
+        - id: A1_CLOSING_BONE_LEDGER_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view.
+          alt_text: A flowchart traces lenders through Bone Ledger Capital into Hollow
+            Bone Funding and hidden obligations.
+          transcript: 'The money and liability flow shows hidden loans, false journals
+            and intercompany obligations moved out of view. NARRATOR: The ledger was
+            used to move risk out of view, not out of existence. Failed outcome: The
+            first account of the ledger treated paperwork as proof of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_failed_05-narrator
+            speaker: NARRATOR
+            text: The ledger was used to move risk out of view, not out of existence.
+            appear_ms: 300
             visible_ms: 2600
             position:
-              x: 56
-              y: 8
+              x: 5
+              y: 5
               w: 37
               h: 24
             origin:
-              x: 15
+              x: 72
               y: 100
             style: speech
             typewriter:
@@ -729,3 +1079,48 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: A1_CLOSING_BONE_LEDGER_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/A1_CLOSING_BONE_LEDGER_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The case closes with Bruno and Clara responsible while Nora, Curtis
+            and April are protected.
+          alt_text: The detective closes the Bone Ledger file beside the final case
+            summary.
+          transcript: 'The case closes with Bruno and Clara responsible while Nora,
+            Curtis and April are protected. DETECTIVE: Bruno Bloodhound and Clara
+            Cocker used sham structures, false journals, and hidden guarantees to
+            mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
+            are protected. Case closed. Failed outcome: The first account of the ledger
+            treated paperwork as proof of independence.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: a1_closing_bone_ledger_failed_06-detective
+            speaker: DETECTIVE
+            text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
+              and hidden guarantees to mislead lenders and investors. Nora Newf, Curtis
+              Collie, and April Airedale are protected. Case closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88

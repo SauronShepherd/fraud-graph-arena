@@ -1,16 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-import { openCase, openResolutionLedger, openToolSection, submitFirstEvidence } from "./current-game";
+import { openCase, openResolutionLedger, submitFirstEvidence } from "./current-game";
 
 test("Academy completes the real investigation loop from UI to persisted receipt", async ({ page }) => {
   await openCase(page, 0, 2);
 
-  await openToolSection(page, "Zingg identity desk");
-  await page.getByRole("button", { name: "Run identity analysis" }).click();
+  const input = page.getByRole("textbox", { name: "Genie command" });
+  const run = page.getByRole("button", { name: "Run Genie command" });
+  await page.getByRole("button", { name: "Zingg 3 coins · 3m" }).click();
+  await input.fill("List all records using Zingg");
+  await run.click();
   await expect(page.locator(".typewriter-line--zingg")).toBeVisible({ timeout: 30_000 });
 
-  await openToolSection(page, "GraphFrames desk");
-  await page.getByRole("button", { name: "Run graph analysis" }).click();
+  await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+  await input.fill("List all relationships using GraphFrames");
+  await run.click();
   await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });
 
   await submitFirstEvidence(page);

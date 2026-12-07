@@ -76,9 +76,9 @@ class RoundService:
         self._repository.add(round_)
         return round_
 
-    def charge(self, round_id: str, amount: int) -> Round:
+    def charge(self, round_id: str, amount: int, minutes: int = 0) -> Round:
         try:
-            return self._repository.charge(round_id, amount)
+            return self._repository.charge(round_id, amount, minutes)
         except ValueError as error:
             if str(error) == "INSUFFICIENT_CREDITS":
                 raise ConflictError(
@@ -86,6 +86,13 @@ class RoundService:
                     title="The evidence budget is empty",
                     detail="This entity-resolution analysis needs more credits than the round has left.",
                     recovery="Review the existing candidate results or start a fresh Academy round.",
+                ) from error
+            if str(error) == "INSUFFICIENT_TIME":
+                raise ConflictError(
+                    code="INSUFFICIENT_TIME",
+                    title="The investigation clock is empty",
+                    detail="This command needs more investigation time than the round has left.",
+                    recovery="Submit the investigation or start a fresh round.",
                 ) from error
             raise
 

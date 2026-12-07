@@ -20,7 +20,7 @@ describe("GraphViewport", () => {
     const edges = nodes.slice(1).map((node, index) => ({ relationship_id: `E${index.toString().padStart(3, "0")}`, source_record_id: nodes[index].record_id, target_record_id: node.record_id, relationship_family: "DIRECT_SOURCE", relationship_type: "LINKED", directed: true, provenance: `e${index}`, event_time: "", player_safe_summary: "Published benchmark relationship." }));
     render(<GraphViewport graph={{ projection_version: "1", nodes, edges, node_count: nodes.length, edge_count: edges.length }} />);
     expect(screen.getByText("100 visible nodes · 99 visible relationships")).toBeVisible();
-    expect(screen.getByRole("img", { name: "100 nodes in current graph view" })).toBeVisible();
+    expect(screen.getByRole("application", { name: "100 nodes in current graph view" })).toBeVisible();
   });
 
   it("uses a wider, label-on-focus layout for very dense graphs", () => {
@@ -43,22 +43,22 @@ describe("GraphViewport", () => {
     expect(screen.getByText("2 visible nodes · 1 visible relationships")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
     fireEvent.click(screen.getByRole("button", { name: "Circle layout" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "DIRECT_SOURCE" }));
+    fireEvent.click(screen.getByRole("button", { name: "DIRECT SOURCE" }));
     expect(screen.getByText("2 visible nodes · 1 visible relationships")).toBeVisible();
-    fireEvent.click(screen.getByRole("checkbox", { name: "DIRECT_SOURCE" }));
+    fireEvent.click(screen.getByRole("button", { name: "DIRECT SOURCE" }));
     expect(screen.getByText("2 visible nodes · 0 visible relationships")).toBeVisible();
     fireEvent.click(screen.getByText("Semantic evidence list"));
     fireEvent.click(screen.getByRole("button", { name: /Puppy One \(P1\)/ }));
     expect(onNodeSelect).toHaveBeenCalledWith("P1");
     fireEvent.click(screen.getByRole("button", { name: "Focus selection" }));
     expect(screen.getByRole("button", { name: "Show all nodes" })).toBeVisible();
-    expect(screen.getByRole("img", { name: /nodes in current graph view/i })).toBeVisible();
+    expect(screen.getByRole("application", { name: /nodes in current graph view/i })).toBeVisible();
   });
 
   it("reports controlled relationship filters so the workspace can preserve them", () => {
     const onRelationshipFamiliesChange = vi.fn();
     render(<GraphViewport graph={graph} relationshipFamilies={null} onRelationshipFamiliesChange={onRelationshipFamiliesChange} />);
-    fireEvent.click(screen.getByRole("checkbox", { name: "DIRECT_SOURCE" }));
+    fireEvent.click(screen.getByRole("button", { name: "DIRECT SOURCE" }));
     expect(onRelationshipFamiliesChange).toHaveBeenCalledWith(["DIRECT_SOURCE"]);
     fireEvent.click(screen.getByRole("button", { name: "Reset view" }));
     expect(onRelationshipFamiliesChange).toHaveBeenLastCalledWith(null);

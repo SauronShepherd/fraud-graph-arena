@@ -22,6 +22,15 @@ class ExecutionTarget(StrEnum):
     GENIE = "GENIE"
 
 
+class GenieMode(StrEnum):
+    """The four player-facing investigation engines."""
+
+    NORMAL = "NORMAL"
+    GRAPHFRAMES = "GRAPHFRAMES"
+    ZINGG = "ZINGG"
+    GENIE = "GENIE"
+
+
 class GenieStatus(StrEnum):
     COMPLETED = "COMPLETED"
     PARTIAL = "PARTIAL"
@@ -36,6 +45,7 @@ class GenieStatus(StrEnum):
 class GenieRequest:
     command: str
     target: ExecutionTarget = ExecutionTarget.AUTO
+    mode: GenieMode = GenieMode.NORMAL
     case_id: str | None = None
     case_version: str | None = None
     max_operations: int = 8
@@ -53,6 +63,8 @@ class GenieRequest:
             raise ValueError("request_id is not a safe correlation identifier")
         if not isinstance(self.target, ExecutionTarget):
             object.__setattr__(self, "target", ExecutionTarget(str(self.target).upper()))
+        if not isinstance(self.mode, GenieMode):
+            object.__setattr__(self, "mode", GenieMode(str(self.mode).upper()))
         if self.case_id is not None:
             object.__setattr__(self, "case_id", self.case_id.strip().upper())
         if self.case_version is not None:

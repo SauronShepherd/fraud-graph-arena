@@ -77,13 +77,13 @@ export function BoardRadio({ manager, pressure }: Props) {
     }
   }
 
-  return <section className={`board-radio${on ? " board-radio--on" : ""}`} aria-label="Case pressure radio">
+  return <section className={`board-radio${on ? " board-radio--on" : ""}`} aria-label="Desk radio">
     <div className="board-radio__speaker" aria-hidden="true"><span /><span /><span /><span /><span /><span /></div>
     <div className="board-radio__dial" aria-hidden="true"><i /></div>
     <div className="board-radio__label"><small>RADIO · {Math.round(pressureView.pressure * 100)}% PRESSURE</small><strong>{on ? trackTitle ?? "LOADING" : "OFF"}</strong>{error ? <em>{error}</em> : null}</div>
     <div className="board-radio__controls">
       <button type="button" className="board-radio__control board-radio__control--power" aria-pressed={on} aria-label={on ? "Turn radio off" : "Turn radio on"} disabled={busy} onClick={() => void togglePower()}><span aria-hidden="true">⏻</span></button>
-      <button type="button" className="board-radio__control board-radio__control--station" aria-label="Choose next pressure-aware song" title="Choose next pressure-aware song" disabled={!on || busy} onClick={() => void nextStation()}><span aria-hidden="true">◀▶</span></button>
+      <button type="button" className="board-radio__control board-radio__control--station" aria-label="Change radio station" title="Change radio station" disabled={!on || busy} onClick={() => void nextStation()}><span aria-hidden="true">◀▶</span></button>
     </div>
   </section>;
 }

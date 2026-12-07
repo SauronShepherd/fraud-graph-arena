@@ -11,10 +11,9 @@ test("the opening narrative keeps fallback and quiet controls usable", async ({ 
   await openCase(page, 0, 1);
   await expect(page.locator("main.board-shell")).toBeVisible();
 
-  const drawer = page.locator("details.board-investigator-drawer");
-  await drawer.locator(":scope > summary").click();
-  await expect(page.getByRole("button", { name: /mute all audio/i })).toBeVisible();
-  await page.getByRole("button", { name: /mute all audio/i }).click();
-  await expect(page.getByRole("button", { name: /unmute all audio|audio muted/i })).toBeVisible();
-  await expect(page.locator(".adaptive-radio")).toBeVisible();
+  const radio = page.getByRole("region", { name: "Desk radio" });
+  await expect(radio).toBeVisible();
+  await radio.getByRole("button", { name: "Turn radio on" }).click();
+  await expect(radio.getByRole("button", { name: "Turn radio off" })).toBeVisible();
+  await radio.getByRole("button", { name: "Change radio station" }).click();
 });

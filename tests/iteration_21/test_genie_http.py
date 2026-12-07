@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from fraud_graph_arena.application import create_app
 from fraud_graph_arena.config import Settings
+from fraud_graph_arena.genie import ExternalGenieBackend, GenieApplicationService
 
 
 def test_http_genie_endpoint_uses_the_same_local_contract() -> None:
@@ -52,3 +53,80 @@ def test_http_genie_endpoint_returns_a_controlled_local_fallback() -> None:
     assert body["status"] == "GENIE_UNAVAILABLE"
     assert body["operations"][0]["sql"] is None
     assert body["operations"][0]["error_code"] == "GENIE_BACKEND_NOT_CONFIGURED"
+
+
+def _active_round(client: TestClient) -> str:
+    created = client.post("/api/v1/rounds", json={"path_id": "DETECTIVE_ACADEMY", "case_id": "ACADEMY_T02"}).json()
+    round_id = created["id"]
+    assert client.post(f"/api/v1/rounds/{round_id}/start").status_code == 200
+    assert client.post(f"/api/v1/rounds/{round_id}/opening/complete").status_code == 200
+    return round_id
+
+
+def test_http_modes_use_the_four_fixed_costs_and_time_deductions() -> None:
+    expected = {
+        "NORMAL": (1, 1),
+        "GRAPHFRAMES": (2, 2),
+        "ZINGG": (3, 3),
+    }
+    settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
+    with TestClient(create_app(settings)) as client:
+        for mode, (credits, minutes) in expected.items():
+            round_id = _active_round(client)
+            before = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+            response = client.post(
+                f"/api/v1/rounds/{round_id}/investigations/genie",
+                json={"question": "List all relationships", "mode": mode, "target": "LOCAL"},
+            )
+            assert response.status_code == 200, response.text
+            assert response.json()["status"] == "COMPLETED"
+            after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+            assert before["credits_remaining"] - after["credits_remaining"] == credits
+            assert before["time_remaining_seconds"] - after["time_remaining_seconds"] == minutes * 60
+
+
+def test_http_genie_mode_without_remote_access_is_free() -> None:
+    settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
+    with TestClient(create_app(settings)) as client:
+        round_id = _active_round(client)
+        before = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+        response = client.post(
+            f"/api/v1/rounds/{round_id}/investigations/genie",
+            json={"question": "Explain the case in natural language", "mode": "GENIE", "target": "GENIE"},
+        )
+        assert response.status_code == 200
+        assert response.json()["status"] == "GENIE_UNAVAILABLE"
+        after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+        assert after["credits_remaining"] == before["credits_remaining"]
+        assert after["time_remaining_seconds"] == before["time_remaining_seconds"]
+
+
+class _RemoteProvider:
+    name = "TEST_REMOTE_GENIE"
+
+    def ask(self, command: str, *, request_id: str) -> dict:
+        return {
+            "status": "SUCCEEDED",
+            "columns": [],
+            "rows": [],
+            "intent": {"operation": "COUNT", "subject": "RECORDS", "case_id": "ACADEMY_T02"},
+            "provider_request_id": request_id,
+        }
+
+
+def test_http_genie_mode_with_remote_access_charges_four_credits_and_minutes() -> None:
+    settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
+    app = create_app(settings)
+    app.state.container.genie = GenieApplicationService(live_genie_backend=ExternalGenieBackend(_RemoteProvider()))
+    with TestClient(app) as client:
+        round_id = _active_round(client)
+        before = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+        response = client.post(
+            f"/api/v1/rounds/{round_id}/investigations/genie",
+            json={"question": "Explain the case in natural language", "mode": "GENIE", "target": "GENIE"},
+        )
+        assert response.status_code == 200, response.text
+        assert response.json()["status"] == "COMPLETED"
+        after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+        assert before["credits_remaining"] - after["credits_remaining"] == 4
+        assert before["time_remaining_seconds"] - after["time_remaining_seconds"] == 4 * 60

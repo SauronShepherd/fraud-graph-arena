@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -39,6 +39,15 @@ sequences:
       transition: slide-left
       effect: lamp-flicker
       caption: The Academy door opens on The Empty Evidence Board.
+      alt_text: 'The Empty Evidence Board, opening vignette 1: The Academy door opens
+        on The Empty Evidence Board.'
+      transcript: 'The Academy door opens on The Empty Evidence Board. DETECTIVE:
+        A clean board is not an empty lesson. PARTNER: Then we begin with what is
+        visible.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: t0_opening_academy_001_01-detective
         speaker: DETECTIVE
@@ -65,7 +74,7 @@ sequences:
       - id: t0_opening_academy_001_01-partner
         speaker: PARTNER
         text: Then we begin with what is visible.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -91,6 +100,15 @@ sequences:
       transition: zoom
       effect: still
       caption: The first room has no culprit, only a clock and a few honest questions.
+      alt_text: 'The Empty Evidence Board, opening vignette 2: The first room has
+        no culprit, only a clock and a few honest questions.'
+      transcript: 'The first room has no culprit, only a clock and a few honest questions.
+        DETECTIVE: The case starts before the suspicion. PARTNER: Good. That keeps
+        the first leap on a short leash.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: t0_opening_academy_001_02-detective
         speaker: DETECTIVE
@@ -117,7 +135,7 @@ sequences:
       - id: t0_opening_academy_001_02-partner
         speaker: PARTNER
         text: Good. That keeps the first leap on a short leash.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -143,6 +161,15 @@ sequences:
       transition: cut
       effect: ink-wash
       caption: A map can invite a story before the records have earned one.
+      alt_text: 'The Empty Evidence Board, opening vignette 3: A map can invite a
+        story before the records have earned one.'
+      transcript: 'A map can invite a story before the records have earned one. DETECTIVE:
+        Connections are evidence, not guilt. PARTNER: And a dog with a magnifying
+        glass is still not a judge.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: t0_opening_academy_001_03-detective
         speaker: DETECTIVE
@@ -169,7 +196,7 @@ sequences:
       - id: t0_opening_academy_001_03-partner
         speaker: PARTNER
         text: And a dog with a magnifying glass is still not a judge.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -195,6 +222,15 @@ sequences:
       transition: fade
       effect: rain
       caption: The empty board waits for its first careful investigator.
+      alt_text: 'The Empty Evidence Board, opening vignette 4: The empty board waits
+        for its first careful investigator.'
+      transcript: 'The empty board waits for its first careful investigator. DETECTIVE:
+        Assignment accepted. We learn the rules before we chase the shadow. PARTNER:
+        The Academy is open. Try not to accuse the furniture.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: t0_opening_academy_001_04-detective
         speaker: DETECTIVE
@@ -221,7 +257,7 @@ sequences:
       - id: t0_opening_academy_001_04-partner
         speaker: PARTNER
         text: The Academy is open. Try not to accuse the furniture.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -254,6 +290,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first lesson closes with a bounded conclusion.
+          alt_text: 'The Empty Evidence Board, closing vignette 1: The first lesson
+            closes with a bounded conclusion.'
+          transcript: 'The first lesson closes with a bounded conclusion. DETECTIVE:
+            The board stayed honest because the claim stayed inside the evidence.
+            PARTNER: That is a clean start, detective.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_excellent_01-detective
             speaker: DETECTIVE
@@ -280,7 +325,7 @@ sequences:
           - id: t0_closing_academy_001_excellent_01-partner
             speaker: PARTNER
             text: That is a clean start, detective.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -306,6 +351,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The map remains a map, not a verdict.
+          alt_text: 'The Empty Evidence Board, closing vignette 2: The map remains
+            a map, not a verdict.'
+          transcript: 'The map remains a map, not a verdict. DETECTIVE: We separated
+            a useful lead from a convenient villain. PARTNER: The innocent actors
+            keep their names.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_excellent_02-detective
             speaker: DETECTIVE
@@ -332,7 +386,7 @@ sequences:
           - id: t0_closing_academy_001_excellent_02-partner
             speaker: PARTNER
             text: The innocent actors keep their names.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -358,6 +412,14 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The Academy stamps the first receipt.
+          alt_text: 'The Empty Evidence Board, closing vignette 3: The Academy stamps
+            the first receipt.'
+          transcript: 'The Academy stamps the first receipt. DETECTIVE: Case closed.
+            The next question is ready. PARTNER: File it under: progress without fireworks.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_excellent_03-detective
             speaker: DETECTIVE
@@ -384,7 +446,7 @@ sequences:
           - id: t0_closing_academy_001_excellent_03-partner
             speaker: PARTNER
             text: 'File it under: progress without fireworks.'
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -415,6 +477,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The lesson found a direction and left one edge unresolved.
+          alt_text: 'The Empty Evidence Board, closing vignette 1: The lesson found
+            a direction and left one edge unresolved.'
+          transcript: 'The lesson found a direction and left one edge unresolved.
+            DETECTIVE: A useful lead is not the same as a finished claim. PARTNER:
+            At least the uncertainty is still visible.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_partial_01-detective
             speaker: DETECTIVE
@@ -441,7 +512,7 @@ sequences:
           - id: t0_closing_academy_001_partial_01-partner
             speaker: PARTNER
             text: At least the uncertainty is still visible.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -467,6 +538,14 @@ sequences:
           transition: zoom
           effect: still
           caption: The board keeps the unanswered question in the light.
+          alt_text: 'The Empty Evidence Board, closing vignette 2: The board keeps
+            the unanswered question in the light.'
+          transcript: 'The board keeps the unanswered question in the light. DETECTIVE:
+            We stop where the records stop. PARTNER: That is restraint, not failure.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_partial_02-detective
             speaker: DETECTIVE
@@ -493,7 +572,7 @@ sequences:
           - id: t0_closing_academy_001_partial_02-partner
             speaker: PARTNER
             text: That is restraint, not failure.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -519,6 +598,14 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The file waits for a second pass.
+          alt_text: 'The Empty Evidence Board, closing vignette 3: The file waits
+            for a second pass.'
+          transcript: 'The file waits for a second pass. DETECTIVE: The Academy is
+            patient. PARTNER: The chair is less patient, but it has no vote.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_partial_03-detective
             speaker: DETECTIVE
@@ -545,7 +632,7 @@ sequences:
           - id: t0_closing_academy_001_partial_03-partner
             speaker: PARTNER
             text: The chair is less patient, but it has no vote.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -576,6 +663,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first conclusion was too large for the evidence.
+          alt_text: 'The Empty Evidence Board, closing vignette 1: The first conclusion
+            was too large for the evidence.'
+          transcript: 'The first conclusion was too large for the evidence. DETECTIVE:
+            A neat story is not a connected trail. PARTNER: Then we return to the
+            first record.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_failed_01-detective
             speaker: DETECTIVE
@@ -602,7 +698,7 @@ sequences:
           - id: t0_closing_academy_001_failed_01-partner
             speaker: PARTNER
             text: Then we return to the first record.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -628,6 +724,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The board rejects the shortcut and preserves the clues.
+          alt_text: 'The Empty Evidence Board, closing vignette 2: The board rejects
+            the shortcut and preserves the clues.'
+          transcript: 'The board rejects the shortcut and preserves the clues. DETECTIVE:
+            No innocent actor gets promoted to culprit by impatience. PARTNER: The
+            rules were written for exactly this moment.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_failed_02-detective
             speaker: DETECTIVE
@@ -654,7 +759,7 @@ sequences:
           - id: t0_closing_academy_001_failed_02-partner
             speaker: PARTNER
             text: The rules were written for exactly this moment.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -680,6 +785,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The Academy leaves the case open.
+          alt_text: 'The Empty Evidence Board, closing vignette 3: The Academy leaves
+            the case open.'
+          transcript: 'The Academy leaves the case open. DETECTIVE: Start again. Keep
+            the evidence. Change the question. PARTNER: No rewrite. One more careful
+            pass.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: t0_closing_academy_001_failed_03-detective
             speaker: DETECTIVE
@@ -706,7 +820,7 @@ sequences:
           - id: t0_closing_academy_001_failed_03-partner
             speaker: PARTNER
             text: No rewrite. One more careful pass.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56

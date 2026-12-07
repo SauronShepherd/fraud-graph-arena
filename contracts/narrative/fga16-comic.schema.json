@@ -97,7 +97,7 @@
     "panel": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "position", "image_url", "duration_ms", "transition", "effect", "caption", "bubbles"],
+      "required": ["id", "position", "image_url", "duration_ms", "transition", "effect", "caption", "alt_text", "transcript", "embedded_dialogue", "art_source", "art_variant", "art_fallback", "bubbles"],
       "properties": {
         "id": {"type": "string", "pattern": "^[A-Z0-9_-]+$"},
         "position": {"type": "integer", "minimum": 1},
@@ -106,6 +106,12 @@
         "transition": {"type": "string", "enum": ["cut", "fade", "slide-left", "slide-up", "zoom"]},
         "effect": {"type": "string", "enum": ["still", "rain", "lamp-flicker", "film-burn", "ink-wash"]},
         "caption": {"type": "string", "minLength": 1},
+        "alt_text": {"type": "string", "minLength": 1},
+        "transcript": {"type": "string", "minLength": 1},
+        "embedded_dialogue": {"type": "boolean"},
+        "art_source": {"type": "string", "enum": ["legacy-sheet", "case-specific", "shared-environment"]},
+        "art_variant": {"type": "string", "enum": ["LEGACY_SHEET", "ENVIRONMENT", "AUTHORED", "OPEN", "CLEAN", "PARTIAL", "COLD", "BUDGET"]},
+        "art_fallback": {"type": "boolean"},
         "bubbles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/bubble"}}
       }
     },

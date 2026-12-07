@@ -22,7 +22,7 @@ class LakebaseRoundRepository(SqliteRoundRepository):
                     id TEXT PRIMARY KEY, player_id TEXT NOT NULL, path_id TEXT NOT NULL,
                     case_id TEXT NOT NULL, case_version TEXT NOT NULL, status TEXT NOT NULL,
                     created_at TEXT NOT NULL, started_at TEXT NULL, intro_completed_at TEXT NULL,
-                    credits_remaining INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1,
+                    credits_remaining INTEGER NOT NULL DEFAULT 0, time_remaining_seconds INTEGER NOT NULL DEFAULT 1200, version INTEGER NOT NULL DEFAULT 1,
                     submitted_at TEXT NULL, submission_id TEXT NULL,
                     release_id TEXT NOT NULL DEFAULT 'legacy-release',
                     package_version TEXT NOT NULL DEFAULT 'legacy-package',
@@ -35,3 +35,6 @@ class LakebaseRoundRepository(SqliteRoundRepository):
                     package_digest TEXT NOT NULL DEFAULT 'legacy-package-digest'
                 )
             """)
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(rounds)").fetchall()}
+            if "time_remaining_seconds" not in columns:
+                connection.execute("ALTER TABLE rounds ADD COLUMN time_remaining_seconds INTEGER NOT NULL DEFAULT 1200")

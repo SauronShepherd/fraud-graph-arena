@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -39,6 +39,15 @@ sequences:
       transition: slide-left
       effect: lamp-flicker
       caption: Biscuit Relief opens with a crisis, a photograph and a payment link.
+      alt_text: 'Biscuit Relief, opening vignette 1: Biscuit Relief opens with a crisis,
+        a photograph and a payment link.'
+      transcript: 'Biscuit Relief opens with a crisis, a photograph and a payment
+        link. DETECTIVE: Urgency is not proof of a charity. PARTNER: Then we help
+        the cause by checking the route.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: BUDGET
+      art_fallback: false
       bubbles:
       - id: p3_opening_biscuit_relief_01-detective
         speaker: DETECTIVE
@@ -65,7 +74,7 @@ sequences:
       - id: p3_opening_biscuit_relief_01-partner
         speaker: PARTNER
         text: Then we help the cause by checking the route.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -91,6 +100,15 @@ sequences:
       transition: zoom
       effect: still
       caption: A familiar name appears beside a new account.
+      alt_text: 'Biscuit Relief, opening vignette 2: A familiar name appears beside
+        a new account.'
+      transcript: 'A familiar name appears beside a new account. DETECTIVE: A borrowed
+        identity can look generous from a distance. PARTNER: We verify the organisation
+        before we judge the volunteer.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: BUDGET
+      art_fallback: false
       bubbles:
       - id: p3_opening_biscuit_relief_02-detective
         speaker: DETECTIVE
@@ -117,7 +135,7 @@ sequences:
       - id: p3_opening_biscuit_relief_02-partner
         speaker: PARTNER
         text: We verify the organisation before we judge the volunteer.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -143,6 +161,15 @@ sequences:
       transition: cut
       effect: ink-wash
       caption: The fundraiser asks for speed and treats questions as cruelty.
+      alt_text: 'Biscuit Relief, opening vignette 3: The fundraiser asks for speed
+        and treats questions as cruelty.'
+      transcript: 'The fundraiser asks for speed and treats questions as cruelty.
+        DETECTIVE: Pressure is part of the mechanism. PARTNER: And sympathy is not
+        an evidence class.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: BUDGET
+      art_fallback: false
       bubbles:
       - id: p3_opening_biscuit_relief_03-detective
         speaker: DETECTIVE
@@ -169,7 +196,7 @@ sequences:
       - id: p3_opening_biscuit_relief_03-partner
         speaker: PARTNER
         text: And sympathy is not an evidence class.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -195,6 +222,15 @@ sequences:
       transition: fade
       effect: rain
       caption: The case accepts a review of charity identity, processor and beneficiary.
+      alt_text: 'Biscuit Relief, opening vignette 4: The case accepts a review of
+        charity identity, processor and beneficiary.'
+      transcript: 'The case accepts a review of charity identity, processor and beneficiary.
+        DETECTIVE: We protect donors and volunteers from the shortcut story. PARTNER:
+        The biscuit tin stays on the table until the receipt is clean.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: PARTIAL
+      art_fallback: false
       bubbles:
       - id: p3_opening_biscuit_relief_04-detective
         speaker: DETECTIVE
@@ -221,7 +257,7 @@ sequences:
       - id: p3_opening_biscuit_relief_04-partner
         speaker: PARTNER
         text: The biscuit tin stays on the table until the receipt is clean.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -254,6 +290,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The false appeal separates from the legitimate relief infrastructure.
+          alt_text: 'Biscuit Relief, closing vignette 1: The false appeal separates
+            from the legitimate relief infrastructure.'
+          transcript: 'The false appeal separates from the legitimate relief infrastructure.
+            DETECTIVE: The mechanism is supported without turning concern into guilt.
+            PARTNER: That is a useful kind of mercy.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: true
           bubbles:
           - id: p3_closing_biscuit_relief_excellent_01-detective
             speaker: DETECTIVE
@@ -280,7 +325,7 @@ sequences:
           - id: p3_closing_biscuit_relief_excellent_01-partner
             speaker: PARTNER
             text: That is a useful kind of mercy.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -306,6 +351,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The receipt keeps the volunteer, donor and beneficiary roles distinct.
+          alt_text: 'Biscuit Relief, closing vignette 2: The receipt keeps the volunteer,
+            donor and beneficiary roles distinct.'
+          transcript: 'The receipt keeps the volunteer, donor and beneficiary roles
+            distinct. DETECTIVE: A person can amplify a lie without controlling it.
+            PARTNER: The file remembers the difference.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: true
           bubbles:
           - id: p3_closing_biscuit_relief_excellent_02-detective
             speaker: DETECTIVE
@@ -332,7 +386,7 @@ sequences:
           - id: p3_closing_biscuit_relief_excellent_02-partner
             speaker: PARTNER
             text: The file remembers the difference.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -358,6 +412,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The relief case closes with the payment route bounded.
+          alt_text: 'Biscuit Relief, closing vignette 3: The relief case closes with
+            the payment route bounded.'
+          transcript: 'The relief case closes with the payment route bounded. DETECTIVE:
+            The story asked for trust. The records asked for patience. PARTNER: Patience
+            wins this round.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: true
           bubbles:
           - id: p3_closing_biscuit_relief_excellent_03-detective
             speaker: DETECTIVE
@@ -384,7 +447,7 @@ sequences:
           - id: p3_closing_biscuit_relief_excellent_03-partner
             speaker: PARTNER
             text: Patience wins this round.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -415,6 +478,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The false appeal is likely, but the processor's role remains open.
+          alt_text: 'Biscuit Relief, closing vignette 1: The false appeal is likely,
+            but the processor''s role remains open.'
+          transcript: 'The false appeal is likely, but the processor''s role remains
+            open. DETECTIVE: The crisis is real. The account still needs verification.
+            PARTNER: Do not punish the infrastructure for being reusable.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_partial_01-detective
             speaker: DETECTIVE
@@ -441,7 +513,7 @@ sequences:
           - id: p3_closing_biscuit_relief_partial_01-partner
             speaker: PARTNER
             text: Do not punish the infrastructure for being reusable.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -468,6 +540,15 @@ sequences:
           effect: still
           caption: The board keeps the volunteer's intentions separate from the fraud
             mechanism.
+          alt_text: 'Biscuit Relief, closing vignette 2: The board keeps the volunteer''s
+            intentions separate from the fraud mechanism.'
+          transcript: 'The board keeps the volunteer''s intentions separate from the
+            fraud mechanism. DETECTIVE: A bad link can travel through a good motive.
+            PARTNER: That is why we keep the donor in frame.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_partial_02-detective
             speaker: DETECTIVE
@@ -494,7 +575,7 @@ sequences:
           - id: p3_closing_biscuit_relief_partial_02-partner
             speaker: PARTNER
             text: That is why we keep the donor in frame.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -520,6 +601,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The case pauses with a clean next question.
+          alt_text: 'Biscuit Relief, closing vignette 3: The case pauses with a clean
+            next question.'
+          transcript: 'The case pauses with a clean next question. DETECTIVE: Partial
+            is safer than turning compassion into a verdict. PARTNER: The biscuits
+            are not evidence of control.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_partial_03-detective
             speaker: DETECTIVE
@@ -546,7 +636,7 @@ sequences:
           - id: p3_closing_biscuit_relief_partial_03-partner
             speaker: PARTNER
             text: The biscuits are not evidence of control.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -577,6 +667,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first conclusion treated every fundraiser as the same actor.
+          alt_text: 'Biscuit Relief, closing vignette 1: The first conclusion treated
+            every fundraiser as the same actor.'
+          transcript: 'The first conclusion treated every fundraiser as the same actor.
+            DETECTIVE: Urgency is not identity. PARTNER: And a donor is not a detective
+            by accident.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_failed_01-detective
             speaker: DETECTIVE
@@ -603,7 +702,7 @@ sequences:
           - id: p3_closing_biscuit_relief_failed_01-partner
             speaker: PARTNER
             text: And a donor is not a detective by accident.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -629,6 +728,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The emotional story overwhelms the payment records.
+          alt_text: 'Biscuit Relief, closing vignette 2: The emotional story overwhelms
+            the payment records.'
+          transcript: 'The emotional story overwhelms the payment records. DETECTIVE:
+            Sympathy can open the file. It cannot close it. PARTNER: Read the account
+            before the caption.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_failed_02-detective
             speaker: DETECTIVE
@@ -655,7 +763,7 @@ sequences:
           - id: p3_closing_biscuit_relief_failed_02-partner
             speaker: PARTNER
             text: Read the account before the caption.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -682,6 +790,15 @@ sequences:
           effect: ink-wash
           caption: The relief file goes cold without mocking the people who wanted
             to help.
+          alt_text: 'Biscuit Relief, closing vignette 3: The relief file goes cold
+            without mocking the people who wanted to help.'
+          transcript: 'The relief file goes cold without mocking the people who wanted
+            to help. DETECTIVE: Start again with identity, payment and role. PARTNER:
+            The tin stays open to honest questions.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: p3_closing_biscuit_relief_failed_03-detective
             speaker: DETECTIVE
@@ -708,7 +825,7 @@ sequences:
           - id: p3_closing_biscuit_relief_failed_03-partner
             speaker: PARTNER
             text: The tin stays open to honest questions.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56

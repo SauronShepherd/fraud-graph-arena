@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -39,6 +39,15 @@ sequences:
       transition: slide-left
       effect: lamp-flicker
       caption: The Phantom Vet begins with claims that look ordinary on paper.
+      alt_text: 'The Phantom Vet, opening vignette 1: The Phantom Vet begins with
+        claims that look ordinary on paper.'
+      transcript: 'The Phantom Vet begins with claims that look ordinary on paper.
+        DETECTIVE: A provider credential opens a door. It does not prove a visit.
+        PARTNER: Then we compare care, billing and identity.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a3_opening_phantom_vet_01-detective
         speaker: DETECTIVE
@@ -65,7 +74,7 @@ sequences:
       - id: a3_opening_phantom_vet_01-partner
         speaker: PARTNER
         text: Then we compare care, billing and identity.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -91,6 +100,15 @@ sequences:
       transition: zoom
       effect: still
       caption: The clinic exists in one record and disappears in another.
+      alt_text: 'The Phantom Vet, opening vignette 2: The clinic exists in one record
+        and disappears in another.'
+      transcript: 'The clinic exists in one record and disappears in another. DETECTIVE:
+        The address is real. The service still needs a witness. PARTNER: Paperwork
+        can be present without care being present.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a3_opening_phantom_vet_02-detective
         speaker: DETECTIVE
@@ -117,7 +135,7 @@ sequences:
       - id: a3_opening_phantom_vet_02-partner
         speaker: PARTNER
         text: Paperwork can be present without care being present.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -143,6 +161,15 @@ sequences:
       transition: cut
       effect: ink-wash
       caption: A patient record travels farther than the patient ever did.
+      alt_text: 'The Phantom Vet, opening vignette 3: A patient record travels farther
+        than the patient ever did.'
+      transcript: 'A patient record travels farther than the patient ever did. DETECTIVE:
+        Movement of data is not proof of consent or control. PARTNER: Keep harm and
+        custody in separate boxes.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a3_opening_phantom_vet_03-detective
         speaker: DETECTIVE
@@ -169,7 +196,7 @@ sequences:
       - id: a3_opening_phantom_vet_03-partner
         speaker: PARTNER
         text: Keep harm and custody in separate boxes.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -195,6 +222,15 @@ sequences:
       transition: fade
       effect: rain
       caption: The case accepts a review of the claim, the provider and the payment.
+      alt_text: 'The Phantom Vet, opening vignette 4: The case accepts a review of
+        the claim, the provider and the payment.'
+      transcript: 'The case accepts a review of the claim, the provider and the payment.
+        DETECTIVE: We investigate the gap between a service and its invoice. PARTNER:
+        The clinic gets no supernatural exemption.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a3_opening_phantom_vet_04-detective
         speaker: DETECTIVE
@@ -221,7 +257,7 @@ sequences:
       - id: a3_opening_phantom_vet_04-partner
         speaker: PARTNER
         text: The clinic gets no supernatural exemption.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -255,6 +291,16 @@ sequences:
           effect: lamp-flicker
           caption: The supported provider pattern is documented without sweeping in
             every connected actor.
+          alt_text: 'The Phantom Vet, closing vignette 1: The supported provider pattern
+            is documented without sweeping in every connected actor.'
+          transcript: 'The supported provider pattern is documented without sweeping
+            in every connected actor. DETECTIVE: The claim is about false service
+            evidence, not visual proximity. PARTNER: That distinction protects real
+            providers and patients.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_excellent_01-detective
             speaker: DETECTIVE
@@ -281,7 +327,7 @@ sequences:
           - id: a3_closing_phantom_vet_excellent_01-partner
             speaker: PARTNER
             text: That distinction protects real providers and patients.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -307,6 +353,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The records separate credential, custody, authorisation and benefit.
+          alt_text: 'The Phantom Vet, closing vignette 2: The records separate credential,
+            custody, authorisation and benefit.'
+          transcript: 'The records separate credential, custody, authorisation and
+            benefit. DETECTIVE: The phantom is the gap between the claim and the service.
+            PARTNER: A gap can be proven without inventing a monster.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_excellent_02-detective
             speaker: DETECTIVE
@@ -333,7 +388,7 @@ sequences:
           - id: a3_closing_phantom_vet_excellent_02-partner
             speaker: PARTNER
             text: A gap can be proven without inventing a monster.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -359,6 +414,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The clinic file closes with a defensible evidence route.
+          alt_text: 'The Phantom Vet, closing vignette 3: The clinic file closes with
+            a defensible evidence route.'
+          transcript: 'The clinic file closes with a defensible evidence route. DETECTIVE:
+            The receipt names what the records carry. PARTNER: And leaves the rest
+            in the waiting room.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_excellent_03-detective
             speaker: DETECTIVE
@@ -385,7 +449,7 @@ sequences:
           - id: a3_closing_phantom_vet_excellent_03-partner
             speaker: PARTNER
             text: And leaves the rest in the waiting room.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -417,6 +481,15 @@ sequences:
           effect: lamp-flicker
           caption: The claim pattern is strong, but the provider-control link remains
             open.
+          alt_text: 'The Phantom Vet, closing vignette 1: The claim pattern is strong,
+            but the provider-control link remains open.'
+          transcript: 'The claim pattern is strong, but the provider-control link
+            remains open. DETECTIVE: The clinic is suspicious. The role assignment
+            is not finished. PARTNER: Suspicion is allowed to be incomplete.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_partial_01-detective
             speaker: DETECTIVE
@@ -443,7 +516,7 @@ sequences:
           - id: a3_closing_phantom_vet_partial_01-partner
             speaker: PARTNER
             text: Suspicion is allowed to be incomplete.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -469,6 +542,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The board keeps the patient, provider and processor roles distinct.
+          alt_text: 'The Phantom Vet, closing vignette 2: The board keeps the patient,
+            provider and processor roles distinct.'
+          transcript: 'The board keeps the patient, provider and processor roles distinct.
+            DETECTIVE: A payment route cannot do every job in the story. PARTNER:
+            Good. Nobody gets blamed for receiving a timestamp.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_partial_02-detective
             speaker: DETECTIVE
@@ -495,7 +577,7 @@ sequences:
           - id: a3_closing_phantom_vet_partial_02-partner
             speaker: PARTNER
             text: Good. Nobody gets blamed for receiving a timestamp.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -521,6 +603,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The file pauses with the service gap still visible.
+          alt_text: 'The Phantom Vet, closing vignette 3: The file pauses with the
+            service gap still visible.'
+          transcript: 'The file pauses with the service gap still visible. DETECTIVE:
+            Partial is the honest clinical note. PARTNER: The next record may be the
+            one that speaks.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a3_closing_phantom_vet_partial_03-detective
             speaker: DETECTIVE
@@ -547,7 +638,7 @@ sequences:
           - id: a3_closing_phantom_vet_partial_03-partner
             speaker: PARTNER
             text: The next record may be the one that speaks.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -578,6 +669,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first conclusion treated the busiest provider as the controller.
+          alt_text: 'The Phantom Vet, closing vignette 1: The first conclusion treated
+            the busiest provider as the controller.'
+          transcript: 'The first conclusion treated the busiest provider as the controller.
+            DETECTIVE: Volume is not authorship. PARTNER: The clinic needs roles,
+            not a popularity contest.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: true
           bubbles:
           - id: a3_closing_phantom_vet_failed_01-detective
             speaker: DETECTIVE
@@ -604,7 +704,7 @@ sequences:
           - id: a3_closing_phantom_vet_failed_01-partner
             speaker: PARTNER
             text: The clinic needs roles, not a popularity contest.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -630,6 +730,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The evidence is returned to the claim that started the file.
+          alt_text: 'The Phantom Vet, closing vignette 2: The evidence is returned
+            to the claim that started the file.'
+          transcript: 'The evidence is returned to the claim that started the file.
+            DETECTIVE: We separate billing from care before we name responsibility.
+            PARTNER: That is the only safe shortcut.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: true
           bubbles:
           - id: a3_closing_phantom_vet_failed_02-detective
             speaker: DETECTIVE
@@ -656,7 +765,7 @@ sequences:
           - id: a3_closing_phantom_vet_failed_02-partner
             speaker: PARTNER
             text: That is the only safe shortcut.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -682,6 +791,14 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The phantom file remains open.
+          alt_text: 'The Phantom Vet, closing vignette 3: The phantom file remains
+            open.'
+          transcript: 'The phantom file remains open. DETECTIVE: Preserve the record.
+            Remove the unsupported leap. PARTNER: The waiting room is still waiting.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: a3_closing_phantom_vet_failed_03-detective
             speaker: DETECTIVE
@@ -708,7 +825,7 @@ sequences:
           - id: a3_closing_phantom_vet_failed_03-partner
             speaker: PARTNER
             text: The waiting room is still waiting.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56

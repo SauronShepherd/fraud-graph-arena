@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -40,6 +40,15 @@ sequences:
       effect: lamp-flicker
       caption: Love Leashes Offshore opens with a profile, a promise and a distant
         account.
+      alt_text: 'Love Leashes Offshore, opening vignette 1: Love Leashes Offshore
+        opens with a profile, a promise and a distant account.'
+      transcript: 'Love Leashes Offshore opens with a profile, a promise and a distant
+        account. DETECTIVE: The relationship is real to the victim. The persona may
+        not be. PARTNER: Then we separate trust from control.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: s2_opening_love_leashes_offshore_01-detective
         speaker: DETECTIVE
@@ -66,7 +75,7 @@ sequences:
       - id: s2_opening_love_leashes_offshore_01-partner
         speaker: PARTNER
         text: Then we separate trust from control.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -92,6 +101,15 @@ sequences:
       transition: zoom
       effect: still
       caption: A crisis arrives after weeks of careful attention.
+      alt_text: 'Love Leashes Offshore, opening vignette 2: A crisis arrives after
+        weeks of careful attention.'
+      transcript: 'A crisis arrives after weeks of careful attention. DETECTIVE: The
+        request is emotional, but the route is financial. PARTNER: Follow both without
+        making loneliness the punchline.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: s2_opening_love_leashes_offshore_02-detective
         speaker: DETECTIVE
@@ -118,7 +136,7 @@ sequences:
       - id: s2_opening_love_leashes_offshore_02-partner
         speaker: PARTNER
         text: Follow both without making loneliness the punchline.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -145,6 +163,15 @@ sequences:
       effect: ink-wash
       caption: A mule, a forwarder and a beneficiary occupy different points on the
         same path.
+      alt_text: 'Love Leashes Offshore, opening vignette 3: A mule, a forwarder and
+        a beneficiary occupy different points on the same path.'
+      transcript: 'A mule, a forwarder and a beneficiary occupy different points on
+        the same path. DETECTIVE: Receiving funds is not the same as designing the
+        scheme. PARTNER: The roles need their own evidence.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: s2_opening_love_leashes_offshore_03-detective
         speaker: DETECTIVE
@@ -171,7 +198,7 @@ sequences:
       - id: s2_opening_love_leashes_offshore_03-partner
         speaker: PARTNER
         text: The roles need their own evidence.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -197,6 +224,15 @@ sequences:
       transition: fade
       effect: rain
       caption: The case accepts a review of persona, pressure, movement and benefit.
+      alt_text: 'Love Leashes Offshore, opening vignette 4: The case accepts a review
+        of persona, pressure, movement and benefit.'
+      transcript: 'The case accepts a review of persona, pressure, movement and benefit.
+        DETECTIVE: We investigate how trust became a transfer. PARTNER: And we leave
+        the victim human in every panel.'
+      embedded_dialogue: false
+      art_source: shared-environment
+      art_variant: ENVIRONMENT
+      art_fallback: true
       bubbles:
       - id: s2_opening_love_leashes_offshore_04-detective
         speaker: DETECTIVE
@@ -223,7 +259,7 @@ sequences:
       - id: s2_opening_love_leashes_offshore_04-partner
         speaker: PARTNER
         text: And we leave the victim human in every panel.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -256,6 +292,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The relationship mechanism and offshore transfer route are supported.
+          alt_text: 'Love Leashes Offshore, closing vignette 1: The relationship mechanism
+            and offshore transfer route are supported.'
+          transcript: 'The relationship mechanism and offshore transfer route are
+            supported. DETECTIVE: The file distinguishes controller, mule and victim.
+            PARTNER: That is the humane conclusion and the accurate one.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_01-detective
             speaker: DETECTIVE
@@ -282,7 +327,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_excellent_01-partner
             speaker: PARTNER
             text: That is the humane conclusion and the accurate one.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -309,6 +354,15 @@ sequences:
           effect: still
           caption: The evidence shows movement without making every intermediary the
             principal.
+          alt_text: 'Love Leashes Offshore, closing vignette 2: The evidence shows
+            movement without making every intermediary the principal.'
+          transcript: 'The evidence shows movement without making every intermediary
+            the principal. DETECTIVE: Benefit, custody and pressure do not collapse
+            into one role. PARTNER: The map can remain complicated.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_02-detective
             speaker: DETECTIVE
@@ -335,7 +389,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_excellent_02-partner
             speaker: PARTNER
             text: The map can remain complicated.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -362,6 +416,15 @@ sequences:
           effect: ink-wash
           caption: The offshore story closes with the harm and the mechanism both
             visible.
+          alt_text: 'Love Leashes Offshore, closing vignette 3: The offshore story
+            closes with the harm and the mechanism both visible.'
+          transcript: 'The offshore story closes with the harm and the mechanism both
+            visible. DETECTIVE: Case closed. Loneliness was exploited, not mocked.
+            PARTNER: File it carefully.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_03-detective
             speaker: DETECTIVE
@@ -388,7 +451,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_excellent_03-partner
             speaker: PARTNER
             text: File it carefully.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -420,6 +483,15 @@ sequences:
           effect: lamp-flicker
           caption: The persona and payment route are credible, but one intermediary
             remains unresolved.
+          alt_text: 'Love Leashes Offshore, closing vignette 1: The persona and payment
+            route are credible, but one intermediary remains unresolved.'
+          transcript: 'The persona and payment route are credible, but one intermediary
+            remains unresolved. DETECTIVE: The story is supported. The role map is
+            not complete. PARTNER: Keep the uncertainty attached to the right dog.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_01-detective
             speaker: DETECTIVE
@@ -446,7 +518,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_partial_01-partner
             speaker: PARTNER
             text: Keep the uncertainty attached to the right dog.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -472,6 +544,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The board keeps pressure and participation separate.
+          alt_text: 'Love Leashes Offshore, closing vignette 2: The board keeps pressure
+            and participation separate.'
+          transcript: 'The board keeps pressure and participation separate. DETECTIVE:
+            A victim can become a route without becoming the architect. PARTNER: That
+            distinction is the case.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_02-detective
             speaker: DETECTIVE
@@ -498,7 +579,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_partial_02-partner
             speaker: PARTNER
             text: That distinction is the case.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -524,6 +605,14 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The file pauses with one honest next question.
+          alt_text: 'Love Leashes Offshore, closing vignette 3: The file pauses with
+            one honest next question.'
+          transcript: 'The file pauses with one honest next question. DETECTIVE: Partial
+            is better than a cruel shortcut. PARTNER: The rain can wait outside.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_03-detective
             speaker: DETECTIVE
@@ -550,7 +639,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_partial_03-partner
             speaker: PARTNER
             text: The rain can wait outside.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -581,6 +670,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first conclusion mistakes the receiving account for the controller.
+          alt_text: 'Love Leashes Offshore, closing vignette 1: The first conclusion
+            mistakes the receiving account for the controller.'
+          transcript: 'The first conclusion mistakes the receiving account for the
+            controller. DETECTIVE: A route is not an author. PARTNER: The relationship
+            file needs a wider frame.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_01-detective
             speaker: DETECTIVE
@@ -607,7 +705,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_failed_01-partner
             speaker: PARTNER
             text: The relationship file needs a wider frame.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -633,6 +731,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The emotional story is used to convict the wrong participant.
+          alt_text: 'Love Leashes Offshore, closing vignette 2: The emotional story
+            is used to convict the wrong participant.'
+          transcript: 'The emotional story is used to convict the wrong participant.
+            DETECTIVE: Victim and intermediary are not synonyms. PARTNER: The board
+            owes them separate roles.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_02-detective
             speaker: DETECTIVE
@@ -659,7 +766,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_failed_02-partner
             speaker: PARTNER
             text: The board owes them separate roles.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -685,6 +792,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The case goes cold without turning vulnerability into a joke.
+          alt_text: 'Love Leashes Offshore, closing vignette 3: The case goes cold
+            without turning vulnerability into a joke.'
+          transcript: 'The case goes cold without turning vulnerability into a joke.
+            DETECTIVE: Start again with persona, pressure and benefit. PARTNER: The
+            file stays human.'
+          embedded_dialogue: false
+          art_source: shared-environment
+          art_variant: ENVIRONMENT
+          art_fallback: true
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_03-detective
             speaker: DETECTIVE
@@ -711,7 +827,7 @@ sequences:
           - id: s2_closing_love_leashes_offshore_failed_03-partner
             speaker: PARTNER
             text: The file stays human.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56

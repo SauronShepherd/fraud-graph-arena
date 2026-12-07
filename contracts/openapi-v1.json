@@ -1114,6 +1114,17 @@
             "title": "Max Operations",
             "type": "integer"
           },
+          "mode": {
+            "default": "NORMAL",
+            "enum": [
+              "NORMAL",
+              "GRAPHFRAMES",
+              "ZINGG",
+              "GENIE"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
           "question": {
             "maxLength": 4000,
             "minLength": 1,
@@ -2692,6 +2703,11 @@
             ],
             "title": "Submitted At"
           },
+          "time_remaining_seconds": {
+            "minimum": 0.0,
+            "title": "Time Remaining Seconds",
+            "type": "integer"
+          },
           "version": {
             "minimum": 1.0,
             "title": "Version",
@@ -2709,6 +2725,7 @@
           "started_at",
           "intro_completed_at",
           "credits_remaining",
+          "time_remaining_seconds",
           "version"
         ],
         "title": "RoundResponse",
@@ -3023,6 +3040,11 @@
             "title": "Claim Options",
             "type": "array"
           },
+          "coins_start": {
+            "minimum": 0.0,
+            "title": "Coins Start",
+            "type": "integer"
+          },
           "empty_state_code": {
             "title": "Empty State Code",
             "type": "string"
@@ -3048,6 +3070,11 @@
           "suspect_count": {
             "title": "Suspect Count",
             "type": "integer"
+          },
+          "time_start_seconds": {
+            "minimum": 0.0,
+            "title": "Time Start Seconds",
+            "type": "integer"
           }
         },
         "required": [
@@ -3062,6 +3089,8 @@
           "action_costs",
           "claim_options",
           "submission_available",
+          "coins_start",
+          "time_start_seconds",
           "graph"
         ],
         "title": "WorkspaceResponse",

@@ -20,6 +20,7 @@ from fraud_graph_arena.observability import current_recorder
 from .contract import (
     BackendResult,
     ExecutionTarget,
+    GenieMode,
     GenieRequest,
     GenieStatus,
     QueryStats,
@@ -279,9 +280,15 @@ class LocalGenieBackend:
                 "sql_source": statement.source,
             },
         )
+        route = {
+            GenieMode.NORMAL: LOCAL_FAST_PATH,
+            GenieMode.GRAPHFRAMES: "GRAPHFRAMES_LOCAL_FAST_PATH",
+            GenieMode.ZINGG: "ZINGG_LOCAL_FAST_PATH",
+            GenieMode.GENIE: LOCAL_FAST_PATH,
+        }[request.mode]
         return BackendResult(
             status=GenieStatus.COMPLETED,
-            route=LOCAL_FAST_PATH,
+            route=route,
             backend=self.name,
             explanation="Consulta resuelta por el fast path local determinista.",
             intent=intent,
@@ -290,7 +297,7 @@ class LocalGenieBackend:
             rows=rows,
             referenced_tables=statement.referenced_tables,
             safety=response.safety,
-            provenance={"rule_version": intent.rule_version, "operation_id": operation_id},
+            provenance={"rule_version": intent.rule_version, "operation_id": operation_id, "query_mode": request.mode},
             stats=_stats(rows, columns, (perf_counter() - started) * 1000),
         )
 

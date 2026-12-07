@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,16 +34,26 @@ sequences:
     panels:
     - id: P1_OPENING_MADDOG_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01.png
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The Maddogg Investment Kennel opens with returns smooth enough to make
-        doubt impolite.
+      caption: Hercule arrives at the Maddogg Investment Kennel as city investors
+        begin to worry.
+      alt_text: Rainy Maddogg Investment Kennel entrance with the detective reading
+        the warning sign.
+      transcript: 'Hercule arrives at the Maddogg Investment Kennel as city investors
+        begin to worry. DETECTIVE: Wealthy dogs across the city are worried. Withdrawals
+        are slowing down at Maddogg Investment Kennel.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: p1_opening_maddog_01-detective
         speaker: DETECTIVE
-        text: The promise is polished. The deposits are the evidence.
+        text: Wealthy dogs across the city are worried. Withdrawals are slowing down
+          at Maddogg Investment Kennel.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -63,39 +73,30 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p1_opening_maddog_01-partner
-        speaker: PARTNER
-        text: Then we follow the money behind the confidence.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
     - id: P1_OPENING_MADDOG_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02.png
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: A trusted name turns a private recommendation into a financial route.
+      caption: Nina Newf separates administration from the ledgers while angry clients
+        wait for answers.
+      alt_text: Nina Newf sits at the kennel desk while the detective listens to her
+        administrative role.
+      transcript: 'Nina Newf separates administration from the ledgers while angry
+        clients wait for answers. NINA NEWF: I''m only administration, Mr. D.O.G.
+        I send out approved files and schedule meetings. I have no authority over
+        payments or ledgers. DETECTIVE: Clients have been calling—angry. I just forward
+        their concerns.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p1_opening_maddog_02-detective
-        speaker: DETECTIVE
-        text: Reputation explains belief. It does not prove performance.
+      - id: p1_opening_maddog_02-nina-newf
+        speaker: NINA NEWF
+        text: I'm only administration, Mr. D.O.G. I send out approved files and schedule
+          meetings. I have no authority over payments or ledgers.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -108,17 +109,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: p1_opening_maddog_02-partner
-        speaker: PARTNER
-        text: The kennel has a social door and an accounting door.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: p1_opening_maddog_02-detective
+        speaker: DETECTIVE
+        text: Clients have been calling—angry. I just forward their concerns.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -130,24 +131,36 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: P1_OPENING_MADDOG_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_03.png
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: New money appears where old returns were expected.
+      caption: Hazel Hound explains why she trusted the Hound Circle and why the withdrawals
+        now feel personal.
+      alt_text: Hazel Hound describes her investment and the friends who cannot withdraw
+        their money.
+      transcript: 'Hazel Hound explains why she trusted the Hound Circle and why the
+        withdrawals now feel personal. HAZEL HOUND: I trusted the club. The Hound
+        Circle Association vetted the opportunity. HAZEL HOUND: I brought friends
+        in because I believed in it. I never took referral commissions. I invested
+        my own money too. Now my friends can''t get their money out. I feel terrible.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p1_opening_maddog_03-detective
-        speaker: DETECTIVE
-        text: A steady result can be a signal when the market never breathes.
+      - id: p1_opening_maddog_03-hazel-hound
+        speaker: HAZEL HOUND
+        text: I trusted the club. The Hound Circle Association vetted the opportunity.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -160,17 +173,19 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: p1_opening_maddog_03-partner
-        speaker: PARTNER
-        text: No graph magic. Just compare the records.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: p1_opening_maddog_03-hazel-hound
+        speaker: HAZEL HOUND
+        text: I brought friends in because I believed in it. I never took referral
+          commissions. I invested my own money too. Now my friends can't get their
+          money out. I feel terrible.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -191,16 +206,108 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_04.png
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The case accepts an investigation into deposits, promises and fabricated
-        certainty.
+      caption: Silas Setter keeps selling the exclusive opportunity while complaints
+        accumulate.
+      alt_text: Silas Setter pitches an invitation-only investment opportunity to
+        a group of dogs.
+      transcript: 'Silas Setter keeps selling the exclusive opportunity while complaints
+        accumulate. SILAS SETTER: This isn''t for everyone—it''s by invite only. Spots
+        are limited. Don''t miss out on steady returns month after month.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p1_opening_maddog_04-detective
+      - id: p1_opening_maddog_04-silas-setter
+        speaker: SILAS SETTER
+        text: This isn't for everyone—it's by invite only. Spots are limited. Don't
+          miss out on steady returns month after month.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P1_OPENING_MADDOG_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: The statement and complaint boards put smooth returns beside delayed
+        withdrawals and missing answers.
+      alt_text: The detective studies a Maddogg statement, a complaint list and an
+        investigation plan.
+      transcript: 'The statement and complaint boards put smooth returns beside delayed
+        withdrawals and missing answers. NARRATOR: The statement rises every month
+        while withdrawals are delayed, answers are unclear and promises keep slipping.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_05-narrator
+        speaker: NARRATOR
+        text: The statement rises every month while withdrawals are delayed, answers
+          are unclear and promises keep slipping.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P1_OPENING_MADDOG_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The first investigative question is whether new deposits are paying
+        old investors.
+      alt_text: The detective sits beneath an investigation plan and identifies a
+        possible new-money-for-old-money cycle.
+      transcript: 'The first investigative question is whether new deposits are paying
+        old investors. DETECTIVE: If the profits are fake—then someone is paying old
+        investors with new money.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_06-detective
         speaker: DETECTIVE
-        text: We will not confuse victims with operators.
+        text: If the profits are fake—then someone is paying old investors with new
+          money.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -220,18 +327,78 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p1_opening_maddog_04-partner
-        speaker: PARTNER
-        text: Good. The file has enough tragedy without extra accusations.
-        appear_ms: 2600
+    - id: P1_OPENING_MADDOG_07
+      position: 7
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_01.png
+      duration_ms: 5600
+      transition: cut
+      effect: ink-wash
+      caption: The detective identifies Maddogg Investment Kennel and Blue Bone Partners
+        as the core structure.
+      alt_text: The detective points to the two firms and the two central actors on
+        a case board.
+      transcript: 'The detective identifies Maddogg Investment Kennel and Blue Bone
+        Partners as the core structure. DETECTIVE: These two firms—and these two dogs—sit
+        at the center of this case.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_07-detective
+        speaker: DETECTIVE
+        text: These two firms—and these two dogs—sit at the center of this case.
+        appear_ms: 300
         visible_ms: 2600
         position:
-          x: 56
-          y: 8
+          x: 5
+          y: 5
           w: 37
           h: 24
         origin:
-          x: 15
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+    - id: P1_OPENING_MADDOG_08
+      position: 8
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_02.png
+      duration_ms: 5600
+      transition: fade
+      effect: rain
+      caption: The board maps deposits into Blue Bone Partners and payout batches
+        back to earlier investors.
+      alt_text: A pinned scheme diagram shows investors, account 7714, the bank and
+        payout batches.
+      transcript: 'The board maps deposits into Blue Bone Partners and payout batches
+        back to earlier investors. NARRATOR: New money enters Blue Bone Partners account
+        7714. Payout batches go to earlier investors. New money in, old money out—that''s
+        the engine.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_08-narrator
+        speaker: NARRATOR
+        text: New money enters Blue Bone Partners account 7714. Payout batches go
+          to earlier investors. New money in, old money out—that's the engine.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
           y: 100
         style: speech
         typewriter:
@@ -242,6 +409,167 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
+    - id: P1_OPENING_MADDOG_09
+      position: 9
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_03.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: Vera Vellum keeps the books smooth by carrying false balances forward.
+      alt_text: Vera Vellum writes in a ledger while investor statements promise steady
+        returns and consistent growth.
+      transcript: 'Vera Vellum keeps the books smooth by carrying false balances forward.
+        VERA VELLUM: I keep the books looking beautiful. I roll false balances forward
+        so the statements always show gains and growth.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_09-vera-vellum
+        speaker: VERA VELLUM
+        text: I keep the books looking beautiful. I roll false balances forward so
+          the statements always show gains and growth.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P1_OPENING_MADDOG_10
+      position: 10
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_04.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: A clean statement is compared with custody and settlement records that
+        cannot find the trades.
+      alt_text: Two evidence boards contrast polished investor statements with missing
+        custody and settlement activity.
+      transcript: 'A clean statement is compared with custody and settlement records
+        that cannot find the trades. NARRATOR: The papers are real. The trades aren''t.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_10-narrator
+        speaker: NARRATOR
+        text: The papers are real. The trades aren't.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P1_OPENING_MADDOG_11
+      position: 11
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_05.png
+      duration_ms: 5600
+      transition: cut
+      effect: ink-wash
+      caption: Silas Setter continues recruiting even as investors report delayed
+        withdrawals.
+      alt_text: Silas Setter presents an exclusive investment opportunity beside pending
+        investor messages.
+      transcript: 'Silas Setter continues recruiting even as investors report delayed
+        withdrawals. SILAS SETTER: I keep recruiting aggressively—even as complaints
+        pile up. I know the signs. I keep selling.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_11-silas-setter
+        speaker: SILAS SETTER
+        text: I keep recruiting aggressively—even as complaints pile up. I know the
+          signs. I keep selling.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P1_OPENING_MADDOG_12
+      position: 12
+      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_06.png
+      duration_ms: 5600
+      transition: fade
+      effect: rain
+      caption: The opening closes with the goal of proving control, fabricated records
+        and diverted money.
+      alt_text: The detective states the investigation goal beside a board of known
+        actors and roles.
+      transcript: 'The opening closes with the goal of proving control, fabricated
+        records and diverted money. DETECTIVE: Our goal is clear: prove who controlled
+        the scheme, who fabricated the records, and who received the diverted money.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p1_opening_maddog_12-detective
+        speaker: DETECTIVE
+        text: 'Our goal is clear: prove who controlled the scheme, who fabricated
+          the records, and who received the diverted money.'
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
   closing:
     variants:
       EXCELLENT:
@@ -251,15 +579,28 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The deposit pattern supports a bounded Ponzi mechanism.
+          caption: The detective confronts Maxwell Maddogg Mutt with the records that
+            disprove a legitimate investment programme.
+          alt_text: Maxwell Maddogg Mutt sits behind the Maddogg desk as the detective
+            presents the case.
+          transcript: 'The detective confronts Maxwell Maddogg Mutt with the records
+            that disprove a legitimate investment programme. DETECTIVE: Mr. Maxwell
+            Maddogg Mutt, the records now show that this was never a legitimate investment
+            program. Excellent outcome: The deposit pattern supports a bounded Ponzi
+            mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_01-detective
             speaker: DETECTIVE
-            text: The confidence story and the money route agree.
+            text: Mr. Maxwell Maddogg Mutt, the records now show that this was never
+              a legitimate investment program.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -279,39 +620,32 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_excellent_01-partner
-            speaker: PARTNER
-            text: A famous name finally meets an ordinary ledger.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_EXCELLENT_02.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The receipt separates affinity, control and harm.
+          caption: Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle.
+          alt_text: The detective points at a core fraud pattern showing later deposits
+            funding earlier payouts.
+          transcript: 'Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle. DETECTIVE: Later deposits flowed into the Blue
+            Bone Partners account 7714, and earlier payouts went out soon after from
+            the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
+            with later investors'' money. Excellent outcome: The deposit pattern supports
+            a bounded Ponzi mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_02-detective
             speaker: DETECTIVE
-            text: The people who trusted the kennel are not the kennel's authors.
+            text: Later deposits flowed into the Blue Bone Partners account 7714,
+              and earlier payouts went out soon after from the same batch cycle. That's
+              Ponzi behavior. Earlier investors were paid with later investors' money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -331,39 +665,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_excellent_02-partner
-            speaker: PARTNER
-            text: That distinction is part of the solution.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file closes with the promise stripped of its polish.
+          caption: The financial operator made false reconciliations and routed payments
+            to make the scheme look stable.
+          alt_text: Vera Vellum sits beside a board listing false reconciliations,
+            smooth statements and payment routing.
+          transcript: 'The financial operator made false reconciliations and routed
+            payments to make the scheme look stable. DETECTIVE: Vera Vellum created
+            false reconciliations, smooth statement positions, and payment routing
+            that made the scheme look stable. Excellent outcome: The deposit pattern
+            supports a bounded Ponzi mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_03-detective
             speaker: DETECTIVE
-            text: Case closed. The returns were never the proof.
+            text: Vera Vellum created false reconciliations, smooth statement positions,
+              and payment routing that made the scheme look stable.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -383,10 +708,142 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_excellent_03-partner
-            speaker: PARTNER
-            text: Stamp it before the next referral arrives.
-            appear_ms: 2600
+        - id: P1_CLOSING_MADDOG_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Silas Setter knew withdrawals were failing and continued recruiting.
+          alt_text: Silas Setter holds a phone while the board records that recruiting
+            continued after withdrawal trouble.
+          transcript: 'Silas Setter knew withdrawals were failing and continued recruiting.
+            DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
+            scenes—and kept recruiting anyway. Excellent outcome: The deposit pattern
+            supports a bounded Ponzi mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_04-detective
+            speaker: DETECTIVE
+            text: Silas Setter knew withdrawal trouble was working behind the scenes—and
+              kept recruiting anyway.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money trail leads from Blue Bone Partners to Maxwell's personal
+            account.
+          alt_text: The detective points through a diverted-money diagram ending at
+            Maxwell Maddogg Mutt's personal account.
+          transcript: 'The money trail leads from Blue Bone Partners to Maxwell''s
+            personal account. DETECTIVE: The money trail doesn''t lie. Diverted funds
+            from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
+            received the diverted money personally. Excellent outcome: The deposit
+            pattern supports a bounded Ponzi mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_05-detective
+            speaker: DETECTIVE
+            text: The money trail doesn't lie. Diverted funds from Blue Bone Partners
+              ended up in your personal account, Mr. Mutt. You received the diverted
+              money personally.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective assigns control, financial-operation and recruitment
+            roles and closes the case.
+          alt_text: The detective identifies Maxwell, Vera and Silas beside the final
+            fraud-pattern summary.
+          transcript: 'The detective assigns control, financial-operation and recruitment
+            roles and closes the case. DETECTIVE: Maxwell Maddogg Mutt—you were the
+            principal, the controller. Vera Vellum—you were the knowing financial
+            operator. Silas Setter—you were the knowing recruiter. DETECTIVE: The
+            pattern of deposits, payouts, false statements, and diversion leaves no
+            innocent explanation. This case is closed. Excellent outcome: The deposit
+            pattern supports a bounded Ponzi mechanism.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_06-detective
+            speaker: DETECTIVE
+            text: Maxwell Maddogg Mutt—you were the principal, the controller. Vera
+              Vellum—you were the knowing financial operator. Silas Setter—you were
+              the knowing recruiter.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: p1_closing_maddog_excellent_06-detective
+            speaker: DETECTIVE
+            text: The pattern of deposits, payouts, false statements, and diversion
+              leaves no innocent explanation. This case is closed.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -398,6 +855,135 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_07
+          position: 7
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: Hazel is cleared as an unwitting investor rather than a culprit.
+          alt_text: Hazel Hound listens as the detective explains why referral activity
+            did not make her culpable.
+          transcript: 'Hazel is cleared as an unwitting investor rather than a culprit.
+            DETECTIVE: Hazel, you were an unwitting victim, not a culprit. You referred
+            friends because you believed in the investment and never took referral
+            commissions. Centrality and the Hound-Circle code did not make you culpable.
+            Excellent outcome: The receipt separates affinity, control and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_07-detective
+            speaker: DETECTIVE
+            text: Hazel, you were an unwitting victim, not a culprit. You referred
+              friends because you believed in the investment and never took referral
+              commissions. Centrality and the Hound-Circle code did not make you culpable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_08
+          position: 8
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Nina is cleared because she handled approved files without ledger
+            or payment authority.
+          alt_text: Nina Newf sits behind the administration desk while the detective
+            explains her limited permissions.
+          transcript: 'Nina is cleared because she handled approved files without
+            ledger or payment authority. DETECTIVE: Nina, you shared office infrastructure
+            and sent approved files as directed. You had no ledger-edit or payment
+            authority. Excellent outcome: The receipt separates affinity, control
+            and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_08-detective
+            speaker: DETECTIVE
+            text: Nina, you shared office infrastructure and sent approved files as
+              directed. You had no ledger-edit or payment authority.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_09
+          position: 9
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The case summary separates the controller, false-book operator
+            and recruiter from the protected actors.
+          alt_text: A case summary board lists Maxwell, Vera and Silas with their
+            separate fraud roles.
+          transcript: 'The case summary separates the controller, false-book operator
+            and recruiter from the protected actors. NARRATOR: The culprits are separated
+            by role: controller and diversion, false books and routing, recruitment
+            and pressure. Excellent outcome: The receipt separates affinity, control
+            and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_09-narrator
+            speaker: NARRATOR
+            text: 'The culprits are separated by role: controller and diversion, false
+              books and routing, recruitment and pressure.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -405,6 +991,134 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: P1_CLOSING_MADDOG_EXCELLENT_10
+          position: 10
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective apologises to the investors whose losses were hidden
+            by fabricated statements.
+          alt_text: The detective addresses a group of affected investors in the Maddogg
+            office.
+          transcript: 'The detective apologises to the investors whose losses were
+            hidden by fabricated statements. DETECTIVE: To you—Bernard, Clara, Gideon,
+            and too many others—I''m sorry. Fabricated statements and smooth returns
+            hid the losses until the scheme became unsustainable. Excellent outcome:
+            The receipt separates affinity, control and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_10-detective
+            speaker: DETECTIVE
+            text: To you—Bernard, Clara, Gideon, and too many others—I'm sorry. Fabricated
+              statements and smooth returns hid the losses until the scheme became
+              unsustainable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_EXCELLENT_11
+          position: 11
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers.
+          alt_text: A four-step board shows how referrals, later deposits, false statements
+            and diverted transfers worked together.
+          transcript: 'The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers. NARRATOR: No real investments.
+            No real profits. Just a temporary lie. Excellent outcome: The receipt
+            separates affinity, control and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_11-narrator
+            speaker: NARRATOR
+            text: No real investments. No real profits. Just a temporary lie.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P1_CLOSING_MADDOG_EXCELLENT_12
+          position: 12
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people.
+          alt_text: The detective holds the closed Maddogg case beside a checklist
+            confirming protection and diversion.
+          transcript: 'The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people. DETECTIVE: The money never lies.
+            Follow it, and the truth always surfaces. Innocent people deserve protection—and
+            that''s a promise I never break. Excellent outcome: The receipt separates
+            affinity, control and harm.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_excellent_12-detective
+            speaker: DETECTIVE
+            text: The money never lies. Follow it, and the truth always surfaces.
+              Innocent people deserve protection—and that's a promise I never break.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       PARTIAL:
         sequence_id: MADDOG_CLOSING_PARTIAL
         transition_in: film-burn
@@ -412,15 +1126,28 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The pattern is recognisable, but the deposit route has a wet edge.
+          caption: The detective confronts Maxwell Maddogg Mutt with the records that
+            disprove a legitimate investment programme.
+          alt_text: Maxwell Maddogg Mutt sits behind the Maddogg desk as the detective
+            presents the case.
+          transcript: 'The detective confronts Maxwell Maddogg Mutt with the records
+            that disprove a legitimate investment programme. DETECTIVE: Mr. Maxwell
+            Maddogg Mutt, the records now show that this was never a legitimate investment
+            program. Partial outcome: The pattern is recognisable, but the deposit
+            route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_01-detective
             speaker: DETECTIVE
-            text: We can see the promise and the recycling. One link remains unproved.
+            text: Mr. Maxwell Maddogg Mutt, the records now show that this was never
+              a legitimate investment program.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -440,39 +1167,32 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_partial_01-partner
-            speaker: PARTNER
-            text: Do not let reputation dry it for us.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_PARTIAL_02.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The board keeps victims and beneficiaries in separate roles.
+          caption: Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle.
+          alt_text: The detective points at a core fraud pattern showing later deposits
+            funding earlier payouts.
+          transcript: 'Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle. DETECTIVE: Later deposits flowed into the Blue
+            Bone Partners account 7714, and earlier payouts went out soon after from
+            the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
+            with later investors'' money. Partial outcome: The pattern is recognisable,
+            but the deposit route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_02-detective
             speaker: DETECTIVE
-            text: Trust is part of the mechanism, not evidence of control.
+            text: Later deposits flowed into the Blue Bone Partners account 7714,
+              and earlier payouts went out soon after from the same batch cycle. That's
+              Ponzi behavior. Earlier investors were paid with later investors' money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -492,39 +1212,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_partial_02-partner
-            speaker: PARTNER
-            text: That is the harder kindness.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The kennel remains open with a clean next question.
+          caption: The financial operator made false reconciliations and routed payments
+            to make the scheme look stable.
+          alt_text: Vera Vellum sits beside a board listing false reconciliations,
+            smooth statements and payment routing.
+          transcript: 'The financial operator made false reconciliations and routed
+            payments to make the scheme look stable. DETECTIVE: Vera Vellum created
+            false reconciliations, smooth statement positions, and payment routing
+            that made the scheme look stable. Partial outcome: The pattern is recognisable,
+            but the deposit route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_03-detective
             speaker: DETECTIVE
-            text: Partial, documented and free of borrowed certainty.
+            text: Vera Vellum created false reconciliations, smooth statement positions,
+              and payment routing that made the scheme look stable.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -544,10 +1255,142 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_partial_03-partner
-            speaker: PARTNER
-            text: The returns can wait.
-            appear_ms: 2600
+        - id: P1_CLOSING_MADDOG_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Silas Setter knew withdrawals were failing and continued recruiting.
+          alt_text: Silas Setter holds a phone while the board records that recruiting
+            continued after withdrawal trouble.
+          transcript: 'Silas Setter knew withdrawals were failing and continued recruiting.
+            DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
+            scenes—and kept recruiting anyway. Partial outcome: The pattern is recognisable,
+            but the deposit route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_04-detective
+            speaker: DETECTIVE
+            text: Silas Setter knew withdrawal trouble was working behind the scenes—and
+              kept recruiting anyway.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money trail leads from Blue Bone Partners to Maxwell's personal
+            account.
+          alt_text: The detective points through a diverted-money diagram ending at
+            Maxwell Maddogg Mutt's personal account.
+          transcript: 'The money trail leads from Blue Bone Partners to Maxwell''s
+            personal account. DETECTIVE: The money trail doesn''t lie. Diverted funds
+            from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
+            received the diverted money personally. Partial outcome: The pattern is
+            recognisable, but the deposit route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_05-detective
+            speaker: DETECTIVE
+            text: The money trail doesn't lie. Diverted funds from Blue Bone Partners
+              ended up in your personal account, Mr. Mutt. You received the diverted
+              money personally.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective assigns control, financial-operation and recruitment
+            roles and closes the case.
+          alt_text: The detective identifies Maxwell, Vera and Silas beside the final
+            fraud-pattern summary.
+          transcript: 'The detective assigns control, financial-operation and recruitment
+            roles and closes the case. DETECTIVE: Maxwell Maddogg Mutt—you were the
+            principal, the controller. Vera Vellum—you were the knowing financial
+            operator. Silas Setter—you were the knowing recruiter. DETECTIVE: The
+            pattern of deposits, payouts, false statements, and diversion leaves no
+            innocent explanation. This case is closed. Partial outcome: The pattern
+            is recognisable, but the deposit route has a wet edge.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_06-detective
+            speaker: DETECTIVE
+            text: Maxwell Maddogg Mutt—you were the principal, the controller. Vera
+              Vellum—you were the knowing financial operator. Silas Setter—you were
+              the knowing recruiter.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: p1_closing_maddog_partial_06-detective
+            speaker: DETECTIVE
+            text: The pattern of deposits, payouts, false statements, and diversion
+              leaves no innocent explanation. This case is closed.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -559,6 +1402,136 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_07
+          position: 7
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: Hazel is cleared as an unwitting investor rather than a culprit.
+          alt_text: Hazel Hound listens as the detective explains why referral activity
+            did not make her culpable.
+          transcript: 'Hazel is cleared as an unwitting investor rather than a culprit.
+            DETECTIVE: Hazel, you were an unwitting victim, not a culprit. You referred
+            friends because you believed in the investment and never took referral
+            commissions. Centrality and the Hound-Circle code did not make you culpable.
+            Partial outcome: The board keeps victims and beneficiaries in separate
+            roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_07-detective
+            speaker: DETECTIVE
+            text: Hazel, you were an unwitting victim, not a culprit. You referred
+              friends because you believed in the investment and never took referral
+              commissions. Centrality and the Hound-Circle code did not make you culpable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_08
+          position: 8
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Nina is cleared because she handled approved files without ledger
+            or payment authority.
+          alt_text: Nina Newf sits behind the administration desk while the detective
+            explains her limited permissions.
+          transcript: 'Nina is cleared because she handled approved files without
+            ledger or payment authority. DETECTIVE: Nina, you shared office infrastructure
+            and sent approved files as directed. You had no ledger-edit or payment
+            authority. Partial outcome: The board keeps victims and beneficiaries
+            in separate roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_08-detective
+            speaker: DETECTIVE
+            text: Nina, you shared office infrastructure and sent approved files as
+              directed. You had no ledger-edit or payment authority.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_09
+          position: 9
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The case summary separates the controller, false-book operator
+            and recruiter from the protected actors.
+          alt_text: A case summary board lists Maxwell, Vera and Silas with their
+            separate fraud roles.
+          transcript: 'The case summary separates the controller, false-book operator
+            and recruiter from the protected actors. NARRATOR: The culprits are separated
+            by role: controller and diversion, false books and routing, recruitment
+            and pressure. Partial outcome: The board keeps victims and beneficiaries
+            in separate roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_09-narrator
+            speaker: NARRATOR
+            text: 'The culprits are separated by role: controller and diversion, false
+              books and routing, recruitment and pressure.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -566,6 +1539,134 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: P1_CLOSING_MADDOG_PARTIAL_10
+          position: 10
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective apologises to the investors whose losses were hidden
+            by fabricated statements.
+          alt_text: The detective addresses a group of affected investors in the Maddogg
+            office.
+          transcript: 'The detective apologises to the investors whose losses were
+            hidden by fabricated statements. DETECTIVE: To you—Bernard, Clara, Gideon,
+            and too many others—I''m sorry. Fabricated statements and smooth returns
+            hid the losses until the scheme became unsustainable. Partial outcome:
+            The board keeps victims and beneficiaries in separate roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_10-detective
+            speaker: DETECTIVE
+            text: To you—Bernard, Clara, Gideon, and too many others—I'm sorry. Fabricated
+              statements and smooth returns hid the losses until the scheme became
+              unsustainable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_PARTIAL_11
+          position: 11
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers.
+          alt_text: A four-step board shows how referrals, later deposits, false statements
+            and diverted transfers worked together.
+          transcript: 'The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers. NARRATOR: No real investments.
+            No real profits. Just a temporary lie. Partial outcome: The board keeps
+            victims and beneficiaries in separate roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_11-narrator
+            speaker: NARRATOR
+            text: No real investments. No real profits. Just a temporary lie.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P1_CLOSING_MADDOG_PARTIAL_12
+          position: 12
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people.
+          alt_text: The detective holds the closed Maddogg case beside a checklist
+            confirming protection and diversion.
+          transcript: 'The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people. DETECTIVE: The money never lies.
+            Follow it, and the truth always surfaces. Innocent people deserve protection—and
+            that''s a promise I never break. Partial outcome: The board keeps victims
+            and beneficiaries in separate roles.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_partial_12-detective
+            speaker: DETECTIVE
+            text: The money never lies. Follow it, and the truth always surfaces.
+              Innocent people deserve protection—and that's a promise I never break.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       FAILED:
         sequence_id: MADDOG_CLOSING_FAILED
         transition_in: film-burn
@@ -573,16 +1674,28 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The smooth returns become a shortcut to accusing everyone in the
-            circle.
+          caption: The detective confronts Maxwell Maddogg Mutt with the records that
+            disprove a legitimate investment programme.
+          alt_text: Maxwell Maddogg Mutt sits behind the Maddogg desk as the detective
+            presents the case.
+          transcript: 'The detective confronts Maxwell Maddogg Mutt with the records
+            that disprove a legitimate investment programme. DETECTIVE: Mr. Maxwell
+            Maddogg Mutt, the records now show that this was never a legitimate investment
+            program. Failed outcome: The smooth returns become a shortcut to accusing
+            everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_01-detective
             speaker: DETECTIVE
-            text: Affinity explains access, not responsibility.
+            text: Mr. Maxwell Maddogg Mutt, the records now show that this was never
+              a legitimate investment program.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -602,39 +1715,32 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_failed_01-partner
-            speaker: PARTNER
-            text: The kennel has more victims than principals.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_FAILED_02.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The graph mistakes social trust for financial control.
+          caption: Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle.
+          alt_text: The detective points at a core fraud pattern showing later deposits
+            funding earlier payouts.
+          transcript: 'Later deposits entered account 7714 and earlier payouts followed
+            from the same batch cycle. DETECTIVE: Later deposits flowed into the Blue
+            Bone Partners account 7714, and earlier payouts went out soon after from
+            the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
+            with later investors'' money. Failed outcome: The smooth returns become
+            a shortcut to accusing everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_02-detective
             speaker: DETECTIVE
-            text: A respected name is not a magic evidentiary field.
+            text: Later deposits flowed into the Blue Bone Partners account 7714,
+              and earlier payouts went out soon after from the same batch cycle. That's
+              Ponzi behavior. Earlier investors were paid with later investors' money.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -654,39 +1760,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_failed_02-partner
-            speaker: PARTNER
-            text: The records need another reading.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P1_CLOSING_MADDOG_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file goes cold while the deposits remain preserved.
+          caption: The financial operator made false reconciliations and routed payments
+            to make the scheme look stable.
+          alt_text: Vera Vellum sits beside a board listing false reconciliations,
+            smooth statements and payment routing.
+          transcript: 'The financial operator made false reconciliations and routed
+            payments to make the scheme look stable. DETECTIVE: Vera Vellum created
+            false reconciliations, smooth statement positions, and payment routing
+            that made the scheme look stable. Failed outcome: The smooth returns become
+            a shortcut to accusing everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_03-detective
             speaker: DETECTIVE
-            text: Start with cash movement and role evidence.
+            text: Vera Vellum created false reconciliations, smooth statement positions,
+              and payment routing that made the scheme look stable.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -706,10 +1803,142 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p1_closing_maddog_failed_03-partner
-            speaker: PARTNER
-            text: No one gets a clean alibi from a clean suit.
-            appear_ms: 2600
+        - id: P1_CLOSING_MADDOG_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Silas Setter knew withdrawals were failing and continued recruiting.
+          alt_text: Silas Setter holds a phone while the board records that recruiting
+            continued after withdrawal trouble.
+          transcript: 'Silas Setter knew withdrawals were failing and continued recruiting.
+            DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
+            scenes—and kept recruiting anyway. Failed outcome: The smooth returns
+            become a shortcut to accusing everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_04-detective
+            speaker: DETECTIVE
+            text: Silas Setter knew withdrawal trouble was working behind the scenes—and
+              kept recruiting anyway.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money trail leads from Blue Bone Partners to Maxwell's personal
+            account.
+          alt_text: The detective points through a diverted-money diagram ending at
+            Maxwell Maddogg Mutt's personal account.
+          transcript: 'The money trail leads from Blue Bone Partners to Maxwell''s
+            personal account. DETECTIVE: The money trail doesn''t lie. Diverted funds
+            from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
+            received the diverted money personally. Failed outcome: The smooth returns
+            become a shortcut to accusing everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_05-detective
+            speaker: DETECTIVE
+            text: The money trail doesn't lie. Diverted funds from Blue Bone Partners
+              ended up in your personal account, Mr. Mutt. You received the diverted
+              money personally.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective assigns control, financial-operation and recruitment
+            roles and closes the case.
+          alt_text: The detective identifies Maxwell, Vera and Silas beside the final
+            fraud-pattern summary.
+          transcript: 'The detective assigns control, financial-operation and recruitment
+            roles and closes the case. DETECTIVE: Maxwell Maddogg Mutt—you were the
+            principal, the controller. Vera Vellum—you were the knowing financial
+            operator. Silas Setter—you were the knowing recruiter. DETECTIVE: The
+            pattern of deposits, payouts, false statements, and diversion leaves no
+            innocent explanation. This case is closed. Failed outcome: The smooth
+            returns become a shortcut to accusing everyone in the circle.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_06-detective
+            speaker: DETECTIVE
+            text: Maxwell Maddogg Mutt—you were the principal, the controller. Vera
+              Vellum—you were the knowing financial operator. Silas Setter—you were
+              the knowing recruiter.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: p1_closing_maddog_failed_06-detective
+            speaker: DETECTIVE
+            text: The pattern of deposits, payouts, false statements, and diversion
+              leaves no innocent explanation. This case is closed.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -721,6 +1950,135 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_07
+          position: 7
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: Hazel is cleared as an unwitting investor rather than a culprit.
+          alt_text: Hazel Hound listens as the detective explains why referral activity
+            did not make her culpable.
+          transcript: 'Hazel is cleared as an unwitting investor rather than a culprit.
+            DETECTIVE: Hazel, you were an unwitting victim, not a culprit. You referred
+            friends because you believed in the investment and never took referral
+            commissions. Centrality and the Hound-Circle code did not make you culpable.
+            Failed outcome: The graph mistakes social trust for financial control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_07-detective
+            speaker: DETECTIVE
+            text: Hazel, you were an unwitting victim, not a culprit. You referred
+              friends because you believed in the investment and never took referral
+              commissions. Centrality and the Hound-Circle code did not make you culpable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_08
+          position: 8
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Nina is cleared because she handled approved files without ledger
+            or payment authority.
+          alt_text: Nina Newf sits behind the administration desk while the detective
+            explains her limited permissions.
+          transcript: 'Nina is cleared because she handled approved files without
+            ledger or payment authority. DETECTIVE: Nina, you shared office infrastructure
+            and sent approved files as directed. You had no ledger-edit or payment
+            authority. Failed outcome: The graph mistakes social trust for financial
+            control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_08-detective
+            speaker: DETECTIVE
+            text: Nina, you shared office infrastructure and sent approved files as
+              directed. You had no ledger-edit or payment authority.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_09
+          position: 9
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The case summary separates the controller, false-book operator
+            and recruiter from the protected actors.
+          alt_text: A case summary board lists Maxwell, Vera and Silas with their
+            separate fraud roles.
+          transcript: 'The case summary separates the controller, false-book operator
+            and recruiter from the protected actors. NARRATOR: The culprits are separated
+            by role: controller and diversion, false books and routing, recruitment
+            and pressure. Failed outcome: The graph mistakes social trust for financial
+            control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_09-narrator
+            speaker: NARRATOR
+            text: 'The culprits are separated by role: controller and diversion, false
+              books and routing, recruitment and pressure.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -728,3 +2086,131 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: P1_CLOSING_MADDOG_FAILED_10
+          position: 10
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The detective apologises to the investors whose losses were hidden
+            by fabricated statements.
+          alt_text: The detective addresses a group of affected investors in the Maddogg
+            office.
+          transcript: 'The detective apologises to the investors whose losses were
+            hidden by fabricated statements. DETECTIVE: To you—Bernard, Clara, Gideon,
+            and too many others—I''m sorry. Fabricated statements and smooth returns
+            hid the losses until the scheme became unsustainable. Failed outcome:
+            The graph mistakes social trust for financial control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_10-detective
+            speaker: DETECTIVE
+            text: To you—Bernard, Clara, Gideon, and too many others—I'm sorry. Fabricated
+              statements and smooth returns hid the losses until the scheme became
+              unsustainable.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: P1_CLOSING_MADDOG_FAILED_11
+          position: 11
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          duration_ms: 5600
+          transition: cut
+          effect: ink-wash
+          caption: The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers.
+          alt_text: A four-step board shows how referrals, later deposits, false statements
+            and diverted transfers worked together.
+          transcript: 'The final diagram explains the affinity referrals, later deposits,
+            false statements and diverted transfers. NARRATOR: No real investments.
+            No real profits. Just a temporary lie. Failed outcome: The graph mistakes
+            social trust for financial control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_11-narrator
+            speaker: NARRATOR
+            text: No real investments. No real profits. Just a temporary lie.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P1_CLOSING_MADDOG_FAILED_12
+          position: 12
+          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people.
+          alt_text: The detective holds the closed Maddogg case beside a checklist
+            confirming protection and diversion.
+          transcript: 'The detective closes the Maddogg file with a promise to follow
+            the money and protect innocent people. DETECTIVE: The money never lies.
+            Follow it, and the truth always surfaces. Innocent people deserve protection—and
+            that''s a promise I never break. Failed outcome: The graph mistakes social
+            trust for financial control.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p1_closing_maddog_failed_12-detective
+            speaker: DETECTIVE
+            text: The money never lies. Follow it, and the truth always surfaces.
+              Innocent people deserve protection—and that's a promise I never break.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88

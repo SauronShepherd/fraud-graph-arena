@@ -25,7 +25,7 @@ export function OpeningComicPage() {
   const currentIndex = useMemo(() => {
     if (!opening) return 0;
     if (!Number.isInteger(pageNumber)) return 0;
-    return Math.min(Math.max(pageNumber - 1, 0), opening.sequence.pages.length - 1);
+    return Math.min(Math.max(pageNumber - 1, 0), (opening.sequence?.pages?.length ?? 1) - 1);
   }, [opening, pageNumber]);
 
   async function finish(completion: "FINISHED" | "SKIPPED" = "FINISHED") {

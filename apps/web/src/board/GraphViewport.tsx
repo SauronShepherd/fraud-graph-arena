@@ -17,18 +17,53 @@ export interface GraphViewProps {
   onRelationshipFamiliesChange?(families: string[] | null): void;
 }
 
-type LayoutMode = "GRID" | "CIRCLE";
+type LayoutMode = "RADIAL" | "GRID";
 type PositionedNode = { node: GraphNode; x: number; y: number };
 type PanGesture = { pointerId: number; startX: number; startY: number; panX: number; panY: number; moved: boolean };
 
-const VIEW_WIDTH = 500;
-const VIEW_HEIGHT = 270;
+const VIEW_WIDTH = 900;
+const VIEW_HEIGHT = 560;
+const CENTER_X = VIEW_WIDTH / 2;
+const CENTER_Y = VIEW_HEIGHT / 2;
 
-export function GraphViewport({ graph, heading = "Evidence graph", graphAriaLabel = "Interactive published evidence graph", instanceId = "graph", selectedNodeId = null, selectedEdgeId = null, onNodeSelect, onEdgeSelect, onExpand, expandingNodeId = null, relationshipFamilies, onRelationshipFamiliesChange }: GraphViewProps) {
+function nodeToken(node: GraphNode) {
+  return GRAPH_NODE_TOKENS[node.record_type as keyof typeof GRAPH_NODE_TOKENS] ?? GRAPH_NODE_TOKENS.DEFAULT;
+}
+
+function relationshipToken(edge: GraphEdge) {
+  return GRAPH_RELATIONSHIP_TOKENS[edge.relationship_family as keyof typeof GRAPH_RELATIONSHIP_TOKENS] ?? GRAPH_RELATIONSHIP_TOKENS.DEFAULT;
+}
+
+function glyphFor(recordType: string): string {
+  if (recordType.includes("PERSON")) return "●";
+  if (recordType.includes("ORGANIZATION")) return "▦";
+  if (recordType.includes("DEVICE")) return "⌁";
+  if (recordType.includes("ADDRESS")) return "⌂";
+  if (recordType.includes("ACCOUNT") || recordType.includes("CASH")) return "◇";
+  if (recordType.includes("EVENT")) return "◷";
+  if (recordType.includes("DOCUMENT") || recordType.includes("MESSAGE")) return "▤";
+  return "○";
+}
+
+function shortLabel(label: string): string {
+  return label.length > 23 ? `${label.slice(0, 21)}…` : label;
+}
+
+export function GraphViewport({
+  graph,
+  heading = "Investigation graph",
+  instanceId = "graph",
+  selectedNodeId = null,
+  selectedEdgeId = null,
+  onNodeSelect,
+  onEdgeSelect,
+  relationshipFamilies,
+  onRelationshipFamiliesChange,
+}: GraphViewProps) {
   const [localSelection, setLocalSelection] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [families, setFamilies] = useState<string[] | null>(null);
-  const [layout, setLayout] = useState<LayoutMode>("GRID");
+  const [layout, setLayout] = useState<LayoutMode>("RADIAL");
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [collapsed, setCollapsed] = useState<string[]>([]);
@@ -38,54 +73,58 @@ export function GraphViewport({ graph, heading = "Evidence graph", graphAriaLabe
 
   const selected = selectedNodeId ?? selectedEdgeId ?? localSelection;
   const selectedEdge = graph.edges.find((edge) => edge.relationship_id === selected);
+  const selectedNode = graph.nodes.find((node) => node.record_id === selected);
   const focusNodeIds = new Set(selectedEdge ? [selectedEdge.source_record_id, selectedEdge.target_record_id] : [selected ?? ""]);
   const activeFamilies = relationshipFamilies === undefined ? families : relationshipFamilies;
+  const familyOptions = useMemo(() => [...new Set(graph.edges.map((edge) => edge.relationship_family))].sort(), [graph.edges]);
   const familyEdges = useMemo(() => activeFamilies === null ? graph.edges : graph.edges.filter((edge) => activeFamilies.includes(edge.relationship_family)), [activeFamilies, graph.edges]);
   const visibleNodes = useMemo(() => graph.nodes.filter((node) => {
     if (collapsed.includes(node.record_id)) return false;
     if (!focusMode || !selected) return true;
     return focusNodeIds.has(node.record_id) || familyEdges.some((edge) =>
-      (focusNodeIds.has(edge.source_record_id) && edge.target_record_id === node.record_id) ||
-      (focusNodeIds.has(edge.target_record_id) && edge.source_record_id === node.record_id));
-  }), [collapsed, familyEdges, focusMode, graph.nodes, selected, selectedEdge]);
-  const visibleNodeIds = new Set(visibleNodes.map((node) => node.record_id));
-  const visibleEdges = useMemo(() => familyEdges
-    .filter((edge) => visibleNodeIds.has(edge.source_record_id) && visibleNodeIds.has(edge.target_record_id))
-    .filter((edge) => !focusMode || !selected || focusNodeIds.has(edge.source_record_id) || focusNodeIds.has(edge.target_record_id)),
-  [familyEdges, focusMode, selected, selectedEdge, visibleNodes]);
-  // Dense projections need more columns than the small teaching graphs. Keeping
-  // the old 12-column cap made a 300-node case 25 rows tall, so the SVG drew
-  // nodes on top of one another even though the canvas itself never overflowed.
-  const gridColumns = Math.min(20, Math.max(4, Math.ceil(Math.sqrt(visibleNodes.length * VIEW_WIDTH / VIEW_HEIGHT))));
-  const gridRows = Math.max(1, Math.ceil(visibleNodes.length / gridColumns));
+      (focusNodeIds.has(edge.source_record_id) && edge.target_record_id === node.record_id)
+      || (focusNodeIds.has(edge.target_record_id) && edge.source_record_id === node.record_id));
+  }), [collapsed, familyEdges, focusMode, graph.nodes, selected]);
+  const visibleNodeIds = useMemo(() => new Set(visibleNodes.map((node) => node.record_id)), [visibleNodes]);
+  const visibleEdges = useMemo(() => familyEdges.filter((edge) => visibleNodeIds.has(edge.source_record_id) && visibleNodeIds.has(edge.target_record_id)), [familyEdges, visibleNodeIds]);
   const canvasDensity = visibleNodes.length > 220 ? "very-dense" : visibleNodes.length > 30 ? "dense" : "normal";
-  const positions = useMemo<PositionedNode[]>(() => visibleNodes.map((node, index) => {
-    if (layout === "CIRCLE") {
-      const angle = (index / Math.max(visibleNodes.length, 1)) * Math.PI * 2;
-      return { node, x: 250 + Math.cos(angle) * 170, y: 135 + Math.sin(angle) * 90 };
+
+  const positions = useMemo<PositionedNode[]>(() => {
+    if (!visibleNodes.length) return [];
+    if (layout === "GRID") {
+      const columns = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(visibleNodes.length * 1.65))));
+      const rows = Math.max(1, Math.ceil(visibleNodes.length / columns));
+      return visibleNodes.map((node, index) => ({
+        node,
+        x: 75 + (index % columns) * ((VIEW_WIDTH - 150) / Math.max(columns - 1, 1)),
+        y: 75 + Math.floor(index / columns) * ((VIEW_HEIGHT - 150) / Math.max(rows - 1, 1)),
+      }));
     }
-    if (visibleNodes.length <= 12) {
-      return { node, x: 70 + (index % 4) * 125, y: 55 + Math.floor(index / 4) * 80 };
-    }
-    const column = index % gridColumns;
-    const row = Math.floor(index / gridColumns);
-    return {
-      node,
-      x: VIEW_WIDTH * (column + 1) / (gridColumns + 1),
-      y: VIEW_HEIGHT * (row + 1) / (gridRows + 1),
-    };
-  }), [gridColumns, gridRows, layout, visibleNodes]);
-  const byId = new Map(positions.map((item) => [item.node.record_id, item]));
-  const familyOptions = [...new Set(graph.edges.map((edge) => edge.relationship_family))].sort();
-  const selectedNode = graph.nodes.find((node) => node.record_id === selected);
-  const edge = graph.edges.find((item) => item.relationship_id === selected);
+    const centerFirst = visibleNodes.length > 4;
+    return visibleNodes.map((node, index) => {
+      if (centerFirst && index === 0) return { node, x: CENTER_X, y: CENTER_Y };
+      const ringIndex = centerFirst ? index - 1 : index;
+      const count = Math.max(visibleNodes.length - (centerFirst ? 1 : 0), 1);
+      const ring = Math.floor(ringIndex / 9);
+      const onRing = Math.min(9, count);
+      const angle = (ringIndex % onRing) / onRing * Math.PI * 2 - Math.PI / 2;
+      return { node, x: CENTER_X + Math.cos(angle) * (150 + ring * 90), y: CENTER_Y + Math.sin(angle) * (125 + ring * 65) };
+    });
+  }, [layout, visibleNodes]);
+  const byId = useMemo(() => new Map(positions.map((item) => [item.node.record_id, item])), [positions]);
   const inspectedNode = graph.nodes.find((node) => node.record_id === (hoveredId ?? selected));
-  const inspectedEdge = graph.edges.find((item) => item.relationship_id === (hoveredId ?? selected));
+  const inspectedEdge = graph.edges.find((edge) => edge.relationship_id === (hoveredId ?? selected));
   const graphTitleId = instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
   const graphArrowId = instanceId === "graph" ? "graph-arrow" : `graph-arrow-${instanceId}`;
 
-  const selectNode = (id: string | null) => { setLocalSelection(id); onNodeSelect?.(id); onEdgeSelect?.(null); };
-  const selectEdge = (id: string | null) => { setLocalSelection(id); onEdgeSelect?.(id); onNodeSelect?.(null); };
+  const selectNode = (id: string | null) => {
+    setLocalSelection(id);
+    onNodeSelect?.(id);
+  };
+  const selectEdge = (id: string | null) => {
+    setLocalSelection(id);
+    onEdgeSelect?.(id);
+  };
   const collapseNode = (id: string) => {
     setCollapsed((current) => current.includes(id) ? current : [...current, id]);
     if (selected === id || selectedEdge?.source_record_id === id || selectedEdge?.target_record_id === id) {
@@ -94,31 +133,50 @@ export function GraphViewport({ graph, heading = "Evidence graph", graphAriaLabe
       onEdgeSelect?.(null);
     }
   };
-  const updateFamilies = (next: string[] | null) => { setFamilies(next); onRelationshipFamiliesChange?.(next); };
-  const resetView = () => { setLocalSelection(null); setHoveredId(null); updateFamilies(null); setZoom(1); setPan({ x: 0, y: 0 }); setLayout("GRID"); setCollapsed([]); setFocusMode(false); onNodeSelect?.(null); onEdgeSelect?.(null); };
+  const updateFamilies = (next: string[] | null) => {
+    setFamilies(next);
+    onRelationshipFamiliesChange?.(next);
+  };
+  const toggleFamily = (family: string) => {
+    const current = activeFamilies === null ? familyOptions : activeFamilies;
+    const next = activeFamilies === null ? [family] : current.includes(family) ? current.filter((value) => value !== family) : [...current, family];
+    updateFamilies(activeFamilies !== null && next.length === familyOptions.length ? null : next);
+  };
+  const resetView = () => {
+    setLocalSelection(null);
+    setHoveredId(null);
+    updateFamilies(null);
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setLayout("RADIAL");
+    setCollapsed([]);
+    setFocusMode(false);
+    onNodeSelect?.(null);
+    onEdgeSelect?.(null);
+  };
   const fitNodes = (targets: PositionedNode[]) => {
     if (!targets.length) return;
-    const minX = Math.min(...targets.map((item) => item.x)) - 35;
-    const maxX = Math.max(...targets.map((item) => item.x)) + 35;
-    const minY = Math.min(...targets.map((item) => item.y)) - 35;
-    const maxY = Math.max(...targets.map((item) => item.y)) + 35;
-    const nextZoom = Math.min(2, Math.max(.05, Math.min((VIEW_WIDTH - 30) / (maxX - minX), (VIEW_HEIGHT - 30) / (maxY - minY))));
+    const minX = Math.min(...targets.map((item) => item.x)) - 40;
+    const maxX = Math.max(...targets.map((item) => item.x)) + 40;
+    const minY = Math.min(...targets.map((item) => item.y)) - 40;
+    const maxY = Math.max(...targets.map((item) => item.y)) + 40;
+    const nextZoom = Math.min(1.46875, Math.max(.25, Math.min((VIEW_WIDTH - 30) / (maxX - minX), (VIEW_HEIGHT - 30) / (maxY - minY))));
     setZoom(nextZoom);
-    setPan({ x: (250 - (minX + maxX) / 2) * nextZoom, y: (135 - (minY + maxY) / 2) * nextZoom });
+    setPan({ x: (CENTER_X - (minX + maxX) / 2) * nextZoom, y: (CENTER_Y - (minY + maxY) / 2) * nextZoom });
   };
   const selectionContext = (ids: string[]) => {
     const contextIds = new Set(ids);
-    visibleEdges.forEach((item) => {
-      if (contextIds.has(item.source_record_id) || contextIds.has(item.target_record_id)) {
-        contextIds.add(item.source_record_id);
-        contextIds.add(item.target_record_id);
+    visibleEdges.forEach((edge) => {
+      if (contextIds.has(edge.source_record_id) || contextIds.has(edge.target_record_id)) {
+        contextIds.add(edge.source_record_id);
+        contextIds.add(edge.target_record_id);
       }
     });
     return positions.filter((item) => contextIds.has(item.node.record_id));
   };
   const fitSelection = () => {
     if (selectedNode) fitNodes(selectionContext([selectedNode.record_id]));
-    else if (edge) fitNodes(selectionContext([edge.source_record_id, edge.target_record_id]));
+    else if (selectedEdge) fitNodes(selectionContext([selectedEdge.source_record_id, selectedEdge.target_record_id]));
   };
   const panBy = (x: number, y: number) => setPan((current) => ({ x: current.x + x, y: current.y + y }));
   const beginPan = (event: ReactPointerEvent<SVGSVGElement>) => {
@@ -145,13 +203,45 @@ export function GraphViewport({ graph, heading = "Evidence graph", graphAriaLabe
 
   if (!graph.nodes.length) return <section className="graph-panel" aria-labelledby={graphTitleId}><h2 id={graphTitleId}>{heading}</h2><p>No evidence has been revealed.</p><p className="sr-only">Graph contains zero entities and zero relationships.</p></section>;
   return <section className="graph-panel graph-panel--ready" aria-labelledby={graphTitleId}>
-    <div className="graph-toolbar"><h2 id={graphTitleId}>{heading}</h2><span aria-live="polite">{visibleNodes.length} visible nodes · {visibleEdges.length} visible relationships</span>{graph.partial ? <span role="status" className="graph-partial-status">Partial view · {graph.omitted_node_count ?? 0} nodes and {graph.omitted_edge_count ?? 0} relationships omitted</span> : null}<button type="button" onClick={() => fitNodes(positions)}>Fit graph</button><button type="button" onClick={fitSelection} disabled={!selected}>Fit selection</button><button type="button" onClick={resetView}>Reset view</button></div>
-    <div className="graph-controls" aria-label="Graph controls"><button type="button" onClick={() => setZoom((value) => Math.min(2, value + .1))} aria-label="Zoom in">+</button><button type="button" onClick={() => setZoom((value) => Math.max(.05, value - .1))} aria-label="Zoom out">−</button><button type="button" onClick={() => panBy(-30, 0)} aria-label="Pan left">←</button><button type="button" onClick={() => panBy(30, 0)} aria-label="Pan right">→</button><button type="button" onClick={() => panBy(0, -30)} aria-label="Pan up">↑</button><button type="button" onClick={() => panBy(0, 30)} aria-label="Pan down">↓</button><button type="button" onClick={() => setLayout("GRID")} aria-pressed={layout === "GRID"}>Grid layout</button><button type="button" onClick={() => setLayout("CIRCLE")} aria-pressed={layout === "CIRCLE"}>Circle layout</button><button type="button" onClick={() => setFocusMode((value) => !value)} aria-pressed={focusMode} disabled={!selected}>{focusMode ? "Show all nodes" : "Focus selection"}</button><fieldset><legend>Relationship filters</legend><label><input type="checkbox" checked={activeFamilies === null} onChange={() => updateFamilies(null)} /> All</label>{familyOptions.map((family) => <label key={family}><input type="checkbox" checked={activeFamilies?.includes(family) ?? false} onChange={(event) => { const next = activeFamilies === null ? [family] : event.target.checked ? [...new Set([...activeFamilies, family])] : activeFamilies.filter((item) => item !== family); updateFamilies(next); }} /> {family}</label>)}</fieldset></div>
-    <svg className={`graph-canvas graph-canvas--${canvasDensity}`} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} role="group" aria-label={graphAriaLabel} onPointerDown={beginPan} onPointerMove={movePan} onPointerUp={endPan} onPointerCancel={endPan} onClick={() => { if (suppressBackgroundClick.current) { suppressBackgroundClick.current = false; return; } selectNode(null); }}><defs><marker id={graphArrowId} markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d9b46c" /></marker></defs><g data-testid="graph-transform" transform={`translate(${250 - 250 * zoom + pan.x} ${135 - 135 * zoom + pan.y}) scale(${zoom})`}>{visibleEdges.map((item: GraphEdge) => { const a = byId.get(item.source_record_id); const b = byId.get(item.target_record_id); const token = GRAPH_RELATIONSHIP_TOKENS[item.relationship_family as keyof typeof GRAPH_RELATIONSHIP_TOKENS] ?? GRAPH_RELATIONSHIP_TOKENS.DEFAULT; return a && b ? <g key={item.relationship_id} data-edge-id={item.relationship_id} onMouseEnter={() => setHoveredId(item.relationship_id)} onMouseLeave={() => setHoveredId(null)}><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth="14" pointerEvents="stroke" onClick={(event) => { event.stopPropagation(); selectEdge(item.relationship_id); }} /><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={token.stroke} strokeWidth={selected === item.relationship_id ? 4 : 2} markerEnd={item.directed ? `url(#${graphArrowId})` : undefined} pointerEvents="none" /></g> : null; })}{positions.map(({ node: item, x, y }) => { const token = GRAPH_NODE_TOKENS[item.record_type as keyof typeof GRAPH_NODE_TOKENS] ?? GRAPH_NODE_TOKENS.DEFAULT; const emphasized = selected === item.record_id || hoveredId === item.record_id; const nodeClass = `graph-node${selected === item.record_id ? " graph-node--selected" : ""}`; return <g className={nodeClass} key={item.record_id} tabIndex={0} role="button" aria-label={`${item.label}, ${item.record_id}`} onClick={(event) => { event.stopPropagation(); selectNode(item.record_id); }} onMouseEnter={() => setHoveredId(item.record_id)} onMouseLeave={() => setHoveredId(null)} onFocus={() => setHoveredId(item.record_id)} onBlur={() => setHoveredId(null)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectNode(item.record_id); } }}><circle cx={x} cy={y} r="23" fill={token.fill} stroke={selected === item.record_id ? "#fff1bd" : "#d9b46c"} strokeWidth="3" /><text className="graph-node-label" x={x} y={y + 4} textAnchor="middle" fill="#fff" fontSize="9" opacity={canvasDensity === "normal" || emphasized ? 1 : 0} pointerEvents="none">{item.label.slice(0, 12)}</text></g>; })}</g></svg>
-    <div className="graph-node-actions" aria-label="Graph expansion"><p>Expand one hop from a visible node. Hidden evidence remains unavailable.</p>{visibleNodes.map((item) => <span key={item.record_id}><button type="button" onClick={() => onExpand?.(item.record_id)} disabled={!onExpand || expandingNodeId === item.record_id}>{expandingNodeId === item.record_id ? "Expanding…" : `Expand ${item.label}`}</button><button type="button" onClick={() => collapseNode(item.record_id)}>Collapse {item.label}</button></span>)}{collapsed.map((id) => { const item = graph.nodes.find((node) => node.record_id === id); return item ? <button key={id} type="button" onClick={() => setCollapsed((current) => current.filter((value) => value !== id))}>Restore {item.label}</button> : null; })}</div>
-    <div className="graph-legend" aria-label="Graph legend"><strong>Legend</strong><span><i className="legend-swatch legend-swatch--person" /> Person record</span><span><i className="legend-swatch legend-swatch--organization" /> Organization record</span><span><i className="legend-line" /> Direct source relationship</span></div>
-    <div className="graph-inspector" aria-live="polite">{inspectedNode ? <><strong>{inspectedNode.label}</strong><span>{inspectedNode.record_type} · {inspectedNode.record_id}</span><p>{inspectedNode.safe_summary}</p></> : inspectedEdge ? <><strong>{inspectedEdge.relationship_type}</strong><span>{inspectedEdge.relationship_family} · {inspectedEdge.source_record_id} → {inspectedEdge.target_record_id}</span><p>{inspectedEdge.player_safe_summary}</p></> : <p>Select a node or relationship to inspect its safe published meaning.</p>}</div>
-    <aside className="graph-minimap" aria-label="Graph minimap"><strong>Minimap</strong><svg viewBox="0 0 100 54" role="img" aria-label={`${visibleNodes.length} nodes in current graph view`}>{positions.map(({ node, x, y }) => <circle key={node.record_id} cx={x / 5} cy={y / 5} r="2" aria-label={node.label} />)}<rect x={Math.max(0, 50 - (250 + pan.x) / zoom / 5)} y={Math.max(0, 27 - (135 + pan.y) / zoom / 5)} width={100 / zoom} height={54 / zoom} fill="none" stroke="#fff1bd" /></svg></aside>
-    <details className="graph-semantic"><summary>Semantic evidence list</summary><ul>{visibleNodes.map((item) => <li key={item.record_id}><button type="button" onClick={() => selectNode(item.record_id)}>{item.label} ({item.record_id})</button></li>)}{visibleEdges.map((item) => <li key={item.relationship_id}><button type="button" onClick={() => selectEdge(item.relationship_id)}>{item.relationship_type}: {item.source_record_id} → {item.target_record_id}</button></li>)}</ul></details>
+    <div className="graph-toolbar"><div><span className="graph-eyebrow">FGA06 / PUBLISHED EVIDENCE</span><h2 id={graphTitleId}>{heading}</h2></div><span aria-live="polite">{visibleNodes.length} visible nodes · {visibleEdges.length} visible relationships</span>{graph.partial ? <span role="status" className="graph-partial-status">Partial view · {graph.omitted_node_count ?? 0} nodes and {graph.omitted_edge_count ?? 0} relationships omitted</span> : null}<button type="button" onClick={() => fitNodes(positions)}>Fit graph</button><button type="button" onClick={fitSelection} disabled={!selected}>Fit selection</button><button type="button" onClick={resetView}>Reset view</button></div>
+    <div className="graph-controls" aria-label="Graph controls"><button type="button" onClick={() => setZoom((value) => Math.min(2, value + .12))} aria-label="Zoom in">+</button><button type="button" onClick={() => setZoom((value) => Math.max(.2, value - .12))} aria-label="Zoom out">−</button><button type="button" onClick={() => panBy(-35, 0)} aria-label="Pan left">←</button><button type="button" onClick={() => panBy(35, 0)} aria-label="Pan right">→</button><button type="button" onClick={() => panBy(0, -35)} aria-label="Pan up">↑</button><button type="button" onClick={() => panBy(0, 35)} aria-label="Pan down">↓</button><button type="button" onClick={() => setLayout("RADIAL")} aria-pressed={layout === "RADIAL"}>Circle layout</button><button type="button" onClick={() => setLayout("GRID")} aria-pressed={layout === "GRID"}>Grid layout</button><button type="button" onClick={() => setFocusMode((value) => !value)} aria-pressed={focusMode} disabled={!selected}>{focusMode ? "Show all nodes" : "Focus selection"}</button><div className="graph-family-filters" role="group" aria-label="Relationship families">{familyOptions.map((family) => <button key={family} type="button" aria-pressed={activeFamilies === null || activeFamilies.includes(family)} onClick={() => toggleFamily(family)}>{family.replaceAll("_", " ")}</button>)}</div></div>
+    <svg className={`graph-canvas graph-canvas--${canvasDensity}`} data-testid="graph-canvas" role="application" aria-label={`${visibleNodes.length} nodes in current graph view`} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} onPointerDown={beginPan} onPointerMove={movePan} onPointerUp={endPan} onPointerCancel={endPan} onWheel={(event) => { event.preventDefault(); setZoom((value) => Math.min(2, Math.max(.2, value + (event.deltaY < 0 ? .08 : -.08)))); }}>
+      <defs><radialGradient id={`${graphArrowId}-glow`} cx="50%" cy="50%"><stop offset="0%" stopColor="#8f5a1f" stopOpacity=".42" /><stop offset="100%" stopColor="#24150a" stopOpacity="0" /></radialGradient><marker id={graphArrowId} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#d5a44d" /></marker></defs>
+      <rect className="graph-background" x="0" y="0" width={VIEW_WIDTH} height={VIEW_HEIGHT} fill="#050706" opacity=".98" />
+      <g className="graph-rings" aria-hidden="true"><circle cx={CENTER_X} cy={CENTER_Y} r="95" /><circle cx={CENTER_X} cy={CENTER_Y} r="190" /><circle cx={CENTER_X} cy={CENTER_Y} r="285" /><circle cx={CENTER_X} cy={CENTER_Y} r="380" /><circle cx={CENTER_X} cy={CENTER_Y} r="70" fill={`url(#${graphArrowId}-glow)`} stroke="none" /></g>
+      <g data-testid="graph-transform" transform={`translate(${pan.x} ${pan.y}) translate(${CENTER_X} ${CENTER_Y}) scale(${zoom}) translate(${-CENTER_X} ${-CENTER_Y})`}>
+        {visibleEdges.map((edge) => {
+          const source = byId.get(edge.source_record_id);
+          const target = byId.get(edge.target_record_id);
+          if (!source || !target) return null;
+          const token = relationshipToken(edge);
+          const active = selected === edge.relationship_id || hoveredId === edge.relationship_id;
+          return <g key={edge.relationship_id} data-edge-id={edge.relationship_id} className={`graph-edge${active ? " graph-edge--active" : ""}`} role="button" tabIndex={0} aria-label={`${edge.relationship_type}, ${edge.relationship_id}`} onMouseEnter={() => setHoveredId(edge.relationship_id)} onMouseLeave={() => setHoveredId(null)} onClick={() => selectEdge(edge.relationship_id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectEdge(edge.relationship_id); } }}>
+            <line className="graph-edge-hit" x1={source.x} y1={source.y} x2={target.x} y2={target.y} />
+            <line x1={source.x} y1={source.y} x2={target.x} y2={target.y} stroke={token.stroke} strokeWidth={active ? 3.2 : 1.45} strokeDasharray={edge.relationship_family === "SHARED_ATTRIBUTE" ? "7 5" : undefined} opacity={active ? 1 : .64} markerEnd={edge.directed ? `url(#${graphArrowId})` : undefined} />
+            {active ? <text className="graph-edge-label" x={(source.x + target.x) / 2} y={(source.y + target.y) / 2 - 7}>{edge.relationship_type.replaceAll("_", " ")}</text> : null}
+          </g>;
+        })}
+        {positions.map(({ node, x, y }) => {
+          const token = nodeToken(node);
+          const active = selected === node.record_id;
+          const hovered = hoveredId === node.record_id;
+          const labelOpacity = canvasDensity === "very-dense" ? 0 : active || hovered ? 1 : .78;
+          return <g key={node.record_id} className={`graph-node${active ? " graph-node--selected" : ""}${hovered ? " graph-node--hovered" : ""}`} data-node-id={node.record_id} role="button" tabIndex={0} aria-label={`${node.label}, ${node.record_id}`} onMouseEnter={() => setHoveredId(node.record_id)} onMouseLeave={() => setHoveredId(null)} onClick={(event) => { event.stopPropagation(); if (!suppressBackgroundClick.current) selectNode(node.record_id); suppressBackgroundClick.current = false; }} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectNode(node.record_id); } }}>
+            <circle className="graph-node-halo" cx={x} cy={y} r={active ? 34 : 29} stroke={active ? "#f6d58a" : token.fill} />
+            <circle className="graph-node-ring" cx={x} cy={y} r="25" stroke={token.fill} />
+            <circle className="graph-node-dot" cx={x} cy={y} r="19" fill={token.fill} />
+            <text className="graph-node-glyph" x={x} y={y + 6}>{glyphFor(node.record_type)}</text>
+            <text className="graph-node-label" opacity={labelOpacity} x={x} y={y + 43}>{shortLabel(node.label)}</text>
+            <text className="graph-node-id" opacity={active ? 1 : .45} x={x} y={y + 56}>{node.record_id}</text>
+          </g>;
+        })}
+      </g>
+    </svg>
+    <div className="graph-inspector" aria-live="polite">{inspectedNode ? <><strong>{inspectedNode.label}</strong><span>{inspectedNode.record_type} · {inspectedNode.record_id}</span><p>{inspectedNode.safe_summary || "Player-safe record; select it for its full dossier."}</p></> : inspectedEdge ? <><strong>{inspectedEdge.relationship_type}</strong><span>{inspectedEdge.relationship_family} · {inspectedEdge.relationship_id}</span><p>{inspectedEdge.player_safe_summary || "Player-safe relationship; select it for provenance and route."}</p></> : <><strong>Hover or select a node / edge</strong><span>FGA06 contextual inspection</span><p>The active selection opens its full dossier beside the graph.</p></>}</div>
+    <div className="graph-legend" aria-label="Graph visual legend"><span><i className="legend-swatch legend-swatch--fraud" />Player-marked fraud</span><span><i className="legend-swatch legend-swatch--investigated" />Investigated</span><span><i className="legend-swatch legend-swatch--new" />Uninvestigated</span><span><i className="legend-line legend-line--direct" />Published relationship</span><span><i className="legend-line legend-line--working" />Working relationship</span></div>
+    <section className="graph-semantic" aria-labelledby={`${graphTitleId}-semantic`}><h3 id={`${graphTitleId}-semantic`}>Semantic evidence list</h3><div>{visibleNodes.map((node) => <button key={node.record_id} type="button" onClick={() => selectNode(node.record_id)}>{glyphFor(node.record_type)} {node.label} ({node.record_id})</button>)}</div></section>
+    <div className="graph-node-actions" aria-label="Graph node visibility actions">{visibleNodes.map((node) => <button key={node.record_id} type="button" aria-label={`Collapse ${node.label}`} onClick={() => collapseNode(node.record_id)}>Collapse {shortLabel(node.label)}</button>)}{collapsed.map((id) => { const node = graph.nodes.find((item) => item.record_id === id); return node ? <button key={id} type="button" aria-label={`Restore ${node.label}`} onClick={() => setCollapsed((current) => current.filter((item) => item !== id))}>Restore {shortLabel(node.label)}</button> : null; })}</div>
+    <svg className="graph-minimap" viewBox="0 0 170 100" role="img" aria-label="Graph minimap"><rect x="1" y="1" width="168" height="98" rx="4" />{positions.map(({ node, x, y }) => <circle key={node.record_id} cx={x / VIEW_WIDTH * 166 + 2} cy={y / VIEW_HEIGHT * 94 + 3} r="2.5" className={selected === node.record_id ? "is-selected" : ""} />)}</svg>
   </section>;
 }

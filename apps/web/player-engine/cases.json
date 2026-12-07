@@ -1,0 +1,15 @@
+[
+  { "id": "ACADEMY_T01", "pathKey": "academy", "caseIndex": 1, "pathName": "Detective Academy" },
+  { "id": "ACADEMY_T02", "pathKey": "academy", "caseIndex": 2, "pathName": "Detective Academy" },
+  { "id": "ACADEMY_T03", "pathKey": "academy", "caseIndex": 3, "pathName": "Detective Academy" },
+  { "id": "MADDOG", "pathKey": "puppy", "caseIndex": 1, "pathName": "Puppy" },
+  { "id": "CEO_BARKED_TWICE", "pathKey": "puppy", "caseIndex": 2, "pathName": "Puppy" },
+  { "id": "BISCUIT_RELIEF", "pathKey": "puppy", "caseIndex": 3, "pathName": "Puppy" },
+  { "id": "BONE_LEDGER", "pathKey": "adult", "caseIndex": 1, "pathName": "Adult Dog" },
+  { "id": "DOWNLINE", "pathKey": "adult", "caseIndex": 2, "pathName": "Adult Dog" },
+  { "id": "PHANTOM_VET", "pathKey": "adult", "caseIndex": 3, "pathName": "Adult Dog" },
+  { "id": "GOLDEN_HYDRANT", "pathKey": "adult", "caseIndex": 4, "pathName": "Adult Dog" },
+  { "id": "LOVE_LEASHES_OFFSHORE", "pathKey": "senior", "caseIndex": 1, "pathName": "Senior Dog" },
+  { "id": "CRYPTO_KENNEL_LONG_CON", "pathKey": "senior", "caseIndex": 2, "pathName": "Senior Dog" },
+  { "id": "PANAMA_PAWPERS", "pathKey": "senior", "caseIndex": 3, "pathName": "Senior Dog" }
+]

@@ -40,10 +40,10 @@ from fraud_graph_arena.graph_analytics import GraphAnalyticsService
 from fraud_graph_arena.economy import EconomyService, InMemoryLedgerRepository, SqliteLedgerRepository, LakebaseLedgerRepository
 from fraud_graph_arena.case_resolution import CaseResolutionService, InMemorySubmissionRepository, SqliteSubmissionRepository, LakebaseSubmissionRepository
 from fraud_graph_arena.storage import LakebaseDatabase
-from fraud_graph_arena.case_data.graph_investigation import MAX_GRAPH_EDGES, MAX_GRAPH_NODES, initial_subset
+from fraud_graph_arena.case_data.graph_investigation import MAX_GRAPH_NODES
 from fraud_graph_arena.observability import ObservabilityRecorder
 from fraud_graph_arena.release_engineering.runtime import load_runtime_context
-from fraud_graph_arena.genie import GenieApplicationService
+from fraud_graph_arena.genie import DatabricksGenieBackend, DatabricksGenieClient, GenieApplicationService
 
 
 _UUID_PATH_SEGMENT = re.compile(r"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=/|$)", re.IGNORECASE)
@@ -135,8 +135,6 @@ def build_web_container(settings: Settings) -> Container:
             return graph
         authorized = entity_resolution.graph_with_reviews(round_id, graph) if package.supports("COMPARE_IDENTITIES") else graph
         # Keep the complete published projection as the authorized universe.
-        # Viewport limits belong to initial_subset/expand, otherwise a later
-        # expansion could never reach a published neighbour omitted here.
         return authorized
 
     def workspace_graph_provider(round_id: str) -> dict:
@@ -144,13 +142,31 @@ def build_web_container(settings: Settings) -> Container:
         package = package_for_round(round_service.require(round_id))
         if package is None or package.kind != "canonical":
             return authorized
-        limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
-        available_ids = {
-            node.get("record_id") if isinstance(node, dict) else node.record_id
-            for node in authorized.get("nodes", ())
+        # The playable board opens with the complete case cast visible, but
+        # relationships are knowledge the player must earn through Genie.
+        # Keep the authoritative graph available to the query/analytics
+        # services while exposing no edges in the initial board projection.
+        nodes = tuple(authorized.get("nodes", ()))[: min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)]
+        # The board starts with no authored relationships. A relationship that
+        # the player explicitly reviews is different: it is a player-created,
+        # safe discovery and should become visible without exposing the rest
+        # of the published relationship corpus.
+        discovered_edges = tuple(
+            edge
+            for edge in authorized.get("edges", ())
+            if getattr(edge, "relationship_type", "") == "PLAYER_REVIEWED_IDENTITY"
+        )
+        return {
+            **authorized,
+            "nodes": nodes,
+            "edges": discovered_edges,
+            "node_count": len(nodes),
+            "edge_count": len(discovered_edges),
+            "partial": len(nodes) < len(authorized.get("nodes", ())),
+            "omitted_node_count": max(0, len(authorized.get("nodes", ())) - len(nodes)),
+            "omitted_edge_count": max(0, len(authorized.get("edges", ())) - len(discovered_edges)),
+            "projection_version": f"{authorized.get('projection_version', 'published')}:board-initial",
         }
-        seeds = tuple(record_id for record_id in package.initial_record_ids if record_id in available_ids)
-        return initial_subset(authorized, seeds=seeds or None, limit=limit, edge_limit=MAX_GRAPH_EDGES)
 
     command_repository: InvestigationCommandRepository
     if settings.round_repository == "memory":
@@ -166,6 +182,13 @@ def build_web_container(settings: Settings) -> Container:
         submission_repository = LakebaseSubmissionRepository(database)
     else:
         submission_repository = SqliteSubmissionRepository(settings.sqlite_path)
+    live_genie_backend = None
+    if settings.databricks_genie_profile and settings.databricks_genie_space_id:
+        live_genie_backend = DatabricksGenieBackend(DatabricksGenieClient(
+            profile=settings.databricks_genie_profile,
+            space_id=settings.databricks_genie_space_id,
+            cli=settings.databricks_genie_cli,
+        ))
     return Container(
         settings=settings,
         academy=academy_registry,
@@ -189,7 +212,7 @@ def build_web_container(settings: Settings) -> Container:
             submission_repository,
             package_provider=package_for_round,
         ),
-        genie=GenieApplicationService(),
+        genie=GenieApplicationService(live_genie_backend=live_genie_backend),
     )
 
 

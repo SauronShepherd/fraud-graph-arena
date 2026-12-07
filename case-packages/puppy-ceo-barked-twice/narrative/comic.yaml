@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,15 +34,26 @@ sequences:
     panels:
     - id: P2_OPENING_CEO_BARKED_TWICE_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01.png
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The CEO Who Barked Twice begins with a voice that sounds almost right.
+      caption: Copper Paw Tools reports a missing payment for real goods and a real
+        invoice.
+      alt_text: Rain falls outside Copper Paw Tools as the detective reads the missing-payment
+        complaint.
+      transcript: 'Copper Paw Tools reports a missing payment for real goods and a
+        real invoice. DETECTIVE: Copper Paw Tools says a payment went missing. Real
+        goods, real invoice—but the money never arrived.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: p2_opening_ceo_barked_twice_01-detective
         speaker: DETECTIVE
-        text: Authority has been copied. The invoice has not been verified.
+        text: Copper Paw Tools says a payment went missing. Real goods, real invoice—but
+          the money never arrived.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -62,39 +73,28 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p2_opening_ceo_barked_twice_01-partner
-        speaker: PARTNER
-        text: Then the mailbox becomes a crime scene.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
     - id: P2_OPENING_CEO_BARKED_TWICE_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_02.png
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The request arrives from a leader-shaped address with a deadline attached.
+      caption: Victor Hound confirms that the order and invoice were sent but the
+        payment failed afterward.
+      alt_text: Victor Hound explains the unpaid Copper Paw Tools order at the customer-relations
+        desk.
+      transcript: 'Victor Hound confirms that the order and invoice were sent but
+        the payment failed afterward. VICTOR HOUND: We shipped the order. We sent
+        the invoice. But we haven''t been paid. Something went wrong after that.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p2_opening_ceo_barked_twice_02-detective
-        speaker: DETECTIVE
-        text: Urgency is cheap authority.
+      - id: p2_opening_ceo_barked_twice_02-victor-hound
+        speaker: VICTOR HOUND
+        text: We shipped the order. We sent the invoice. But we haven't been paid.
+          Something went wrong after that.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -104,28 +104,6 @@ sequences:
           h: 24
         origin:
           x: 72
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: p2_opening_ceo_barked_twice_02-partner
-        speaker: PARTNER
-        text: And a changed bank account is expensive punctuation.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
           y: 100
         style: speech
         typewriter:
@@ -138,15 +116,27 @@ sequences:
           pitch: 1.08
     - id: P2_OPENING_CEO_BARKED_TWICE_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_03.png
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: A lawyer, a vendor and an executive appear in one thread.
+      caption: Bea Barkley denies authorising an exceptional payment while travelling.
+      alt_text: Bea Barkley says she did not authorise the urgent payment at an airport
+        desk.
+      transcript: 'Bea Barkley denies authorising an exceptional payment while travelling.
+        BEA BARKLEY: I''m Bea Barkley. I''m the CEO and I''m travelling all week.
+        I did not authorize any exceptional payment. I didn''t even know there was
+        an urgent request.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p2_opening_ceo_barked_twice_03-detective
-        speaker: DETECTIVE
-        text: The thread is real. The voice may not be.
+      - id: p2_opening_ceo_barked_twice_03-bea-barkley
+        speaker: BEA BARKLEY
+        text: I'm Bea Barkley. I'm the CEO and I'm travelling all week. I did not
+          authorize any exceptional payment. I didn't even know there was an urgent
+          request.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -156,28 +146,6 @@ sequences:
           h: 24
         origin:
           x: 72
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: p2_opening_ceo_barked_twice_03-partner
-        speaker: PARTNER
-        text: Identity is a claim requiring independent evidence.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
           y: 100
         style: speech
         typewriter:
@@ -190,16 +158,108 @@ sequences:
           pitch: 1.08
     - id: P2_OPENING_CEO_BARKED_TWICE_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_04.png
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The case accepts an investigation into impersonation, authorisation
-        and destination.
+      caption: Penny Pug followed an urgent email that appeared to come from Bea.
+      alt_text: Penny Pug describes the urgent payment email beside the accounts-payable
+        records.
+      transcript: 'Penny Pug followed an urgent email that appeared to come from Bea.
+        PENNY PUG: I got an urgent email that looked like it was from Bea. It said
+        pay today to meet a deadline. I followed our process.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: p2_opening_ceo_barked_twice_04-detective
+      - id: p2_opening_ceo_barked_twice_04-penny-pug
+        speaker: PENNY PUG
+        text: I got an urgent email that looked like it was from Bea. It said pay
+          today to meet a deadline. I followed our process.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P2_OPENING_CEO_BARKED_TWICE_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: The real and forged invoices share an amount and invoice number but
+        use different beneficiary accounts.
+      alt_text: A board compares the legitimate Copper Paw invoice ending 2207 with
+        the forged invoice ending 8842.
+      transcript: 'The real and forged invoices share an amount and invoice number
+        but use different beneficiary accounts. NARRATOR: Same numbers, different
+        account. The lookalike domain and altered beneficiary account are the break
+        in the trail.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p2_opening_ceo_barked_twice_05-narrator
+        speaker: NARRATOR
+        text: Same numbers, different account. The lookalike domain and altered beneficiary
+          account are the break in the trail.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: P2_OPENING_CEO_BARKED_TWICE_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/P2_OPENING_CEO_BARKED_TWICE_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The opening points to CEO impersonation, a compromised mailbox and
+        invoice substitution.
+      alt_text: The detective studies the investigation plan for the CEO-barked-twice
+        case.
+      transcript: 'The opening points to CEO impersonation, a compromised mailbox
+        and invoice substitution. DETECTIVE: Looks like CEO impersonation, a compromised
+        mailbox, an invoice substitution. Time to follow the facts—and the money.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: p2_opening_ceo_barked_twice_06-detective
         speaker: DETECTIVE
-        text: We will not accuse the employee who was placed inside a false frame.
+        text: Looks like CEO impersonation, a compromised mailbox, an invoice substitution.
+          Time to follow the facts—and the money.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -219,28 +279,6 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: p2_opening_ceo_barked_twice_04-partner
-        speaker: PARTNER
-        text: Good. The second bark may be the fraudster's.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
   closing:
     variants:
       EXCELLENT:
@@ -250,15 +288,26 @@ sequences:
         panels:
         - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The duplicated voice separates from the real approval chain.
+          caption: The investigation distinguishes a stolen conversation from a bad
+            invoice.
+          alt_text: The detective studies the CEO impersonation scheme at the investigation
+            office.
+          transcript: 'The investigation distinguishes a stolen conversation from
+            a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
+            It was a stolen conversation. Excellent outcome: The duplicated voice
+            separates from the real approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_01-detective
             speaker: DETECTIVE
-            text: The altered destination is supported by the message and the transfer.
+            text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -278,40 +327,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_excellent_01-partner
-            speaker: PARTNER
-            text: The dog who clicked is not automatically the dog who planned it.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_02.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The invoice trail explains the mechanism without expanding the
-            accusation.
+          caption: Rowan coordinated the impersonation, Ivy entered Penny's mailbox
+            and Grant controlled the mule account.
+          alt_text: The detective points to the three culprits and the Nightjar Solutions
+            account 8842.
+          transcript: 'Rowan coordinated the impersonation, Ivy entered Penny''s mailbox
+            and Grant controlled the mule account. DETECTIVE: Rowan coordinated the
+            impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
+            account. Excellent outcome: The duplicated voice separates from the real
+            approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_02-detective
             speaker: DETECTIVE
-            text: We found impersonation, not a licence to blame the whole office.
+            text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
+              Grant controlled the mule account.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -331,39 +370,228 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_excellent_02-partner
-            speaker: PARTNER
-            text: That is how a clean receipt sounds.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The CEO file closes with authority restored to evidence.
+          caption: Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees.
+          alt_text: Four protected actors give statements beneath a board marked wrongly
+            exposed and properly cleared.
+          transcript: 'Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees. BEA BARKLEY: I never approved the exceptional payment.
+            PENNY PUG: My mailbox was compromised. CONRAD CORGI: I approved what looked
+            like a valid exception. VICTOR HOUND: We sent the real invoice, not the
+            forged one. Excellent outcome: The duplicated voice separates from the
+            real approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: p2_closing_ceo_barked_twice_excellent_03-detective
+          - id: p2_closing_ceo_barked_twice_excellent_03-bea-barkley
+            speaker: BEA BARKLEY
+            text: I never approved the exceptional payment.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_excellent_03-penny-pug
+            speaker: PENNY PUG
+            text: My mailbox was compromised.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_excellent_03-conrad-corgi
+            speaker: CONRAD CORGI
+            text: I approved what looked like a valid exception.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_excellent_03-victor-hound
+            speaker: VICTOR HOUND
+            text: We sent the real invoice, not the forged one.
+            appear_ms: 5700
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The real and forged invoices prove that the account number changed
+            while the identifying numbers stayed the same.
+          alt_text: Two clipped invoices show the same invoice and purchase numbers
+            with accounts 2207 and 8842.
+          transcript: 'The real and forged invoices prove that the account number
+            changed while the identifying numbers stayed the same. NARRATOR: Lookalike
+            domains hide the altered beneficiary account. The invoice numbers alone
+            do not tell the whole story. Excellent outcome: The duplicated voice separates
+            from the real approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_excellent_04-narrator
+            speaker: NARRATOR
+            text: Lookalike domains hide the altered beneficiary account. The invoice
+              numbers alone do not tell the whole story.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts.
+          alt_text: A money-flow board shows the 420,000 BSC payment and the recovered,
+            returned and stopped amounts.
+          transcript: 'The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts. NARRATOR: The first payment reached
+            Nightjar Solutions. Later payments were held, returned or stopped before
+            disbursement. Excellent outcome: The duplicated voice separates from the
+            real approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_excellent_05-narrator
+            speaker: NARRATOR
+            text: The first payment reached Nightjar Solutions. Later payments were
+              held, returned or stopped before disbursement.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close names the impersonation mechanism and clears the people
+            who were used by it.
+          alt_text: The detective closes the CEO Barked Twice file beside the payment-flow
+            evidence.
+          transcript: 'The close names the impersonation mechanism and clears the
+            people who were used by it. DETECTIVE: CEO impersonation compromised the
+            mailbox, forged the invoice and substituted the account. Nightjar received
+            the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
+            culprits. Case closed. Excellent outcome: The duplicated voice separates
+            from the real approval chain.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_excellent_06-detective
             speaker: DETECTIVE
-            text: Case closed. One voice was doing too much barking.
+            text: CEO impersonation compromised the mailbox, forged the invoice and
+              substituted the account. Nightjar received the money, then dispersed
+              it. Bea, Penny, Conrad and Copper Paw were victims—not culprits. Case
+              closed.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -383,28 +611,6 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_excellent_03-partner
-            speaker: PARTNER
-            text: The mailbox gets a lock and a biscuit.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
       PARTIAL:
         sequence_id: CEO_BARKED_TWICE_CLOSING_PARTIAL
         transition_in: film-burn
@@ -412,16 +618,26 @@ sequences:
         panels:
         - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The impersonation is clear, but the destination chain has one open
-            link.
+          caption: The investigation distinguishes a stolen conversation from a bad
+            invoice.
+          alt_text: The detective studies the CEO impersonation scheme at the investigation
+            office.
+          transcript: 'The investigation distinguishes a stolen conversation from
+            a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
+            It was a stolen conversation. Partial outcome: The impersonation is clear,
+            but the destination chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_partial_01-detective
             speaker: DETECTIVE
-            text: The voice is a supported lead. The beneficiary needs more evidence.
+            text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -441,39 +657,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_partial_01-partner
-            speaker: PARTNER
-            text: Leave the last transfer unclaimed.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_02.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The board keeps the employee's legitimate role visible.
+          caption: Rowan coordinated the impersonation, Ivy entered Penny's mailbox
+            and Grant controlled the mule account.
+          alt_text: The detective points to the three culprits and the Nightjar Solutions
+            account 8842.
+          transcript: 'Rowan coordinated the impersonation, Ivy entered Penny''s mailbox
+            and Grant controlled the mule account. DETECTIVE: Rowan coordinated the
+            impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
+            account. Partial outcome: The impersonation is clear, but the destination
+            chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_partial_02-detective
             speaker: DETECTIVE
-            text: A false instruction can travel through a real decision.
+            text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
+              Grant controlled the mule account.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -493,39 +700,228 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_partial_02-partner
-            speaker: PARTNER
-            text: The distinction matters to the receipt.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case pauses with the invoice trail preserved.
+          caption: Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees.
+          alt_text: Four protected actors give statements beneath a board marked wrongly
+            exposed and properly cleared.
+          transcript: 'Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees. BEA BARKLEY: I never approved the exceptional payment.
+            PENNY PUG: My mailbox was compromised. CONRAD CORGI: I approved what looked
+            like a valid exception. VICTOR HOUND: We sent the real invoice, not the
+            forged one. Partial outcome: The impersonation is clear, but the destination
+            chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: p2_closing_ceo_barked_twice_partial_03-detective
+          - id: p2_closing_ceo_barked_twice_partial_03-bea-barkley
+            speaker: BEA BARKLEY
+            text: I never approved the exceptional payment.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_partial_03-penny-pug
+            speaker: PENNY PUG
+            text: My mailbox was compromised.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_partial_03-conrad-corgi
+            speaker: CONRAD CORGI
+            text: I approved what looked like a valid exception.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_partial_03-victor-hound
+            speaker: VICTOR HOUND
+            text: We sent the real invoice, not the forged one.
+            appear_ms: 5700
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The real and forged invoices prove that the account number changed
+            while the identifying numbers stayed the same.
+          alt_text: Two clipped invoices show the same invoice and purchase numbers
+            with accounts 2207 and 8842.
+          transcript: 'The real and forged invoices prove that the account number
+            changed while the identifying numbers stayed the same. NARRATOR: Lookalike
+            domains hide the altered beneficiary account. The invoice numbers alone
+            do not tell the whole story. Partial outcome: The impersonation is clear,
+            but the destination chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_partial_04-narrator
+            speaker: NARRATOR
+            text: Lookalike domains hide the altered beneficiary account. The invoice
+              numbers alone do not tell the whole story.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts.
+          alt_text: A money-flow board shows the 420,000 BSC payment and the recovered,
+            returned and stopped amounts.
+          transcript: 'The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts. NARRATOR: The first payment reached
+            Nightjar Solutions. Later payments were held, returned or stopped before
+            disbursement. Partial outcome: The impersonation is clear, but the destination
+            chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_partial_05-narrator
+            speaker: NARRATOR
+            text: The first payment reached Nightjar Solutions. Later payments were
+              held, returned or stopped before disbursement.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close names the impersonation mechanism and clears the people
+            who were used by it.
+          alt_text: The detective closes the CEO Barked Twice file beside the payment-flow
+            evidence.
+          transcript: 'The close names the impersonation mechanism and clears the
+            people who were used by it. DETECTIVE: CEO impersonation compromised the
+            mailbox, forged the invoice and substituted the account. Nightjar received
+            the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
+            culprits. Case closed. Partial outcome: The impersonation is clear, but
+            the destination chain has one open link.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_partial_06-detective
             speaker: DETECTIVE
-            text: Partial, and narrower than the first suspicion.
+            text: CEO impersonation compromised the mailbox, forged the invoice and
+              substituted the account. Nightjar received the money, then dispersed
+              it. Bea, Penny, Conrad and Copper Paw were victims—not culprits. Case
+              closed.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -545,28 +941,6 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_partial_03-partner
-            speaker: PARTNER
-            text: The second bark is still on the recording.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
       FAILED:
         sequence_id: CEO_BARKED_TWICE_CLOSING_FAILED
         transition_in: film-burn
@@ -574,16 +948,26 @@ sequences:
         panels:
         - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The first conclusion blamed the nearest employee for the forged
-            instruction.
+          caption: The investigation distinguishes a stolen conversation from a bad
+            invoice.
+          alt_text: The detective studies the CEO impersonation scheme at the investigation
+            office.
+          transcript: 'The investigation distinguishes a stolen conversation from
+            a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
+            It was a stolen conversation. Failed outcome: The first conclusion blamed
+            the nearest employee for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_failed_01-detective
             speaker: DETECTIVE
-            text: Access is not authorship.
+            text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -603,39 +987,30 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_failed_01-partner
-            speaker: PARTNER
-            text: The mailbox deserves an independent check.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_FAILED_02.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The visible authority of the message overwhelms the payment evidence.
+          caption: Rowan coordinated the impersonation, Ivy entered Penny's mailbox
+            and Grant controlled the mule account.
+          alt_text: The detective points to the three culprits and the Nightjar Solutions
+            account 8842.
+          transcript: 'Rowan coordinated the impersonation, Ivy entered Penny''s mailbox
+            and Grant controlled the mule account. DETECTIVE: Rowan coordinated the
+            impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
+            account. Failed outcome: The first conclusion blamed the nearest employee
+            for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: p2_closing_ceo_barked_twice_failed_02-detective
             speaker: DETECTIVE
-            text: A familiar name can still be a false identity.
+            text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
+              Grant controlled the mule account.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -655,39 +1030,228 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_failed_02-partner
-            speaker: PARTNER
-            text: Read the destination, not the signature alone.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The file goes cold without rewriting the invoice history.
+          caption: Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees.
+          alt_text: Four protected actors give statements beneath a board marked wrongly
+            exposed and properly cleared.
+          transcript: 'Bea, Penny, Conrad and Victor are cleared as victims or properly
+            exposed employees. BEA BARKLEY: I never approved the exceptional payment.
+            PENNY PUG: My mailbox was compromised. CONRAD CORGI: I approved what looked
+            like a valid exception. VICTOR HOUND: We sent the real invoice, not the
+            forged one. Failed outcome: The first conclusion blamed the nearest employee
+            for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
-          - id: p2_closing_ceo_barked_twice_failed_03-detective
+          - id: p2_closing_ceo_barked_twice_failed_03-bea-barkley
+            speaker: BEA BARKLEY
+            text: I never approved the exceptional payment.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_failed_03-penny-pug
+            speaker: PENNY PUG
+            text: My mailbox was compromised.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_failed_03-conrad-corgi
+            speaker: CONRAD CORGI
+            text: I approved what looked like a valid exception.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: p2_closing_ceo_barked_twice_failed_03-victor-hound
+            speaker: VICTOR HOUND
+            text: We sent the real invoice, not the forged one.
+            appear_ms: 5700
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The real and forged invoices prove that the account number changed
+            while the identifying numbers stayed the same.
+          alt_text: Two clipped invoices show the same invoice and purchase numbers
+            with accounts 2207 and 8842.
+          transcript: 'The real and forged invoices prove that the account number
+            changed while the identifying numbers stayed the same. NARRATOR: Lookalike
+            domains hide the altered beneficiary account. The invoice numbers alone
+            do not tell the whole story. Failed outcome: The first conclusion blamed
+            the nearest employee for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_failed_04-narrator
+            speaker: NARRATOR
+            text: Lookalike domains hide the altered beneficiary account. The invoice
+              numbers alone do not tell the whole story.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts.
+          alt_text: A money-flow board shows the 420,000 BSC payment and the recovered,
+            returned and stopped amounts.
+          transcript: 'The money flow traces the first payment into Nightjar Solutions
+            and then through the mule accounts. NARRATOR: The first payment reached
+            Nightjar Solutions. Later payments were held, returned or stopped before
+            disbursement. Failed outcome: The first conclusion blamed the nearest
+            employee for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_failed_05-narrator
+            speaker: NARRATOR
+            text: The first payment reached Nightjar Solutions. Later payments were
+              held, returned or stopped before disbursement.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+        - id: P2_CLOSING_CEO_BARKED_TWICE_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/P2_CLOSING_CEO_BARKED_TWICE_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close names the impersonation mechanism and clears the people
+            who were used by it.
+          alt_text: The detective closes the CEO Barked Twice file beside the payment-flow
+            evidence.
+          transcript: 'The close names the impersonation mechanism and clears the
+            people who were used by it. DETECTIVE: CEO impersonation compromised the
+            mailbox, forged the invoice and substituted the account. Nightjar received
+            the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
+            culprits. Case closed. Failed outcome: The first conclusion blamed the
+            nearest employee for the forged instruction.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: p2_closing_ceo_barked_twice_failed_06-detective
             speaker: DETECTIVE
-            text: Start again with identity, approval and destination.
+            text: CEO impersonation compromised the mailbox, forged the invoice and
+              substituted the account. Nightjar received the money, then dispersed
+              it. Bea, Penny, Conrad and Copper Paw were victims—not culprits. Case
+              closed.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -707,25 +1271,3 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: p2_closing_ceo_barked_twice_failed_03-partner
-            speaker: PARTNER
-            text: The CEO can bark twice. The evidence should not.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08

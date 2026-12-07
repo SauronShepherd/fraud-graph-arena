@@ -100,6 +100,16 @@ describe("PanelByPanelComic", () => {
     expect(screen.queryByText("Then read the links.")).not.toBeInTheDocument();
   });
 
+  it("does not duplicate speech balloons already embedded in a supplied vignette", () => {
+    const embedded = page("embedded", "/embedded.png");
+    embedded.timeline = { ...embedded.timeline!, embedded_dialogue: true };
+    render(<PanelByPanelComic pages={[embedded]} sequence={sequence(false)} />);
+
+    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("Open transcript"));
+    expect(screen.getByText(/A bounded question\./)).toBeInTheDocument();
+  });
+
   it("turns portrait comic sheets into navigable vignettes", () => {
     render(<PanelByPanelComic pages={[page("one", "/sheet.png")]} sequence={sequence(false)} showNavigation />);
 
@@ -108,10 +118,10 @@ describe("PanelByPanelComic", () => {
     Object.defineProperty(image, "naturalHeight", { configurable: true, value: 1400 });
     fireEvent.load(image);
 
-    expect(screen.getByText(/Vignette 1 of 8/)).toBeInTheDocument();
+    expect(screen.getByText(/Vignette 1 of 6/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Next vignette" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Next vignette" }));
-    expect(screen.getByText(/Vignette 2 of 8/)).toBeInTheDocument();
+    expect(screen.getByText(/Vignette 2 of 6/)).toBeInTheDocument();
   });
 
   it("reveals the complete bubble text before advancing the immersive comic", async () => {

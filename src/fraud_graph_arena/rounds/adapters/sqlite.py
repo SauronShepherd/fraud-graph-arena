@@ -41,6 +41,7 @@ class SqliteRoundRepository:
                     started_at TEXT NULL,
                     intro_completed_at TEXT NULL,
                     credits_remaining INTEGER NOT NULL DEFAULT 0,
+                    time_remaining_seconds INTEGER NOT NULL DEFAULT 1200,
                     version INTEGER NOT NULL DEFAULT 1,
                     submitted_at TEXT NULL,
                     submission_id TEXT NULL
@@ -52,6 +53,8 @@ class SqliteRoundRepository:
                 connection.execute("ALTER TABLE rounds ADD COLUMN intro_completed_at TEXT NULL")
             if "credits_remaining" not in columns:
                 connection.execute("ALTER TABLE rounds ADD COLUMN credits_remaining INTEGER NOT NULL DEFAULT 0")
+            if "time_remaining_seconds" not in columns:
+                connection.execute("ALTER TABLE rounds ADD COLUMN time_remaining_seconds INTEGER NOT NULL DEFAULT 1200")
             if "version" not in columns:
                 connection.execute("ALTER TABLE rounds ADD COLUMN version INTEGER NOT NULL DEFAULT 1")
             if "submitted_at" not in columns:
@@ -70,10 +73,10 @@ class SqliteRoundRepository:
                 """
                 INSERT INTO rounds (
                     id, player_id, path_id, case_id, case_version, status, created_at,
-                    started_at, intro_completed_at, credits_remaining, version, submitted_at, submission_id,
+                    started_at, intro_completed_at, credits_remaining, time_remaining_seconds, version, submitted_at, submission_id,
                     release_id, package_version, rules_version, economy_version, scoring_version,
                     screen_set_version, api_contract_version, analytics_version, package_digest
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 self._to_row(round_),
             )
@@ -101,7 +104,7 @@ class SqliteRoundRepository:
                 UPDATE rounds
                    SET player_id = ?, path_id = ?, case_id = ?, case_version = ?, status = ?,
                        created_at = ?, started_at = ?, intro_completed_at = ?,
-                       credits_remaining = ?, version = ?, submitted_at = ?, submission_id = ?,
+                       credits_remaining = ?, time_remaining_seconds = ?, version = ?, submitted_at = ?, submission_id = ?,
                        release_id = ?, package_version = ?, rules_version = ?, economy_version = ?,
                        scoring_version = ?, screen_set_version = ?, api_contract_version = ?,
                        analytics_version = ?, package_digest = ?
@@ -121,6 +124,7 @@ class SqliteRoundRepository:
                         else round_.intro_completed_at.isoformat()
                     ),
                     round_.credits_remaining,
+                    round_.time_remaining_seconds,
                     round_.version,
                     None if round_.submitted_at is None else round_.submitted_at.isoformat(),
                     round_.submission_id,
@@ -148,26 +152,28 @@ class SqliteRoundRepository:
         except sqlite3.Error:
             return False
 
-    def charge(self, round_id: str, amount: int) -> Round:
-        return self._charge(round_id, amount)
+    def charge(self, round_id: str, amount: int, minutes: int = 0) -> Round:
+        return self._charge(round_id, amount, minutes)
 
     @instrumented("repository.sqlite.round.charge")
-    def _charge(self, round_id: str, amount: int) -> Round:
+    def _charge(self, round_id: str, amount: int, minutes: int = 0) -> Round:
         if amount <= 0:
             raise ValueError("charge amount must be positive")
         with self._connect() as connection:
             cursor = connection.execute(
                 """
                 UPDATE rounds
-                   SET credits_remaining = credits_remaining - ?, version = version + 1
-                 WHERE id = ? AND credits_remaining >= ?
+                   SET credits_remaining = credits_remaining - ?, time_remaining_seconds = time_remaining_seconds - ?, version = version + 1
+                 WHERE id = ? AND credits_remaining >= ? AND time_remaining_seconds >= ?
                 """,
-                (amount, round_id, amount),
+                (amount, minutes * 60, round_id, amount, minutes * 60),
             )
             if cursor.rowcount != 1:
-                row = connection.execute("SELECT id, credits_remaining FROM rounds WHERE id = ?", (round_id,)).fetchone()
+                row = connection.execute("SELECT id, credits_remaining, time_remaining_seconds FROM rounds WHERE id = ?", (round_id,)).fetchone()
                 if row is None:
                     raise KeyError(round_id)
+                if int(row["time_remaining_seconds"] or 0) < minutes * 60:
+                    raise ValueError("INSUFFICIENT_TIME")
                 raise ValueError("INSUFFICIENT_CREDITS")
             row = connection.execute("SELECT * FROM rounds WHERE id = ?", (round_id,)).fetchone()
         return self._from_row(row)
@@ -210,6 +216,7 @@ class SqliteRoundRepository:
                 else round_.intro_completed_at.isoformat()
             ),
             round_.credits_remaining,
+            round_.time_remaining_seconds,
             round_.version,
             None if round_.submitted_at is None else round_.submitted_at.isoformat(),
             round_.submission_id,
@@ -243,6 +250,7 @@ class SqliteRoundRepository:
                 else datetime.fromisoformat(row["intro_completed_at"])
             ),
             credits_remaining=int(row["credits_remaining"] or 0),
+            time_remaining_seconds=int(row["time_remaining_seconds"] or 0),
             version=int(row["version"] or 1),
             submitted_at=(None if row["submitted_at"] is None else datetime.fromisoformat(row["submitted_at"])),
             submission_id=row["submission_id"],

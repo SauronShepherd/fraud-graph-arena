@@ -30,7 +30,7 @@ class InMemoryRoundRepository:
     def is_ready(self) -> bool:
         return True
 
-    def charge(self, round_id: str, amount: int) -> Round:
+    def charge(self, round_id: str, amount: int, minutes: int = 0) -> Round:
         if amount <= 0:
             raise ValueError("charge amount must be positive")
         with self._lock:
@@ -39,7 +39,9 @@ class InMemoryRoundRepository:
                 raise KeyError(round_id)
             if round_.credits_remaining < amount:
                 raise ValueError("INSUFFICIENT_CREDITS")
-            charged = replace(round_, credits_remaining=round_.credits_remaining - amount, version=round_.version + 1)
+            if minutes < 0 or round_.time_remaining_seconds < minutes * 60:
+                raise ValueError("INSUFFICIENT_TIME")
+            charged = replace(round_, credits_remaining=round_.credits_remaining - amount, time_remaining_seconds=round_.time_remaining_seconds - minutes * 60, version=round_.version + 1)
             self._rounds[round_id] = charged
             return charged
 

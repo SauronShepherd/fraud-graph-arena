@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     observability_enabled: bool = True
     instrumentation_config: Path = Path("contracts/observability/fga18-instrumentation.json")
     require_player_identity: bool = False
+    databricks_genie_profile: str = ""
+    databricks_genie_space_id: str = ""
+    databricks_genie_cli: str = "databricks"
 
     allowed_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 

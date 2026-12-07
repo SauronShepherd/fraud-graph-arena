@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,7 +23,35 @@ EXPECTED_CASES = 14
 OPENING_PANELS = 4
 CLOSING_PANELS = 3
 CLOSURE_VARIANTS = ("EXCELLENT", "PARTIAL", "FAILED")
-EXPECTED_PANEL_OCCURRENCES = EXPECTED_CASES * (OPENING_PANELS + CLOSING_PANELS * len(CLOSURE_VARIANTS))
+# The six supplied legacy comic sources are 2x3 editorial sheets.  The
+# generator splits every sheet into six independent playable vignettes. Other
+# FGA-16 packages keep the authored 4+3 page cadence.
+LEGACY_SHEET_PAGE_COUNTS = {
+    "ACADEMY_T01": (6, 6),
+    "ACADEMY_T02": (6, 6),
+    "ACADEMY_T03": (6, 6),
+    "BONE_LEDGER": (6, 6),
+    "CEO_BARKED_TWICE": (6, 6),
+    "MADDOG": (12, 12),
+}
+
+
+def expected_counts(case_id: str) -> tuple[int, int]:
+    return LEGACY_SHEET_PAGE_COUNTS.get(case_id, (OPENING_PANELS, CLOSING_PANELS))
+
+
+EXPECTED_PANEL_OCCURRENCES = sum(
+    expected_counts(case_id)[0] + expected_counts(case_id)[1] * len(CLOSURE_VARIANTS)
+    for case_id in (
+        "ACADEMY_001", "ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03",
+        "BONE_LEDGER", "DOWNLINE", "GOLDEN_HYDRANT", "PHANTOM_VET",
+        "BISCUIT_RELIEF", "CEO_BARKED_TWICE", "MADDOG",
+        "CRYPTO_KENNEL_LONG_CON", "LOVE_LEASHES_OFFSHORE", "PANAMA_PAWPERS",
+    )
+)
+
+LEGACY_PANEL_FILE = re.compile(r"_(?:\d{2})_(?:\d{2})\.png$")
+GENERIC_LEGACY_TEXT = "The frame establishes the place and the actors."
 
 
 def validate_inventory(root: Path | None = None) -> dict[str, Any]:
@@ -33,6 +63,8 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
     referenced_assets: set[Path] = set()
     opening_signatures: set[str] = set()
     case_reports: list[dict[str, Any]] = []
+    art_source_counts: dict[str, int] = {}
+    fallback_sequences: set[str] = set()
 
     if len(packages) != EXPECTED_CASES:
         errors.append(f"expected {EXPECTED_CASES} published packages, found {len(packages)}")
@@ -45,14 +77,15 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         errors.extend(f"{package.case_id}: {error}" for error in validate_comic_script(script, case_id=package.case_id))
         opening = script["sequences"]["opening"]["panels"]
         variants = script["sequences"]["closing"]["variants"]
-        if len(opening) != OPENING_PANELS:
-            errors.append(f"{package.case_id}: expected {OPENING_PANELS} opening panels, found {len(opening)}")
+        expected_opening, expected_closing = expected_counts(package.case_id)
+        if len(opening) != expected_opening:
+            errors.append(f"{package.case_id}: expected {expected_opening} opening panels, found {len(opening)}")
         for variant in CLOSURE_VARIANTS:
             if variant not in variants:
                 errors.append(f"{package.case_id}: missing closing variant {variant}")
                 continue
-            if len(variants[variant]["panels"]) != CLOSING_PANELS:
-                errors.append(f"{package.case_id}: {variant} expected {CLOSING_PANELS} panels, found {len(variants[variant]['panels'])}")
+            if len(variants[variant]["panels"]) != expected_closing:
+                errors.append(f"{package.case_id}: {variant} expected {expected_closing} panels, found {len(variants[variant]['panels'])}")
 
         first_text = str(opening[0]["bubbles"][0]["text"]) if opening else ""
         if first_text in opening_signatures:
@@ -63,6 +96,9 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
 
         occurrences = 0
         for sequence in [opening, *[variants.get(variant, {"panels": []})["panels"] for variant in CLOSURE_VARIANTS]]:
+            transcripts = [str(panel.get("transcript", "")).strip() for panel in sequence]
+            if len(transcripts) != len(set(transcripts)):
+                errors.append(f"{package.case_id}: sequence repeats a panel transcript")
             for panel in sequence:
                 occurrences += 1
                 panel_id = str(panel["id"])
@@ -77,8 +113,25 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                 referenced_assets.add(asset_path)
                 if not asset_path.is_file():
                     errors.append(f"{package.case_id}: missing panel asset {image_url}")
-                if len(panel.get("bubbles", [])) < 2:
-                    errors.append(f"{package.case_id}: panel {panel_id} needs detective and partner dialogue")
+                for field in ("alt_text", "transcript"):
+                    if not str(panel.get(field, "")).strip():
+                        errors.append(f"{package.case_id}: panel {panel_id} missing explicit {field}")
+                art_source = str(panel.get("art_source", ""))
+                art_variant = str(panel.get("art_variant", ""))
+                if art_source not in {"legacy-sheet", "case-specific", "shared-environment"}:
+                    errors.append(f"{package.case_id}: panel {panel_id} has invalid art_source")
+                if not art_variant:
+                    errors.append(f"{package.case_id}: panel {panel_id} missing art_variant")
+                art_source_counts[art_source] = art_source_counts.get(art_source, 0) + 1
+                if panel.get("art_fallback"):
+                    fallback_sequences.add(str(panel_id).rsplit("_", 1)[0])
+                if GENERIC_LEGACY_TEXT in " ".join(str(panel.get(field, "")) for field in ("caption", "alt_text", "transcript")):
+                    errors.append(f"{package.case_id}: panel {panel_id} still uses generic legacy template text")
+                if package.case_id in LEGACY_SHEET_PAGE_COUNTS and not LEGACY_PANEL_FILE.search(asset_path.name):
+                    errors.append(f"{package.case_id}: legacy panel is not an independent vignette asset: {asset_path.name}")
+                minimum_bubbles = 1 if panel.get("embedded_dialogue") else 2
+                if len(panel.get("bubbles", [])) < minimum_bubbles:
+                    errors.append(f"{package.case_id}: panel {panel_id} needs authored dialogue")
                 if len({str(bubble["text"]) for bubble in panel.get("bubbles", [])}) != len(panel.get("bubbles", [])):
                     errors.append(f"{package.case_id}: panel {panel_id} repeats a dialogue bubble")
         case_reports.append({"case_id": package.case_id, "opening": len(opening), "closing_variants": {name: len(variants.get(name, {}).get("panels", [])) for name in CLOSURE_VARIANTS}, "panels": occurrences})
@@ -97,7 +150,12 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
     if missing_assets:
         errors.extend(f"asset not shipped: {path.name}" for path in sorted(missing_assets))
     if stale_assets:
-        errors.extend(f"stale unreferenced asset: {path.name}" for path in sorted(stale_assets))
+        errors.extend(f"orphan comic asset is not referenced by any package: {path.name}" for path in sorted(stale_assets))
+
+    asset_hashes: set[str] = set()
+    for path in sorted(referenced_assets):
+        if path.is_file():
+            asset_hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
 
     actual_occurrences = sum(report["panels"] for report in case_reports)
     if actual_occurrences != EXPECTED_PANEL_OCCURRENCES:
@@ -112,6 +170,10 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         "unique_panel_ids": len(panel_ids),
         "referenced_assets": len(referenced_assets),
         "shipped_assets": len(shipped_assets),
+        "orphan_assets": len(stale_assets),
+        "unique_binary_assets": len(asset_hashes),
+        "art_source_counts": art_source_counts,
+        "fallback_sequences": sorted(fallback_sequences),
         "case_reports": case_reports,
         "errors": errors,
     }

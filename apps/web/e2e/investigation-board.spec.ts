@@ -37,4 +37,29 @@ test.describe("integrated investigation board", () => {
     await page.getByRole("button", { name: "Circle layout" }).click();
     await assertNoScroll(page);
   });
+
+  test("starts with all case nodes and reveals relationships through the typewriter", async ({ page }) => {
+    await openCase(page, 0, 2);
+    const graphCanvas = page.locator(".graph-canvas");
+    await expect(graphCanvas).toBeVisible();
+    await expect(page.locator(".graph-edge")).toHaveCount(0);
+    await expect(page.locator(".graph-toolbar")).toContainText("20 visible nodes · 0 visible relationships");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("20:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("9");
+
+    await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+    await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
+    await page.getByRole("button", { name: "Run Genie command" }).click();
+    await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".graph-edge").first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(".graph-toolbar")).not.toContainText("0 visible relationships");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("18:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("7");
+
+    await page.getByRole("textbox", { name: "Genie command" }).fill("Tell me about the weather");
+    await page.getByRole("button", { name: "Run Genie command" }).click();
+    await expect(page.locator(".typewriter-line").filter({ hasText: "Tell me about the weather" })).toContainText("No he podido entender", { timeout: 30_000 });
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("18:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("7");
+  });
 });

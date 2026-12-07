@@ -11,7 +11,6 @@ export async function enterPathsFromRoot(page: Page) {
   await page.goto("/");
   const launch = page.locator("button.launch-gate__button");
   if (await launch.count()) await launch.click();
-  await page.getByRole("link", { name: /choose your trench coat/i }).click();
   await expect(page.getByRole("heading", { name: /choose your investigation path/i })).toBeVisible();
 }
 
@@ -29,27 +28,17 @@ export async function openCase(page: Page, pathIndex: number, caseIndex: number)
 }
 
 export async function openInvestigationTools(page: Page) {
-  const drawer = page.locator("details.board-investigator-drawer");
-  const isOpen = await drawer.evaluate((element) => (element as HTMLDetailsElement).open);
-  if (!isOpen) await drawer.locator(":scope > summary").click({ force: true });
-  return drawer;
+  return page.locator("main.board-shell");
 }
 
 export async function openToolSection(page: Page, text: string) {
-  await openInvestigationTools(page);
-  const section = page.locator("details.board-tool-section").filter({ hasText: text });
-  const isOpen = await section.evaluate((element) => (element as HTMLDetailsElement).open);
-  if (!isOpen) await section.locator(":scope > summary").click({ force: true });
+  const section = page.getByRole("region", { name: "Genie typewriter" });
+  await expect(section).toBeVisible();
   return section;
 }
 
 export async function submitFirstEvidence(page: Page) {
-  await openInvestigationTools(page);
-  const submission = page.locator("details.board-submission-section");
-  const isOpen = await submission.evaluate((element) => (element as HTMLDetailsElement).open);
-  if (!isOpen) await submission.locator(":scope > summary").click({ force: true });
-  await submission.locator('input[type="checkbox"]').first().check();
-  await submission.getByRole("button", { name: "Submit investigation" }).click();
+  await page.getByRole("button", { name: "Submit investigation" }).click();
   await expect(page.locator("#resolution-title")).toBeVisible({ timeout: 30_000 });
 }
 

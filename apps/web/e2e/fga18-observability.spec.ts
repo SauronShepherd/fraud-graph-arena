@@ -1,18 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-import { openCase, openToolSection } from "./current-game";
+import { openCase } from "./current-game";
 
 test("a graph action carries the browser trace into the API request", async ({ page }) => {
   let graphTraceId: string | undefined;
   page.on("request", (request) => {
-    if (request.url().includes("/investigations/graph-analytics")) {
+    if (request.url().includes("/investigations/genie")) {
       graphTraceId = request.headers()["x-trace-id"];
     }
   });
 
   await openCase(page, 0, 2);
-  await openToolSection(page, "GraphFrames desk");
-  await page.getByRole("button", { name: "Run graph analysis" }).click();
+  await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+  await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
+  await page.getByRole("button", { name: "Run Genie command" }).click();
   await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });
 
   expect(graphTraceId).toMatch(/^[A-Za-z0-9._:-]{1,128}$/);

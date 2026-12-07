@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -39,6 +39,15 @@ sequences:
       transition: slide-left
       effect: lamp-flicker
       caption: The Downline arrives wearing the smile of a legitimate product network.
+      alt_text: 'The Downline, opening vignette 1: The Downline arrives wearing the
+        smile of a legitimate product network.'
+      transcript: 'The Downline arrives wearing the smile of a legitimate product
+        network. DETECTIVE: A busy network is not yet a pyramid. PARTNER: Then we
+        find out what the rewards actually follow.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a2_opening_downline_01-detective
         speaker: DETECTIVE
@@ -65,7 +74,7 @@ sequences:
       - id: a2_opening_downline_01-partner
         speaker: PARTNER
         text: Then we find out what the rewards actually follow.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -91,6 +100,15 @@ sequences:
       transition: zoom
       effect: still
       caption: The product is visible. The recruitment ladder is louder.
+      alt_text: 'The Downline, opening vignette 2: The product is visible. The recruitment
+        ladder is louder.'
+      transcript: 'The product is visible. The recruitment ladder is louder. DETECTIVE:
+        Sales, referrals and bonuses need separate columns. PARTNER: Every dog in
+        the downline gets a role, not a verdict.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a2_opening_downline_02-detective
         speaker: DETECTIVE
@@ -117,7 +135,7 @@ sequences:
       - id: a2_opening_downline_02-partner
         speaker: PARTNER
         text: Every dog in the downline gets a role, not a verdict.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -143,6 +161,15 @@ sequences:
       transition: cut
       effect: ink-wash
       caption: A participant can lose money and still recruit somebody else.
+      alt_text: 'The Downline, opening vignette 3: A participant can lose money and
+        still recruit somebody else.'
+      transcript: 'A participant can lose money and still recruit somebody else. DETECTIVE:
+        Mixed roles are not a contradiction. PARTNER: They are the part the easy story
+        leaves out.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a2_opening_downline_03-detective
         speaker: DETECTIVE
@@ -169,7 +196,7 @@ sequences:
       - id: a2_opening_downline_03-partner
         speaker: PARTNER
         text: They are the part the easy story leaves out.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -195,6 +222,15 @@ sequences:
       transition: fade
       effect: rain
       caption: The case accepts an investigation into who benefits from the ladder.
+      alt_text: 'The Downline, opening vignette 4: The case accepts an investigation
+        into who benefits from the ladder.'
+      transcript: 'The case accepts an investigation into who benefits from the ladder.
+        DETECTIVE: We follow the incentives before we call the structure a crime.
+        PARTNER: Good. The bark should come after the evidence.'
+      embedded_dialogue: false
+      art_source: case-specific
+      art_variant: OPEN
+      art_fallback: false
       bubbles:
       - id: a2_opening_downline_04-detective
         speaker: DETECTIVE
@@ -221,7 +257,7 @@ sequences:
       - id: a2_opening_downline_04-partner
         speaker: PARTNER
         text: Good. The bark should come after the evidence.
-        appear_ms: 2600
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -255,6 +291,15 @@ sequences:
           effect: lamp-flicker
           caption: The supported recruitment pattern separates from ordinary retail
             activity.
+          alt_text: 'The Downline, closing vignette 1: The supported recruitment pattern
+            separates from ordinary retail activity.'
+          transcript: 'The supported recruitment pattern separates from ordinary retail
+            activity. DETECTIVE: The downline is mapped by incentive, not by noise.
+            PARTNER: That is a useful kind of restraint.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_excellent_01-detective
             speaker: DETECTIVE
@@ -281,7 +326,7 @@ sequences:
           - id: a2_closing_downline_excellent_01-partner
             speaker: PARTNER
             text: That is a useful kind of restraint.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -308,6 +353,15 @@ sequences:
           effect: still
           caption: The receipt keeps exploited participants distinct from the operators
             who benefit.
+          alt_text: 'The Downline, closing vignette 2: The receipt keeps exploited
+            participants distinct from the operators who benefit.'
+          transcript: 'The receipt keeps exploited participants distinct from the
+            operators who benefit. DETECTIVE: Participation and control are different
+            claims. PARTNER: The file remembers both.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_excellent_02-detective
             speaker: DETECTIVE
@@ -334,7 +388,7 @@ sequences:
           - id: a2_closing_downline_excellent_02-partner
             speaker: PARTNER
             text: The file remembers both.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -361,6 +415,15 @@ sequences:
           effect: ink-wash
           caption: The case closes with a mechanism that can stand without accusing
             everyone below it.
+          alt_text: 'The Downline, closing vignette 3: The case closes with a mechanism
+            that can stand without accusing everyone below it.'
+          transcript: 'The case closes with a mechanism that can stand without accusing
+            everyone below it. DETECTIVE: The downline is understood. PARTNER: And
+            nobody gets convicted for having a referral code.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: CLEAN
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_excellent_03-detective
             speaker: DETECTIVE
@@ -387,7 +450,7 @@ sequences:
           - id: a2_closing_downline_excellent_03-partner
             speaker: PARTNER
             text: And nobody gets convicted for having a referral code.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -419,6 +482,15 @@ sequences:
           effect: lamp-flicker
           caption: Recruitment is visible, but the product-side comparison remains
             incomplete.
+          alt_text: 'The Downline, closing vignette 1: Recruitment is visible, but
+            the product-side comparison remains incomplete.'
+          transcript: 'Recruitment is visible, but the product-side comparison remains
+            incomplete. DETECTIVE: The pattern is credible and still needs a clean
+            baseline. PARTNER: No baseline, no final claim.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_partial_01-detective
             speaker: DETECTIVE
@@ -445,7 +517,7 @@ sequences:
           - id: a2_closing_downline_partial_01-partner
             speaker: PARTNER
             text: No baseline, no final claim.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -472,6 +544,15 @@ sequences:
           effect: still
           caption: The board keeps participants, beneficiaries and bystanders in separate
             roles.
+          alt_text: 'The Downline, closing vignette 2: The board keeps participants,
+            beneficiaries and bystanders in separate roles.'
+          transcript: 'The board keeps participants, beneficiaries and bystanders
+            in separate roles. DETECTIVE: A crowded network needs careful nouns. PARTNER:
+            The right noun can save a victim from the wrong ending.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_partial_02-detective
             speaker: DETECTIVE
@@ -498,7 +579,7 @@ sequences:
           - id: a2_closing_downline_partial_02-partner
             speaker: PARTNER
             text: The right noun can save a victim from the wrong ending.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -524,6 +605,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The downline closes with one question left on the board.
+          alt_text: 'The Downline, closing vignette 3: The downline closes with one
+            question left on the board.'
+          transcript: 'The downline closes with one question left on the board. DETECTIVE:
+            Partial, documented and ready for review. PARTNER: That is better than
+            a dramatic shortcut.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: PARTIAL
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_partial_03-detective
             speaker: DETECTIVE
@@ -550,7 +640,7 @@ sequences:
           - id: a2_closing_downline_partial_03-partner
             speaker: PARTNER
             text: That is better than a dramatic shortcut.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -581,6 +671,15 @@ sequences:
           transition: slide-left
           effect: lamp-flicker
           caption: The first reading treated every recruiter as the same actor.
+          alt_text: 'The Downline, closing vignette 1: The first reading treated every
+            recruiter as the same actor.'
+          transcript: 'The first reading treated every recruiter as the same actor.
+            DETECTIVE: Activity is not control. PARTNER: And loss does not turn a
+            victim into the principal.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_failed_01-detective
             speaker: DETECTIVE
@@ -607,7 +706,7 @@ sequences:
           - id: a2_closing_downline_failed_01-partner
             speaker: PARTNER
             text: And loss does not turn a victim into the principal.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -633,6 +732,15 @@ sequences:
           transition: zoom
           effect: still
           caption: The network becomes a verdict because it is visually persuasive.
+          alt_text: 'The Downline, closing vignette 2: The network becomes a verdict
+            because it is visually persuasive.'
+          transcript: 'The network becomes a verdict because it is visually persuasive.
+            DETECTIVE: The graph is doing too much moral work. PARTNER: Take that
+            job away from the graph.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_failed_02-detective
             speaker: DETECTIVE
@@ -659,7 +767,7 @@ sequences:
           - id: a2_closing_downline_failed_02-partner
             speaker: PARTNER
             text: Take that job away from the graph.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -685,6 +793,15 @@ sequences:
           transition: cut
           effect: ink-wash
           caption: The case goes cold without deleting the recruitment evidence.
+          alt_text: 'The Downline, closing vignette 3: The case goes cold without
+            deleting the recruitment evidence.'
+          transcript: 'The case goes cold without deleting the recruitment evidence.
+            DETECTIVE: Start again with roles, incentives and benefit. PARTNER: The
+            downline can wait.'
+          embedded_dialogue: false
+          art_source: case-specific
+          art_variant: COLD
+          art_fallback: false
           bubbles:
           - id: a2_closing_downline_failed_03-detective
             speaker: DETECTIVE
@@ -711,7 +828,7 @@ sequences:
           - id: a2_closing_downline_failed_03-partner
             speaker: PARTNER
             text: The downline can wait.
-            appear_ms: 2600
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56

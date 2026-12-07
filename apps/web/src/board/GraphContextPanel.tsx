@@ -11,6 +11,9 @@ export interface GraphContextPanelProps {
   favoriteTargets?: readonly GraphTarget[];
   onToggleFavorite?(target: GraphTarget): void;
   onCenterTarget?(target: GraphTarget): void;
+  fraudRecordIds?: readonly string[];
+  onToggleFraud?(recordId: string): void;
+  onExpandNode?(recordId: string): void;
   userAddedEdgeIds?: ReadonlySet<string>;
   onDeleteRelationship?(id: string): void;
 }
@@ -63,14 +66,17 @@ function ConnectionList({ graph, node, onEdgeSelect }: { graph: Graph; node: Gra
   </section>;
 }
 
-function NodePanel({ graph, node, onNodeSelect, onEdgeSelect, favoriteTargets, onToggleFavorite, onCenterTarget }: { graph: Graph; node: GraphNode; onNodeSelect(id: string | null): void; onEdgeSelect(id: string): void; favoriteTargets: readonly GraphTarget[]; onToggleFavorite?: (target: GraphTarget) => void; onCenterTarget?: (target: GraphTarget) => void }) {
+function NodePanel({ graph, node, onNodeSelect, onEdgeSelect, favoriteTargets, onToggleFavorite, onCenterTarget, fraudRecordIds, onToggleFraud, onExpandNode }: { graph: Graph; node: GraphNode; onNodeSelect(id: string | null): void; onEdgeSelect(id: string): void; favoriteTargets: readonly GraphTarget[]; onToggleFavorite?: (target: GraphTarget) => void; onCenterTarget?: (target: GraphTarget) => void; fraudRecordIds: readonly string[]; onToggleFraud?: (recordId: string) => void; onExpandNode?: (recordId: string) => void }) {
   const target: GraphTarget = { kind: "node", id: node.record_id };
+  const markedFraud = fraudRecordIds.includes(node.record_id);
   return <>
     <div className="graph-context-kicker">Context menu · selected node</div>
     <div className="graph-entity-hero"><span className="graph-entity-glyph" aria-hidden="true">{glyphFor(node.record_type)}</span><div><h2>{node.label}</h2><span className="graph-status-pill">Published projection</span></div></div>
     <p className="graph-context-subtitle">{node.record_type} · {node.record_subtype || "record"}</p>
     <dl className="graph-context-facts"><div><dt>Stable ID</dt><dd>{node.record_id}</dd></div><div><dt>Source system</dt><dd>{node.source_system_id}</dd></div><div><dt>Provenance</dt><dd>{node.provenance_ref}</dd></div></dl>
     <section className="graph-context-section"><h3>Safe summary</h3><p>{node.safe_summary || "No player-safe summary supplied."}</p></section>
+    {onToggleFraud ? <button className={`graph-fraud-action${markedFraud ? " is-marked" : ""}`} type="button" aria-pressed={markedFraud} onClick={() => onToggleFraud(node.record_id)}>{markedFraud ? "Remove fraud mark" : "Mark as fraud candidate"}</button> : null}
+    {onExpandNode ? <button className="graph-expand-action" type="button" onClick={() => onExpandNode(node.record_id)}>Expand this node's published neighbourhood</button> : null}
     <FavoriteActions target={target} favoriteTargets={favoriteTargets} onToggleFavorite={onToggleFavorite} onCenterTarget={onCenterTarget} />
     <ConnectionList graph={graph} node={node} onEdgeSelect={onEdgeSelect} />
     <div className="graph-context-actions"><button type="button" onClick={() => onNodeSelect(node.record_id)}>Keep node selected</button><button type="button" onClick={() => onNodeSelect(null)}>Clear selection</button></div>
@@ -101,10 +107,10 @@ export function GraphContextPreview({ graph, target, favoriteTargets = [], onTog
   return null;
 }
 
-export function GraphContextPanel({ graph, selectedNodeId, selectedEdgeId, onNodeSelect, onEdgeSelect, favoriteTargets = [], onToggleFavorite, onCenterTarget, userAddedEdgeIds = new Set<string>(), onDeleteRelationship }: GraphContextPanelProps) {
+export function GraphContextPanel({ graph, selectedNodeId, selectedEdgeId, onNodeSelect, onEdgeSelect, favoriteTargets = [], onToggleFavorite, onCenterTarget, userAddedEdgeIds = new Set<string>(), onDeleteRelationship, fraudRecordIds = [], onToggleFraud, onExpandNode }: GraphContextPanelProps) {
   const node = selectedNodeId ? graph.nodes.find((item) => item.record_id === selectedNodeId) : undefined;
   const edge = selectedEdgeId ? graph.edges.find((item) => item.relationship_id === selectedEdgeId) : undefined;
-  return <aside className="graph-context-panel graph-context-panel--visible" aria-live="polite" aria-label="Graph context panel">
-    {node ? <NodePanel graph={graph} node={node} onNodeSelect={onNodeSelect} onEdgeSelect={(id) => onEdgeSelect(id)} favoriteTargets={favoriteTargets} onToggleFavorite={onToggleFavorite} onCenterTarget={onCenterTarget} /> : edge ? <EdgePanel graph={graph} edge={edge} onNodeSelect={(id) => onNodeSelect(id)} onEdgeSelect={onEdgeSelect} favoriteTargets={favoriteTargets} onToggleFavorite={onToggleFavorite} onCenterTarget={onCenterTarget} isUserAdded={userAddedEdgeIds.has(edge.relationship_id)} onDeleteRelationship={onDeleteRelationship} /> : <div className="graph-context-empty"><span className="graph-context-empty-mark" aria-hidden="true">⌘</span><h2>Context dossier</h2><p>Select a node or relationship to inspect its player-safe identity, connections and provenance.</p><p>Hover opens a contextual preview without changing the active selection.</p><div className="graph-context-empty-stats"><span><strong>{graph.node_count}</strong> entities</span><span><strong>{graph.edge_count}</strong> relationships</span></div></div>}
+  return <aside className="graph-context-panel graph-context-panel--visible" tabIndex={0} aria-live="polite" aria-label="Graph context panel">
+    {node ? <NodePanel graph={graph} node={node} onNodeSelect={onNodeSelect} onEdgeSelect={(id) => onEdgeSelect(id)} favoriteTargets={favoriteTargets} onToggleFavorite={onToggleFavorite} onCenterTarget={onCenterTarget} fraudRecordIds={fraudRecordIds} onToggleFraud={onToggleFraud} onExpandNode={onExpandNode} /> : edge ? <EdgePanel graph={graph} edge={edge} onNodeSelect={(id) => onNodeSelect(id)} onEdgeSelect={onEdgeSelect} favoriteTargets={favoriteTargets} onToggleFavorite={onToggleFavorite} onCenterTarget={onCenterTarget} isUserAdded={userAddedEdgeIds.has(edge.relationship_id)} onDeleteRelationship={onDeleteRelationship} /> : <div className="graph-context-empty"><span className="graph-context-empty-mark" aria-hidden="true">⌘</span><h2>Context dossier</h2><p>Select a node or relationship to inspect its player-safe identity, connections and provenance.</p><p>Hover opens a contextual preview without changing the active selection.</p><div className="graph-context-empty-stats"><span><strong>{graph.node_count}</strong> entities</span><span><strong>{graph.edge_count}</strong> relationships</span></div></div>}
   </aside>;
 }

@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,15 +34,23 @@ sequences:
     panels:
     - id: T2_OPENING_ACADEMY_T02_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01.png
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The Obvious Biscuit Thief begins with one tempting connection.
+      caption: The Academy Records Wing introduces a lesson about connections.
+      alt_text: The detective arrives at the Fraud Graph Academy Records Wing in the
+        rain.
+      transcript: 'The Academy Records Wing introduces a lesson about connections.
+        DETECTIVE: Academy Records Wing. Another lesson in the books.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_01-detective
         speaker: DETECTIVE
-        text: The address matches. That is all we know.
+        text: Academy Records Wing. Another lesson in the books.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -62,39 +70,26 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2_opening_academy_t02_01-partner
-        speaker: PARTNER
-        text: Then do not let the map write the confession.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
     - id: T2_OPENING_ACADEMY_T02_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_02.png
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: A shared address puts two records in the same room and nowhere else.
+      caption: The analyst frames the lesson as a question about connections.
+      alt_text: The detective and an Academy analyst begin the lesson in the records
+        room.
+      transcript: 'The analyst frames the lesson as a question about connections.
+        ANALYST: Detective, tonight''s lesson is about connections. DETECTIVE: What
+        kind of connections?'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t2_opening_academy_t02_02-detective
-        speaker: DETECTIVE
-        text: Co-location is a question.
+      - id: t2_opening_academy_t02_02-analyst
+        speaker: ANALYST
+        text: Detective, tonight's lesson is about connections.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -107,17 +102,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t2_opening_academy_t02_02-partner
-        speaker: PARTNER
-        text: And the answer needs a second evidence family.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: t2_opening_academy_t02_02-detective
+        speaker: DETECTIVE
+        text: What kind of connections?
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -129,24 +124,34 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_03.png
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: The obvious suspect has a perfectly ordinary reason to be nearby.
+      caption: Alpha, Beta and Gamma pay one another in a circular pattern.
+      alt_text: Three company cards show Alpha paying Beta, Beta paying Gamma and
+        Gamma paying Alpha.
+      transcript: 'Alpha, Beta and Gamma pay one another in a circular pattern. ANALYST:
+        Three companies moved money in a circle this morning. Alpha paid Beta. Beta
+        paid Gamma. Gamma paid Alpha. DETECTIVE: A loop is a pattern, not yet a verdict.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t2_opening_academy_t02_03-detective
-        speaker: DETECTIVE
-        text: A graph can be right about the edge and wrong about the story.
+      - id: t2_opening_academy_t02_03-analyst
+        speaker: ANALYST
+        text: Three companies moved money in a circle this morning. Alpha paid Beta.
+          Beta paid Gamma. Gamma paid Alpha.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -159,17 +164,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t2_opening_academy_t02_03-partner
-        speaker: PARTNER
-        text: That is why we inspect the edge.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: t2_opening_academy_t02_03-detective
+        speaker: DETECTIVE
+        text: A loop is a pattern, not yet a verdict.
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -181,24 +186,164 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 34
+          chars_per_second: 38
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 1.02
-          pitch: 1.08
+          rate: 0.96
+          pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_04.png
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The Academy assigns a case about coincidence with good posture.
+      caption: Similar Corgi identities create one possible match and one dangerous
+        false merge.
+      alt_text: Three identity cards compare Cypher Corgi, C. Corgi and Cypher Corgi.
+      transcript: 'Similar Corgi identities create one possible match and one dangerous
+        false merge. ANALYST: There''s more. Cypher Corgi and C. Corgi may be the
+        same identity. Cypher Corgi may only be a similar name. DETECTIVE: So one
+        merge may be right, and another may be dangerously wrong.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
+      - id: t2_opening_academy_t02_04-analyst
+        speaker: ANALYST
+        text: There's more. Cypher Corgi and C. Corgi may be the same identity. Cypher
+          Corgi may only be a similar name.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
       - id: t2_opening_academy_t02_04-detective
         speaker: DETECTIVE
-        text: We will test the link before we spend a conclusion.
+        text: So one merge may be right, and another may be dangerously wrong.
+        appear_ms: 2100
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+    - id: T2_OPENING_ACADEMY_T02_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: Blue Bowl Bakery shares infrastructure with the case without necessarily
+        belonging to the fraud.
+      alt_text: Blue Bowl Bakery, a shared address and a circular collar appear as
+        separate evidence cards.
+      transcript: 'Blue Bowl Bakery shares infrastructure with the case without necessarily
+        belonging to the fraud. ANALYST: Blue Bowl Bakery shares infrastructure with
+        part of the case, but it may be entirely legitimate. NARRATOR: Shared infrastructure
+        does not equal fraud.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t2_opening_academy_t02_05-analyst
+        speaker: ANALYST
+        text: Blue Bowl Bakery shares infrastructure with part of the case, but it
+          may be entirely legitimate.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+      - id: t2_opening_academy_t02_05-narrator
+        speaker: NARRATOR
+        text: Shared infrastructure does not equal fraud.
+        appear_ms: 2100
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+    - id: T2_OPENING_ACADEMY_T02_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The Academy lesson ends with identity, money and innocence as separate
+        questions.
+      alt_text: The detective lists the investigation plan beside the bakery and identity
+        cards.
+      transcript: 'The Academy lesson ends with identity, money and innocence as separate
+        questions. DETECTIVE: Confirm the real identity link. Reject the false one.
+        Follow the money. Separate the innocent bakery from the fraud cycle. We test
+        every connection before we trust it.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t2_opening_academy_t02_06-detective
+        speaker: DETECTIVE
+        text: Confirm the real identity link. Reject the false one. Follow the money.
+          Separate the innocent bakery from the fraud cycle. We test every connection
+          before we trust it.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -218,28 +363,6 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t2_opening_academy_t02_04-partner
-        speaker: PARTNER
-        text: The biscuit thief may be a biscuit-shaped problem.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 1.02
-          pitch: 1.08
   closing:
     variants:
       EXCELLENT:
@@ -249,15 +372,29 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The supported relationship survives the second question.
+          caption: The detective explains why Cypher Corgi was merged with C. Corgi
+            but not with the unrelated similar name.
+          alt_text: The detective compares three Corgi identity records with the Academy
+            dog.
+          transcript: 'The detective explains why Cypher Corgi was merged with C.
+            Corgi but not with the unrelated similar name. DETECTIVE: I merged Cypher
+            Corgi with C. Corgi. The records point to one dog, not two. DETECTIVE:
+            And Cypher Corgi? A similar name, but a different identity. She stays
+            out of this. Excellent outcome: The supported relationship survives the
+            second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_01-detective
             speaker: DETECTIVE
-            text: The connection is real; the accusation is narrower.
+            text: I merged Cypher Corgi with C. Corgi. The records point to one dog,
+              not two.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -277,10 +414,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_excellent_01-partner
-            speaker: PARTNER
-            text: That is the difference between nearby and responsible.
-            appear_ms: 2600
+          - id: t2_closing_academy_t02_excellent_01-detective
+            speaker: DETECTIVE
+            text: And Cypher Corgi? A similar name, but a different identity. She
+              stays out of this.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -292,24 +430,35 @@ sequences:
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_02.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The false positive is left on the board as a legitimate alternative.
+          caption: The directed payment cycle shows Alpha, Beta and Gamma paying around
+            a circle.
+          alt_text: A chalkboard displays the directed Alpha-Beta-Gamma payment cycle.
+          transcript: 'The directed payment cycle shows Alpha, Beta and Gamma paying
+            around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
+            Alpha. The money ran in a circle. Excellent outcome: The supported relationship
+            survives the second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_02-detective
             speaker: DETECTIVE
-            text: We did not erase the innocent comparator.
+            text: Alpha paid Beta. Beta paid Gamma. Gamma paid Alpha. The money ran
+              in a circle.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -329,39 +478,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_excellent_02-partner
-            speaker: PARTNER
-            text: A clean case file keeps its alternatives.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The Academy stamps the connection lesson.
+          caption: Shared administrative device and IP evidence strengthens the identity
+            link.
+          alt_text: Device and IP log boards show the same administrative device and
+            shared logins.
+          transcript: 'Shared administrative device and IP evidence strengthens the
+            identity link. DETECTIVE: Your logins also shared the same administrative
+            device and IP. Excellent outcome: The supported relationship survives
+            the second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_03-detective
             speaker: DETECTIVE
-            text: The obvious thief was not the obvious answer.
+            text: Your logins also shared the same administrative device and IP.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -381,10 +519,52 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_excellent_03-partner
-            speaker: PARTNER
-            text: A satisfying ending, and no stolen biscuits.
-            appear_ms: 2600
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism.
+          alt_text: The detective asks about Blue Bowl Bakery beside the bakery storefront.
+          transcript: 'Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism. DETECTIVE: What about the bakery? DETECTIVE:
+            Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
+            not a conviction. Excellent outcome: The supported relationship survives
+            the second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_excellent_04-detective
+            speaker: DETECTIVE
+            text: What about the bakery?
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t2_closing_academy_t02_excellent_04-detective
+            speaker: DETECTIVE
+            text: Blue Bowl Bakery shared infrastructure, not the fraud. That is a
+              connection, not a conviction.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -396,6 +576,48 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle.
+          alt_text: A bakery board marks infrastructure as present but the fraud mechanism
+            as absent.
+          transcript: 'The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle. NARRATOR: Shared address, kiosk and network
+            are infrastructure. No control, no direct payments and no benefit: cleared.
+            Excellent outcome: The supported relationship survives the second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_excellent_05-narrator
+            speaker: NARRATOR
+            text: 'Shared address, kiosk and network are infrastructure. No control,
+              no direct payments and no benefit: cleared.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -403,6 +625,50 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle.
+          alt_text: The detective closes the circular-collar case beside the final
+            checklist.
+          transcript: 'The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle. DETECTIVE: Correct merge. False merge
+            prevented. Directed cycle established. Cypher Corgi, you are the primary
+            controller. The pattern is clear. The case is closed. Excellent outcome:
+            The supported relationship survives the second question.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_excellent_06-detective
+            speaker: DETECTIVE
+            text: Correct merge. False merge prevented. Directed cycle established.
+              Cypher Corgi, you are the primary controller. The pattern is clear.
+              The case is closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       PARTIAL:
         sequence_id: ACADEMY_T02_CLOSING_PARTIAL
         transition_in: film-burn
@@ -410,15 +676,29 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The connection is useful, but the identity claim is unfinished.
+          caption: The detective explains why Cypher Corgi was merged with C. Corgi
+            but not with the unrelated similar name.
+          alt_text: The detective compares three Corgi identity records with the Academy
+            dog.
+          transcript: 'The detective explains why Cypher Corgi was merged with C.
+            Corgi but not with the unrelated similar name. DETECTIVE: I merged Cypher
+            Corgi with C. Corgi. The records point to one dog, not two. DETECTIVE:
+            And Cypher Corgi? A similar name, but a different identity. She stays
+            out of this. Partial outcome: The connection is useful, but the identity
+            claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_01-detective
             speaker: DETECTIVE
-            text: The edge points somewhere. It does not settle who.
+            text: I merged Cypher Corgi with C. Corgi. The records point to one dog,
+              not two.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -438,10 +718,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_partial_01-partner
-            speaker: PARTNER
-            text: Leave the candidate where review can find it.
-            appear_ms: 2600
+          - id: t2_closing_academy_t02_partial_01-detective
+            speaker: DETECTIVE
+            text: And Cypher Corgi? A similar name, but a different identity. She
+              stays out of this.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -453,24 +734,35 @@ sequences:
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_02.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The board keeps the ordinary explanation alive.
+          caption: The directed payment cycle shows Alpha, Beta and Gamma paying around
+            a circle.
+          alt_text: A chalkboard displays the directed Alpha-Beta-Gamma payment cycle.
+          transcript: 'The directed payment cycle shows Alpha, Beta and Gamma paying
+            around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
+            Alpha. The money ran in a circle. Partial outcome: The connection is useful,
+            but the identity claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_02-detective
             speaker: DETECTIVE
-            text: A good investigator can carry two hypotheses.
+            text: Alpha paid Beta. Beta paid Gamma. Gamma paid Alpha. The money ran
+              in a circle.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -490,39 +782,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_partial_02-partner
-            speaker: PARTNER
-            text: Even when one of them is less entertaining.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The lesson closes without forcing the last step.
+          caption: Shared administrative device and IP evidence strengthens the identity
+            link.
+          alt_text: Device and IP log boards show the same administrative device and
+            shared logins.
+          transcript: 'Shared administrative device and IP evidence strengthens the
+            identity link. DETECTIVE: Your logins also shared the same administrative
+            device and IP. Partial outcome: The connection is useful, but the identity
+            claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_03-detective
             speaker: DETECTIVE
-            text: Partial means the evidence still has room to work.
+            text: Your logins also shared the same administrative device and IP.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -542,10 +823,52 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_partial_03-partner
-            speaker: PARTNER
-            text: The biscuits remain unconvicted.
-            appear_ms: 2600
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism.
+          alt_text: The detective asks about Blue Bowl Bakery beside the bakery storefront.
+          transcript: 'Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism. DETECTIVE: What about the bakery? DETECTIVE:
+            Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
+            not a conviction. Partial outcome: The connection is useful, but the identity
+            claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_partial_04-detective
+            speaker: DETECTIVE
+            text: What about the bakery?
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t2_closing_academy_t02_partial_04-detective
+            speaker: DETECTIVE
+            text: Blue Bowl Bakery shared infrastructure, not the fraud. That is a
+              connection, not a conviction.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -557,6 +880,48 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle.
+          alt_text: A bakery board marks infrastructure as present but the fraud mechanism
+            as absent.
+          transcript: 'The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle. NARRATOR: Shared address, kiosk and network
+            are infrastructure. No control, no direct payments and no benefit: cleared.
+            Partial outcome: The connection is useful, but the identity claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_partial_05-narrator
+            speaker: NARRATOR
+            text: 'Shared address, kiosk and network are infrastructure. No control,
+              no direct payments and no benefit: cleared.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -564,6 +929,50 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T2_CLOSING_ACADEMY_T02_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle.
+          alt_text: The detective closes the circular-collar case beside the final
+            checklist.
+          transcript: 'The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle. DETECTIVE: Correct merge. False merge
+            prevented. Directed cycle established. Cypher Corgi, you are the primary
+            controller. The pattern is clear. The case is closed. Partial outcome:
+            The connection is useful, but the identity claim is unfinished.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_partial_06-detective
+            speaker: DETECTIVE
+            text: Correct merge. False merge prevented. Directed cycle established.
+              Cypher Corgi, you are the primary controller. The pattern is clear.
+              The case is closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       FAILED:
         sequence_id: ACADEMY_T02_CLOSING_FAILED
         transition_in: film-burn
@@ -571,15 +980,29 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The obvious connection becomes an unsupported verdict.
+          caption: The detective explains why Cypher Corgi was merged with C. Corgi
+            but not with the unrelated similar name.
+          alt_text: The detective compares three Corgi identity records with the Academy
+            dog.
+          transcript: 'The detective explains why Cypher Corgi was merged with C.
+            Corgi but not with the unrelated similar name. DETECTIVE: I merged Cypher
+            Corgi with C. Corgi. The records point to one dog, not two. DETECTIVE:
+            And Cypher Corgi? A similar name, but a different identity. She stays
+            out of this. Failed outcome: The obvious connection becomes an unsupported
+            verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_01-detective
             speaker: DETECTIVE
-            text: The shared address did not prove control.
+            text: I merged Cypher Corgi with C. Corgi. The records point to one dog,
+              not two.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -599,10 +1022,11 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_failed_01-partner
-            speaker: PARTNER
-            text: The map is not a courtroom.
-            appear_ms: 2600
+          - id: t2_closing_academy_t02_failed_01-detective
+            speaker: DETECTIVE
+            text: And Cypher Corgi? A similar name, but a different identity. She
+              stays out of this.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -614,24 +1038,35 @@ sequences:
               y: 100
             style: speech
             typewriter:
-              chars_per_second: 34
+              chars_per_second: 38
               cursor: true
             voice:
               enabled: true
               language: en-US
-              rate: 1.02
-              pitch: 1.08
+              rate: 0.96
+              pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_02.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
-          caption: The false positive inherits the whole story.
+          caption: The directed payment cycle shows Alpha, Beta and Gamma paying around
+            a circle.
+          alt_text: A chalkboard displays the directed Alpha-Beta-Gamma payment cycle.
+          transcript: 'The directed payment cycle shows Alpha, Beta and Gamma paying
+            around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
+            Alpha. The money ran in a circle. Failed outcome: The obvious connection
+            becomes an unsupported verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_02-detective
             speaker: DETECTIVE
-            text: We accused proximity because it was easier than reading the record.
+            text: Alpha paid Beta. Beta paid Gamma. Gamma paid Alpha. The money ran
+              in a circle.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -651,39 +1086,28 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_failed_02-partner
-            speaker: PARTNER
-            text: Then the record gets its turn.
-            appear_ms: 2600
-            visible_ms: 2600
-            position:
-              x: 56
-              y: 8
-              w: 37
-              h: 24
-            origin:
-              x: 15
-              y: 100
-            style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
-            voice:
-              enabled: true
-              language: en-US
-              rate: 1.02
-              pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The case remains open for a more careful comparison.
+          caption: Shared administrative device and IP evidence strengthens the identity
+            link.
+          alt_text: Device and IP log boards show the same administrative device and
+            shared logins.
+          transcript: 'Shared administrative device and IP evidence strengthens the
+            identity link. DETECTIVE: Your logins also shared the same administrative
+            device and IP. Failed outcome: The obvious connection becomes an unsupported
+            verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_03-detective
             speaker: DETECTIVE
-            text: Remove the accusation. Keep the link.
+            text: Your logins also shared the same administrative device and IP.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -703,10 +1127,52 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t2_closing_academy_t02_failed_03-partner
-            speaker: PARTNER
-            text: That is how the Academy teaches.
-            appear_ms: 2600
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism.
+          alt_text: The detective asks about Blue Bowl Bakery beside the bakery storefront.
+          transcript: 'Blue Bowl Bakery is investigated as shared infrastructure rather
+            than as the fraud mechanism. DETECTIVE: What about the bakery? DETECTIVE:
+            Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
+            not a conviction. Failed outcome: The obvious connection becomes an unsupported
+            verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_failed_04-detective
+            speaker: DETECTIVE
+            text: What about the bakery?
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t2_closing_academy_t02_failed_04-detective
+            speaker: DETECTIVE
+            text: Blue Bowl Bakery shared infrastructure, not the fraud. That is a
+              connection, not a conviction.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -718,6 +1184,48 @@ sequences:
               y: 100
             style: speech
             typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle.
+          alt_text: A bakery board marks infrastructure as present but the fraud mechanism
+            as absent.
+          transcript: 'The bakery is cleared because it has no control, direct payments
+            or benefit from the cycle. NARRATOR: Shared address, kiosk and network
+            are infrastructure. No control, no direct payments and no benefit: cleared.
+            Failed outcome: The obvious connection becomes an unsupported verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_failed_05-narrator
+            speaker: NARRATOR
+            text: 'Shared address, kiosk and network are infrastructure. No control,
+              no direct payments and no benefit: cleared.'
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
               chars_per_second: 34
               cursor: true
             voice:
@@ -725,3 +1233,47 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T2_CLOSING_ACADEMY_T02_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle.
+          alt_text: The detective closes the circular-collar case beside the final
+            checklist.
+          transcript: 'The close confirms the correct merge, prevents the false merge
+            and establishes the directed cycle. DETECTIVE: Correct merge. False merge
+            prevented. Directed cycle established. Cypher Corgi, you are the primary
+            controller. The pattern is clear. The case is closed. Failed outcome:
+            The obvious connection becomes an unsupported verdict.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t2_closing_academy_t02_failed_06-detective
+            speaker: DETECTIVE
+            text: Correct merge. False merge prevented. Directed cycle established.
+              Cypher Corgi, you are the primary controller. The pattern is clear.
+              The case is closed.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88

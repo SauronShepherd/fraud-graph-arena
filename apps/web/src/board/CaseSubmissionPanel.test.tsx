@@ -23,12 +23,10 @@ describe("CaseSubmissionPanel", () => {
     api.submitCase.mockReset();
   });
 
-  it("shows the economy and submits selected actors and claims with one retry key", async () => {
+  it("shows the economy and submits graph/typewriter selections with one retry key", async () => {
     api.submitCase.mockResolvedValue({ submission_id: "s1" });
-    render(<CaseSubmissionPanel workspace={workspace} graph={graph} />);
+    render(<CaseSubmissionPanel workspace={workspace} graph={graph} selectedSuspectIds={["P1"]} selectedClaimIds={["IDENTITY_MERGE"]} />);
     expect(screen.getByText(/3 credits left/i)).toBeVisible();
-    fireEvent.click(screen.getByLabelText(/Cipher P1/i));
-    fireEvent.click(screen.getByLabelText(/The matching contact pair/i));
     fireEvent.click(screen.getByRole("button", { name: "Submit investigation" }));
     await waitFor(() => expect(api.submitCase).toHaveBeenCalledOnce());
     expect(api.submitCase.mock.calls[0][1].suspect_record_ids).toEqual(["P1"]);
@@ -46,7 +44,7 @@ describe("CaseSubmissionPanel", () => {
     } as unknown as Workspace;
     render(<CaseSubmissionPanel workspace={packageWorkspace} graph={graph} />);
     expect(screen.getByText(/identity comparison costs 6 credits; graph analysis costs 5 credits/i)).toBeVisible();
-    expect(screen.getByLabelText(/Chester controls/i)).toBeVisible();
+    expect(screen.getByText(/Chester controls the reporting network/i)).toBeVisible();
   });
 
   it("explains an empty training board instead of offering an unsupported submission", () => {

@@ -18,6 +18,8 @@ class IntroCompletion(StrEnum):
     FINISHED = "FINISHED"
     SKIPPED = "SKIPPED"
 
+DEFAULT_TIME_REMAINING_SECONDS = 20 * 60
+
 
 @dataclass(frozen=True, slots=True)
 class Round:
@@ -31,6 +33,7 @@ class Round:
     started_at: datetime | None = None
     intro_completed_at: datetime | None = None
     credits_remaining: int = 0
+    time_remaining_seconds: int = DEFAULT_TIME_REMAINING_SECONDS
     version: int = 1
     submitted_at: datetime | None = None
     submission_id: str | None = None

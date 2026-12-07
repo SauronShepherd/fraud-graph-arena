@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/legacy-navigation-theme.mp3
+  url: /assets/legacy/audio/other-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,15 +34,22 @@ sequences:
     panels:
     - id: T1_OPENING_ACADEMY_T01_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01.png
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
-      caption: The Empty Bowl begins with a register that comes up short.
+      caption: Biscuit Corner is closing when a register discrepancy is reported.
+      alt_text: Rainy Biscuit Corner storefront at closing time.
+      transcript: 'Biscuit Corner is closing when a register discrepancy is reported.
+        NARRATOR: Biscuit Corner. Closing time.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t1_opening_academy_t01_01-detective
-        speaker: DETECTIVE
-        text: One hundred and twenty is missing from the total.
+      - id: t1_opening_academy_t01_01-narrator
+        speaker: NARRATOR
+        text: Biscuit Corner. Closing time.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -52,28 +59,6 @@ sequences:
           h: 24
         origin:
           x: 72
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t1_opening_academy_t01_01-partner
-        speaker: PARTNER
-        text: Missing from which total, and according to which record?
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
           y: 100
         style: speech
         typewriter:
@@ -86,15 +71,24 @@ sequences:
           pitch: 1.08
     - id: T1_OPENING_ACADEMY_T01_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_02.png
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
-      caption: The discrepancy sits between two ledgers and refuses to explain itself.
+      caption: Nell Newf asks the detective to investigate Register 2.
+      alt_text: Nell Newf speaks with the detective beside the register at Biscuit
+        Corner.
+      transcript: 'Nell Newf asks the detective to investigate Register 2. NELL NEWF:
+        Detective, thanks for coming so quickly. You said a register came up short?'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t1_opening_academy_t01_02-detective
-        speaker: DETECTIVE
-        text: A gap is a lead, not a confession.
+      - id: t1_opening_academy_t01_02-nell-newf
+        speaker: NELL NEWF
+        text: Detective, thanks for coming so quickly. You said a register came up
+          short?
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -104,28 +98,6 @@ sequences:
           h: 24
         origin:
           x: 72
-          y: 100
-        style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
-        voice:
-          enabled: true
-          language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t1_opening_academy_t01_02-partner
-        speaker: PARTNER
-        text: Then we follow the number before we follow a name.
-        appear_ms: 2600
-        visible_ms: 2600
-        position:
-          x: 56
-          y: 8
-          w: 37
-          h: 24
-        origin:
-          x: 15
           y: 100
         style: speech
         typewriter:
@@ -138,15 +110,25 @@ sequences:
           pitch: 1.08
     - id: T1_OPENING_ACADEMY_T01_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_03.png
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
-      caption: The same figure appears in a different column after the clock moves.
+      caption: The register is short by 120 BSC, with 700 counted against an expected
+        820.
+      alt_text: Nell and the detective compare the Register 2 total and the counted
+        amount.
+      transcript: 'The register is short by 120 BSC, with 700 counted against an expected
+        820. NELL NEWF: Register 2 is short by 120 BSC. DETECTIVE: How much should
+        have been there? NELL NEWF: 820. We counted 700.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
-      - id: t1_opening_academy_t01_03-detective
-        speaker: DETECTIVE
-        text: Chronology changes what a balance means.
+      - id: t1_opening_academy_t01_03-nell-newf
+        speaker: NELL NEWF
+        text: Register 2 is short by 120 BSC.
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -159,17 +141,17 @@ sequences:
           y: 100
         style: speech
         typewriter:
-          chars_per_second: 38
+          chars_per_second: 34
           cursor: true
         voice:
           enabled: true
           language: en-US
-          rate: 0.96
-          pitch: 0.88
-      - id: t1_opening_academy_t01_03-partner
-        speaker: PARTNER
-        text: The bowl is empty. The trail is not.
-        appear_ms: 2600
+          rate: 1.02
+          pitch: 1.08
+      - id: t1_opening_academy_t01_03-detective
+        speaker: DETECTIVE
+        text: How much should have been there?
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -178,6 +160,28 @@ sequences:
           h: 24
         origin:
           x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+      - id: t1_opening_academy_t01_03-nell-newf
+        speaker: NELL NEWF
+        text: 820. We counted 700.
+        appear_ms: 3900
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
           y: 100
         style: speech
         typewriter:
@@ -190,15 +194,26 @@ sequences:
           pitch: 1.08
     - id: T1_OPENING_ACADEMY_T01_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_04.png
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
-      caption: The Academy assigns the first reconciliation case.
+      caption: The evening-shift access record names Buster but does not yet prove
+        that he took the money.
+      alt_text: The detective and Nell discuss Buster Bulldog's access to Register
+        2.
+      transcript: 'The evening-shift access record names Buster but does not yet prove
+        that he took the money. DETECTIVE: Who worked the drawer? NELL NEWF: Buster
+        Bulldog handled the evening shift. Do you know if he took it? DETECTIVE: No.
+        I only know the numbers don''t match.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_04-detective
         speaker: DETECTIVE
-        text: We will count twice and accuse once—if the records allow it.
+        text: Who worked the drawer?
         appear_ms: 300
         visible_ms: 2600
         position:
@@ -218,10 +233,10 @@ sequences:
           language: en-US
           rate: 0.96
           pitch: 0.88
-      - id: t1_opening_academy_t01_04-partner
-        speaker: PARTNER
-        text: The safest suspect is still the unsupported conclusion.
-        appear_ms: 2600
+      - id: t1_opening_academy_t01_04-nell-newf
+        speaker: NELL NEWF
+        text: Buster Bulldog handled the evening shift. Do you know if he took it?
+        appear_ms: 2100
         visible_ms: 2600
         position:
           x: 56
@@ -240,6 +255,178 @@ sequences:
           language: en-US
           rate: 1.02
           pitch: 1.08
+      - id: t1_opening_academy_t01_04-detective
+        speaker: DETECTIVE
+        text: No. I only know the numbers don't match.
+        appear_ms: 3900
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+    - id: T1_OPENING_ACADEMY_T01_05
+      position: 5
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_05.png
+      duration_ms: 5600
+      transition: slide-left
+      effect: lamp-flicker
+      caption: Nell loads the opening records so the board can compare staff, register
+        activity and the missing amount.
+      alt_text: Opening records for the employee roster, register audit, closing reconciliation
+        and incident report lie on the desk.
+      transcript: 'Nell loads the opening records so the board can compare staff,
+        register activity and the missing amount. NELL NEWF: I loaded the opening
+        records into the case. These tell us who worked, what the register did, and
+        what was missing. DETECTIVE: Good. We start with what the board already shows.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t1_opening_academy_t01_05-nell-newf
+        speaker: NELL NEWF
+        text: I loaded the opening records into the case. These tell us who worked,
+          what the register did, and what was missing.
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+      - id: t1_opening_academy_t01_05-detective
+        speaker: DETECTIVE
+        text: Good. We start with what the board already shows.
+        appear_ms: 2100
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+    - id: T1_OPENING_ACADEMY_T01_06
+      position: 6
+      image_url: /assets/legacy/cases/fga16/T1_OPENING_ACADEMY_T01_01_06.png
+      duration_ms: 5600
+      transition: zoom
+      effect: still
+      caption: The detective refuses to make Buster a suspect before inspecting the
+        graph.
+      alt_text: The detective asks whether Buster is already a suspect while the opening
+        records remain visible.
+      transcript: 'The detective refuses to make Buster a suspect before inspecting
+        the graph. DETECTIVE: Is Buster already our suspect? NELL NEWF: Not yet. DETECTIVE:
+        Working Register 2 explains access. It does not prove guilt. Now we follow
+        the graph.'
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
+      art_fallback: false
+      bubbles:
+      - id: t1_opening_academy_t01_06-detective
+        speaker: DETECTIVE
+        text: Is Buster already our suspect?
+        appear_ms: 300
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
+      - id: t1_opening_academy_t01_06-nell-newf
+        speaker: NELL NEWF
+        text: Not yet.
+        appear_ms: 2100
+        visible_ms: 2600
+        position:
+          x: 56
+          y: 8
+          w: 37
+          h: 24
+        origin:
+          x: 15
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 1.02
+          pitch: 1.08
+      - id: t1_opening_academy_t01_06-detective
+        speaker: DETECTIVE
+        text: Working Register 2 explains access. It does not prove guilt. Now we
+          follow the graph.
+        appear_ms: 3900
+        visible_ms: 2600
+        position:
+          x: 5
+          y: 5
+          w: 37
+          h: 24
+        origin:
+          x: 72
+          y: 100
+        style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
+        voice:
+          enabled: true
+          language: en-US
+          rate: 0.96
+          pitch: 0.88
   closing:
     variants:
       EXCELLENT:
@@ -249,15 +436,27 @@ sequences:
         panels:
         - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_EXCELLENT_01.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The missing amount is reconciled without inventing a culprit.
+          caption: The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2.
+          alt_text: The detective and Nell stand beside the investigation board and
+            the four opening records.
+          transcript: 'The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2. DETECTIVE: All right. The case opens with four
+            records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
+            2. That tells you who was around the drawer. Excellent outcome: The missing
+            amount is reconciled without inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_01-detective
             speaker: DETECTIVE
-            text: The supported claim names the discrepancy and its path.
+            text: All right. The case opens with four records.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -277,10 +476,75 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_excellent_01-partner
-            speaker: PARTNER
-            text: The ledger can breathe again.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_excellent_01-detective
+            speaker: DETECTIVE
+            text: Buster Bulldog. Nell Newf. Biscuit Corner. Register 2. That tells
+              you who was around the drawer.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_02
+          position: 2
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_02.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount.
+          alt_text: The detective and Nell distinguish context from proof beside the
+            case board.
+          transcript: 'Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount. NELL NEWF: Yes, it shows
+            context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
+            tied to the missing 120 BSC. NELL NEWF: Exactly. Excellent outcome: The
+            missing amount is reconciled without inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_excellent_02-nell-newf
+            speaker: NELL NEWF
+            text: Yes, it shows context.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_excellent_02-nell-newf
+            speaker: NELL NEWF
+            text: But context is not proof.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -299,18 +563,10 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_02
-          position: 2
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_EXCELLENT_02.png
-          duration_ms: 5600
-          transition: zoom
-          effect: still
-          caption: The records separate movement from responsibility.
-          bubbles:
           - id: t1_closing_academy_t01_excellent_02-detective
             speaker: DETECTIVE
-            text: The number travelled; the evidence tells us who authorised what.
-            appear_ms: 300
+            text: So we need records tied to the missing 120 BSC.
+            appear_ms: 3900
             visible_ms: 2600
             position:
               x: 5
@@ -329,10 +585,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_excellent_02-partner
-            speaker: PARTNER
-            text: That distinction keeps the innocent in frame.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_excellent_02-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 5700
             visible_ms: 2600
             position:
               x: 56
@@ -353,15 +609,24 @@ sequences:
               pitch: 1.08
         - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_EXCELLENT_03.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The first Academy receipt is stamped.
+          caption: The detective asks Genie for records connected to the 120 BSC shortage.
+          alt_text: The detective types a precise Genie question at the case desk.
+          transcript: 'The detective asks Genie for records connected to the 120 BSC
+            shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
+            shortage. NARRATOR: A precise question. Excellent outcome: The missing
+            amount is reconciled without inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_03-detective
             speaker: DETECTIVE
-            text: The bowl is accounted for. The question stays honest.
+            text: Genie, show the records connected to the 120 BSC shortage.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -381,10 +646,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_excellent_03-partner
-            speaker: PARTNER
-            text: A small case with a proper ending.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_excellent_03-narrator
+            speaker: NARRATOR
+            text: A precise question.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -403,6 +668,177 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The records form a chain from login to drawer opening, shortage
+            and admission.
+          alt_text: The detective and Nell inspect the four-record chain that turns
+            access into a testable lead.
+          transcript: 'The records form a chain from login to drawer opening, shortage
+            and admission. DETECTIVE: Now we have a chain. Not just a suspect. Excellent
+            outcome: The missing amount is reconciled without inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_excellent_04-detective
+            speaker: DETECTIVE
+            text: Now we have a chain. Not just a suspect.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft.
+          alt_text: A timeline board connects Buster's login, the manual drawer opening,
+            the shortage and his admission message.
+          transcript: 'Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft. DETECTIVE: First, Buster
+            logs into Register 2. Later, the drawer is opened with no sale. At closing,
+            the till is 120 BSC short. The next morning, Buster sends a message admitting
+            he took the 120. Excellent outcome: The missing amount is reconciled without
+            inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_excellent_05-detective
+            speaker: DETECTIVE
+            text: First, Buster logs into Register 2. Later, the drawer is opened
+              with no sale. At closing, the till is 120 BSC short. The next morning,
+              Buster sends a message admitting he took the 120.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_EXCELLENT_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion.
+          alt_text: The detective holds Buster's admission while Nell stands beside
+            the connected records.
+          transcript: 'The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion. DETECTIVE: The graph gives
+            you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
+            That makes Buster our culprit—and clears you. Case T1 begins. Excellent
+            outcome: The missing amount is reconciled without inventing a culprit.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_excellent_06-detective
+            speaker: DETECTIVE
+            text: The graph gives you access, action, loss and admission.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t1_closing_academy_t01_excellent_06-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_excellent_06-detective
+            speaker: DETECTIVE
+            text: That makes Buster our culprit—and clears you. Case T1 begins.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       PARTIAL:
         sequence_id: ACADEMY_T01_CLOSING_PARTIAL
         transition_in: film-burn
@@ -410,15 +846,27 @@ sequences:
         panels:
         - id: T1_CLOSING_ACADEMY_T01_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_PARTIAL_01.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The discrepancy is located, but one transfer remains unresolved.
+          caption: The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2.
+          alt_text: The detective and Nell stand beside the investigation board and
+            the four opening records.
+          transcript: 'The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2. DETECTIVE: All right. The case opens with four
+            records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
+            2. That tells you who was around the drawer. Partial outcome: The discrepancy
+            is located, but one transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_01-detective
             speaker: DETECTIVE
-            text: We found the edge of the trail.
+            text: All right. The case opens with four records.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -438,10 +886,75 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_partial_01-partner
-            speaker: PARTNER
-            text: Do not paint the missing part with confidence.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_partial_01-detective
+            speaker: DETECTIVE
+            text: Buster Bulldog. Nell Newf. Biscuit Corner. Register 2. That tells
+              you who was around the drawer.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_PARTIAL_02
+          position: 2
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_02.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount.
+          alt_text: The detective and Nell distinguish context from proof beside the
+            case board.
+          transcript: 'Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount. NELL NEWF: Yes, it shows
+            context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
+            tied to the missing 120 BSC. NELL NEWF: Exactly. Partial outcome: The
+            discrepancy is located, but one transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_partial_02-nell-newf
+            speaker: NELL NEWF
+            text: Yes, it shows context.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_partial_02-nell-newf
+            speaker: NELL NEWF
+            text: But context is not proof.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -460,18 +973,10 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T1_CLOSING_ACADEMY_T01_PARTIAL_02
-          position: 2
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_PARTIAL_02.png
-          duration_ms: 5600
-          transition: zoom
-          effect: still
-          caption: The file records a useful direction and an open balance.
-          bubbles:
           - id: t1_closing_academy_t01_partial_02-detective
             speaker: DETECTIVE
-            text: The evidence supports review, not a final accusation.
-            appear_ms: 300
+            text: So we need records tied to the missing 120 BSC.
+            appear_ms: 3900
             visible_ms: 2600
             position:
               x: 5
@@ -490,10 +995,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_partial_02-partner
-            speaker: PARTNER
-            text: A good ledger knows when to leave a blank.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_partial_02-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 5700
             visible_ms: 2600
             position:
               x: 56
@@ -514,15 +1019,24 @@ sequences:
               pitch: 1.08
         - id: T1_CLOSING_ACADEMY_T01_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_PARTIAL_03.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The bowl waits for the next reconciliation.
+          caption: The detective asks Genie for records connected to the 120 BSC shortage.
+          alt_text: The detective types a precise Genie question at the case desk.
+          transcript: 'The detective asks Genie for records connected to the 120 BSC
+            shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
+            shortage. NARRATOR: A precise question. Partial outcome: The discrepancy
+            is located, but one transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_03-detective
             speaker: DETECTIVE
-            text: Partial is still a result when it is precise.
+            text: Genie, show the records connected to the 120 BSC shortage.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -542,10 +1056,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_partial_03-partner
-            speaker: PARTNER
-            text: The number will still be there tomorrow.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_partial_03-narrator
+            speaker: NARRATOR
+            text: A precise question.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -564,6 +1078,177 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T1_CLOSING_ACADEMY_T01_PARTIAL_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The records form a chain from login to drawer opening, shortage
+            and admission.
+          alt_text: The detective and Nell inspect the four-record chain that turns
+            access into a testable lead.
+          transcript: 'The records form a chain from login to drawer opening, shortage
+            and admission. DETECTIVE: Now we have a chain. Not just a suspect. Partial
+            outcome: The discrepancy is located, but one transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_partial_04-detective
+            speaker: DETECTIVE
+            text: Now we have a chain. Not just a suspect.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_PARTIAL_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft.
+          alt_text: A timeline board connects Buster's login, the manual drawer opening,
+            the shortage and his admission message.
+          transcript: 'Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft. DETECTIVE: First, Buster
+            logs into Register 2. Later, the drawer is opened with no sale. At closing,
+            the till is 120 BSC short. The next morning, Buster sends a message admitting
+            he took the 120. Partial outcome: The discrepancy is located, but one
+            transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_partial_05-detective
+            speaker: DETECTIVE
+            text: First, Buster logs into Register 2. Later, the drawer is opened
+              with no sale. At closing, the till is 120 BSC short. The next morning,
+              Buster sends a message admitting he took the 120.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_PARTIAL_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion.
+          alt_text: The detective holds Buster's admission while Nell stands beside
+            the connected records.
+          transcript: 'The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion. DETECTIVE: The graph gives
+            you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
+            That makes Buster our culprit—and clears you. Case T1 begins. Partial
+            outcome: The discrepancy is located, but one transfer remains unresolved.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_partial_06-detective
+            speaker: DETECTIVE
+            text: The graph gives you access, action, loss and admission.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t1_closing_academy_t01_partial_06-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_partial_06-detective
+            speaker: DETECTIVE
+            text: That makes Buster our culprit—and clears you. Case T1 begins.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
       FAILED:
         sequence_id: ACADEMY_T01_CLOSING_FAILED
         transition_in: film-burn
@@ -571,15 +1256,27 @@ sequences:
         panels:
         - id: T1_CLOSING_ACADEMY_T01_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_FAILED_01.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
-          caption: The first total was trusted too quickly.
+          caption: The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2.
+          alt_text: The detective and Nell stand beside the investigation board and
+            the four opening records.
+          transcript: 'The case opens with four records linking Buster, Nell, Biscuit
+            Corner and Register 2. DETECTIVE: All right. The case opens with four
+            records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
+            2. That tells you who was around the drawer. Failed outcome: The first
+            total was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_01-detective
             speaker: DETECTIVE
-            text: The board rejects a conclusion built on one column.
+            text: All right. The case opens with four records.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -599,10 +1296,75 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_failed_01-partner
-            speaker: PARTNER
-            text: Then we read the neighbouring records.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_failed_01-detective
+            speaker: DETECTIVE
+            text: Buster Bulldog. Nell Newf. Biscuit Corner. Register 2. That tells
+              you who was around the drawer.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_FAILED_02
+          position: 2
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_02.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount.
+          alt_text: The detective and Nell distinguish context from proof beside the
+            case board.
+          transcript: 'Nell agrees that the records show context, while the detective
+            insists on records tied to the missing amount. NELL NEWF: Yes, it shows
+            context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
+            tied to the missing 120 BSC. NELL NEWF: Exactly. Failed outcome: The first
+            total was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_failed_02-nell-newf
+            speaker: NELL NEWF
+            text: Yes, it shows context.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_failed_02-nell-newf
+            speaker: NELL NEWF
+            text: But context is not proof.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -621,18 +1383,10 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
-        - id: T1_CLOSING_ACADEMY_T01_FAILED_02
-          position: 2
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_FAILED_02.png
-          duration_ms: 5600
-          transition: zoom
-          effect: still
-          caption: The missing amount becomes a shortcut to the wrong actor.
-          bubbles:
           - id: t1_closing_academy_t01_failed_02-detective
             speaker: DETECTIVE
-            text: A discrepancy is not a verdict about proximity.
-            appear_ms: 300
+            text: So we need records tied to the missing 120 BSC.
+            appear_ms: 3900
             visible_ms: 2600
             position:
               x: 5
@@ -651,10 +1405,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_failed_02-partner
-            speaker: PARTNER
-            text: The Academy marks the leap in red—not the dog.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_failed_02-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 5700
             visible_ms: 2600
             position:
               x: 56
@@ -675,15 +1429,24 @@ sequences:
               pitch: 1.08
         - id: T1_CLOSING_ACADEMY_T01_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_FAILED_03.png
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
-          caption: The lesson returns to the empty bowl.
+          caption: The detective asks Genie for records connected to the 120 BSC shortage.
+          alt_text: The detective types a precise Genie question at the case desk.
+          transcript: 'The detective asks Genie for records connected to the 120 BSC
+            shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
+            shortage. NARRATOR: A precise question. Failed outcome: The first total
+            was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_03-detective
             speaker: DETECTIVE
-            text: Start with the number. Follow it all the way.
+            text: Genie, show the records connected to the 120 BSC shortage.
             appear_ms: 300
             visible_ms: 2600
             position:
@@ -703,10 +1466,10 @@ sequences:
               language: en-US
               rate: 0.96
               pitch: 0.88
-          - id: t1_closing_academy_t01_failed_03-partner
-            speaker: PARTNER
-            text: No crumbs, no shortcuts.
-            appear_ms: 2600
+          - id: t1_closing_academy_t01_failed_03-narrator
+            speaker: NARRATOR
+            text: A precise question.
+            appear_ms: 2100
             visible_ms: 2600
             position:
               x: 56
@@ -725,3 +1488,173 @@ sequences:
               language: en-US
               rate: 1.02
               pitch: 1.08
+        - id: T1_CLOSING_ACADEMY_T01_FAILED_04
+          position: 4
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_04.png
+          duration_ms: 5600
+          transition: fade
+          effect: rain
+          caption: The records form a chain from login to drawer opening, shortage
+            and admission.
+          alt_text: The detective and Nell inspect the four-record chain that turns
+            access into a testable lead.
+          transcript: 'The records form a chain from login to drawer opening, shortage
+            and admission. DETECTIVE: Now we have a chain. Not just a suspect. Failed
+            outcome: The first total was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_failed_04-detective
+            speaker: DETECTIVE
+            text: Now we have a chain. Not just a suspect.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_FAILED_05
+          position: 5
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_05.png
+          duration_ms: 5600
+          transition: slide-left
+          effect: lamp-flicker
+          caption: Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft.
+          alt_text: A timeline board connects Buster's login, the manual drawer opening,
+            the shortage and his admission message.
+          transcript: 'Buster logs in, the drawer opens with no sale, the till closes
+            short and a next-day message admits the theft. DETECTIVE: First, Buster
+            logs into Register 2. Later, the drawer is opened with no sale. At closing,
+            the till is 120 BSC short. The next morning, Buster sends a message admitting
+            he took the 120. Failed outcome: The first total was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_failed_05-detective
+            speaker: DETECTIVE
+            text: First, Buster logs into Register 2. Later, the drawer is opened
+              with no sale. At closing, the till is 120 BSC short. The next morning,
+              Buster sends a message admitting he took the 120.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+        - id: T1_CLOSING_ACADEMY_T01_FAILED_06
+          position: 6
+          image_url: /assets/legacy/cases/fga16/T1_CLOSING_ACADEMY_T01_01_06.png
+          duration_ms: 5600
+          transition: zoom
+          effect: still
+          caption: The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion.
+          alt_text: The detective holds Buster's admission while Nell stands beside
+            the connected records.
+          transcript: 'The graph exposes access, action, loss and admission, clearing
+            Nell and supporting the Buster conclusion. DETECTIVE: The graph gives
+            you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
+            That makes Buster our culprit—and clears you. Case T1 begins. Failed outcome:
+            The first total was trusted too quickly.'
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
+          art_fallback: false
+          bubbles:
+          - id: t1_closing_academy_t01_failed_06-detective
+            speaker: DETECTIVE
+            text: The graph gives you access, action, loss and admission.
+            appear_ms: 300
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88
+          - id: t1_closing_academy_t01_failed_06-nell-newf
+            speaker: NELL NEWF
+            text: Exactly.
+            appear_ms: 2100
+            visible_ms: 2600
+            position:
+              x: 56
+              y: 8
+              w: 37
+              h: 24
+            origin:
+              x: 15
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 1.02
+              pitch: 1.08
+          - id: t1_closing_academy_t01_failed_06-detective
+            speaker: DETECTIVE
+            text: That makes Buster our culprit—and clears you. Case T1 begins.
+            appear_ms: 3900
+            visible_ms: 2600
+            position:
+              x: 5
+              y: 5
+              w: 37
+              h: 24
+            origin:
+              x: 72
+              y: 100
+            style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
+            voice:
+              enabled: true
+              language: en-US
+              rate: 0.96
+              pitch: 0.88

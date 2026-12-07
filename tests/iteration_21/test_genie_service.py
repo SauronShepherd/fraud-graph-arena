@@ -9,6 +9,7 @@ from fraud_graph_arena.genie import (
     ExecutionTarget,
     ExternalGenieBackend,
     GenieApplicationService,
+    GenieMode,
     GenieRequest,
     GenieStatus,
     LakebaseSqlBackend,
@@ -60,6 +61,48 @@ def test_local_first_never_calls_live_genie_for_a_safe_command() -> None:
     assert response.status == GenieStatus.COMPLETED
     assert response.provenance["genie_called"] is False
     assert response.operations[0].backend == "LOCAL_EMULATOR"
+
+
+def test_four_player_modes_are_explicit_and_local_modes_keep_their_cumulative_route() -> None:
+    expected = {
+        GenieMode.NORMAL: "LOCAL_FAST_PATH",
+        GenieMode.GRAPHFRAMES: "GRAPHFRAMES_LOCAL_FAST_PATH",
+        GenieMode.ZINGG: "ZINGG_LOCAL_FAST_PATH",
+    }
+    for mode, route in expected.items():
+        response = GenieApplicationService().execute(
+            GenieRequest("List all relationships", mode=mode, request_id=f"mode-{mode.lower()}")
+        )
+        assert response.status == GenieStatus.COMPLETED
+        assert response.operations[0].route == route
+        assert response.operations[0].backend == "LOCAL_EMULATOR"
+        assert response.operations[0].provenance["query_mode"] == mode
+
+
+def test_genie_mode_does_not_silently_use_the_local_emulator_when_remote_is_missing() -> None:
+    response = GenieApplicationService().execute(
+        GenieRequest("How many records are there?", mode=GenieMode.GENIE, request_id="mode-genie-missing")
+    )
+
+    assert response.status == GenieStatus.UNAVAILABLE
+    assert response.operations[0].backend == "NONE"
+    assert response.operations[0].error_code == "GENIE_BACKEND_NOT_CONFIGURED"
+
+
+def test_genie_mode_uses_the_remote_provider_even_for_a_local_safe_question() -> None:
+    provider = Provider({
+        "status": "SUCCEEDED",
+        "columns": ["case_id", "record_count"],
+        "rows": [{"case_id": "FGA_CASE_01", "record_count": 2}],
+        "intent": {"operation": "COUNT", "subject": "RECORDS", "case_id": "FGA_CASE_01"},
+    })
+    response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
+        GenieRequest("How many records are there?", mode=GenieMode.GENIE, request_id="mode-genie-remote")
+    )
+
+    assert response.status == GenieStatus.COMPLETED
+    assert response.operations[0].backend == "EXTERNAL_GENIE"
+    assert provider.calls == [("How many records are there", "mode-genie-remote")]
 
 
 def test_legacy_emulator_entry_point_uses_the_same_sql_and_row_shape() -> None:

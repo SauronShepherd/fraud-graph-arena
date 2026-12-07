@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from uuid import uuid4
 from fraud_graph_arena.rounds.domain import IntroCompletion
 
 from fraud_graph_arena.web.api_models import (
@@ -20,7 +21,7 @@ from fraud_graph_arena.web.api_models import (
     GenieQueryRequest, GenieQueryResponse,
 )
 from fraud_graph_arena.web.mappers import map_closing, map_opening, map_round, map_workspace
-from fraud_graph_arena.genie import ExecutionTarget, GenieRequest
+from fraud_graph_arena.genie import ExecutionTarget, GenieMode, GenieRequest
 
 def _identity_required(request: Request) -> bool:
     settings = request.app.state.container.settings
@@ -85,6 +86,7 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
     genie_request = GenieRequest(
         command=payload.question,
         target=ExecutionTarget(payload.target),
+        mode=GenieMode(payload.mode),
         case_id=round_.case_id,
         case_version=round_.case_version,
         max_operations=payload.max_operations,
@@ -93,6 +95,34 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
     recorder = request.app.state.observability
     with recorder.bind(round_id=round_id, path_id=str(round_.path_id), case_id=round_.case_id):
         result = request.app.state.container.genie.execute(genie_request)
+    # A successful query is the only billable interaction. Failed or
+    # misunderstood commands remain free, as required by the playable rules.
+    if str(result.status).upper() == "COMPLETED":
+        cost, minutes = {
+            "NORMAL": (1, 1),
+            "GRAPHFRAMES": (2, 2),
+            "ZINGG": (3, 3),
+            "GENIE": (4, 4),
+        }[payload.mode]
+        # Successful Genie commands are ordinary paid investigation events:
+        # keep the fast balance snapshot and the durable economy ledger in
+        # sync so the resolution screen can reconstruct the whole history.
+        idempotency_key = getattr(request.state, "correlation_id", None) or str(uuid4())
+        request_hash = request.app.state.container.economy.request_hash({
+            "action": "GENIE_QUERY",
+            "question": payload.question,
+            "target": payload.target,
+            "mode": payload.mode,
+        })
+        reservation = request.app.state.container.economy.reserve(
+            round_id,
+            "GENIE_QUERY",
+            idempotency_key,
+            request_hash,
+            cost=cost,
+            minutes=minutes,
+        )
+        request.app.state.container.economy.settle(reservation, result)
     return GenieQueryResponse.model_validate(result.to_dict())
 
 
