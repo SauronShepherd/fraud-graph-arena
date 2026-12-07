@@ -1,6 +1,6 @@
 # Fraud Graph Arena
 
-This repository contains the Fraud Graph Arena implementation built across the cumulative historical FGA-00…FGA-23 branch line. The published article sequence is FGA 00–20 and FGA 22–24: FGA 21 is a historical numbering gap, not an unimplemented case. The current editorial sequence places panel timing in FGA 16, Academy qualification in FGA 17, local Genie in FGA 18, Databricks Genie in FGA 19, SQLite in FGA 20, observability in FGA 22, release engineering in FGA 23 and the MVP retrospective in FGA 24. The stored Genie qualification uses profile `fga_sdg`; older receipts may retain their historical profile label. Neither receipt is presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
+This repository contains the Fraud Graph Arena implementation built across the cumulative historical FGA-00…FGA-23 branch line. The published article sequence is now contiguous from FGA 00 through FGA 23. The current editorial sequence places panel timing in FGA 16, Academy qualification in FGA 17, local Genie in FGA 18, Databricks Genie in FGA 19, SQLite in FGA 20, observability in FGA 21, release engineering in FGA 22 and the MVP retrospective in FGA 23. The stored Genie qualification uses profile `fga_sdg`; older receipts may retain their historical profile label. Neither receipt is presented as proof that GraphFrames, Zingg or the hidden evaluator executed in a SQL Warehouse.
 
 ## Playable result
 
@@ -71,12 +71,12 @@ The final acceptance receipt keeps delivered behaviour, deferred scope and unqua
 - Python, React component, screen-system and Playwright qualification tests;
 - versioned declarative screen definitions with schema and graph validation;
 - centralized navigation, cancellable screen data loading, semantic actions, lifecycle hooks and transition effects.
-- FGA-22 structured observability with request correlation, safe traces, aggregate metrics, frontend error boundaries and declarative instrumentation selection (implemented in the historical FGA-18 test directory);
+- FGA-21 structured observability with request correlation, safe traces, aggregate metrics, frontend error boundaries and declarative instrumentation selection (implemented in the historical FGA-18 test directory);
 - separate observability events from player-visible investigation history, with redaction and sync/async behaviour-preservation tests;
-- FGA-23 release bindings for frontend, backend, migrations, case packages, graph assets and analytics jobs (implemented in the historical FGA-19 test directory);
+- FGA-22 release bindings for frontend, backend, migrations, case packages, graph assets and analytics jobs (implemented in the historical FGA-19 test directory);
 - immutable round/package version binding with forward-only SQLite migration and bind-or-freeze compatibility;
 - machine-readable release manifests, explicit CI stages and a local promotion/rollback drill that keeps data rollback separate;
-- FGA-24 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions (implemented by the historical FGA-20 acceptance scripts);
+- FGA-23 machine-readable MVP acceptance, plan-versus-reality evidence and explicit next-season exclusions (implemented by the historical FGA-20 acceptance scripts);
 - FGA-18 local-first Genie routing, deterministic emulator, grouped English corpus and safe SQL contract;
 - FGA-19 Databricks Genie polling, attachment normalization, budget/error boundaries and qualification manifest;
 - Canonical Model v1 packages, typed registry, registered converters and strict package validation;
@@ -145,7 +145,7 @@ The Databricks deployment is the only remote persistence path: set
 `FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
 install the optional `lakebase` dependency group.
 
-## Run the observability smoke (article FGA 22; historical implementation FGA-18)
+## Run the observability smoke (article FGA 21; historical implementation FGA-18)
 
 The observability recorder is deliberately local and in-process. It follows one
 training action through the HTTP boundary, selected domain methods, SQLite
@@ -165,7 +165,7 @@ instrumentation catalogue selects registered instrumentation IDs; it never
 contains Python code or executable expressions. Logs, metrics, traces and
 game-event history remain separate surfaces.
 
-## Run the release candidate checks (article FGA 23; historical implementation FGA-19)
+## Run the release candidate checks (article FGA 22; historical implementation FGA-19)
 
 FGA-19 treats a release as a compatible set of immutable units. The generated
 manifest hashes the frontend, Python backend, migration, case-package, graph
@@ -193,7 +193,7 @@ boundary in `sda_dev.sandbox`. It does not mutate a publication or query
 protected truth. The local release manifest, SQLite
 migration and rollback pointer remain local evidence.
 
-## Run the MVP acceptance (article FGA 24; historical implementation FGA-20)
+## Run the MVP acceptance (article FGA 23; historical implementation FGA-20)
 
 The retrospective turns the preceding receipts into one evidence-backed MVP report:
 

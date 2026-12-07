@@ -70,6 +70,10 @@ export interface RoundSummary {
   version: number;
   submitted_at: string | null;
   submission_id: string | null;
+  score?: number;
+  frauds_found?: number;
+  time_remaining_seconds?: number;
+  money_remaining?: number;
 }
 
 export interface ComicPage {
@@ -151,6 +155,26 @@ export interface Workspace {
   claim_options: EvidenceClaimOption[];
   submission_available: boolean;
   graph: Graph;
+}
+export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "DATABRICKS_SQL" | "GENIE";
+export interface GenieOperation {
+  operation_id: string;
+  command: string;
+  status: string;
+  route: string;
+  backend: string;
+  explanation: string | null;
+  columns: string[];
+  rows: Array<Record<string, unknown>>;
+  error_code?: string | null;
+}
+export interface GenieQueryResponse {
+  request_id: string;
+  contract_version: string;
+  status: string;
+  route: string;
+  operations: GenieOperation[];
+  explanation: string | null;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
 export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; }

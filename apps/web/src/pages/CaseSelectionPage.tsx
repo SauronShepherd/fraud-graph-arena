@@ -31,56 +31,65 @@ export function CaseSelectionPage() {
   if (problem || loadProblem) return <ProblemPanel problem={problem ?? loadProblem!} onRetry={loadProblem ? retry : undefined} />;
   if (!section) return <Loading message="Opening the catalogue…" />;
   const selectionArt = LEGACY_SELECTION_ART.cases[section.path.id as keyof typeof LEGACY_SELECTION_ART.cases];
+  const casesOutsideAcademyArtwork = section.path.id === "DETECTIVE_ACADEMY"
+    ? section.cases.filter((caseItem) => caseItem.id === "ACADEMY_001")
+    : [];
+  const casesInArtwork = section.cases.filter((caseItem) => !casesOutsideAcademyArtwork.includes(caseItem));
+
+  const screenClass = section.path.id.toLowerCase().replaceAll("_", "-");
 
   return (
-    <main className="panel">
-      <p className="eyebrow">Step 2 of 4 · {section.path.name}</p>
-      <h1>{section.path.ranked ? "Choose a case file" : "Choose a training file"}</h1>
-      <p>{section.path.ranked ? "Open a published investigation and carry its declared difficulty, evidence and economy into the shared engine." : "Academy content teaches the real mechanics without exposing the ranked mysteries."}</p>
-      {selectionArt ? <figure className="selection-art-frame">
-        <img src={selectionArt} alt={`Historical case catalogue for ${section.path.name}.`} />
-        <figcaption>Historical case catalogue reviewed from the legacy game build.</figcaption>
-      </figure> : null}
-      {section.academy_curriculum && <section className="academy-curriculum" aria-labelledby="academy-curriculum-title">
-        <div className="academy-curriculum__header">
-          <div><p className="eyebrow">FGA-16 · machine-checked field manual</p><h2 id="academy-curriculum-title">Academy qualification track</h2></div>
-          <span className="academy-curriculum__count">{section.academy_curriculum.scenario_count} mechanics · one complete loop</span>
-        </div>
-        <p>Practice the same boundaries the automated suite checks: selection, evidence, resources, review and the final receipt.</p>
-        <ol className="academy-curriculum__list">
-          {section.academy_curriculum.scenarios.map((scenario) => <li key={scenario.scenario_id}>
-            <div><strong>{scenario.title}</strong><small>{scenario.mechanic.replaceAll("_", " ")}</small></div>
-            <p>{scenario.learning_objective}</p>
-            <span>{scenario.tutorial_guidance[0]}</span>
-          </li>)}
-        </ol>
-      </section>}
-      {section.cases.length === 0 ? (
-        <section className="empty-state">
-          <h2>No published cases yet</h2>
-          <p>{section.path.access_message}</p>
-          <ScreenLink className="button secondary" to="/paths">Choose another path</ScreenLink>
-        </section>
-      ) : (
-        <div className="card-grid" aria-label={`${section.path.name} cases`}>
-          {section.cases.map((caseItem) => (
-            <article className="case-card" key={caseItem.id}>
-              <p className="eyebrow">{caseItem.id}</p>
-              <h2>{caseItem.name}</h2>
-              <p>{caseItem.description}</p>
-              <p>Status: <strong>{caseItem.status}</strong></p>
+    <main className={`selection-screen selection-screen--cases selection-screen--${screenClass}`} aria-labelledby="case-selection-title">
+      <div className="selection-stage">
+        <div className="selection-artboard">
+          {selectionArt ? <img className="selection-stage__art" src={selectionArt} alt={`Case dossiers for ${section.path.name}.`} /> : null}
+          <div className="selection-stage__veil" aria-hidden="true" />
+          <header className="selection-heading">
+            <p className="eyebrow">Step 2 of 4 · {section.path.name}</p>
+            <h1 id="case-selection-title">{section.path.ranked ? "Choose a case file" : "Choose a training file"}</h1>
+            <p>Hover a dossier to read its brief. Click the lit area to open it.</p>
+          </header>
+          <ScreenLink className="selection-back-button" to="/paths" aria-label="Back to investigation paths"><span className="selection-back-button__paw" aria-hidden="true">🐾</span><span className="selection-back-button__copy"><small>CASE FILES</small><strong>Return to paths</strong></span></ScreenLink>
+          {section.academy_curriculum && <section className="selection-brief" aria-labelledby="academy-curriculum-title">
+            <p className="eyebrow">FGA-16 · machine-checked field manual</p>
+            <h2 id="academy-curriculum-title">Academy qualification track</h2>
+            <p>{section.academy_curriculum.scenario_count} mechanics · one complete loop</p>
+          </section>}
+          {section.cases.length === 0 ? (
+            <section className="selection-empty">
+              <h2>No published cases yet</h2>
+              <p>{section.path.access_message}</p>
+              <ScreenLink className="button secondary" to="/paths">Choose another path</ScreenLink>
+            </section>
+          ) : (
+          <div className="selection-hotspots selection-hotspots--cases" aria-label={`${section.path.name} cases`}>
+            {casesOutsideAcademyArtwork.map((caseItem) => (
               <button
-                className="button"
+                className="sr-only"
+                key={caseItem.id}
                 type="button"
                 disabled={caseItem.status !== "OPEN" || openingCase !== null || transitionLocked}
                 onClick={() => void openCase(caseItem.id)}
               >
-                {openingCase === caseItem.id ? "Carrying the case file…" : section.path.ranked ? "Open case file" : "Open training case"}
+                {caseItem.id} · {caseItem.name} · {openingCase === caseItem.id ? "Carrying the case file…" : caseItem.status === "OPEN" ? "Open training case" : `Case ${caseItem.status.toLowerCase()}`}
               </button>
-            </article>
-          ))}
+            ))}
+            {casesInArtwork.map((caseItem, index) => (
+              <article className={`selection-case selection-case--slot-${index + 1}`} key={caseItem.id}>
+                <button
+                  className={`selection-hotspot selection-hotspot--case-${index + 1}`}
+                  type="button"
+                  aria-label={`${caseItem.id}. ${caseItem.name}. ${caseItem.description}. ${openingCase === caseItem.id ? "Carrying the case file" : caseItem.status === "OPEN" ? section.path.ranked ? "Open case file" : "Open training case" : `Case ${caseItem.status.toLowerCase()}`}`}
+                  disabled={caseItem.status !== "OPEN" || openingCase !== null || transitionLocked}
+                  onClick={() => void openCase(caseItem.id)}
+                />
+              </article>
+            ))}
+          </div>
+        )}
+          <p className="selection-hint" role="status">{section.cases.filter((item) => item.status === "OPEN").length} dossiers open · hover to reveal the investigator’s note</p>
         </div>
-      )}
+      </div>
     </main>
   );
 }

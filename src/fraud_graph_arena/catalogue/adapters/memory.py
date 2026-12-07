@@ -55,7 +55,13 @@ class InMemoryCatalogueRepository:
                 access_message="Senior Dog cases are open. The obvious story is only a lead.",
             ),
         )
-        self._cases = tuple(package.summary() for package in self.package_registry.published())
+        self._cases = tuple(
+            package.summary()
+            for package in sorted(
+                self.package_registry.published(),
+                key=lambda package: (package.path_id.value, package.case_order, package.case_id),
+            )
+        )
 
     def list_paths(self) -> tuple[PathDefinition, ...]:
         return self._paths

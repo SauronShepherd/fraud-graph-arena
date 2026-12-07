@@ -16,6 +16,7 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
   const retryKey = useRef<string | null>(null);
   const submitted = workspace.round.status === "SUBMITTED";
   const claims = workspace.claim_options ?? [];
+  const compactActorPicker = graph.nodes.length > 40;
   const actionCosts = workspace.action_costs ?? {};
   const identityCost = actionCosts.COMPARE_IDENTITIES;
   const graphCost = actionCosts.RUN_GRAPH_ANALYSIS;
@@ -68,7 +69,15 @@ export function CaseSubmissionPanel({ workspace, graph }: { workspace: Workspace
       <p>Choose the records you are prepared to name. Similarity is a lead; the receipt is a conclusion.</p>
       <div className="submission-checklist">
         <h3>Suspects and actors</h3>
-        {graph.nodes.map((node) => <label key={node.record_id}><input type="checkbox" checked={suspects.includes(node.record_id)} disabled={busy || submitted} onChange={() => toggle(node.record_id, suspects, setSuspects)} /> {node.label} <small>{node.record_id}</small></label>)}
+        {compactActorPicker ? (
+          <label className="submission-picker" htmlFor="submission-suspects">
+            <span>Choose one or more visible records</span>
+            <select id="submission-suspects" multiple size={5} value={suspects} disabled={busy || submitted} onChange={(event) => { setSuspects(Array.from(event.currentTarget.selectedOptions, (option) => option.value)); retryKey.current = null; }}>
+              {graph.nodes.map((node) => <option key={node.record_id} value={node.record_id}>{node.label} · {node.record_id}</option>)}
+            </select>
+            <small>Use Ctrl/Cmd-click to name more than one actor. The list is the published graph, not a verdict.</small>
+          </label>
+        ) : graph.nodes.map((node) => <label key={node.record_id}><input type="checkbox" checked={suspects.includes(node.record_id)} disabled={busy || submitted} onChange={() => toggle(node.record_id, suspects, setSuspects)} /> {node.label} <small>{node.record_id}</small></label>)}
       </div>
       <div className="submission-checklist">
         <h3>Evidence claims</h3>

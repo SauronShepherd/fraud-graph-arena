@@ -6,9 +6,7 @@ import { rememberRound } from "../state/session";
 import { apiProblem, useScreenData } from "../screen-system/useScreenData";
 import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
-import { AudioControls, useAudioManager, useAudioPreferences } from "../narrative/AudioControls";
-import { recordTranscriptOpen } from "../narrative/transcript";
-import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
+import { useAudioManager, useAudioPreferences } from "../narrative/AudioControls";
 import { PanelByPanelComic } from "../narrative/PanelByPanelComic";
 
 export function OpeningComicPage() {
@@ -45,61 +43,21 @@ export function OpeningComicPage() {
   if (problem || loadProblem) return <ProblemPanel problem={problem ?? loadProblem!} onRetry={loadProblem ? retry : undefined} />;
   if (!opening) return <Loading message="Projecting the case briefing…" />;
 
-  const page = opening.sequence.pages[currentIndex];
-  const isFirst = currentIndex === 0;
-  const isLast = currentIndex === opening.sequence.pages.length - 1;
-
   return (
-    <main className="panel comic-shell" data-reduced-sensory={audioPreferences.reducedSensory ? "true" : "false"} data-reduced-motion={opening.sequence.reduced_motion_behavior}>
-      <p className="eyebrow">Step 3 of 4 · Opening comic</p>
-      <h1>{opening.case.name}</h1>
-      <p className="comic-progress" aria-live="polite">
-        Page {currentIndex + 1} of {opening.sequence.pages.length}
-      </p>
-      <article className="comic-page" aria-labelledby="comic-page-title">
-        <div className="comic-frame">
-          <PanelByPanelComic pages={opening.sequence.pages} sequence={opening.sequence} currentIndex={currentIndex} onIndexChange={(index) => void dispatchAction("CHANGE_INTRO_PAGE", { page: index + 1 })} onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} audioManager={audioManager} />
-        </div>
-        <div className="comic-caption">
-          <p className="eyebrow">{page.id}</p>
-          <h2 id="comic-page-title">{page.title}</h2>
-          <p className="comic-caption-text">{page.caption || page.narration}</p>
-          <details onToggle={(event) => recordTranscriptOpen(event.currentTarget, audioManager)}>
-            <summary>Open transcript</summary>
-            <p className="comic-transcript">{page.transcript || page.narration}</p>
-          </details>
-        </div>
-      </article>
-      <div className="actions comic-actions">
-        <button
-          className="button secondary"
-          type="button"
-          disabled={isFirst || finishing || transitionLocked}
-          onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex })}
-        >
-          Previous page
-        </button>
-        {!isLast ? (
-          <button
-            className="button"
-            type="button"
-            disabled={finishing || transitionLocked}
-            onClick={() => void dispatchAction("CHANGE_INTRO_PAGE", { page: currentIndex + 2 })}
-          >
-            Next page
-          </button>
-        ) : (
-          <button className="button" type="button" disabled={finishing || transitionLocked} onClick={() => void finish()}>{finishing ? "Opening the board…" : opening.case.path_id === "DETECTIVE_ACADEMY" ? "Enter the Academy" : "Enter the case board"}</button>
-        )}
-        {opening.sequence.skippable && !isLast ? (
-            <button className="text-button" type="button" disabled={finishing || transitionLocked} onClick={() => void finish("SKIPPED")}>
-            Skip introduction
-          </button>
-        ) : null}
-      </div>
-      <p className="comic-fictionalization">{opening.sequence.fictionalization_statement}</p>
-      <OptionalAudioCue assetIds={opening.sequence.audio_asset_ids} manager={audioManager} />
-      <AudioControls manager={audioManager} />
+    <main className="comic-experience" data-reduced-sensory={audioPreferences.reducedSensory ? "true" : "false"} data-reduced-motion={opening.sequence.reduced_motion_behavior}>
+      <h1 className="sr-only">{opening.case.name}</h1>
+      <PanelByPanelComic
+        pages={opening.sequence.pages}
+        sequence={opening.sequence}
+        currentIndex={currentIndex}
+        immersive
+        onIndexChange={(index) => { if (!transitionLocked && !finishing) void dispatchAction("CHANGE_INTRO_PAGE", { page: index + 1 }); }}
+        onComplete={() => { if (!transitionLocked && !finishing) void finish(); }}
+        onSkip={opening.sequence.skippable ? () => { if (!transitionLocked && !finishing) void finish("SKIPPED"); } : undefined}
+        onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }}
+        audioManager={audioManager}
+      />
+      <p className="sr-only" role="status" aria-live="polite">{finishing ? "Opening the case board…" : ""}</p>
     </main>
   );
 }

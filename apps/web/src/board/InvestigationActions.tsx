@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { EntityResolutionAnalysis, EntityResolutionReview, Graph, GraphAnalysis, IdentityCandidate, InvestigationCommand, Workspace } from "../api/contracts";
 import { getEntityResolutionHistory, getGraphAnalysisHistory, getInvestigationHistory, reviewEntityResolutionCandidate, runEntityResolution, runGraphAnalysis, submitManualHypothesis } from "../api/client";
 import { message } from "../messages";
+import { useGenieConsole } from "./GenieTypewriter";
 
 const relationshipTypes = [
   ["POSSIBLE_IDENTITY", "Possible identity"],
@@ -50,7 +51,14 @@ function persistResolutionRetryKeys(roundId: string, keys: Map<string, string>):
   }
 }
 
-export function InvestigationActions({ workspace, graph, selectedNodeId = null, onMutation }: { workspace: Workspace; graph: Graph; selectedNodeId?: string | null; onMutation?: () => void }) {
+function toolClassForAction(actionId: string): "normal" | "graphframes" | "zingg" {
+  if (actionId.includes("GRAPH")) return "graphframes";
+  if (actionId.includes("IDENT") || actionId.includes("ZINGG")) return "zingg";
+  return "normal";
+}
+
+export function InvestigationActions({ workspace, graph, selectedNodeId = null, onMutation, boardMode = false }: { workspace: Workspace; graph: Graph; selectedNodeId?: string | null; onMutation?: () => void; boardMode?: boolean }) {
+  const appendConsoleLine = useGenieConsole();
   const [feedback, setFeedback] = useState("");
   const [sourceId, setSourceId] = useState("");
   const [targetId, setTargetId] = useState("");
@@ -77,9 +85,11 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
   const identityResolutionAvailable = workspace.actions.some(
     (action) => action.id === "COMPARE_IDENTITIES" && action.state === "AVAILABLE",
   );
+  const identityResolutionAction = workspace.actions.find((action) => action.id === "COMPARE_IDENTITIES");
   const graphAnalyticsAvailable = workspace.actions.some(
     (action) => action.id === "RUN_GRAPH_ANALYSIS" && action.state === "AVAILABLE",
   );
+  const graphAnalyticsAction = workspace.actions.find((action) => action.id === "RUN_GRAPH_ANALYSIS");
   const selectedNode = selectedNodeId ? graph.nodes.find((node) => node.record_id === selectedNodeId) : undefined;
   const identityFocusRecordId = selectedNode?.record_type === "PERSON_RECORD" ? selectedNode.record_id : null;
   const actionCosts = workspace.action_costs ?? {};
@@ -172,9 +182,11 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
         ? current
         : [...current, result]);
       retryKey.current = null;
-      setFeedback(result.replayed
+      const output = result.replayed
         ? "The same hypothesis was already recorded. No credits were charged and no evidence was revealed."
-        : "Hypothesis recorded. No credits were charged and no evidence was revealed.");
+        : "Hypothesis recorded. No credits were charged and no evidence was revealed.";
+      setFeedback(output);
+      appendConsoleLine?.({ kind: "normal", command: "Record manual hypothesis", output, status: "COMPLETED" });
     } catch {
       setFeedback("The hypothesis could not be confirmed. No evidence was revealed; retry without changing the request.");
     } finally {
@@ -199,9 +211,11 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
       resolutionRetryKeys.current.delete(operationKey);
       persistResolutionRetryKeys(workspace.round.id, resolutionRetryKeys.current);
       onMutation?.();
-      setFeedback(result.replayed
+      const output = result.replayed
         ? "The same identity analysis was replayed. No second charge was made."
-        : `Identity analysis complete. ${result.charged_credits} credits charged; no ground truth or fraud verdict was revealed.`);
+        : `Identity analysis complete. ${result.charged_credits} credits charged; no ground truth or fraud verdict was revealed.`;
+      setFeedback(output);
+      appendConsoleLine?.({ kind: "zingg", command: "Run Zingg analysis", output, status: "COMPLETED" });
     } catch {
       setFeedback("The identity analysis could not be completed. Nothing was merged and no evidence was revealed.");
     } finally {
@@ -225,7 +239,9 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
       resolutionRetryKeys.current.delete(operationKey);
       persistResolutionRetryKeys(workspace.round.id, resolutionRetryKeys.current);
       onMutation?.();
-      setFeedback(`${outcome.toLowerCase()} review recorded. It is a player note, not a canonical merge or fraud verdict.`);
+      const output = `${outcome.toLowerCase()} review recorded. It is a player note, not a canonical merge or fraud verdict.`;
+      setFeedback(output);
+      appendConsoleLine?.({ kind: "zingg", command: `Review Zingg candidate · ${outcome}`, output, status: "COMPLETED" });
     } catch {
       setFeedback("The candidate review could not be recorded. The published graph remains unchanged.");
     } finally {
@@ -256,9 +272,11 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
       const result = await runGraphAnalysis(workspace.round.id, input);
       setGraphAnalyses((current) => [...current.filter((item) => item.analysis_id !== result.analysis_id), result]);
       onMutation?.();
-      setFeedback(result.cached
+      const output = result.cached
         ? "The same bounded graph analysis was replayed from its complete visibility-aware cache key."
-        : "Graph analysis complete. The result is a structural lead with supporting relationships, not a verdict.");
+        : "Graph analysis complete. The result is a structural lead with supporting relationships, not a verdict.";
+      setFeedback(output);
+      appendConsoleLine?.({ kind: "graphframes", command: `Run GraphFrames · ${graphAlgorithm}`, output, status: "COMPLETED" });
     } catch {
       setFeedback("The graph analysis could not be completed. The published graph and the evidence boundary remain unchanged.");
     } finally {
@@ -281,7 +299,7 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
   };
 
   return (
-    <section className="typewriter" aria-labelledby="actions-title">
+    <section className="investigation-actions" aria-labelledby="actions-title">
       <div className="typewriter-top">
         <h2 id="actions-title">{message("board.tools")}</h2>
         <span className="tool-status" role="status">{feedback || message("board.toolsUnavailable")}</span>
@@ -290,7 +308,8 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
       <div className="key-row">
         {(workspace.actions ?? []).map((action) => (
           <button
-            className="typewriter-key"
+            className={`typewriter-key typewriter-key--${toolClassForAction(action.id)}`}
+            data-tool={toolClassForAction(action.id)}
             data-action-id={action.id}
             data-state={action.state}
             key={action.id}
@@ -299,7 +318,15 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
             aria-describedby={`reason-${action.id}`}
             title={action.reason}
             onClick={() => {
-              if (action.state !== "AVAILABLE") setFeedback(action.reason);
+              if (action.state !== "AVAILABLE") {
+                setFeedback(action.reason);
+              } else if (action.id === "COMPARE_IDENTITIES") {
+                void compareIdentities();
+              } else if (action.id === "RUN_GRAPH_ANALYSIS") {
+                void runGraph();
+              } else if (action.id === "CREATE_HYPOTHESIS") {
+                setFeedback("Open Manual hypothesis to choose the two records and relationship type.");
+              }
             }}
           >
             <span>{action.id.replaceAll("_", " ")}</span>
@@ -309,8 +336,10 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
       </div>
 
       {hypothesisAvailable && (
-        <fieldset className="hypothesis-form">
-          <legend>Record a manual hypothesis</legend>
+        <details className="board-tool-section" name="board-toolset" open={!boardMode}>
+          <summary>Manual hypothesis · record a player note</summary>
+          <fieldset className="hypothesis-form">
+            <legend>Record a manual hypothesis</legend>
           <p className="hypothesis-selection-context" role="status">
             {selectedNode ? `Selected record: ${selectedNode.label} · ${selectedNode.record_id}` : "Select a graph node or choose records below."}
           </p>
@@ -340,19 +369,21 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
             {busy ? "Recording…" : "Record hypothesis"}
           </button>
           <p>This is your note, not source evidence. It costs no credits and reveals nothing.</p>
-        </fieldset>
+          </fieldset>
+        </details>
       )}
 
-      {identityResolutionAvailable && (
-        <fieldset className="identity-resolution-form">
-          <legend>Compare identities</legend>
+      <details className="board-tool-section" name="board-toolset" open={!boardMode}>
+        <summary>Zingg identity desk · compare candidates</summary>
+        <fieldset className={`identity-resolution-form${identityResolutionAvailable ? "" : " investigation-tool--unavailable"}`}>
+        <legend>Zingg identity resolution</legend>
           <p className="hypothesis-selection-context" role="status">
             {identityFocusRecordId && selectedNode ? `Focused record: ${selectedNode.label} · ${selectedNode.record_id}` : "Compare the published identity records, then review each candidate."}
           </p>
-          <button type="button" disabled={resolutionBusy} onClick={() => void compareIdentities()}>
-            {resolutionBusy ? "Comparing…" : "Run identity analysis"}
+          <button type="button" aria-label="Run identity analysis" disabled={!identityResolutionAvailable || resolutionBusy} onClick={() => void compareIdentities()}>
+            {resolutionBusy ? "Comparing with Zingg…" : identityResolutionAvailable ? "Run Zingg analysis" : "Zingg unavailable"}
           </button>
-          <p>This costs {actionCosts.COMPARE_IDENTITIES ?? 0} credits. It produces explainable candidates only: similarity is not guilt, and review never creates a canonical merge.</p>
+          <p>{identityResolutionAvailable ? `This costs ${actionCosts.COMPARE_IDENTITIES ?? 0} credits. It produces explainable candidates only: similarity is not guilt, and review never creates a canonical merge.` : identityResolutionAction?.reason ?? "Zingg identity resolution is not enabled for this round."}</p>
           {latestAnalysis && (
             <div className="identity-resolution-results" aria-live="polite">
               <p><strong>Analysis:</strong> {latestAnalysis.generation_mode} · snapshot {latestAnalysis.snapshot_version} · Zingg run: {latestAnalysis.actual_engine_run ? "yes" : "no; deterministic fallback"}</p>
@@ -365,16 +396,17 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
             </div>
           )}
         </fieldset>
-      )}
+      </details>
 
-      {graphAnalyticsAvailable && (
-        <fieldset className="graph-analytics-form">
-          <legend>Run bounded graph analysis</legend>
+      <details className="board-tool-section" name="board-toolset" open={!boardMode}>
+        <summary>GraphFrames desk · ask one bounded graph question</summary>
+        <fieldset className={`graph-analytics-form${graphAnalyticsAvailable ? "" : " investigation-tool--unavailable"}`}>
+          <legend>GraphFrames investigation</legend>
           <p className="hypothesis-selection-context" role="status">
             {selectedNode ? `Selected record: ${selectedNode.label} · ${selectedNode.record_id}` : "Choose a bounded question for the published graph."}
           </p>
           <label htmlFor="graph-analysis-algorithm">Question</label>
-          <select id="graph-analysis-algorithm" aria-label="Graph analysis algorithm" disabled={graphBusy} value={graphAlgorithm} onChange={(event) => setGraphAlgorithm(event.target.value)}>
+          <select id="graph-analysis-algorithm" aria-label="Graph analysis algorithm" disabled={!graphAnalyticsAvailable || graphBusy} value={graphAlgorithm} onChange={(event) => setGraphAlgorithm(event.target.value)}>
             <option value="NEIGHBOURHOOD">Bounded neighbourhood</option>
             <option value="SHORTEST_PATH">Shortest path</option>
             <option value="CONNECTED_COMPONENTS">Connected components</option>
@@ -384,35 +416,35 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
           </select>
           {graphAlgorithm === "NEIGHBOURHOOD" && <>
             <label htmlFor="graph-analysis-seed">Seed record</label>
-            <select id="graph-analysis-seed" aria-label="Graph analysis seed" disabled={graphBusy} value={graphSeed || selectedNodeId || ""} onChange={(event) => setGraphSeed(event.target.value)}>
+            <select id="graph-analysis-seed" aria-label="Graph analysis seed" disabled={!graphAnalyticsAvailable || graphBusy} value={graphSeed || selectedNodeId || ""} onChange={(event) => setGraphSeed(event.target.value)}>
               <option value="">Choose a visible record</option>
               {graph.nodes.map((node) => <option key={node.record_id} value={node.record_id}>{node.label} · {node.record_id}</option>)}
             </select>
           </>}
           {graphAlgorithm === "SHORTEST_PATH" && <>
             <label htmlFor="graph-analysis-source">From</label>
-            <select id="graph-analysis-source" aria-label="Graph analysis source" disabled={graphBusy} value={graphSource || selectedNodeId || ""} onChange={(event) => setGraphSource(event.target.value)}>
+            <select id="graph-analysis-source" aria-label="Graph analysis source" disabled={!graphAnalyticsAvailable || graphBusy} value={graphSource || selectedNodeId || ""} onChange={(event) => setGraphSource(event.target.value)}>
               <option value="">Choose a visible record</option>
               {graph.nodes.map((node) => <option key={node.record_id} value={node.record_id}>{node.label} · {node.record_id}</option>)}
             </select>
             <label htmlFor="graph-analysis-target">To</label>
-            <select id="graph-analysis-target" aria-label="Graph analysis target" disabled={graphBusy} value={graphTarget} onChange={(event) => setGraphTarget(event.target.value)}>
+            <select id="graph-analysis-target" aria-label="Graph analysis target" disabled={!graphAnalyticsAvailable || graphBusy} value={graphTarget} onChange={(event) => setGraphTarget(event.target.value)}>
               <option value="">Choose a different visible record</option>
               {graph.nodes.filter((node) => node.record_id !== (graphSource || selectedNodeId)).map((node) => <option key={node.record_id} value={node.record_id}>{node.label} · {node.record_id}</option>)}
             </select>
           </>}
           {graphAlgorithm === "CENTRALITY" && <>
             <label htmlFor="graph-analysis-metric">Metric</label>
-            <select id="graph-analysis-metric" aria-label="Centrality metric" disabled={graphBusy} value={graphMetric} onChange={(event) => setGraphMetric(event.target.value)}>
+            <select id="graph-analysis-metric" aria-label="Centrality metric" disabled={!graphAnalyticsAvailable || graphBusy} value={graphMetric} onChange={(event) => setGraphMetric(event.target.value)}>
               <option value="degree">Degree</option>
               <option value="betweenness">Betweenness</option>
               <option value="pagerank">PageRank</option>
             </select>
           </>}
-          <button type="button" disabled={graphBusy} onClick={() => void runGraph()}>
-            {graphBusy ? "Analysing…" : "Run graph analysis"}
+          <button type="button" aria-label="Run graph analysis" disabled={!graphAnalyticsAvailable || graphBusy} onClick={() => void runGraph()}>
+            {graphBusy ? "Running GraphFrames…" : graphAnalyticsAvailable ? "Run GraphFrames analysis" : "GraphFrames unavailable"}
           </button>
-          <p>This costs {actionCosts.RUN_GRAPH_ANALYSIS ?? 0} credits. It is a bounded structural question; it does not establish identity, control, culpability or guilt.</p>
+          <p>{graphAnalyticsAvailable ? `This costs ${actionCosts.RUN_GRAPH_ANALYSIS ?? 0} credits. It is a bounded structural question. The receipt names GraphFrames when an external runtime ran; otherwise it says deterministic fallback. It never establishes identity, control, culpability or guilt.` : graphAnalyticsAction?.reason ?? "GraphFrames analysis is not enabled for this round."}</p>
           {latestGraphAnalysis && <div className="graph-analytics-results" aria-live="polite">
             <p><strong>{latestGraphAnalysis.algorithm.replaceAll("_", " ")}</strong> · {latestGraphAnalysis.result_type} · {latestGraphAnalysis.actual_engine_run ? "GraphFrames runtime" : "deterministic fallback"} · snapshot {latestGraphAnalysis.snapshot_version}</p>
             <p>{latestGraphAnalysis.interpretation}</p>
@@ -422,21 +454,24 @@ export function InvestigationActions({ workspace, graph, selectedNodeId = null, 
             {latestGraphAnalysis.components.slice(0, 5).map((component) => <p key={component.component_id}>Component {component.component_id}: {component.node_count} node(s), {component.edge_count} relationship(s).</p>)}
           </div>}
         </fieldset>
-      )}
+      </details>
 
-      <section className="investigation-history" aria-labelledby="history-title">
-        <h3 id="history-title">Manual hypothesis history</h3>
-        {historyLoading ? <p>Checking the case history…</p> : history.length ? (
-          <ol>
-            {history.map((item) => (
-              <li key={item.command_id}>
-                <span>{item.source_record_id} → {item.target_record_id}</span>
-                <small>{item.relationship_type} · {item.status}</small>
-              </li>
-            ))}
-          </ol>
-        ) : <p>No recorded hypotheses yet.</p>}
-      </section>
+      <details className="board-tool-section" name="board-toolset" open={!boardMode}>
+        <summary>Evidence ledger · manual hypothesis history</summary>
+        <section className="investigation-history" aria-labelledby="history-title">
+          <h3 id="history-title">Manual hypothesis history</h3>
+          {historyLoading ? <p>Checking the case history…</p> : history.length ? (
+            <ol>
+              {history.map((item) => (
+                <li key={item.command_id}>
+                  <span>{item.source_record_id} → {item.target_record_id}</span>
+                  <small>{item.relationship_type} · {item.status}</small>
+                </li>
+              ))}
+            </ol>
+          ) : <p>No recorded hypotheses yet.</p>}
+        </section>
+      </details>
     </section>
   );
 }

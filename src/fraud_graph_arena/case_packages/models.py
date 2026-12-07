@@ -86,6 +86,35 @@ class CasePackage:
         with candidate.open(newline="", encoding="utf-8") as handle:
             return list(csv.DictReader(handle))
 
+    @property
+    def initial_record_ids(self) -> tuple[str, ...]:
+        """Return the authored evidence seeds for the first board view.
+
+        Canonical packages deliberately keep the first reveal separate from
+        the complete published projection.  The board can therefore open on
+        a small, meaningful investigation cluster and reveal the remaining
+        authorised graph through one-hop expansion.
+        """
+        return tuple(
+            record_id
+            for record_id in (
+                row.get("record_id", "").strip()
+                for row in self.rows("config/case_initial_items.csv")
+            )
+            if record_id
+        )
+
+    @property
+    def case_order(self) -> int:
+        """Return the authored slot used by the illustrated case catalogue."""
+        rows = self.rows("config/cases.csv")
+        if not rows:
+            return -1
+        try:
+            return int(rows[0].get("case_order", "10_000"))
+        except ValueError:
+            return 10_000
+
     def graph(self) -> dict[str, Any]:
         records = self.rows("published/records.csv")
         relationships = self.rows("published/relationships.csv")
