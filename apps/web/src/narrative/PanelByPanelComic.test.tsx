@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PanelByPanelComic } from "./PanelByPanelComic";
 import type { ComicPage, ComicSequence } from "../api/contracts";
@@ -90,5 +90,51 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText("Illustration unavailable. The transcript remains available to read.")).toBeInTheDocument();
     fireEvent.click(screen.getByText("Open transcript"));
     expect(screen.getByText(/Transcript for one/)).toBeInTheDocument();
+  });
+
+  it("shows one closing bubble at a time when the comic is paused", () => {
+    render(<PanelByPanelComic pages={[page("one", "/one.png")]} sequence={sequence(false)} />);
+
+    expect(screen.getByText("Narration for one")).toBeVisible();
+    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Then read the links.")).not.toBeInTheDocument();
+  });
+
+  it("turns portrait comic sheets into navigable vignettes", () => {
+    render(<PanelByPanelComic pages={[page("one", "/sheet.png")]} sequence={sequence(false)} showNavigation />);
+
+    const image = screen.getByAltText("Alt for one");
+    Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
+    Object.defineProperty(image, "naturalHeight", { configurable: true, value: 1400 });
+    fireEvent.load(image);
+
+    expect(screen.getByText(/Vignette 1 of 8/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next vignette" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Next vignette" }));
+    expect(screen.getByText(/Vignette 2 of 8/)).toBeInTheDocument();
+  });
+
+  it("reveals the complete bubble text before advancing the immersive comic", async () => {
+    const onIndexChange = vi.fn();
+    render(<PanelByPanelComic pages={[page("one", "/one.png"), page("two", "/two.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
+
+    expect(screen.getByRole("img", { name: "Alt for one" })).toBeVisible();
+    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    fireEvent.keyDown(window, { key: "a" });
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    await waitFor(() => expect(screen.getByText("A bounded question.")).toBeVisible());
+    fireEvent.keyDown(window, { key: "a" });
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    fireEvent.keyDown(window, { key: "a" });
+    expect(onIndexChange).toHaveBeenCalledWith(1);
+  });
+
+  it("skips the immersive comic with Escape", () => {
+    const onSkip = vi.fn();
+    render(<PanelByPanelComic pages={[page("one", "/one.png")]} sequence={sequence(false)} immersive onSkip={onSkip} />);
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onSkip).toHaveBeenCalledOnce();
   });
 });

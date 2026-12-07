@@ -76,7 +76,7 @@ def test_ranked_catalogue_publishes_the_ten_case_catalogue(client: TestClient) -
     assert response.status_code == 200
     payload = response.json()
     assert payload["path"]["status"] == "OPEN"
-    assert [case["id"] for case in payload["cases"]] == ["BISCUIT_RELIEF", "CEO_BARKED_TWICE", "MADDOG"]
+    assert [case["id"] for case in payload["cases"]] == ["MADDOG", "CEO_BARKED_TWICE", "BISCUIT_RELIEF"]
     assert all(case["status"] == "OPEN" for case in payload["cases"])
 
 

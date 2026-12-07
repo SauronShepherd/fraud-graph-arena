@@ -151,15 +151,17 @@ describe("walking skeleton navigation", () => {
     expect(await screen.findByRole("heading", { name: /academy qualification track/i })).toBeVisible();
     fireEvent.click(await screen.findByRole("button", { name: /open training case/i }));
 
-    expect(await screen.findByRole("heading", { name: "The Academy Door" })).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: /next page/i }));
-    expect(await screen.findByRole("heading", { name: "A Board with Nothing to Hide" })).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: /enter the academy/i }));
+    expect(await screen.findByRole("img", { name: "Hercule at the Academy door." })).toBeVisible();
+    fireEvent.click(screen.getByRole("img", { name: "Hercule at the Academy door." }));
+    fireEvent.keyDown(window, { key: " " });
+    expect(await screen.findByRole("img", { name: "Hercule facing an empty training board." })).toBeVisible();
+    fireEvent.click(screen.getByRole("img", { name: "Hercule facing an empty training board." }));
+    fireEvent.keyDown(window, { key: " " });
     await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(8));
     expect(await screen.findByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
     expect(screen.getByText("ACADEMY_001")).toBeVisible();
-    expect(screen.getAllByText(/no evidence has been revealed/i)).toHaveLength(2);
-    expect(screen.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
+    expect(screen.getAllByText(/no evidence has been revealed/i)).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Investigation graph region" })).toBeVisible();
     expect(screen.getByRole("button", { name: /compare identities/i })).toHaveAttribute("aria-disabled", "true");
   });
 
@@ -185,7 +187,7 @@ describe("walking skeleton navigation", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByRole("heading", { name: "A Board with Nothing to Hide" })).toBeVisible();
-    expect(screen.getByText(/page 2 of 2/i)).toBeVisible();
+    expect(await screen.findByRole("img", { name: "Hercule facing an empty training board." })).toBeVisible();
+    expect(screen.getByText(/panel 2 of 2/i)).toBeInTheDocument();
   });
 });

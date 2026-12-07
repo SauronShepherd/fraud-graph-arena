@@ -61,9 +61,9 @@ def test_new_case_uses_the_shared_workspace_without_case_specific_application_br
     workspace = client.get(f"/api/v1/rounds/{round_id}/workspace")
     assert workspace.status_code == 200, workspace.text
     payload = workspace.json()
-    assert payload["evidence_count"] == 23
-    assert payload["graph"]["node_count"] == 23
-    assert payload["graph"]["edge_count"] == 27
+    assert payload["evidence_count"] == 5
+    assert payload["graph"]["node_count"] == 5
+    assert payload["graph"]["edge_count"] == 4
     assert [item["id"] for item in payload["actions"]] == ["RUN_GRAPH_ANALYSIS"]
     assert payload["round"]["credits_remaining"] == 15
     assert payload["action_costs"] == {"RUN_GRAPH_ANALYSIS": 3}

@@ -2,7 +2,7 @@ export type MessageId = "board.tools" | "board.toolsUnavailable" | "board.traini
 type MessageCatalogue = Record<MessageId, string>;
 
 const ENGLISH: MessageCatalogue = {
-  "board.tools": "Investigation tools",
+  "board.tools": "Investigation typewriter",
   "board.toolsUnavailable": "Academy tools · unavailable",
   "board.trainingRound": "Training round:",
   "board.backToAcademy": "Back to Academy catalogue",

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "scope": "FGA local only",
+  "browser": "ChatGPT in-app browser, visible local tab",
+  "url": "http://127.0.0.1:4173",
+  "recording": {
+    "file": "FGA_FULL_WALKTHROUGH.mp4",
+    "path": "reports/walkthrough/2026-12-06/FGA_FULL_WALKTHROUGH.mp4",
+    "codec": "h264",
+    "width": 1920,
+    "height": 1200,
+    "fps": 30,
+    "duration_seconds": 51.633333,
+    "size_bytes": 4986097,
+    "sha256": "F97E66DBAA364C28D04513CD76FF5061097F3470743D74BDF145A9782D40ED33"
+  },
+  "selection_screens": [
+    "/paths",
+    "/paths/DETECTIVE_ACADEMY/cases",
+    "/paths/PUPPY/cases",
+    "/paths/ADULT_DOG/cases",
+    "/paths/SENIOR_DOG/cases"
+  ],
+  "checks": {
+    "frontend_tests": "29 files / 85 tests passed",
+    "frontend_typecheck": "passed",
+    "frontend_build": "passed",
+    "scroll": "selection screens had scrollHeight equal to clientHeight",
+    "databricks": "not run by explicit user scope"
+  },
+  "status": "AUDIT-PASS-WITH-LIMITS"
+}

@@ -145,7 +145,12 @@ def build_web_container(settings: Settings) -> Container:
         if package is None or package.kind != "canonical":
             return authorized
         limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
-        return initial_subset(authorized, limit=limit, edge_limit=MAX_GRAPH_EDGES)
+        available_ids = {
+            node.get("record_id") if isinstance(node, dict) else node.record_id
+            for node in authorized.get("nodes", ())
+        }
+        seeds = tuple(record_id for record_id in package.initial_record_ids if record_id in available_ids)
+        return initial_subset(authorized, seeds=seeds or None, limit=limit, edge_limit=MAX_GRAPH_EDGES)
 
     command_repository: InvestigationCommandRepository
     if settings.round_repository == "memory":

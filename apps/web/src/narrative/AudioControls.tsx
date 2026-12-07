@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AudioManager, type AudioPreferences } from "./audio";
+import { AdaptiveRadioControls } from "./AdaptiveRadioControls";
 
 interface Props {
   manager: AudioManager;
@@ -40,6 +41,7 @@ export function AudioControls({ manager }: Props) {
           </label>
         ))}
       </div>
+      <AdaptiveRadioControls manager={manager} />
       <label className="audio-toggle">
         <input type="checkbox" checked={preferences.reducedSensory} onChange={(event) => manager.update({ reducedSensory: event.target.checked })} />
         Reduced sensory mode
