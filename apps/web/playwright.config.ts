@@ -15,31 +15,23 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   use: {
-    baseURL: remoteBaseURL ?? "http://127.0.0.1:5173",
+    baseURL: remoteBaseURL ?? "http://127.0.0.1:8000",
     trace: "retain-on-failure",
     ...(appToken ? { extraHTTPHeaders: { Authorization: `Bearer ${appToken}` } } : {})
   },
   ...(remoteBaseURL ? {} : {
-    webServer: [
-      {
-        command: `${pythonCommand} -m uvicorn fraud_graph_arena.web.main:app --host 127.0.0.1 --port 8000`,
-        cwd: "../..",
-        port: 8000,
-        reuseExistingServer: true,
-        env: {
-          PYTHONPATH: "src",
-          FGA_ENVIRONMENT: "test",
-          FGA_ROUND_REPOSITORY: "sqlite",
-          FGA_SQLITE_PATH: sqlitePath,
-          FGA_FRONTEND_DIST: "apps/web/missing-dist"
-        }
-      },
-      {
-        command: "npm run dev",
-        cwd: ".",
-        port: 5173,
-        reuseExistingServer: true
+    webServer: {
+      command: `${pythonCommand} scripts/run_local.py --port 8000`,
+      cwd: "../..",
+      port: 8000,
+      reuseExistingServer: true,
+      env: {
+        PYTHONPATH: "src",
+        FGA_ENVIRONMENT: "test",
+        FGA_ROUND_REPOSITORY: "sqlite",
+        FGA_SQLITE_PATH: sqlitePath,
+        FGA_FRONTEND_DIST: "apps/web/dist"
       }
-    ]
+    }
   })
 });

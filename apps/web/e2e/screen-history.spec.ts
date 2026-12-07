@@ -1,24 +1,22 @@
 import { expect, test } from "@playwright/test";
 
+import { enterPathsFromRoot, openCase } from "./current-game";
+
 test("public screen URLs reconstruct semantic screens and malformed URLs recover safely", async ({ page }) => {
   await page.goto("/paths");
-  await expect(page.getByRole("heading", { name: /choose your trench coat/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /choose your investigation path/i })).toBeVisible();
   await page.goto("/not-a-screen");
-  await page.getByRole("button", { name: /click hercule to enter/i }).click();
-  await expect(page.getByRole("heading", { name: /fraud graph arena/i })).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator("button.launch-gate__button")).toBeVisible();
+  await page.locator("button.launch-gate__button").click();
+  await expect(page.getByRole("link", { name: /choose your trench coat/i })).toBeVisible();
 });
 
-test("intro page is addressable and browser history returns to the prior screen", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /click hercule to enter/i }).click();
-  await page.getByRole("link", { name: /choose your trench coat/i }).click();
-  await page.getByRole("button", { name: /detective academy/i }).click();
-  await page.getByRole("article").filter({ hasText: "ACADEMY_001" }).getByRole("button", { name: /open training case/i }).click();
-  await expect(page).toHaveURL(/\/intro\?page=1$/);
-  await page.getByRole("button", { name: /next page/i }).click();
-  await expect(page).toHaveURL(/\/intro\?page=2$/);
-  await page.goBack();
-  await expect(page).toHaveURL(/\/intro\?page=1$/);
-  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
+test("board URL is refresh-safe after the opening comic", async ({ page }) => {
+  await enterPathsFromRoot(page);
+  await openCase(page, 1, 2);
+  await expect(page).toHaveURL(/\/rounds\/[^/]+\/board$/);
+  const caseTitle = await page.locator(".board-hud__case h1").textContent();
+  await page.reload();
+  await expect(page.locator("main.board-shell")).toBeVisible();
+  await expect(page.locator(".board-hud__case h1")).toHaveText(caseTitle ?? "");
 });

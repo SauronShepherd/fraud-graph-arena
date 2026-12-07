@@ -1,35 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-test("Academy walking skeleton preserves comic and board context across refresh", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: /click hercule to enter/i }).click();
-  await page.getByRole("link", { name: /choose your trench coat/i }).click();
+import { enterPathsFromRoot } from "./current-game";
 
-  await expect(page.getByRole("button", { name: /puppy/i })).toBeEnabled();
-  await page.getByRole("button", { name: /detective academy/i }).click();
-  await expect(page.getByRole("heading", { name: /academy qualification track/i })).toBeVisible();
-  await expect(page.getByText(/12 mechanics · one complete loop/i)).toBeVisible();
-  await page.getByRole("article").filter({ hasText: "ACADEMY_001" }).getByRole("button", { name: /open training case/i }).click();
+test("the Academy walking skeleton preserves board context across refresh", async ({ page }) => {
+  await enterPathsFromRoot(page);
+  await expect(page.locator("button.selection-hotspot--puppy")).toBeEnabled();
+  await page.locator("button.selection-hotspot--detective-academy").click();
+  await expect(page.locator("button.selection-hotspot--case-1")).toBeVisible();
+  await page.locator("button.selection-hotspot--case-1").click();
+  await expect(page.getByText("Press Escape to skip the comic.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/rounds\/[^/]+\/board$/);
+  await expect(page.locator("main.board-shell")).toBeVisible();
 
-  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
-  await page.getByRole("button", { name: /next page/i }).click();
-  await expect(page.getByText(/the first room has no culprit/i).first()).toBeVisible();
-  await expect(page).toHaveURL(/\/intro\?page=2$/);
-
+  const caseTitle = await page.locator(".board-hud__case h1").textContent();
   await page.reload();
-  await expect(page.getByText(/the first room has no culprit/i).first()).toBeVisible();
-  await expect(page.getByText(/page 2 of 4/i)).toBeVisible();
-
-  await page.getByRole("button", { name: /next page/i }).click();
-  await page.getByRole("button", { name: /next page/i }).click();
-
-  await page.getByRole("button", { name: /enter the academy/i }).click();
-  await expect(page).toHaveURL(/\/board$/);
-  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
-  await expect(page.getByText("ACADEMY_001")).toBeVisible();
-
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
-  await expect(page.getByText("ACADEMY_001")).toBeVisible();
-  await expect(page.getByRole("heading", { name: /evidence graph/i })).toBeVisible();
+  await expect(page.locator("main.board-shell")).toBeVisible();
+  await expect(page.locator(".board-hud__case h1")).toHaveText(caseTitle ?? "");
 });

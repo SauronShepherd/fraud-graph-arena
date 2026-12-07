@@ -1,3 +1,5 @@
+import os
+
 from fraud_graph_arena.config import RuntimeRole, Settings
 
 
@@ -6,7 +8,9 @@ def main() -> int:
     if settings.runtime_role == RuntimeRole.WEB:
         import uvicorn
 
-        uvicorn.run("fraud_graph_arena.runtime.web:app", host="0.0.0.0", port=8000)
+        host = os.getenv("DATABRICKS_APP_HOST", settings.host)
+        port = int(os.getenv("DATABRICKS_APP_PORT", os.getenv("PORT", settings.port)))
+        uvicorn.run("fraud_graph_arena.runtime.web:app", host=host, port=port)
         return 0
     if settings.runtime_role == RuntimeRole.MAINTENANCE:
         from .maintenance import run

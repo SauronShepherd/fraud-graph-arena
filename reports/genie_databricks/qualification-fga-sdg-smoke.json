@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-07T05:36:31.567884+00:00",
+  "profile": "fga_sdg",
+  "space_id": "01f19eb4ac691d2c88e7b18a6da39b3b",
+  "manifest": "C:\\Users\\angel.alvarez\\PycharmProjects\\fraud-graph-arena\\tests\\fixtures\\genie\\databricks_exhaustive.yaml",
+  "dry_run": false,
+  "case_count": 1,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "REVIEW": 0,
+    "BLOCKED": 0
+  },
+  "results": [
+    {
+      "case_id": "remote-relational-001",
+      "family": "relational_complexity",
+      "prompt": "Which records have the largest number of direct relationships, and what are their relationship counts?",
+      "expected_mode": "answer",
+      "local_route": "LOCAL_FAST_PATH",
+      "local_reason": "closed_read_only_grammar_match",
+      "remote_required": true,
+      "assessment": "PASS",
+      "assessment_reason": "provider_receipt_valid; semantic_result_still_requires_oracle_review",
+      "follow_up": null,
+      "receipts": [
+        {
+          "status": "COMPLETED",
+          "provider_request_id": "01f1f20012a114fb8673cbfe88f60bbe",
+          "conversation_id": "01f1f20012811562a01923775c5ad9d2",
+          "request_id": "remote-relational-001",
+          "duration_ms": 36345.131,
+          "provenance": {
+            "provider": "databricks_genie_chat_api",
+            "space_id": "01f19eb4ac691d2c88e7b18a6da39b3b",
+            "profile": "fga_sdg",
+            "message_status": "COMPLETED",
+            "attachment_count": 3,
+            "query_attachment": true,
+            "query_result_metadata": {
+              "row_count": 4
+            }
+          },
+          "explanation": "All records with the largest number of direct relationships have a **relationship count of 1**. The records with this count are:\n- **V4**\n- **V3**\n- **V2**\n- **V1**\nNo record has more than one direct relationship based on the data provided.",
+          "sql": "WITH relationship_counts AS (\n  SELECT \n    lineage_evidence.node_id, \n    COUNT(*) AS relationship_count\n  FROM sda_dev.mad_data_lab_curated.lineage_evidence\n  WHERE lineage_evidence.node_id IS NOT NULL AND lineage_evidence.parent_node_id IS NOT NULL\n  GROUP BY lineage_evidence.node_id\n)\nSELECT \n  relationship_counts.node_id, \n  relationship_counts.relationship_count\nFROM relationship_counts\nWHERE relationship_counts.relationship_count IS NOT NULL\nAND relationship_counts.relationship_count = (\n  SELECT MAX(relationship_count) FROM relationship_counts\n);",
+          "columns": [
+            "node_id",
+            "relationship_count"
+          ],
+          "rows": [
+            {
+              "node_id": "V4",
+              "relationship_count": "1"
+            },
+            {
+              "node_id": "V3",
+              "relationship_count": "1"
+            },
+            {
+              "node_id": "V2",
+              "relationship_count": "1"
+            },
+            {
+              "node_id": "V1",
+              "relationship_count": "1"
+            }
+          ],
+          "truncated": false,
+          "safety": {
+            "truth_tables_queried": false,
+            "player_safe_only": true
+          },
+          "error_code": null
+        }
+      ]
+    }
+  ]
+}

@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     build_version: str = "0.1.0"
     contract_version: str = "v1"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    host: str = "0.0.0.0"
+    port: int = 8000
 
     round_repository: Literal["memory", "sqlite", "lakebase"] = "sqlite"
     sqlite_path: Path = Path(".fga/fga.sqlite3")

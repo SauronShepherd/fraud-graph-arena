@@ -89,23 +89,32 @@ The final acceptance receipt keeps delivered behaviour, deferred scope and unqua
 python -m pip install -e ".[test]"
 ```
 
-## Run the backend
+## Run locally
+
+The canonical local runtime is a single application process, matching the
+deployment shape used by a Databricks App. The launcher builds the React
+frontend and then starts FastAPI; FastAPI serves both `apps/web/dist` and the
+`/api/v1` endpoints.
+
+From the repository root:
 
 ```text
-python -m fraud_graph_arena.runtime
+$env:PYTHONPATH = "src"
+python scripts/run_local.py
 ```
 
-The API is available under `http://127.0.0.1:8000/api/v1`.
+Open `http://127.0.0.1:8000/`. Stop the application with `Ctrl+C`.
 
-## Run the frontend
+The launcher uses SQLite by default and stores it in `.fga/fga.sqlite3`. To
+restart without rebuilding the frontend:
 
 ```text
-cd apps/web
-npm ci
-npm run dev
+python scripts/run_local.py --skip-build
 ```
 
-Vite proxies `/api` to the backend on port `8000`.
+For frontend-only work, `cd apps/web; npm ci; npm run dev` remains available as
+an optional hot-reload mode. It is not the canonical way to validate the
+complete game.
 
 ## Run the verification gates
 
@@ -127,19 +136,10 @@ python scripts/qualify_fga20_mvp.py --output reports/iteration-20/fga20-mvp-acce
 
 The MVP acceptance receipt runs the Academy scenarios, published-case regression and SQLite restart probe, then cross-checks the release and Databricks receipts. The browser suite covers the complete Academy loop and the public investigation path; the Python suite also retains the historical iteration regressions.
 
-## Run locally
-
-The local application uses SQLite by default and does not require any external
-database service:
-
-```text
-$env:PYTHONPATH = "src"
-python -m fraud_graph_arena.runtime
-```
-
-The database file is `.fga/fga.sqlite3` by default. Override it with
+The local application does not require any external database service. Override
+the SQLite file with
 `FGA_SQLITE_PATH` when a test or a parallel local session needs an isolated
-file. Start the frontend separately with its native npm commands when needed.
+file.
 
 The Databricks deployment is the only remote persistence path: set
 `FGA_ROUND_REPOSITORY=lakebase` and `FGA_LAKEBASE_URL` in that runtime, then
