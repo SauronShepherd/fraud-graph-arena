@@ -70,3 +70,21 @@ player. Instrument percentages remain unavailable until a reviewed detector
 provides time segments. The policy is deliberately small and hand-declared;
 future work may compare it with richer models only if the added complexity is
 useful for the game and the talk.
+
+## Final review passes
+
+The integrated result was reviewed in ten passes with the same model context:
+
+1. physical audio layout and byte-preserving renames;
+2. canonical catalogue, paths, IDs and compatibility projection;
+3. menu/open/close/gameplay/other role routing and emotional contracts;
+4. bounded numeric tags and honest instrument-detector status;
+5. deterministic k-NN graph size, vectors and edge count;
+6. pressure, factor weights, positive probabilities and monotonic station-change preference;
+7. AudioManager ownership, queued station changes and `ended`-only activation;
+8. backend/frontend pressure wiring, typecheck and build;
+9. offline lab/article parity, accessibility controls and browser checks;
+10. whitespace, active archive references, commit scope, remote `main` and worktree inventory.
+
+No temporary worktree was created. Pre-existing unrelated worktree/index changes
+were left untouched.
