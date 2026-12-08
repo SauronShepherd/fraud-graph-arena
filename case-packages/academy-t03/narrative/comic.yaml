@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: T3_OPENING_ACADEMY_T03_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_01.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -45,9 +45,9 @@ sequences:
       transcript: 'The City Kennels Department receives a suspicious invoice from
         Moonlit Advisory. DETECTIVE: Case T3 D.O.G. An invoice that may have been
         paid before it truly existed.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_01-detective
@@ -74,7 +74,7 @@ sequences:
           pitch: 0.88
     - id: T3_OPENING_ACADEMY_T03_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_02.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -85,9 +85,9 @@ sequences:
       transcript: 'Tara Terrier reports that Moonlit Advisory was paid 4,800 BSC while
         suspicion falls on her department. TARA TERRIER: We paid Moonlit Advisory
         4,800 BSC for invoice GI-404. Now suspicion is falling on my department.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_02-tara-terrier
@@ -115,7 +115,7 @@ sequences:
           pitch: 1.08
     - id: T3_OPENING_ACADEMY_T03_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_03.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -128,9 +128,9 @@ sequences:
         Take invoice GI-401—it only looks strange because of time zones. DETECTIVE:
         But GI-404 is different. The payment happened before the file and approval
         existed.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_03-detective
@@ -181,7 +181,7 @@ sequences:
           pitch: 0.88
     - id: T3_OPENING_ACADEMY_T03_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_04.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -192,9 +192,9 @@ sequences:
       transcript: 'The GI-404 chronology shows payment before file creation, vendor
         login and approval. DETECTIVE: For GI-404, the payment precedes the file,
         login, and approval. This is an impossible business sequence.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_04-detective
@@ -222,7 +222,7 @@ sequences:
           pitch: 0.88
     - id: T3_OPENING_ACADEMY_T03_05
       position: 5
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_05.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_05.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -235,9 +235,9 @@ sequences:
         from them to get paid faster. TARA TERRIER: I did not request any backdating.
         I follow the process. DETECTIVE: We don''t accuse. We verify. Let the records
         speak.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_05-milo-mutt
@@ -308,7 +308,7 @@ sequences:
           pitch: 0.88
     - id: T3_OPENING_ACADEMY_T03_06
       position: 6
-      image_url: /assets/legacy/cases/fga16/T3_OPENING_ACADEMY_T03_01_06.png
+      image_url: /assets/comics/T3_OPENING_ACADEMY_T03_01_06.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -320,9 +320,9 @@ sequences:
         and protect Tara unless evidence implicates her. DETECTIVE: Ask precise questions.
         Normalize the times. Check the sources. Don''t jump to blame. Justice for
         the kennels depends on the truth.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t3_opening_academy_t03_06-detective
@@ -357,7 +357,7 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -369,9 +369,9 @@ sequences:
             the 4,800 BSC went. DETECTIVE: The records have established who controlled
             Moonlit Advisory and where the 4,800 BSC payment went. Excellent outcome:
             The normalized timeline makes the query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_01-detective
@@ -399,7 +399,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -411,9 +411,9 @@ sequences:
             Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
             the company that received the money. Excellent outcome: The normalized
             timeline makes the query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_02-detective
@@ -440,7 +440,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -452,9 +452,9 @@ sequences:
             login and approval. DETECTIVE: For GI-404, the payment precedes the file,
             login, and approval. This is an impossible business sequence. Excellent
             outcome: The normalized timeline makes the query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_03-detective
@@ -482,7 +482,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -493,9 +493,9 @@ sequences:
             not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
             normalization. GI-404 is not. Excellent outcome: The normalized timeline
             makes the query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_04-detective
@@ -523,7 +523,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -535,9 +535,9 @@ sequences:
             protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
             records outweigh it. Excellent outcome: The normalized timeline makes
             the query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_05-detective
@@ -565,7 +565,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_EXCELLENT_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -578,9 +578,9 @@ sequences:
             is the primary culprit. Tara Terrier is protected. This case is closed—with
             high confidence. Excellent outcome: The normalized timeline makes the
             query reproducible.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_excellent_06-detective
@@ -613,7 +613,7 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -625,9 +625,9 @@ sequences:
             the 4,800 BSC went. DETECTIVE: The records have established who controlled
             Moonlit Advisory and where the 4,800 BSC payment went. Partial outcome:
             The clock is mostly repaired, but one record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_01-detective
@@ -655,7 +655,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -667,9 +667,9 @@ sequences:
             Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
             the company that received the money. Partial outcome: The clock is mostly
             repaired, but one record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_02-detective
@@ -696,7 +696,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -708,9 +708,9 @@ sequences:
             login and approval. DETECTIVE: For GI-404, the payment precedes the file,
             login, and approval. This is an impossible business sequence. Partial
             outcome: The clock is mostly repaired, but one record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_03-detective
@@ -738,7 +738,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -749,9 +749,9 @@ sequences:
             not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
             normalization. GI-404 is not. Partial outcome: The clock is mostly repaired,
             but one record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_04-detective
@@ -779,7 +779,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -791,9 +791,9 @@ sequences:
             protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
             records outweigh it. Partial outcome: The clock is mostly repaired, but
             one record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_05-detective
@@ -821,7 +821,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_PARTIAL_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -834,9 +834,9 @@ sequences:
             is the primary culprit. Tara Terrier is protected. This case is closed—with
             high confidence. Partial outcome: The clock is mostly repaired, but one
             record still resists.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_partial_06-detective
@@ -869,7 +869,7 @@ sequences:
         panels:
         - id: T3_CLOSING_ACADEMY_T03_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_01.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -881,9 +881,9 @@ sequences:
             the 4,800 BSC went. DETECTIVE: The records have established who controlled
             Moonlit Advisory and where the 4,800 BSC payment went. Failed outcome:
             The unnormalized clock sends the investigation down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_01-detective
@@ -911,7 +911,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_02.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -923,9 +923,9 @@ sequences:
             Advisory and the received payment. DETECTIVE: You, Vera Vizsla, controlled
             the company that received the money. Failed outcome: The unnormalized
             clock sends the investigation down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_02-detective
@@ -952,7 +952,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_03.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -964,9 +964,9 @@ sequences:
             login and approval. DETECTIVE: For GI-404, the payment precedes the file,
             login, and approval. This is an impossible business sequence. Failed outcome:
             The unnormalized clock sends the investigation down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_03-detective
@@ -994,7 +994,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_FAILED_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_04.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1005,9 +1005,9 @@ sequences:
             not. DETECTIVE: Not every odd date is fraud. GI-401 was legitimate after
             normalization. GI-404 is not. Failed outcome: The unnormalized clock sends
             the investigation down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_04-detective
@@ -1035,7 +1035,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_FAILED_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_05.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1047,9 +1047,9 @@ sequences:
             protect Tara. DETECTIVE: Milo Mutt''s statement was heard, but the independent
             records outweigh it. Failed outcome: The unnormalized clock sends the
             investigation down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_05-detective
@@ -1077,7 +1077,7 @@ sequences:
               pitch: 0.88
         - id: T3_CLOSING_ACADEMY_T03_FAILED_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T3_CLOSING_ACADEMY_T03_01_06.png
+          image_url: /assets/comics/T3_CLOSING_ACADEMY_T03_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1090,9 +1090,9 @@ sequences:
             is the primary culprit. Tara Terrier is protected. This case is closed—with
             high confidence. Failed outcome: The unnormalized clock sends the investigation
             down the wrong corridor.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t3_closing_academy_t03_failed_06-detective

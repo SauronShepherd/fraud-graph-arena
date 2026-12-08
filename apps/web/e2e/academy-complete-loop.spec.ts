@@ -7,12 +7,12 @@ test("Academy completes the real investigation loop from UI to persisted receipt
 
   const input = page.getByRole("textbox", { name: "Genie command" });
   const run = page.getByRole("button", { name: "Run Genie command" });
-  await page.getByRole("button", { name: "Zingg 3 coins · 3m" }).click();
+  await page.getByRole("button", { name: "Zingg, 2 coins, 2m" }).click();
   await input.fill("List all records using Zingg");
   await run.click();
   await expect(page.locator(".typewriter-line--zingg")).toBeVisible({ timeout: 30_000 });
 
-  await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+  await page.getByRole("button", { name: "GraphFrames, 1 coin, 1m" }).click();
   await input.fill("List all relationships using GraphFrames");
   await run.click();
   await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });

@@ -43,7 +43,7 @@ from fraud_graph_arena.storage import LakebaseDatabase
 from fraud_graph_arena.case_data.graph_investigation import MAX_GRAPH_NODES
 from fraud_graph_arena.observability import ObservabilityRecorder
 from fraud_graph_arena.release_engineering.runtime import load_runtime_context
-from fraud_graph_arena.genie import DatabricksGenieBackend, DatabricksGenieClient, GenieApplicationService
+from fraud_graph_arena.genie import DatabricksGenieBackend, DatabricksGenieClient, GenieApplicationService, LakebaseSqlBackend, LakebaseSqlExecutor
 
 
 _UUID_PATH_SEGMENT = re.compile(r"/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?=/|$)", re.IGNORECASE)
@@ -189,6 +189,7 @@ def build_web_container(settings: Settings) -> Container:
             space_id=settings.databricks_genie_space_id,
             cli=settings.databricks_genie_cli,
         ))
+    lakebase_genie_backend = LakebaseSqlBackend(LakebaseSqlExecutor(database)) if database is not None else None
     return Container(
         settings=settings,
         academy=academy_registry,
@@ -212,7 +213,7 @@ def build_web_container(settings: Settings) -> Container:
             submission_repository,
             package_provider=package_for_round,
         ),
-        genie=GenieApplicationService(live_genie_backend=live_genie_backend),
+        genie=GenieApplicationService(lakebase_backend=lakebase_genie_backend, live_genie_backend=live_genie_backend),
     )
 
 

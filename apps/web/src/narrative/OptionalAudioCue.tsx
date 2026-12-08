@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { legacyAudioSource } from "./legacyAssets";
+import { audioSource } from "./audioSources";
 import type { AudioManager } from "./audio";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 
 export function OptionalAudioCue({ assetIds, manager }: Props) {
   const available = (assetIds ?? [])
-    .map((id) => ({ id, src: legacyAudioSource(id) }))
+    .map((id) => ({ id, src: audioSource(id) }))
     .filter((asset): asset is { id: string; src: string } => Boolean(asset.src));
   const [status, setStatus] = useState<string | null>(null);
 

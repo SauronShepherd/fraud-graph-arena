@@ -1,17 +1,15 @@
-import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { runGenieQuery } from "../api/client";
-import type { GenieQueryMode, GenieQueryResponse, Workspace } from "../api/contracts";
+import type { GenieQueryResponse, Workspace } from "../api/contracts";
+import { BOARD_ENGINE_MODES, boardEngineMode, type BoardEngineId } from "./engineModes";
 
 export type ConsoleKind = "normal" | "graphframes" | "zingg" | "genie";
 type ConsoleLine = { id: string; kind: ConsoleKind; command: string; output: string; status: string };
 export type ConsoleLineInput = Omit<ConsoleLine, "id">;
 
-const QUERY_MODES: readonly { id: ConsoleKind; api: GenieQueryMode; label: string; cost: number; minutes: number; includes: string }[] = [
-  { id: "normal", api: "NORMAL", label: "Normal", cost: 1, minutes: 1, includes: "local emulator" },
-  { id: "graphframes", api: "GRAPHFRAMES", label: "GraphFrames", cost: 2, minutes: 2, includes: "normal + graph traversal" },
-  { id: "zingg", api: "ZINGG", label: "Zingg", cost: 3, minutes: 3, includes: "GraphFrames + identity matching" },
-  { id: "genie", api: "GENIE", label: "Genie", cost: 4, minutes: 4, includes: "Zingg + Databricks remote" },
-];
+export const QUERY_MODES = BOARD_ENGINE_MODES;
+
+const MAX_CONSOLE_LINES = 200;
 
 const GenieConsoleContext = createContext<((line: ConsoleLineInput) => void) | null>(null);
 
@@ -25,16 +23,18 @@ function consoleStorageKey(roundId: string): string {
 
 function readConsoleLines(roundId: string): ConsoleLine[] {
   try {
-    const raw = globalThis.sessionStorage?.getItem(consoleStorageKey(roundId));
+    const raw = globalThis.localStorage?.getItem(consoleStorageKey(roundId))
+      ?? globalThis.sessionStorage?.getItem(consoleStorageKey(roundId));
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((line): line is ConsoleLine => Boolean(line) && typeof line === "object"
+    const validLines = parsed.filter((line): line is ConsoleLine => Boolean(line) && typeof line === "object"
       && typeof (line as ConsoleLine).id === "string"
       && ["normal", "graphframes", "zingg", "genie"].includes((line as ConsoleLine).kind)
       && typeof (line as ConsoleLine).command === "string"
       && typeof (line as ConsoleLine).output === "string"
       && typeof (line as ConsoleLine).status === "string");
+    return validLines.slice(-MAX_CONSOLE_LINES);
   } catch {
     return [];
   }
@@ -44,10 +44,12 @@ function compactOperation(response: GenieQueryResponse): string {
   const operation = response.operations[response.operations.length - 1];
   if (!operation) return response.explanation || response.status;
   const row = operation.rows[0];
-  const rowSummary = row ? Object.entries(row).slice(0, 3).map(([key, value]) => `${key}=${String(value)}`).join(" · ") : "no rows";
-  if (operation.explanation && operation.rows.length === 0) return operation.explanation;
+  const rowSummary = row ? Object.entries(row).map(([key, value]) => `${key}=${String(value)}`).join(" · ") : "no rows";
+  const provider = String(operation.provenance?.provider ?? operation.backend);
+  const execution = operation.provenance?.actual_engine_run === false ? "fallback" : provider;
+  if (operation.explanation && operation.rows.length === 0) return `${operation.explanation} · ${execution}`;
   return operation.explanation
-    ? `${operation.explanation} · ${rowSummary}`
+    ? `${operation.explanation} · ${rowSummary} · ${execution}`
     : `${operation.status} · ${operation.route} · ${rowSummary}`;
 }
 
@@ -62,8 +64,10 @@ const NOT_UNDERSTOOD_MESSAGES = [
   "La orden queda provisionalmente sin interpretar. Reduce la ambigüedad.",
 ];
 
-function narrativeFailure(): string {
-  return `${NOT_UNDERSTOOD_MESSAGES[0]} ${NOT_UNDERSTOOD_MESSAGES.slice(1, 6).join(" ")}`;
+function narrativeFailure(status?: string): string {
+  if (status === "GENIE_UNAVAILABLE") return "El proveedor seleccionado no está disponible. No se ha revelado evidencia y no se ha cobrado la interacción.";
+  if (status === "REFUSED_PROTECTED_DATA" || status === "REFUSED_UNSAFE_INPUT") return "La orden ha sido rechazada por la frontera de seguridad. No se ha revelado evidencia.";
+  return NOT_UNDERSTOOD_MESSAGES[0];
 }
 
 interface GenieTypewriterProps {
@@ -76,6 +80,7 @@ interface GenieTypewriterProps {
   onClearSelection?(): void;
   onRelationshipsReveal?(rows: Record<string, unknown>[]): void;
   onCommandCost?(kind: ConsoleKind, credits: number, minutes: number): void;
+  creditsRemaining?: number;
 }
 
 function localCommand(command: string): { kind: ConsoleKind; output: string; status: string; action?: "node" | "edge" | "fraud" | "claim" | "clear"; id?: string } | null {
@@ -90,40 +95,47 @@ function localCommand(command: string): { kind: ConsoleKind; output: string; sta
   return null;
 }
 
-export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost }: GenieTypewriterProps) {
+export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost, creditsRemaining }: GenieTypewriterProps) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [lines, setLines] = useState<ConsoleLine[]>(() => readConsoleLines(workspace.round.id));
   const [fontSize, setFontSize] = useState<"small" | "medium" | "large">("medium");
-  const [mode, setMode] = useState<ConsoleKind>("normal");
+  const [mode, setMode] = useState<BoardEngineId>("graphframes");
   const [printedLength, setPrintedLength] = useState<number | null>(null);
+  const requestAbort = useRef<AbortController | null>(null);
+  const availableCredits = creditsRemaining ?? workspace.round.money_remaining ?? workspace.round.credits_remaining;
+  const selectedMode = boardEngineMode(mode);
+  const paidQueryUnavailable = question.trim().length > 0
+    && localCommand(question) === null
+    && availableCredits < selectedMode.cost;
   const appendLine = (line: ConsoleLineInput) => setLines((current) => [...current, {
     ...line,
     id: `${workspace.round.id}-${Date.now()}-${current.length}`,
-  }]);
+  }].slice(-MAX_CONSOLE_LINES));
 
   useEffect(() => {
     const latest = lines[lines.length - 1];
     if (!latest) return setPrintedLength(null);
     setPrintedLength(0);
-    const timer = window.setInterval(() => setPrintedLength((value) => {
-      if (value === null || value >= latest.output.length) {
-        window.clearInterval(timer);
-        return latest.output.length;
-      }
-      return Math.min(latest.output.length, value + 3);
-    }), 18);
+    let printed = 0;
+    const timer = window.setInterval(() => {
+      printed = Math.min(latest.output.length, printed + 3);
+      setPrintedLength(printed);
+      if (printed >= latest.output.length) window.clearInterval(timer);
+    }, 18);
     return () => window.clearInterval(timer);
-  }, [lines.length]);
+  }, [lines.length, lines[lines.length - 1]?.id]);
 
   useEffect(() => {
     try {
-      globalThis.sessionStorage?.setItem(consoleStorageKey(workspace.round.id), JSON.stringify(lines));
+      globalThis.localStorage?.setItem(consoleStorageKey(workspace.round.id), JSON.stringify(lines.slice(-MAX_CONSOLE_LINES)));
     } catch {
       // The console is still useful when storage is unavailable.
     }
   }, [lines, workspace.round.id]);
+
+  useEffect(() => () => requestAbort.current?.abort(), []);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -144,23 +156,34 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
         setQuestion("");
         return;
       }
-      const selectedMode = QUERY_MODES.find((item) => item.id === mode) ?? QUERY_MODES[0];
-      const response = await runGenieQuery(workspace.round.id, { question: command, target: mode === "genie" ? "GENIE" : "LOCAL", mode: selectedMode.api });
-      onRelationshipsReveal?.(response.operations.flatMap((operation) => operation.rows));
+      if (availableCredits < selectedMode.cost) {
+        appendLine({ kind: "normal", command, output: `Not enough credits for ${selectedMode.label}. Choose an affordable engine or use a local board command.`, status: "INSUFFICIENT_CREDITS" });
+        setQuestion("");
+        return;
+      }
+      const controller = new AbortController();
+      requestAbort.current = controller;
+      const response = await runGenieQuery(workspace.round.id, { question: command, target: mode === "genie" ? "GENIE" : "LOCAL", mode: selectedMode.api }, controller.signal);
+      const completedRelationships = response.operations
+        .filter((operation) => operation.status.toUpperCase() === "COMPLETED" && operation.intent?.subject === "RELATIONSHIPS")
+        .flatMap((operation) => operation.rows);
+      if (completedRelationships.length) onRelationshipsReveal?.(completedRelationships);
       const kind = selectedMode.id;
       const completed = response.status.toUpperCase() === "COMPLETED";
       appendLine({
         kind,
         command,
-        output: completed ? compactOperation(response) : narrativeFailure(),
-        status: completed ? response.status : "NOT_UNDERSTOOD",
+        output: completed ? compactOperation(response) : narrativeFailure(response.status),
+        status: completed ? response.status : response.status,
       });
       if (completed) onCommandCost?.(kind, selectedMode.cost, selectedMode.minutes);
       setQuestion("");
-    } catch {
-      appendLine({ kind: "normal", command, output: narrativeFailure(), status: "NOT_UNDERSTOOD" });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      appendLine({ kind: "normal", command, output: narrativeFailure(), status: "ERROR" });
       setQuestion("");
     } finally {
+      requestAbort.current = null;
       setBusy(false);
     }
   };
@@ -169,10 +192,10 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
     <section className="typewriter" aria-labelledby="typewriter-title">
       <div className={`typewriter-roll typewriter-roll--${fontSize}`}>
         <div className="typewriter-roll__header">
-          <div><span className="typewriter-roll__brand">GENIE INTERPRETER</span><span className="typewriter-roll__hint">LOCAL CASE RUNTIME</span></div>
+          <div><span className="typewriter-roll__brand">GENIE INTERPRETER</span><span className="typewriter-roll__hint">{mode === "genie" ? "REMOTE PROVIDER OPTIONAL" : "LOCAL CASE RUNTIME"}</span></div>
           <span className="typewriter-roll__status" role="status">{busy ? "PROCESSING" : feedback || "READY"}</span>
         </div>
-        <div className="typewriter-feed" aria-live="polite">
+        <div className="typewriter-feed" aria-live="off" aria-busy={busy}>
           {lines.length ? lines.map((line) => <article className={`typewriter-line typewriter-line--${line.kind}`} key={line.id}>
             <div className="typewriter-line__command"><span aria-hidden="true">›</span><strong>{line.command}</strong><small>{line.status}</small></div>
             <p>{line === lines[lines.length - 1] && printedLength !== null ? line.output.slice(0, printedLength) : line.output}</p>
@@ -182,16 +205,17 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
           <label htmlFor="genie-command">Genie command</label>
           <span aria-hidden="true">›</span>
           <input id="genie-command" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a published record or relationship…" autoComplete="off" />
-          <button type="submit" aria-label="Run Genie command" disabled={busy || !question.trim()}>{busy ? "Typing…" : "Run"}</button>
+          <button type="submit" aria-label="Run Genie command" disabled={busy || !question.trim() || paidQueryUnavailable} title={paidQueryUnavailable ? "Insufficient credits for the selected engine" : undefined}>{busy ? "Typing…" : "Run"}</button>
         </form>
         <div className="typewriter-size-controls" aria-label="Typewriter text size">
           <span>TEXT</span>
           {(["small", "medium", "large"] as const).map((size) => <button key={size} type="button" className={fontSize === size ? "is-active" : ""} aria-pressed={fontSize === size} onClick={() => setFontSize(size)}>{size === "small" ? "A" : size === "medium" ? "A+" : "A++"}</button>)}
+          <button type="button" onClick={() => setLines([])} disabled={busy || lines.length === 0}>Clear</button>
         </div>
       </div>
       <div className="typewriter-engine-strip" id="typewriter-title" aria-label="Query engine">
-        {QUERY_MODES.map((item) => <button key={item.id} type="button" className={`typewriter-engine typewriter-engine--${item.id}${mode === item.id ? " is-active" : ""}`} aria-pressed={mode === item.id} title={`${item.label}: ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes} minute${item.minutes === 1 ? "" : "s"}. Includes ${item.includes}.`} onClick={() => setMode(item.id)}>
-          <i aria-hidden="true" /><span>{item.label}</span><small>{item.cost} coin{item.cost === 1 ? "" : "s"} · {item.minutes}m</small>
+        {QUERY_MODES.map((item) => <button key={item.id} type="button" className={`typewriter-engine typewriter-engine--${item.id}${mode === item.id ? " is-active" : ""}`} aria-pressed={mode === item.id} aria-label={`${item.label}, ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes}m`} disabled={availableCredits < item.cost} title={`${item.label}: ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes} minute${item.minutes === 1 ? "" : "s"}. Includes ${item.includes}.${availableCredits < item.cost ? " Insufficient credits." : ""}`} onClick={() => setMode(item.id)}>
+          <span className={`typewriter-engine__mark typewriter-engine__mark--${item.id}`} aria-hidden="true"><i /><b /><em /></span><span className="sr-only">{item.label}</span><small>{item.cost} coin{item.cost === 1 ? "" : "s"} · {item.minutes}m</small>
         </button>)}
       </div>
       <GenieConsoleContext.Provider value={appendLine}>

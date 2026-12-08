@@ -31,7 +31,7 @@ ANALYSIS_SECONDS = 30
 FRAME = 2_048
 HOP = 512
 CLASSIFIER_VERSION = "fga16-radio-labeler-v1"
-PATH_PREFIX = "/assets/legacy/audio"
+PATH_PREFIX = "/assets/audio"
 
 # A fixed bank makes the prepared filenames and titles stable across machines.
 # The source filename remains in each profile for provenance.
@@ -140,7 +140,7 @@ def source_hash(path: Path) -> str:
 
 def source_id(digest: str, occurrence: int = 0) -> str:
     suffix = f"_{occurrence + 1}" if occurrence else ""
-    return f"legacy_audio_{digest[:20]}{suffix}"
+    return f"song_{digest[:20]}{suffix}"
 
 
 def decode(path: Path) -> np.ndarray:
@@ -334,7 +334,7 @@ def classify(
         role = "transition"
     attributes["role"] = role
 
-    tags = ["legacy-radio", "tempo-" + attributes["tempo_band"], "energy-" + attributes["energy_band"]]
+    tags = ["radio-catalog", "tempo-" + attributes["tempo_band"], "energy-" + attributes["energy_band"]]
     tags.extend(
         [
             "valence-" + attributes["valence_band"],
@@ -442,7 +442,7 @@ def write_outputs(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Create deterministic static profiles for every MP3 in a folder.")
-    parser.add_argument("--audio-dir", type=Path, default=Path("apps/web/public/assets/legacy/audio"))
+    parser.add_argument("--audio-dir", type=Path, default=Path("apps/web/public/assets/audio"))
     parser.add_argument("--yaml-output", type=Path, default=Path("config/audio/song_profiles.yaml"))
     parser.add_argument("--json-output", type=Path, default=Path("apps/web/public/audio/song_profiles.json"))
     parser.add_argument("--expected-count", type=int, default=None)

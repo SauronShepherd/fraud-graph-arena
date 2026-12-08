@@ -1,0 +1,19 @@
+{
+  "schema_version": "fga20-media-v3",
+  "selection": {
+    "path": "legacy/selection/SELECT_PATH.png",
+    "cases": {
+      "DETECTIVE_ACADEMY": "legacy/selection/SELECT_CASE_ACADEMY.png",
+      "PUPPY": "legacy/selection/SELECT_CASE_PUPPY.png",
+      "ADULT_DOG": "legacy/selection/SELECT_CASE_ADULT.png",
+      "SENIOR_DOG": "legacy/selection/SELECT_CASE_SENIOR.png"
+    }
+  },
+  "audio": {
+    "other-navigation-theme": {"source": "audio/60-navigation-theme.mp3", "bus": "music"},
+    "case-open-p1": {"source": "audio/61-case-open-p1.mp3", "bus": "music"},
+    "case-close-p1": {"source": "audio/62-case-close-p1.mp3", "bus": "music"},
+    "case-open-p2": {"source": "audio/63-case-open-p2.mp3", "bus": "music"},
+    "case-close-p2": {"source": "audio/64-case-close-p2.mp3", "bus": "music"}
+  }
+}

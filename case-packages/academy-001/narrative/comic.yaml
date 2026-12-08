@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: T0_OPENING_ACADEMY_001_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T0_OPENING_ACADEMY_001_01.png
+      image_url: /assets/comics/T0_OPEN_1.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -95,7 +95,7 @@ sequences:
           pitch: 1.08
     - id: T0_OPENING_ACADEMY_001_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T0_OPENING_ACADEMY_001_02.png
+      image_url: /assets/comics/T0_OPEN_1.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -156,7 +156,7 @@ sequences:
           pitch: 1.08
     - id: T0_OPENING_ACADEMY_001_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T0_OPENING_ACADEMY_001_03.png
+      image_url: /assets/comics/T0_OPEN_1.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -217,7 +217,7 @@ sequences:
           pitch: 1.08
     - id: T0_OPENING_ACADEMY_001_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T0_OPENING_ACADEMY_001_04.png
+      image_url: /assets/comics/T0_OPEN_1.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -285,7 +285,7 @@ sequences:
         panels:
         - id: T0_CLOSING_ACADEMY_001_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_EXCELLENT_01.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -346,7 +346,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_EXCELLENT_02.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -407,7 +407,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_EXCELLENT_03.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -472,7 +472,7 @@ sequences:
         panels:
         - id: T0_CLOSING_ACADEMY_001_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_PARTIAL_01.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -533,7 +533,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_PARTIAL_02.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -593,7 +593,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_PARTIAL_03.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -658,7 +658,7 @@ sequences:
         panels:
         - id: T0_CLOSING_ACADEMY_001_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_FAILED_01.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -719,7 +719,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_FAILED_02.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -780,7 +780,7 @@ sequences:
               pitch: 1.08
         - id: T0_CLOSING_ACADEMY_001_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T0_CLOSING_ACADEMY_001_FAILED_03.png
+          image_url: /assets/comics/T0_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash

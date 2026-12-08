@@ -89,24 +89,29 @@ Cada iteración `N` ejecuta la **batería completa** siguiente con el Test Cente
 la pantalla de inicio en sesión limpia. Si un paso falla, **no abortes**: registra, clasifica, recupera y sigue.
 
 **3.1 Flujo canónico por caso (los 13).** launch gate → paths (inspeccionar los 4, hover y resaltado alineado) → path →
-selección de caso (hover) → comic de apertura (todos los paneles y líneas del caso, no un número fijo: `MADDOG` tiene más de
-uno; una sola burbuja visible, texto con revelado carácter a carácter, hablante correcto, transición al tablero) → tablero
-(HUD: path, caso, score, fraudes, tiempo, dinero; grafo; dossier persistente) → nodo y arista (también por teclado con aristas
-solapadas) → typewriter con Genie (`How many records are there?` → respuesta con `record_count=`; color de canal normal) →
+selección de caso (hover) → comic de apertura (todos los paneles y viñetas del caso, derivado del catálogo y no de un número fijo:
+`MADDOG` tiene más de uno; la imagen de cada viñeta debe mostrarse recortada en su celda correcta de la hoja 2×3 cuando proceda;
+el texto integrado en la ilustración debe permanecer intacto y no debe aparecer ningún `comic-bubble`, `panel-by-panel__bubbles`,
+popup, bocadillo HTML, cursor de typewriter ni capa de diálogo adicional; transición al tablero) → tablero
+(HUD: path, caso, score, fraudes, tiempo, dinero; grafo central; una única columna contextual derecha como en el demo FGA06;
+el board canónico ya imprime `INVESTIGATION GRAPH` en su ilustración: no debe añadirse un segundo título overlay desde React/CSS;
+sin inspector inferior duplicado) → nodo y arista (también por teclado con aristas solapadas) → typewriter con Genie (`How many records are there?` → respuesta con `record_count=`; color de canal normal) →
 GraphFrames y Zingg donde se expongan (botón, carga, resultado, canal azul / púrpura; ausencia legítima solo si el producto
 la comunica con claridad) → marcar fraude (`MARK FRAUD T1-P-BUSTER` en `ACADEMY_T01`; nodo + acción de fraude en el resto) →
-claim con chip seleccionado visible → `Submit investigation` → resolución → ledger → recarga → ledger persistente.
+abrir `File investigation` como cajón separado del grafo → claim con chip seleccionado visible → `Submit investigation` → resolución → ledger → recarga → ledger persistente.
 
 **3.2 Cobertura adicional obligatoria por caso** (si el guion actual no la cubre, **se añade al Test Center**, Fase 5):
 - Navegación: rutas profundas con y sin sesión, atrás/adelante, recarga en cada pantalla, URL inventada, tablero antes de
   completar el comic (debe bloquearse: `CREATED → INTRO_PENDING → ACTIVE`), caso 4 solo en Adult.
 - Comic: avance por clic y Espacio, **Escape** (salto limpio, sin overlay bloqueado), posición por URL, recarga a mitad,
-  fallback de imagen, transcripción y alt text.
+  fallback de imagen, transcripción y alt text; comprobar la ausencia de overlays de diálogo y que las seis celdas de una hoja
+  2×3 se localizan con offsets `[0,0]`, `[-50%,0]`, `[0,-33.333%]`, `[-50%,-33.333%]`, `[0,-66.666%]` y
+  `[-50%,-66.666%]` cuando el asset sea una hoja vertical.
 - Tablero: expansión/filtrado acotados, identidad (candidato ≠ fusión, revisión, solo personas), analítica, hipótesis manuales
   (válidas, vacías, duplicadas, inválidas), Genie con consultas válidas/fuera de alcance/repetidas/vacías/inyección SQL/límites de
   presupuesto, historial de investigación separado de la observabilidad.
 - Economía: costes, saldo, ledger, **idempotencia**, saldo insuficiente, estado tras recarga y tras reinicio del servidor.
-- Entrega: forzar los **tres finales** (`EXCELLENT`=`CLEAN_COLLAR`; `PARTIAL`=`THE_SCENT_WENT_COLD`/`CASE_CLOSED_KENNEL_WRECKED`;
+- Entrega: abrir el cajón `File investigation` sin abandonar el board y forzar los **tres finales** (`EXCELLENT`=`CLEAN_COLLAR`; `PARTIAL`=`THE_SCENT_WENT_COLD`/`CASE_CLOSED_KENNEL_WRECKED`;
   `FAILED`=resto) con envíos diseñados (correcto/completo, parcial, incorrecto, sin soporte, vacío, roles mixtos), reenvío
   (envíos inmutables), doble clic en enviar; cada final con su página/transcripción y sin inventar verdad.
 - Posfinal: ledger, recarga idempotente, vuelta al catálogo con el path correcto, reinicio de ronda, otro caso, otro path.
@@ -139,8 +144,9 @@ completa; por caso solo si hay defecto. Log JSONL en `.fga/player-engine/runs`. 
    jerarquía visual y coherencia con el lenguaje FGA; contraste y tipografía; hover alineado con el área real; estado seleccionado
    distinguible pero no excesivo; botones duplicados o inexplicados; etiquetas de depuración o banners accidentales; cargas
    atascadas; saltos de layout; pérdida de foco tras el typewriter; contadores de HUD correctos; estilos de nodos/aristas y dossier;
-   colores de canal; una sola burbuja; revelado carácter a carácter; transición comic→tablero; narrativa coherente con el casebook
-   y los finales sin verdad nueva; audio sin solapes. Puntúa 1–5 (claridad, estética, coherencia, accesibilidad, robustez).
+   colores de canal; ausencia total de bocadillos y mensajes emergentes en comics; transición comic→tablero; board con grafo
+   protagonista, una única columna contextual derecha y archivado separado; narrativa coherente con el casebook y los finales sin
+   verdad nueva; audio sin solapes. Puntúa 1–5 (claridad, estética, coherencia, accesibilidad, robustez).
 4. **Estabilidad y rendimiento**: flakiness con causa raíz, variación por perfil/velocidad/semilla, determinismo, tiempos clave
    (primer render, tablero, Genie, análisis, envío, resolución), consola y red limpias, assets 404, redacción de observabilidad.
 5. **Integridad**: saldo vs ledger, doble cobro, envío inmutable, estado tras recarga/reinicio, fuga de verdad protegida.

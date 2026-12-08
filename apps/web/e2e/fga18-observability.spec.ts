@@ -11,7 +11,7 @@ test("a graph action carries the browser trace into the API request", async ({ p
   });
 
   await openCase(page, 0, 2);
-  await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+  await page.getByRole("button", { name: "GraphFrames, 1 coin, 1m" }).click();
   await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
   await page.getByRole("button", { name: "Run Genie command" }).click();
   await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });

@@ -11,8 +11,9 @@ player command
     -> GenieResponse
 ```
 
-`GenieApplicationService` is the routing policy. It always asks the local
-backend first. A safe local intent is never sent to an external provider.
+`GenieApplicationService` is the routing policy. It always applies the local
+classifier first. Protected or SQL-like input is rejected locally; a safe
+intent may be sent to the explicitly selected Lakebase or Genie provider.
 Unsupported questions can use the generic injected `ExternalGenieBackend` or
 `DatabricksGenieBackend` only when an integration supplies one; the local
 container does not create that connection. Protected truth and SQL-like input
@@ -43,9 +44,18 @@ across supported targets.
 
 Lakebase translates `:name` to psycopg's `%(name)s` markers only
 at the driver boundary. Their namespace is a connection/session concern, not
-part of the public SQL contract. `LakebaseSqlExecutor` is ready for an injected
-connection; no external database connection is created by the default web
-container.
+part of the public SQL contract. When the web container uses the Lakebase
+repository, the same Lakebase connection boundary is injected into
+`LakebaseSqlBackend`; SQLite and memory modes remain self-contained.
+
+## GraphFrames and Zingg-style modes
+
+The player-facing GraphFrames and Zingg labels are extensible investigation
+contracts, not promises to load or execute those third-party engines. The
+current providers are deterministic local emulators and expose
+`actual_engine_run=false`. The dedicated investigation panel uses the same
+semantics for bounded graph analysis and identity candidates. Future providers
+can replace those ports without changing the typewriter or player contract.
 
 ## Declarative local corpus
 
@@ -87,8 +97,9 @@ does not contact any external provider or Databricks workspace.
 
 ## Databricks and real Genie extension point
 
-The contract is ready for the eventual Databricks deployment without making
-Databricks a prerequisite for local development. `DatabricksSqlBackend` and
+The contract is ready for optional Databricks qualification without making
+Databricks a prerequisite for gameplay. The game query path is Lakebase when
+that repository is selected. `DatabricksSqlBackend` and
 `DatabricksWarehouseExecutor` accept an injected warehouse transport, while
 `DatabricksGenieBackend` accepts an injected `GenieProviderClient`. Both
 adapters normalize results to the same `GenieResponse`; neither opens a

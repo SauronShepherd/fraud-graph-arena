@@ -1,7 +1,7 @@
 # Audio catalogue and deterministic tagging
 
 FGA keeps the 65 project-owned/licensed MP3s flat in
-`apps/web/public/assets/legacy/audio/`: numbered files `00..64`, with the
+`apps/web/public/assets/audio/`: numbered files `00..64`, with the
 numbered compatibility files `60-navigation-theme.mp3`, `61-case-open-p1.mp3`,
 `62-case-close-p1.mp3`, `63-case-open-p2.mp3` and `64-case-close-p2.mp3`. There is no
 audio subfolder.
@@ -50,13 +50,14 @@ labels. Rules are declarative and can be tested for monotonic ramps. Audio
 descriptors are calculated offline once; the browser never analyses MP3s.
 
 Instrument memberships are percentages of analysed time after unioning
-overlapping, confidence-qualified time segments. The checked-in instrument
-contract currently says `not_available`: no approved detector weights are
-shipped, so instrument memberships and time percentages are emitted as `null`,
-not zero. A future detector must be a small, CPU-compatible, checksum-pinned
-and licensed development input, outside the game bundle. Until then the graph
-uses music weight `1.0` and instrument weight `0.0`; missing evidence is never
-treated as evidence of absence.
+overlapping, confidence-qualified time segments. The local authoring utility
+uses a pinned YAMNet ONNX detector and downloads its model and class map to the
+user cache on demand. Both files are SHA-256 verified and remain outside Git,
+the game bundle and Databricks. The checked-in output contains only derived
+segments, provenance and numeric memberships. Running with
+`--instrument-model none` remains supported and restores the explicit
+`null`/unknown state; missing evidence is never treated as evidence of
+absence.
 
 ## Runtime radio and lab
 

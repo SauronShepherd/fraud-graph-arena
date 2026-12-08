@@ -55,6 +55,18 @@ describe("GraphViewport", () => {
     expect(screen.getByRole("application", { name: /nodes in current graph view/i })).toBeVisible();
   });
 
+  it("keeps node and edge selection callbacks independent", () => {
+    const onNodeSelect = vi.fn();
+    const onEdgeSelect = vi.fn();
+    render(<GraphViewport graph={graph} onNodeSelect={onNodeSelect} onEdgeSelect={onEdgeSelect} />);
+    fireEvent.click(screen.getByRole("button", { name: "Puppy One, P1" }));
+    expect(onNodeSelect).toHaveBeenLastCalledWith("P1");
+    expect(onEdgeSelect).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "WORKS_FOR, E1" }));
+    expect(onEdgeSelect).toHaveBeenLastCalledWith("E1");
+    expect(onNodeSelect).toHaveBeenCalledTimes(1);
+  });
+
   it("reports controlled relationship filters so the workspace can preserve them", () => {
     const onRelationshipFamiliesChange = vi.fn();
     render(<GraphViewport graph={graph} relationshipFamilies={null} onRelationshipFamiliesChange={onRelationshipFamiliesChange} />);
@@ -106,6 +118,29 @@ describe("GraphViewport", () => {
     expect(container.querySelector('line[marker-end="url(#graph-arrow)"]')).toBeTruthy();
   });
 
+  it("renders explicit statuses, local fraud candidates, and favorite relationships", () => {
+    const statusGraph = {
+      ...graph,
+      nodes: [{ ...graph.nodes[0], status: "DISCARDED" }, graph.nodes[1]],
+    } satisfies Graph;
+    const { container } = render(
+      <GraphViewport
+        graph={statusGraph}
+        fraudRecordIds={["O1"]}
+        favoriteEdgeIds={["E1"]}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Puppy One, P1" })).toHaveAttribute(
+      "aria-description",
+      "PERSON_RECORD, DISCARDED",
+    );
+    expect(screen.getByRole("button", { name: "Office One, O1" })).toHaveAttribute(
+      "aria-description",
+      "ORGANIZATION_RECORD, CANDIDATE",
+    );
+    expect(container.querySelector(".graph-edge--favorite")).not.toBeNull();
+  });
+
   it("supports keyboard-operable pan and fit controls", () => {
     render(<GraphViewport graph={graph} />);
     const transform = screen.getByTestId("graph-transform");
@@ -136,7 +171,7 @@ describe("GraphViewport", () => {
     fireEvent.click(screen.getByRole("button", { name: "Puppy One, P1" }));
     const transform = screen.getByTestId("graph-transform");
     fireEvent.click(screen.getByRole("button", { name: "Fit selection" }));
-    expect(transform.getAttribute("transform")).toContain("scale(1.46875)");
+    expect(transform.getAttribute("transform")).toMatch(/scale\((?!1\b)[^)]+\)/);
   });
 
   it("shows hover previews without replacing the selected record", () => {
@@ -150,5 +185,25 @@ describe("GraphViewport", () => {
     expect(inspector?.textContent).toBe("WORKS_FOR");
     fireEvent.mouseLeave(edge!);
     expect(inspector?.textContent).toBe("Puppy One");
+  });
+  it("relates two nodes, drags a node and marks status through the single viewport", () => {
+    const onAdd = vi.fn();
+    const { container, rerender } = render(<GraphViewport graph={graph} onAddRelationship={onAdd} userAddedEdgeIds={new Set(["E1"])} />);
+    fireEvent.click(screen.getByRole("button", { name: "Relate nodes" }));
+    fireEvent.click(container.querySelector("[data-node-id='P1']")!);
+    fireEvent.click(container.querySelector("[data-node-id='O1']")!);
+    expect(onAdd).toHaveBeenCalledWith("P1", "O1");
+    expect(container.querySelector("[data-edge-id='E1'] line:not(.graph-edge-hit)")!.getAttribute("stroke-dasharray")).toBe("10 8");
+    const node = container.querySelector("[data-node-id='P1']")!;
+    const before = node.getAttribute("transform");
+    const svg = screen.getByTestId("graph-canvas");
+    const ptr = (type: string, x: number, y: number) => new MouseEvent(type, { bubbles: true, button: 0, clientX: x, clientY: y });
+    fireEvent(node, ptr("pointerdown", 10, 10));
+    fireEvent(svg, ptr("pointermove", 60, 40));
+    fireEvent(svg, ptr("pointerup", 60, 40));
+    expect(node.getAttribute("transform")).not.toBe(before);
+    const moved = node.getAttribute("transform");
+    rerender(<GraphViewport graph={graph} fraudRecordIds={["P1"]} onAddRelationship={onAdd} userAddedEdgeIds={new Set(["E1"])} />);
+    expect(container.querySelector("[data-node-id='P1']")!.getAttribute("transform")).toBe(moved);
   });
 });

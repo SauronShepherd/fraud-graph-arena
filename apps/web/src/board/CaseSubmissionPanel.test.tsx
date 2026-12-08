@@ -47,6 +47,13 @@ describe("CaseSubmissionPanel", () => {
     expect(screen.getByText(/Chester controls the reporting network/i)).toBeVisible();
   });
 
+  it("shows the live board balance when a paid engine has already run", () => {
+    render(<CaseSubmissionPanel workspace={workspace} graph={graph} creditsRemaining={1} />);
+
+    expect(screen.getByText(/1 credits left/i)).toBeVisible();
+    expect(screen.queryByText(/3 credits left/i)).not.toBeInTheDocument();
+  });
+
   it("explains an empty training board instead of offering an unsupported submission", () => {
     const trainingWorkspace = {
       ...workspace,

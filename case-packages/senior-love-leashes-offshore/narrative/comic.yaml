@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_01.png
+      image_url: /assets/comics/S2_OPEN_1.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -96,7 +96,7 @@ sequences:
           pitch: 1.08
     - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_02.png
+      image_url: /assets/comics/S2_OPEN_1.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -157,16 +157,16 @@ sequences:
           pitch: 1.08
     - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_03.png
+      image_url: /assets/comics/S2_OPEN_1.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
       caption: A mule, a forwarder and a beneficiary occupy different points on the
-        same path.
+        same money trail.
       alt_text: 'Love Leashes Offshore, opening vignette 3: A mule, a forwarder and
-        a beneficiary occupy different points on the same path.'
+        a beneficiary occupy different points on the same money trail.'
       transcript: 'A mule, a forwarder and a beneficiary occupy different points on
-        the same path. DETECTIVE: Receiving funds is not the same as designing the
+        the same money trail. DETECTIVE: Receiving funds is not the same as designing the
         scheme. PARTNER: The roles need their own evidence.'
       embedded_dialogue: false
       art_source: shared-environment
@@ -219,7 +219,7 @@ sequences:
           pitch: 1.08
     - id: S2_OPENING_LOVE_LEASHES_OFFSHORE_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/S2_OPENING_LOVE_LEASHES_OFFSHORE_04.png
+      image_url: /assets/comics/S2_OPEN_1.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -287,7 +287,7 @@ sequences:
         panels:
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_01.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -348,7 +348,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_02.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -410,7 +410,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_EXCELLENT_03.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -477,7 +477,7 @@ sequences:
         panels:
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_01.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -539,7 +539,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_02.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -600,7 +600,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_PARTIAL_03.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -665,7 +665,7 @@ sequences:
         panels:
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_01.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -726,7 +726,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_02.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -787,7 +787,7 @@ sequences:
               pitch: 1.08
         - id: S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S2_CLOSING_LOVE_LEASHES_OFFSHORE_FAILED_03.png
+          image_url: /assets/comics/S2_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash

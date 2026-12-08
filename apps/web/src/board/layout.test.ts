@@ -21,7 +21,7 @@ describe("board logical canvas", () => {
   });
   it("maps semantic regions through the same production transform", () => {
     const geometry = calculateBoardGeometry(1600, 900);
-    expect(geometry.regions.CASE_PAPER).toEqual({ x: 120, y: 110, width: 600, height: 580 });
     expect(geometry.regions.GRAPH_VIEWPORT).toEqual({ x: 760, y: 110, width: 720, height: 560 });
+    expect(geometry.regions).not.toHaveProperty("CASE_PAPER");
   });
 });

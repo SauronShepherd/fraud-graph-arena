@@ -201,7 +201,12 @@ class LocalGenieEmulator:
         counting = _has_any(normalized, _COUNT_WORDS)
         listing = _has_any(normalized, _LIST_WORDS)
         explicit_both = records and relationships and (" and " in normalized or " y " in normalized)
-        if _has_any(normalized, _OPEN_ENDED_WORDS):
+        # The Academy tutorial deliberately teaches this bounded query:
+        # “Show the records connected to the 120 BSC shortage.”  “connected”
+        # is normally an open-ended graph/semantic cue, but in combination
+        # with an explicit record listing it is a safe, deterministic request.
+        guided_record_listing = records and listing and _has_word(normalized, "connected")
+        if _has_any(normalized, _OPEN_ENDED_WORDS) and not guided_record_listing:
             return GenieFastPathDecision(LIVE_GENIE_REQUIRED, question, normalized, None, "open_ended_or_analytical_question")
         if _has_word(normalized, "unavailable"):
             return GenieFastPathDecision(LIVE_GENIE_REQUIRED, question, normalized, None, "unavailable_surface_is_not_a_listing")

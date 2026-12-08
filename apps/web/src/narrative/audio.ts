@@ -164,19 +164,19 @@ export class AudioManager {
       : clamp(this.preferences.master * this.preferences[asset.bus]);
     this.activeByBus.set(asset.bus, active + 1);
     this.activeElements.set(element, asset.bus);
-    this.record("PLAYBACK_START", asset.id);
-    try {
-      await element.play();
-      element.addEventListener("ended", () => {
-        this.activeElements.delete(element);
-        this.activeByBus.set(asset.bus, Math.max(0, (this.activeByBus.get(asset.bus) ?? 1) - 1));
-        this.record("PLAYBACK_STOP", asset.id);
-        options.onEnded?.();
-      }, { once: true });
-      return "PLAYING";
-    } catch {
+    const cleanup = (eventType: NarrativeEventType = "PLAYBACK_STOP") => {
       this.activeElements.delete(element);
       this.activeByBus.set(asset.bus, Math.max(0, (this.activeByBus.get(asset.bus) ?? 1) - 1));
+      this.record(eventType, asset.id);
+    };
+    element.addEventListener("ended", () => { cleanup(); options.onEnded?.(); }, { once: true });
+    element.addEventListener("error", () => cleanup("FALLBACK_ACTIVATED"), { once: true });
+    try {
+      await element.play();
+      this.record("PLAYBACK_START", asset.id);
+      return "PLAYING";
+    } catch {
+      cleanup("AUTOPLAY_BLOCKED");
       this.record("AUTOPLAY_BLOCKED", asset.id);
       this.record("FALLBACK_ACTIVATED", asset.id);
       return "FALLBACK";

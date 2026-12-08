@@ -29,7 +29,7 @@ def main() -> None:
     for index, song in enumerate(tags["songs"]):
         memberships = song.get("memberships", {})
         instrument_percent = details["songs"].get(song["id"], {}).get("instrument_time_percent", {})
-        instruments = ", ".join(f"{key} {value:.2f}%" for key, value in instrument_percent.items() if value) or "not available"
+        instruments = ", ".join(f"{key} {value:.2f}%" for key, value in instrument_percent.items() if value) or "no confident segment"
         lines.append(
             f"| {index:02d} | `{song['id']}` | {song['title']} | `{song['role']}` | "
             f"{memberships.get('slow', 0):.2f} | {memberships.get('sad', 0):.2f} | "

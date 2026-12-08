@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: T2_OPENING_ACADEMY_T02_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_01.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -43,9 +43,9 @@ sequences:
         rain.
       transcript: 'The Academy Records Wing introduces a lesson about connections.
         DETECTIVE: Academy Records Wing. Another lesson in the books.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_01-detective
@@ -72,7 +72,7 @@ sequences:
           pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_02.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -82,9 +82,9 @@ sequences:
       transcript: 'The analyst frames the lesson as a question about connections.
         ANALYST: Detective, tonight''s lesson is about connections. DETECTIVE: What
         kind of connections?'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_02-analyst
@@ -133,7 +133,7 @@ sequences:
           pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_03.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -143,9 +143,9 @@ sequences:
       transcript: 'Alpha, Beta and Gamma pay one another in a circular pattern. ANALYST:
         Three companies moved money in a circle this morning. Alpha paid Beta. Beta
         paid Gamma. Gamma paid Alpha. DETECTIVE: A loop is a pattern, not yet a verdict.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_03-analyst
@@ -195,7 +195,7 @@ sequences:
           pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_04.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -206,9 +206,9 @@ sequences:
         false merge. ANALYST: There''s more. Cypher Corgi and C. Corgi may be the
         same identity. Cypher Corgi may only be a similar name. DETECTIVE: So one
         merge may be right, and another may be dangerously wrong.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_04-analyst
@@ -258,7 +258,7 @@ sequences:
           pitch: 0.88
     - id: T2_OPENING_ACADEMY_T02_05
       position: 5
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_05.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_05.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -270,9 +270,9 @@ sequences:
         belonging to the fraud. ANALYST: Blue Bowl Bakery shares infrastructure with
         part of the case, but it may be entirely legitimate. NARRATOR: Shared infrastructure
         does not equal fraud.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_05-analyst
@@ -322,7 +322,7 @@ sequences:
           pitch: 1.08
     - id: T2_OPENING_ACADEMY_T02_06
       position: 6
-      image_url: /assets/legacy/cases/fga16/T2_OPENING_ACADEMY_T02_01_06.png
+      image_url: /assets/comics/T2_OPENING_ACADEMY_T02_01_06.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -334,9 +334,9 @@ sequences:
         questions. DETECTIVE: Confirm the real identity link. Reject the false one.
         Follow the money. Separate the innocent bakery from the fraud cycle. We test
         every connection before we trust it.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: t2_opening_academy_t02_06-detective
@@ -372,7 +372,7 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -386,9 +386,9 @@ sequences:
             And Cypher Corgi? A similar name, but a different identity. She stays
             out of this. Excellent outcome: The supported relationship survives the
             second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_01-detective
@@ -439,7 +439,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -450,9 +450,9 @@ sequences:
             around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
             Alpha. The money ran in a circle. Excellent outcome: The supported relationship
             survives the second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_02-detective
@@ -480,7 +480,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -492,9 +492,9 @@ sequences:
             identity link. DETECTIVE: Your logins also shared the same administrative
             device and IP. Excellent outcome: The supported relationship survives
             the second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_03-detective
@@ -521,7 +521,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -533,9 +533,9 @@ sequences:
             Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
             not a conviction. Excellent outcome: The supported relationship survives
             the second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_04-detective
@@ -585,7 +585,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -597,9 +597,9 @@ sequences:
             or benefit from the cycle. NARRATOR: Shared address, kiosk and network
             are infrastructure. No control, no direct payments and no benefit: cleared.
             Excellent outcome: The supported relationship survives the second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_05-narrator
@@ -627,7 +627,7 @@ sequences:
               pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_EXCELLENT_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -640,9 +640,9 @@ sequences:
             prevented. Directed cycle established. Cypher Corgi, you are the primary
             controller. The pattern is clear. The case is closed. Excellent outcome:
             The supported relationship survives the second question.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_excellent_06-detective
@@ -676,7 +676,7 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -690,9 +690,9 @@ sequences:
             And Cypher Corgi? A similar name, but a different identity. She stays
             out of this. Partial outcome: The connection is useful, but the identity
             claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_01-detective
@@ -743,7 +743,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -754,9 +754,9 @@ sequences:
             around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
             Alpha. The money ran in a circle. Partial outcome: The connection is useful,
             but the identity claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_02-detective
@@ -784,7 +784,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -796,9 +796,9 @@ sequences:
             identity link. DETECTIVE: Your logins also shared the same administrative
             device and IP. Partial outcome: The connection is useful, but the identity
             claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_03-detective
@@ -825,7 +825,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -837,9 +837,9 @@ sequences:
             Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
             not a conviction. Partial outcome: The connection is useful, but the identity
             claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_04-detective
@@ -889,7 +889,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -901,9 +901,9 @@ sequences:
             or benefit from the cycle. NARRATOR: Shared address, kiosk and network
             are infrastructure. No control, no direct payments and no benefit: cleared.
             Partial outcome: The connection is useful, but the identity claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_05-narrator
@@ -931,7 +931,7 @@ sequences:
               pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_PARTIAL_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -944,9 +944,9 @@ sequences:
             prevented. Directed cycle established. Cypher Corgi, you are the primary
             controller. The pattern is clear. The case is closed. Partial outcome:
             The connection is useful, but the identity claim is unfinished.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_partial_06-detective
@@ -980,7 +980,7 @@ sequences:
         panels:
         - id: T2_CLOSING_ACADEMY_T02_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_01.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -994,9 +994,9 @@ sequences:
             And Cypher Corgi? A similar name, but a different identity. She stays
             out of this. Failed outcome: The obvious connection becomes an unsupported
             verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_01-detective
@@ -1047,7 +1047,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_02.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1058,9 +1058,9 @@ sequences:
             around a circle. DETECTIVE: Alpha paid Beta. Beta paid Gamma. Gamma paid
             Alpha. The money ran in a circle. Failed outcome: The obvious connection
             becomes an unsupported verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_02-detective
@@ -1088,7 +1088,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_03.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1100,9 +1100,9 @@ sequences:
             identity link. DETECTIVE: Your logins also shared the same administrative
             device and IP. Failed outcome: The obvious connection becomes an unsupported
             verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_03-detective
@@ -1129,7 +1129,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_FAILED_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_04.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1141,9 +1141,9 @@ sequences:
             Blue Bowl Bakery shared infrastructure, not the fraud. That is a connection,
             not a conviction. Failed outcome: The obvious connection becomes an unsupported
             verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_04-detective
@@ -1193,7 +1193,7 @@ sequences:
               pitch: 0.88
         - id: T2_CLOSING_ACADEMY_T02_FAILED_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_05.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1205,9 +1205,9 @@ sequences:
             or benefit from the cycle. NARRATOR: Shared address, kiosk and network
             are infrastructure. No control, no direct payments and no benefit: cleared.
             Failed outcome: The obvious connection becomes an unsupported verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_05-narrator
@@ -1235,7 +1235,7 @@ sequences:
               pitch: 1.08
         - id: T2_CLOSING_ACADEMY_T02_FAILED_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/T2_CLOSING_ACADEMY_T02_01_06.png
+          image_url: /assets/comics/T2_CLOSING_ACADEMY_T02_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1248,9 +1248,9 @@ sequences:
             prevented. Directed cycle established. Cypher Corgi, you are the primary
             controller. The pattern is clear. The case is closed. Failed outcome:
             The obvious connection becomes an unsupported verdict.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: t2_closing_academy_t02_failed_06-detective

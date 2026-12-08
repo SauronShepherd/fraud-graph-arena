@@ -182,7 +182,7 @@ El README y los documentos de arquitectura deben declarar qué invariantes norma
 
 #### D08. La documentación de cualificación del renderer usaba comandos que no existían
 
-**Estado posterior:** los cuatro scripts ya están declarados en `apps/web/package.json` y coinciden con `qualification/README.md`; el hallazgo queda cerrado para la línea actual.
+**Estado posterior:** el laboratorio de renderer fue retirado del árbol activo para consolidar el grafo del juego en un único renderer y engine. Los scripts y su documentación asociada ya no forman parte del camino operativo.
 
 **Corrección:** añadir scripts reales al `package.json` o documentar los comandos reales de Vite/Playwright. La primera opción es mejor para la charla y reduce la carga cognitiva.
 
@@ -227,7 +227,7 @@ Los enlaces están sanos, pero no existe un gate documental que compruebe que lo
 | `specifications/normative-pair-v10.0/*` | Autoridad normativa | Vigente | No editar para resolver divergencias de implementación. |
 | `specifications/modular-pack-v1.0/*` | Descomposición histórica | Subordinado a v10.0 | Mantener para trazabilidad, rotular como histórico. |
 | `specifications/build-plan/*` | Plan normativo de construcción | Target, no inventario actual | Cambiar el status para no decir “complete implementation” sin evidencia. |
-| `qualification/*` | Laboratorio de renderer | Separado del juego | Corregir scripts npm y mantenerlo fuera del quickstart. |
+| `qualification/*` | Laboratorio histórico de renderer | Retirado del árbol activo | No forma parte del camino operativo actual. |
 
 ## 6. Arquitectura documental recomendada
 

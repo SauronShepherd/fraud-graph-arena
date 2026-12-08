@@ -15,6 +15,7 @@ export function rankRadioCandidates(input: {
   currentTrackId: string | null;
   target: TargetVector;
   lastPlayedAt?: ReadonlyMap<string, number>;
+  stationChanges?: ReadonlyMap<string, number>;
   atMs?: number;
   explorationEnabled?: boolean;
   graphEnabled?: boolean;

@@ -1,6 +1,23 @@
 import { expect, test } from "@playwright/test";
 
-import { openCase } from "./current-game";
+import { enterPathsFromRoot, openCase } from "./current-game";
+
+test("the opening comic advances one complete vignette per input", async ({ page }) => {
+  await enterPathsFromRoot(page);
+  await page.locator("button.selection-hotspot--detective-academy").click();
+  await page.locator("button.selection-hotspot--case-1").click();
+
+  const comic = page.locator(".panel-by-panel--immersive");
+  const status = comic.locator("p[role=\"status\"]");
+  await expect(comic).toBeVisible();
+  await expect(status).toContainText("Vignette 1 of");
+
+  await comic.click();
+  await expect(status).toContainText("Vignette 2 of");
+
+  await page.keyboard.press("Escape");
+  await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+});
 
 test("the opening narrative keeps fallback and quiet controls usable", async ({ page }) => {
   await page.route("**/assets/**", async (route) => {

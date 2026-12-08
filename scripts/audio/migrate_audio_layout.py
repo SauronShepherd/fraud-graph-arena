@@ -18,17 +18,17 @@ import yaml
 
 
 ROOT = Path(__file__).parents[2]
-AUDIO_ROOT = ROOT / "apps/web/public/assets/legacy/audio"
+AUDIO_ROOT = ROOT / "apps/web/public/assets/audio"
 CATALOG_YAML = ROOT / "config/audio/song_profiles.yaml"
 CATALOG_JSON = ROOT / "apps/web/public/audio/song_profiles.json"
 MANIFEST = ROOT / "reports/audio-migration/00-audio-manifest.json"
 
 SPECIAL_NAMES = {
-    "legacy-navigation-theme.mp3": "60-navigation-theme.mp3",
-    "legacy-p1-opening.mp3": "61-case-open-p1.mp3",
-    "legacy-p1-closing.mp3": "62-case-close-p1.mp3",
-    "legacy-p2-opening.mp3": "63-case-open-p2.mp3",
-    "legacy-p2-closing.mp3": "64-case-close-p2.mp3",
+    "60-navigation-theme.mp3": "60-navigation-theme.mp3",
+    "61-case-open-p1.mp3": "61-case-open-p1.mp3",
+    "62-case-close-p1.mp3": "62-case-close-p1.mp3",
+    "63-case-open-p2.mp3": "63-case-open-p2.mp3",
+    "64-case-close-p2.mp3": "64-case-close-p2.mp3",
 }
 
 
@@ -50,7 +50,7 @@ def plan() -> list[dict[str, Any]]:
     for index, song in enumerate(catalog["songs"]):
         old = AUDIO_ROOT / str(song["prepared_file"])
         if not old.is_file():
-            old = AUDIO_ROOT / "archive" / str(song["prepared_file"])
+            raise FileNotFoundError(f"canonical audio file is missing: {old}")
         stem = Path(str(song["prepared_file"])).stem
         slug = stem.split("-", 1)[1] if "-" in stem else stem
         new_name = f"{index:02d}-{slug}.mp3"
@@ -58,13 +58,12 @@ def plan() -> list[dict[str, Any]]:
     for old_name, new_name in SPECIAL_NAMES.items():
         old = AUDIO_ROOT / old_name
         if not old.is_file():
-            old = AUDIO_ROOT / new_name
+            raise FileNotFoundError(f"canonical special audio file is missing: {old}")
         entries.append({"kind": "special", "id": old_name.removesuffix(".mp3"), "source": str(old.relative_to(ROOT)), "destination": str((AUDIO_ROOT / new_name).relative_to(ROOT)), "sha256": sha256(old), "new_name": new_name})
     return entries
 
 
 def apply(entries: list[dict[str, Any]]) -> None:
-    archive = AUDIO_ROOT / "archive"
     for entry in entries:
         source = ROOT / entry["source"]
         target = ROOT / entry["destination"]
@@ -74,18 +73,15 @@ def apply(entries: list[dict[str, Any]]) -> None:
             raise RuntimeError(f"refusing to overwrite a different file: {target}")
         if source.exists():
             _git_mv(source, target)
-    if archive.is_dir() and not any(archive.iterdir()):
-        archive.rmdir()
-
     catalog = yaml.safe_load(CATALOG_YAML.read_text(encoding="utf-8"))
     by_id = {entry["id"]: entry for entry in entries if entry["kind"] == "radio_gameplay"}
     for song in catalog["songs"]:
         entry = by_id[song["id"]]
         song["prepared_file"] = entry["new_name"]
-        song["path"] = f"/assets/legacy/audio/{entry['new_name']}"
+        song["path"] = f"/assets/audio/{entry['new_name']}"
         song["role"] = "radio_gameplay"
-    catalog["analysis"]["source_directory"] = "apps/web/public/assets/legacy/audio"
-    catalog["analysis"]["prepared_directory"] = "apps/web/public/assets/legacy/audio"
+    catalog["analysis"]["source_directory"] = "apps/web/public/assets/audio"
+    catalog["analysis"]["prepared_directory"] = "apps/web/public/assets/audio"
     catalog["analysis"]["catalog_version"] = "fga-radio-catalog-v3"
     CATALOG_YAML.write_text(yaml.safe_dump(catalog, sort_keys=False, allow_unicode=True), encoding="utf-8")
     CATALOG_JSON.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

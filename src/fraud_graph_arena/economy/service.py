@@ -23,6 +23,7 @@ class EconomyReservation:
     entry: LedgerEntry
     created: bool
     replay_json: str | None = None
+    minutes: int = 0
 
 
 class EconomyService:
@@ -67,9 +68,9 @@ class EconomyService:
             try:
                 self._repository.add(entry)
             except Exception:
-                self._rounds.refund(round_id, amount)
+                self._rounds.refund(round_id, amount, minutes)
                 raise
-            return EconomyReservation(entry, True)
+            return EconomyReservation(entry, True, minutes=minutes)
 
     def settle(self, reservation: EconomyReservation, result: T, *, serialize: Callable[[T], str] | None = None, refund: bool = False) -> LedgerEntry:
         with self._lock:
@@ -81,7 +82,7 @@ class EconomyService:
                 result_json=None if serialize is None else serialize(result),
             )
             if refund:
-                current_round = self._rounds.refund(reservation.entry.round_id, reservation.entry.amount)
+                current_round = self._rounds.refund(reservation.entry.round_id, reservation.entry.amount, reservation.minutes)
                 entry = replace(entry, balance_after=current_round.credits_remaining)
                 refund_created_at = self._now().astimezone(UTC)
                 original_created_at = datetime.fromisoformat(reservation.entry.created_at)

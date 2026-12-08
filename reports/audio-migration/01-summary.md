@@ -2,7 +2,7 @@
 
 ## Result
 
-- 65 MP3s are served directly from `apps/web/public/assets/legacy/audio/`:
+- 65 MP3s are served directly from `apps/web/public/assets/audio/`:
   60 canonical radio tracks (`00..59`) and five numbered compatibility files.
 - The first track is `00-the-alibi-that-blinked.mp3`, the only menu cue and the
   fixed music for path and case selection screens.
@@ -26,13 +26,13 @@ menu `00` and the two canonical narrative cues) and four directed
 nearest-neighbour edges per node. The menu and narrative roles have lower
 non-zero initial gameplay weights; they are not silently excluded.
 
-Instrument detection is explicitly `not_available`: no model weights are
-shipped, and missing time segments produce `null` memberships and percentages,
-not false zeroes. The graph therefore uses music weight `1.0` and instrument
-weight `0.0`. The union-based instrument aggregation and simulated-segment
-tests are ready for a future approved, checksum-pinned local CPU model. Tagger
-dependencies, cache and weights are development-only and are not part of the
-web bundle.
+Instrument detection uses the pinned YAMNet ONNX model. The utility downloads
+the model and class map to the user cache on demand, verifies SHA-256, and
+never places weights in Git, the web bundle or Databricks. The checked-in
+segments and numeric memberships are derived from confidence-qualified
+AudioSet instrument windows; overlapping windows are unioned. The graph uses
+music weight `0.7` and instrument weight `0.3`. Tagger dependencies, cache and
+weights are development-only and are not part of the web bundle.
 
 ## Runtime policy
 
@@ -49,7 +49,7 @@ No server/local radio persistence or bandit is used.
 
 ```text
 python scripts/audio/build_song_catalog.py
-python -m tools.audio_tagger generate
+python -m tools.audio_tagger generate --instrument-model yamnet
 python scripts/audio/build_profile_projection.py
 python -m tools.audio_tagger check
 python tools/audio_tagger/render_lab.py
@@ -71,9 +71,9 @@ selector core as the runtime.
 
 ## Limitations
 
-The musical descriptors are weak, interpretable proxies, not facts about a
-player. Instrument percentages remain unavailable until a reviewed detector
-provides time segments. The policy is deliberately small and hand-declared;
+The musical descriptors and AudioSet instrument scores are weak, interpretable
+proxies, not facts about a player. Instrument percentages depend on the pinned
+detector and its confidence threshold. The policy is deliberately small and hand-declared;
 future work may compare it with richer models only if the added complexity is
 useful for the game and the talk.
 

@@ -51,6 +51,14 @@ EXPECTED_PANEL_OCCURRENCES = sum(
 )
 
 LEGACY_PANEL_FILE = re.compile(r"_(?:\d{2})_(?:\d{2})\.png$")
+# Keep the supplied composite pages available as regeneration/compatibility
+# sources. Playable panels point to the independent crops instead.
+SOURCE_SHEET_ASSETS = {
+    "T1_OPEN_1.png", "T1_CLOSE_1.png", "T2_OPEN_1.png", "T2_CLOSE_1.png",
+    "T3_OPEN_1.png", "T3_CLOSE_1.png", "A1_OPEN_1.png", "A1_CLOSE_1.png",
+    "P1_OPEN_1.png", "P1_OPEN_2.png", "P1_CLOSE_1.png", "P1_CLOSE_2.png",
+    "P2_OPEN_1.png", "P2_CLOSE_1.png",
+}
 GENERIC_LEGACY_TEXT = "The frame establishes the place and the actors."
 
 
@@ -118,7 +126,7 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                         errors.append(f"{package.case_id}: panel {panel_id} missing explicit {field}")
                 art_source = str(panel.get("art_source", ""))
                 art_variant = str(panel.get("art_variant", ""))
-                if art_source not in {"legacy-sheet", "case-specific", "shared-environment"}:
+                if art_source not in {"legacy-sheet", "generated-textless-sheet", "case-specific", "shared-environment"}:
                     errors.append(f"{package.case_id}: panel {panel_id} has invalid art_source")
                 if not art_variant:
                     errors.append(f"{package.case_id}: panel {panel_id} missing art_variant")
@@ -129,23 +137,16 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                     errors.append(f"{package.case_id}: panel {panel_id} still uses generic legacy template text")
                 if package.case_id in LEGACY_SHEET_PAGE_COUNTS and not LEGACY_PANEL_FILE.search(asset_path.name):
                     errors.append(f"{package.case_id}: legacy panel is not an independent vignette asset: {asset_path.name}")
-                minimum_bubbles = 1 if panel.get("embedded_dialogue") else 2
+                minimum_bubbles = 1 if panel.get("embedded_dialogue") or panel.get("art_source") == "generated-textless-sheet" else 2
                 if len(panel.get("bubbles", [])) < minimum_bubbles:
                     errors.append(f"{package.case_id}: panel {panel_id} needs authored dialogue")
                 if len({str(bubble["text"]) for bubble in panel.get("bubbles", [])}) != len(panel.get("bubbles", [])):
                     errors.append(f"{package.case_id}: panel {panel_id} repeats a dialogue bubble")
         case_reports.append({"case_id": package.case_id, "opening": len(opening), "closing_variants": {name: len(variants.get(name, {}).get("panels", [])) for name in CLOSURE_VARIANTS}, "panels": occurrences})
 
-    asset_root = root / "apps" / "web" / "public" / "assets" / "legacy" / "cases" / "fga16"
-    # The directory also contains the older FGA15/FGA20 aliases (OPEN/CLOSE)
-    # used by the legacy media registry.  FGA16 owns the explicit OPENING and
-    # CLOSING namespace, so only those files belong to this inventory.
-    shipped_assets = (
-        {path for path in asset_root.glob("*.png") if "_OPENING_" in path.name or "_CLOSING_" in path.name}
-        if asset_root.is_dir()
-        else set()
-    )
-    stale_assets = shipped_assets - referenced_assets
+    asset_root = root / "apps" / "web" / "public" / "assets" / "comics"
+    shipped_assets = set(asset_root.glob("*.png")) if asset_root.is_dir() else set()
+    stale_assets = {path for path in shipped_assets - referenced_assets if path.name not in SOURCE_SHEET_ASSETS}
     missing_assets = referenced_assets - shipped_assets
     if missing_assets:
         errors.extend(f"asset not shipped: {path.name}" for path in sorted(missing_assets))

@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: P1_OPENING_MADDOG_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_01.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -45,9 +45,9 @@ sequences:
       transcript: 'Hercule arrives at the Maddogg Investment Kennel as city investors
         begin to worry. DETECTIVE: Wealthy dogs across the city are worried. Withdrawals
         are slowing down at Maddogg Investment Kennel.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_01-detective
@@ -75,7 +75,7 @@ sequences:
           pitch: 0.88
     - id: P1_OPENING_MADDOG_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_02.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -84,18 +84,18 @@ sequences:
       alt_text: Nina Newf sits at the kennel desk while the detective listens to her
         administrative role.
       transcript: 'Nina Newf separates administration from the ledgers while angry
-        clients wait for answers. NINA NEWF: I''m only administration, Mr. D.O.G.
-        I send out approved files and schedule meetings. I have no authority over
-        payments or ledgers. DETECTIVE: Clients have been calling—angry. I just forward
-        their concerns.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+        clients wait for answers. NINA NEWF: I''m only administration, Detective I
+        send out approved files and schedule meetings. I have no authority over payments
+        or ledgers. DETECTIVE: Clients have been calling—angry. I just forward their
+        concerns.'
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_02-nina-newf
         speaker: NINA NEWF
-        text: I'm only administration, Mr. D.O.G. I send out approved files and schedule
+        text: I'm only administration, Detective I send out approved files and schedule
           meetings. I have no authority over payments or ledgers.
         appear_ms: 300
         visible_ms: 2600
@@ -140,7 +140,7 @@ sequences:
           pitch: 0.88
     - id: P1_OPENING_MADDOG_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_03.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -153,9 +153,9 @@ sequences:
         Circle Association vetted the opportunity. HAZEL HOUND: I brought friends
         in because I believed in it. I never took referral commissions. I invested
         my own money too. Now my friends can''t get their money out. I feel terrible.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_03-hazel-hound
@@ -206,7 +206,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_04.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -217,9 +217,9 @@ sequences:
       transcript: 'Silas Setter keeps selling the exclusive opportunity while complaints
         accumulate. SILAS SETTER: This isn''t for everyone—it''s by invite only. Spots
         are limited. Don''t miss out on steady returns month after month.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_04-silas-setter
@@ -247,7 +247,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_05
       position: 5
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_05.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_05.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -258,9 +258,9 @@ sequences:
       transcript: 'The statement and complaint boards put smooth returns beside delayed
         withdrawals and missing answers. NARRATOR: The statement rises every month
         while withdrawals are delayed, answers are unclear and promises keep slipping.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_05-narrator
@@ -288,7 +288,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_06
       position: 6
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_01_06.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_01_06.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -299,9 +299,9 @@ sequences:
       transcript: 'The first investigative question is whether new deposits are paying
         old investors. DETECTIVE: If the profits are fake—then someone is paying old
         investors with new money.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_06-detective
@@ -329,7 +329,7 @@ sequences:
           pitch: 0.88
     - id: P1_OPENING_MADDOG_07
       position: 7
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_01.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_01.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -340,9 +340,9 @@ sequences:
       transcript: 'The detective identifies Maddogg Investment Kennel and Blue Bone
         Partners as the core structure. DETECTIVE: These two firms—and these two dogs—sit
         at the center of this case.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_07-detective
@@ -369,7 +369,7 @@ sequences:
           pitch: 0.88
     - id: P1_OPENING_MADDOG_08
       position: 8
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_02.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_02.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -381,9 +381,9 @@ sequences:
         back to earlier investors. NARRATOR: New money enters Blue Bone Partners account
         7714. Payout batches go to earlier investors. New money in, old money out—that''s
         the engine.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_08-narrator
@@ -411,7 +411,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_09
       position: 9
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_03.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_03.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -421,9 +421,9 @@ sequences:
       transcript: 'Vera Vellum keeps the books smooth by carrying false balances forward.
         VERA VELLUM: I keep the books looking beautiful. I roll false balances forward
         so the statements always show gains and growth.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_09-vera-vellum
@@ -451,7 +451,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_10
       position: 10
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_04.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_04.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -461,9 +461,9 @@ sequences:
         custody and settlement activity.
       transcript: 'A clean statement is compared with custody and settlement records
         that cannot find the trades. NARRATOR: The papers are real. The trades aren''t.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_10-narrator
@@ -490,7 +490,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_11
       position: 11
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_05.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_05.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -501,9 +501,9 @@ sequences:
       transcript: 'Silas Setter continues recruiting even as investors report delayed
         withdrawals. SILAS SETTER: I keep recruiting aggressively—even as complaints
         pile up. I know the signs. I keep selling.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_11-silas-setter
@@ -531,7 +531,7 @@ sequences:
           pitch: 1.08
     - id: P1_OPENING_MADDOG_12
       position: 12
-      image_url: /assets/legacy/cases/fga16/P1_OPENING_MADDOG_02_06.png
+      image_url: /assets/comics/P1_OPEN_MADDOG_02_06.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -542,9 +542,9 @@ sequences:
       transcript: 'The opening closes with the goal of proving control, fabricated
         records and diverted money. DETECTIVE: Our goal is clear: prove who controlled
         the scheme, who fabricated the records, and who received the diverted money.'
-      embedded_dialogue: true
-      art_source: legacy-sheet
-      art_variant: LEGACY_SHEET
+      embedded_dialogue: false
+      art_source: generated-textless-sheet
+      art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
       bubbles:
       - id: p1_opening_maddog_12-detective
@@ -579,7 +579,7 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -592,9 +592,9 @@ sequences:
             Maddogg Mutt, the records now show that this was never a legitimate investment
             program. Excellent outcome: The deposit pattern supports a bounded Ponzi
             mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_01-detective
@@ -622,7 +622,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -636,9 +636,9 @@ sequences:
             the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
             with later investors'' money. Excellent outcome: The deposit pattern supports
             a bounded Ponzi mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_02-detective
@@ -667,7 +667,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -680,9 +680,9 @@ sequences:
             false reconciliations, smooth statement positions, and payment routing
             that made the scheme look stable. Excellent outcome: The deposit pattern
             supports a bounded Ponzi mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_03-detective
@@ -710,7 +710,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -721,9 +721,9 @@ sequences:
             DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
             scenes—and kept recruiting anyway. Excellent outcome: The deposit pattern
             supports a bounded Ponzi mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_04-detective
@@ -751,7 +751,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -764,9 +764,9 @@ sequences:
             from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
             received the diverted money personally. Excellent outcome: The deposit
             pattern supports a bounded Ponzi mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_05-detective
@@ -795,7 +795,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -810,9 +810,9 @@ sequences:
             pattern of deposits, payouts, false statements, and diversion leaves no
             innocent explanation. This case is closed. Excellent outcome: The deposit
             pattern supports a bounded Ponzi mechanism.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_06-detective
@@ -864,7 +864,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_07
           position: 7
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_01.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -876,9 +876,9 @@ sequences:
             friends because you believed in the investment and never took referral
             commissions. Centrality and the Hound-Circle code did not make you culpable.
             Excellent outcome: The receipt separates affinity, control and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_07-detective
@@ -907,7 +907,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_08
           position: 8
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_02.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -920,9 +920,9 @@ sequences:
             and sent approved files as directed. You had no ledger-edit or payment
             authority. Excellent outcome: The receipt separates affinity, control
             and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_08-detective
@@ -950,7 +950,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_09
           position: 9
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_03.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -963,9 +963,9 @@ sequences:
             by role: controller and diversion, false books and routing, recruitment
             and pressure. Excellent outcome: The receipt separates affinity, control
             and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_09-narrator
@@ -993,7 +993,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_EXCELLENT_10
           position: 10
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_04.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1006,9 +1006,9 @@ sequences:
             and too many others—I''m sorry. Fabricated statements and smooth returns
             hid the losses until the scheme became unsustainable. Excellent outcome:
             The receipt separates affinity, control and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_10-detective
@@ -1037,7 +1037,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_EXCELLENT_11
           position: 11
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_05.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1049,9 +1049,9 @@ sequences:
             false statements and diverted transfers. NARRATOR: No real investments.
             No real profits. Just a temporary lie. Excellent outcome: The receipt
             separates affinity, control and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_11-narrator
@@ -1078,7 +1078,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_EXCELLENT_12
           position: 12
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_06.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1091,9 +1091,9 @@ sequences:
             Follow it, and the truth always surfaces. Innocent people deserve protection—and
             that''s a promise I never break. Excellent outcome: The receipt separates
             affinity, control and harm.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_excellent_12-detective
@@ -1126,7 +1126,7 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1139,9 +1139,9 @@ sequences:
             Maddogg Mutt, the records now show that this was never a legitimate investment
             program. Partial outcome: The pattern is recognisable, but the deposit
             route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_01-detective
@@ -1169,7 +1169,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1183,9 +1183,9 @@ sequences:
             the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
             with later investors'' money. Partial outcome: The pattern is recognisable,
             but the deposit route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_02-detective
@@ -1214,7 +1214,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1227,9 +1227,9 @@ sequences:
             false reconciliations, smooth statement positions, and payment routing
             that made the scheme look stable. Partial outcome: The pattern is recognisable,
             but the deposit route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_03-detective
@@ -1257,7 +1257,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1268,9 +1268,9 @@ sequences:
             DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
             scenes—and kept recruiting anyway. Partial outcome: The pattern is recognisable,
             but the deposit route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_04-detective
@@ -1298,7 +1298,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1311,9 +1311,9 @@ sequences:
             from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
             received the diverted money personally. Partial outcome: The pattern is
             recognisable, but the deposit route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_05-detective
@@ -1342,7 +1342,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1357,9 +1357,9 @@ sequences:
             pattern of deposits, payouts, false statements, and diversion leaves no
             innocent explanation. This case is closed. Partial outcome: The pattern
             is recognisable, but the deposit route has a wet edge.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_06-detective
@@ -1411,7 +1411,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_07
           position: 7
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_01.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1424,9 +1424,9 @@ sequences:
             commissions. Centrality and the Hound-Circle code did not make you culpable.
             Partial outcome: The board keeps victims and beneficiaries in separate
             roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_07-detective
@@ -1455,7 +1455,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_08
           position: 8
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_02.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1468,9 +1468,9 @@ sequences:
             and sent approved files as directed. You had no ledger-edit or payment
             authority. Partial outcome: The board keeps victims and beneficiaries
             in separate roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_08-detective
@@ -1498,7 +1498,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_09
           position: 9
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_03.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1511,9 +1511,9 @@ sequences:
             by role: controller and diversion, false books and routing, recruitment
             and pressure. Partial outcome: The board keeps victims and beneficiaries
             in separate roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_09-narrator
@@ -1541,7 +1541,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_PARTIAL_10
           position: 10
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_04.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1554,9 +1554,9 @@ sequences:
             and too many others—I''m sorry. Fabricated statements and smooth returns
             hid the losses until the scheme became unsustainable. Partial outcome:
             The board keeps victims and beneficiaries in separate roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_10-detective
@@ -1585,7 +1585,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_PARTIAL_11
           position: 11
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_05.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1597,9 +1597,9 @@ sequences:
             false statements and diverted transfers. NARRATOR: No real investments.
             No real profits. Just a temporary lie. Partial outcome: The board keeps
             victims and beneficiaries in separate roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_11-narrator
@@ -1626,7 +1626,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_PARTIAL_12
           position: 12
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_06.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1639,9 +1639,9 @@ sequences:
             Follow it, and the truth always surfaces. Innocent people deserve protection—and
             that''s a promise I never break. Partial outcome: The board keeps victims
             and beneficiaries in separate roles.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_partial_12-detective
@@ -1674,7 +1674,7 @@ sequences:
         panels:
         - id: P1_CLOSING_MADDOG_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1687,9 +1687,9 @@ sequences:
             Maddogg Mutt, the records now show that this was never a legitimate investment
             program. Failed outcome: The smooth returns become a shortcut to accusing
             everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_01-detective
@@ -1717,7 +1717,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1731,9 +1731,9 @@ sequences:
             the same batch cycle. That''s Ponzi behavior. Earlier investors were paid
             with later investors'' money. Failed outcome: The smooth returns become
             a shortcut to accusing everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_02-detective
@@ -1762,7 +1762,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1775,9 +1775,9 @@ sequences:
             false reconciliations, smooth statement positions, and payment routing
             that made the scheme look stable. Failed outcome: The smooth returns become
             a shortcut to accusing everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_03-detective
@@ -1805,7 +1805,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_04
           position: 4
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1816,9 +1816,9 @@ sequences:
             DETECTIVE: Silas Setter knew withdrawal trouble was working behind the
             scenes—and kept recruiting anyway. Failed outcome: The smooth returns
             become a shortcut to accusing everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_04-detective
@@ -1846,7 +1846,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_05
           position: 5
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1859,9 +1859,9 @@ sequences:
             from Blue Bone Partners ended up in your personal account, Mr. Mutt. You
             received the diverted money personally. Failed outcome: The smooth returns
             become a shortcut to accusing everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_05-detective
@@ -1890,7 +1890,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_06
           position: 6
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_01_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1905,9 +1905,9 @@ sequences:
             pattern of deposits, payouts, false statements, and diversion leaves no
             innocent explanation. This case is closed. Failed outcome: The smooth
             returns become a shortcut to accusing everyone in the circle.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_06-detective
@@ -1959,7 +1959,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_07
           position: 7
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_01.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_01.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -1971,9 +1971,9 @@ sequences:
             friends because you believed in the investment and never took referral
             commissions. Centrality and the Hound-Circle code did not make you culpable.
             Failed outcome: The graph mistakes social trust for financial control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_07-detective
@@ -2002,7 +2002,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_08
           position: 8
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_02.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_02.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -2015,9 +2015,9 @@ sequences:
             and sent approved files as directed. You had no ledger-edit or payment
             authority. Failed outcome: The graph mistakes social trust for financial
             control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_08-detective
@@ -2045,7 +2045,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_09
           position: 9
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_03.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_03.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -2058,9 +2058,9 @@ sequences:
             by role: controller and diversion, false books and routing, recruitment
             and pressure. Failed outcome: The graph mistakes social trust for financial
             control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_09-narrator
@@ -2088,7 +2088,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_FAILED_10
           position: 10
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_04.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_04.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -2101,9 +2101,9 @@ sequences:
             and too many others—I''m sorry. Fabricated statements and smooth returns
             hid the losses until the scheme became unsustainable. Failed outcome:
             The graph mistakes social trust for financial control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_10-detective
@@ -2132,7 +2132,7 @@ sequences:
               pitch: 0.88
         - id: P1_CLOSING_MADDOG_FAILED_11
           position: 11
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_05.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_05.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -2144,9 +2144,9 @@ sequences:
             false statements and diverted transfers. NARRATOR: No real investments.
             No real profits. Just a temporary lie. Failed outcome: The graph mistakes
             social trust for financial control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_11-narrator
@@ -2173,7 +2173,7 @@ sequences:
               pitch: 1.08
         - id: P1_CLOSING_MADDOG_FAILED_12
           position: 12
-          image_url: /assets/legacy/cases/fga16/P1_CLOSING_MADDOG_02_06.png
+          image_url: /assets/comics/P1_CLOSE_MADDOG_02_06.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -2186,9 +2186,9 @@ sequences:
             Follow it, and the truth always surfaces. Innocent people deserve protection—and
             that''s a promise I never break. Failed outcome: The graph mistakes social
             trust for financial control.'
-          embedded_dialogue: true
-          art_source: legacy-sheet
-          art_variant: LEGACY_SHEET
+          embedded_dialogue: false
+          art_source: generated-textless-sheet
+          art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
           bubbles:
           - id: p1_closing_maddog_failed_12-detective

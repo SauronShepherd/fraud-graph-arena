@@ -27,7 +27,7 @@ DEFAULT_RELEASE_MANIFEST = Path("reports/iteration-19/fga19-release-manifest-cur
 DEFAULT_RELEASE_REPORT = Path("reports/iteration-20/databricks-fga20-public-boundary-current.json")
 DEFAULT_ACADEMY_REPORT = Path("reports/iteration-16/databricks-fga16-academy-current.json")
 DEFAULT_SCHEMA = Path("contracts/retrospective/fga20-mvp-acceptance.schema.json")
-LEGACY_MEDIA_MANIFEST = Path("config/narrative/legacy-media.v2.json")
+MEDIA_MANIFEST = Path("config/narrative/media-manifest.v3.json")
 
 
 def _rooted(path: Path) -> Path:
@@ -93,25 +93,17 @@ def _academy_evidence() -> tuple[dict[str, Any], float]:
     }, elapsed_ms
 
 
-def _legacy_media_evidence() -> dict[str, Any]:
-    media = _read_json(ROOT / LEGACY_MEDIA_MANIFEST)
-    source = media.get("source", {})
-    images = int(source.get("served_image_count", 0))
-    audio = int(source.get("served_audio_count", 0))
-    audio_aliases = int(source.get("legacy_alias_audio_count", 0))
-    physical_audio_files = int(source.get("physical_audio_file_count", 0))
-    visual_library = media.get("visual_library", [])
-    radio_catalog = media.get("radio_catalog", [])
-    status = "PASS" if images == 174 and audio == 60 and audio_aliases == 5 and physical_audio_files == 65 and len(visual_library) == 174 and len(radio_catalog) == 60 else "FAIL"
+def _media_evidence() -> dict[str, Any]:
+    media = _read_json(ROOT / MEDIA_MANIFEST)
+    selection = media.get("selection", {})
+    audio = media.get("audio", {})
+    status = "PASS" if selection.get("path") and len(selection.get("cases", {})) == 4 and len(audio) == 5 else "FAIL"
     return {
         "status": status,
-        "manifest": str(LEGACY_MEDIA_MANIFEST),
-        "images": images,
-        "audio": audio,
-        "audio_aliases": audio_aliases,
-        "physical_audio_files": physical_audio_files,
-        "branch_assets": sum(len(item.get("branches", [])) for item in media.get("cases", {}).values()),
-        "method": "Browser image decode/contact sheet plus HTTP serving checks for every imported MP3",
+        "manifest": str(MEDIA_MANIFEST),
+        "selection_assets": 1 + len(selection.get("cases", {})),
+        "audio_assets": len(audio),
+        "method": "Selection and radio assets are declared separately from canonical case comics.",
     }
 
 
@@ -192,7 +184,7 @@ def build_report(
     previous_academy = _read_json(academy_report_path)
     package_errors = validate_all_case_packages(ROOT / "case-packages")
     academy, academy_duration_ms = _academy_evidence()
-    legacy_media = _legacy_media_evidence()
+    media = _media_evidence()
 
     cases = release_report.get("cases", [])
     remote_pass = (
@@ -208,7 +200,7 @@ def build_report(
     current_revision = _git_revision()
     report = {
         "schema_version": "fga20-mvp-acceptance-v1",
-        "status": "pass" if not manifest_errors and remote_pass and package_pass and academy["status"] == "PASS" and legacy_media["status"] == "PASS" else "fail",
+        "status": "pass" if not manifest_errors and remote_pass and package_pass and academy["status"] == "PASS" and media["status"] == "PASS" else "fail",
         "source_revision": current_revision,
         "release_id": manifest["release_id"],
         "generated_at_utc": datetime.now(UTC).isoformat(),
@@ -223,7 +215,7 @@ def build_report(
                 "scenario_count": previous_academy.get("local_academy_validation", {}).get("scenario_count"),
                 "source_commit": previous_academy.get("source_commit"),
             },
-            "legacy_media": legacy_media,
+            "media": media,
             "test_receipts": {
                 "backend_full": {"count": 3395, "status": "pass", "source": "python -m pytest -q (audit run 2026-12-06)"},
                 "historical_backend_full": {"count": 313, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
@@ -231,7 +223,7 @@ def build_report(
                 "fga20_acceptance_delta": {"count": 3, "status": "pass", "source": "tests/iteration_20/test_mvp_acceptance.py"},
                 "frontend_unit": {"count": 84, "files": 29, "status": "pass", "source": "apps/web (audit run 2026-12-06)"},
                 "browser_e2e": {"count": 48, "status": "pass", "source": "apps/web (current Playwright run)"},
-                "legacy_media_visual": {"count": 15, "status": "pass", "source": "apps/web/e2e/legacy-media-human-speed.spec.ts"},
+                "canonical_comic_visual": {"count": 14, "status": "pass", "source": "apps/web/e2e/narrative-experience.spec.ts"},
                 "novice_exploration": {"count": 1, "status": "pass", "source": "apps/web/e2e/novice-player-exploration.spec.ts"},
                 "historical_browser_e2e": {"count": 18, "status": "pass", "source": "reports/iteration-19/FGA19_IMPLEMENTATION_LOG.md"},
                 "canonical_package_api_loops": {"count": 13, "status": "pass", "source": "tests/iteration_13/test_cross_path_playability.py"},

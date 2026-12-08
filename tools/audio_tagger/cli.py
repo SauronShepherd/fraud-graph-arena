@@ -11,6 +11,8 @@ from typing import Any
 
 import yaml
 
+from tools.audio_tagger.instruments import detect_catalog_segments
+
 
 ROOT = Path(__file__).parents[2]
 DEFAULT_CATALOG = ROOT / "config/audio/song_catalog.yaml"
@@ -22,10 +24,17 @@ DEFAULT_GRAPH = ROOT / "apps/web/public/audio/song_graph.json"
 DEFAULT_CACHE = ROOT / "config/audio/.descriptor-cache.json"
 DEFAULT_INSTRUMENT_SEGMENTS = ROOT / "config/audio/instrument_segments.yaml"
 DEFAULT_DETAILS = ROOT / "apps/web/public/audio/song_tag_details.json"
+DEFAULT_INSTRUMENT_MODEL = "yamnet"
+DEFAULT_MODEL_CACHE = None
 
 
 def _clamp(value: float) -> float:
     return max(0.0, min(1.0, float(value)))
+
+
+def _tempo_target(tempo_bpm: float) -> float:
+    """Map the soundtrack BPM to a stable, explainable radio coordinate."""
+    return _clamp((float(tempo_bpm) - 80.0) / 80.0)
 
 
 def _get_path(value: dict[str, Any], path: str) -> Any:
@@ -100,7 +109,7 @@ def _descriptors(song: dict[str, Any], audio_dir: Path, cache: dict[str, Any]) -
         return existing
     source = audio_dir / str(song["source_file"])
     if not source.is_file():
-        source = ROOT / "apps/web/public/assets/legacy/audio" / str(song["prepared_file"])
+        source = ROOT / "apps/web/public/assets/audio" / str(song["prepared_file"])
     descriptor = _load_analyzer().describe(source)
     cache[digest] = descriptor
     return descriptor
@@ -185,7 +194,7 @@ def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, outp
         raise ValueError("tagging vocabulary must be non-empty and unique")
     generated: list[dict[str, Any]] = []
     details: dict[str, Any] = {"schema_version": "fga-radio-song-tag-details-v1", "tool_version": "fga-radio-tagger-v1", "songs": {}}
-    audio_dir = ROOT / "apps/web/public/assets/legacy/audio"
+    audio_dir = ROOT / "apps/web/public/assets/audio"
     for raw in songs:
         song = dict(raw)
         song["descriptors"] = _descriptors(song, audio_dir, cache)
@@ -248,7 +257,7 @@ def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, outp
             "memberships": memberships,
             "instrument_memberships": instrument_memberships,
             "target": {
-                "tempo": round(_clamp(float(descriptor_normalized.get("tempo", song["tempo_bpm"] / 180))), 2),
+                "tempo": round(_tempo_target(float(song["tempo_bpm"])), 2),
                 "energy": round(_clamp(float(descriptor_normalized.get("energy", song["features"]["arousal"]))), 2),
                 "tension": round(_clamp(float(song["features"]["tension"])), 2),
             },
@@ -280,6 +289,38 @@ def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, outp
     cache_path.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     details_path.write_text(json.dumps(details, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     return document
+
+
+def generate_instrument_segments(*, catalog_path: Path, output_path: Path, model_name: str, model_cache: Path | None, threshold: float) -> None:
+    catalog = _load_yaml(catalog_path)
+    songs = catalog.get("songs")
+    if not isinstance(songs, list) or not songs:
+        raise ValueError(f"{catalog_path}: songs must be a non-empty list")
+    audio_root = ROOT / "apps/web/public/assets/audio"
+    document = detect_catalog_segments(songs, audio_root, model_name, cache_dir=model_cache, threshold=threshold)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
+def write_unavailable_instrument_segments(output_path: Path) -> None:
+    output_path.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "fga-instrument-segments-v1",
+                "status": "not_available",
+                "method": "none",
+                "model_id": "none",
+                "model_sha256": "",
+                "source": "",
+                "min_confidence": 0.5,
+                "note": "No instrument model selected; instrument values are unknown.",
+                "songs": {},
+            },
+            sort_keys=False,
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
 
 
 def _cosine(left: list[float], right: list[float], *, music_weight: float = 1.0, instrument_weight: float = 0.0) -> float:
@@ -325,6 +366,9 @@ def main() -> None:
     parser.add_argument("--instrument-segments", type=Path, default=DEFAULT_INSTRUMENT_SEGMENTS)
     parser.add_argument("--graph-output", type=Path, default=DEFAULT_GRAPH)
     parser.add_argument("--details-output", type=Path, default=DEFAULT_DETAILS)
+    parser.add_argument("--instrument-model", choices=("none", "yamnet"), default=DEFAULT_INSTRUMENT_MODEL)
+    parser.add_argument("--model-cache", type=Path, default=DEFAULT_MODEL_CACHE)
+    parser.add_argument("--instrument-threshold", type=float, default=0.35)
     parser.add_argument("--k", type=int, default=4)
     args = parser.parse_args()
     if args.command in ("generate", "check"):
@@ -337,7 +381,21 @@ def main() -> None:
                 if any(not actual.is_file() or actual.read_bytes() != generated.read_bytes() for actual, generated in expected_paths):
                     raise SystemExit("audio tag outputs are stale; run generate and commit the deterministic output")
         else:
-            document = generate(catalog_path=args.catalog, rules_path=args.rules, overrides_path=args.overrides, cache_path=args.cache, details_path=args.details_output, instrument_segments_path=args.instrument_segments, output_path=args.output, json_path=args.json_output)
+            if args.instrument_model != "none":
+                generate_instrument_segments(
+                    catalog_path=args.catalog,
+                    output_path=args.instrument_segments,
+                    model_name=args.instrument_model,
+                    model_cache=args.model_cache,
+                    threshold=args.instrument_threshold,
+                )
+                instrument_segments_path = args.instrument_segments
+                document = generate(catalog_path=args.catalog, rules_path=args.rules, overrides_path=args.overrides, cache_path=args.cache, details_path=args.details_output, instrument_segments_path=instrument_segments_path, output_path=args.output, json_path=args.json_output)
+            else:
+                with tempfile.TemporaryDirectory(prefix="fga-no-instrument-model-") as temp_dir:
+                    instrument_segments_path = Path(temp_dir) / "instrument_segments.yaml"
+                    write_unavailable_instrument_segments(instrument_segments_path)
+                    document = generate(catalog_path=args.catalog, rules_path=args.rules, overrides_path=args.overrides, cache_path=args.cache, details_path=args.details_output, instrument_segments_path=instrument_segments_path, output_path=args.output, json_path=args.json_output)
             graph = build_graph(args.output, args.graph_output, args.k)
         print(f"{args.command}: {len(document['songs'])} songs, {len(graph['edges'])} graph edges")
     else:

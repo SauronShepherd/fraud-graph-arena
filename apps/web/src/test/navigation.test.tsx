@@ -158,7 +158,7 @@ describe("walking skeleton navigation", () => {
     fireEvent.keyDown(window, { key: " " });
     await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledTimes(7));
     expect(await screen.findByRole("heading", { name: "The Case of the Empty Evidence Board" })).toBeVisible();
-    expect(screen.getByText("ACADEMY_001")).toBeVisible();
+    expect(screen.getByText(/ACADEMY_001/)).toBeVisible();
     expect(screen.getAllByText(/no evidence has been revealed/i)).toHaveLength(1);
     expect(screen.getByRole("region", { name: "Investigation graph region" })).toBeVisible();
     expect(screen.getByLabelText("Genie command")).toBeVisible();
@@ -174,7 +174,7 @@ describe("walking skeleton navigation", () => {
       </MemoryRouter>
     );
 
-    await waitFor(() => expect(screen.getByText("ACADEMY_001")).toBeVisible());
+    await waitFor(() => expect(screen.getByText(/ACADEMY_001/)).toBeVisible());
     expect(window.localStorage.getItem("fga.lastRoundId")).toBe("round-1");
   });
 
@@ -188,6 +188,6 @@ describe("walking skeleton navigation", () => {
     );
 
     expect(await screen.findByRole("img", { name: "Hercule facing an empty training board." })).toBeVisible();
-    expect(screen.getByText(/panel 2 of 2/i)).toBeInTheDocument();
+    expect(screen.getByText(/vignette 2 of 2/i)).toBeInTheDocument();
   });
 });

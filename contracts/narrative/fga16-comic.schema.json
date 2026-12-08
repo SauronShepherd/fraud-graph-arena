@@ -109,8 +109,8 @@
         "alt_text": {"type": "string", "minLength": 1},
         "transcript": {"type": "string", "minLength": 1},
         "embedded_dialogue": {"type": "boolean"},
-        "art_source": {"type": "string", "enum": ["legacy-sheet", "case-specific", "shared-environment"]},
-        "art_variant": {"type": "string", "enum": ["LEGACY_SHEET", "ENVIRONMENT", "AUTHORED", "OPEN", "CLEAN", "PARTIAL", "COLD", "BUDGET"]},
+        "art_source": {"type": "string", "description": "Provenance: generated-textless-sheet is a supplied composite source regenerated as textless independent vignettes with authored overlay dialogue; legacy-sheet is compatibility-only.", "enum": ["legacy-sheet", "generated-textless-sheet", "case-specific", "shared-environment"]},
+        "art_variant": {"type": "string", "enum": ["LEGACY_SHEET", "GENERATED_TEXTLESS_SHEET", "ENVIRONMENT", "AUTHORED", "OPEN", "CLEAN", "PARTIAL", "COLD", "BUDGET"]},
         "art_fallback": {"type": "boolean"},
         "bubbles": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/bubble"}}
       }

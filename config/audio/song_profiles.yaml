@@ -6,12 +6,12 @@ analysis:
   source_catalog: config/audio/song_catalog.yaml
   catalog_version: fga-radio-catalog-v5
 songs:
-- id: legacy_audio_1f25d8f19e4b95541e4d
+- id: song_1f25d8f19e4b95541e4d
   title: The Alibi That Blinked
   source_file: 00_.mp3
   source_sha256: 1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697
   prepared_file: 00-the-alibi-that-blinked.mp3
-  path: /assets/legacy/audio/00-the-alibi-that-blinked.mp3
+  path: /assets/audio/00-the-alibi-that-blinked.mp3
   duration_s: 224.96
   tempo_bpm: 129.2
   features:
@@ -30,7 +30,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -59,7 +59,7 @@ songs:
   analysis_confidence: 0.453
   role: menu
   slug: the-alibi-that-blinked
-  file: /assets/legacy/audio/00-the-alibi-that-blinked.mp3
+  file: /assets/audio/00-the-alibi-that-blinked.mp3
   sha256: 1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697
   target:
     tempo: 0.72
@@ -78,16 +78,16 @@ songs:
     calm: 0.18
     focused: 0.5
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0811
+    inst_drums: 0.0085
+    inst_woodwind: 0.0192
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.466
   - 0.669
@@ -111,9 +111,9 @@ songs:
   - 0.69
   - 0.18
   - 0.5
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0811
+  - 0.0085
+  - 0.0192
   - 0.0
   - 0.0
   - 0.0
@@ -122,12 +122,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_4b339da715029837461e
+- id: song_4b339da715029837461e
   title: Murder by Small Talk
   source_file: 01_.mp3
   source_sha256: 4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321
   prepared_file: 01-murder-by-small-talk.mp3
-  path: /assets/legacy/audio/01-murder-by-small-talk.mp3
+  path: /assets/audio/01-murder-by-small-talk.mp3
   duration_s: 154.96
   tempo_bpm: 107.67
   features:
@@ -146,7 +146,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -175,7 +175,7 @@ songs:
   analysis_confidence: 0.453
   role: radio_gameplay
   slug: murder-by-small-talk
-  file: /assets/legacy/audio/01-murder-by-small-talk.mp3
+  file: /assets/audio/01-murder-by-small-talk.mp3
   sha256: 4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321
   target:
     tempo: 0.3
@@ -194,16 +194,16 @@ songs:
     calm: 0.03
     focused: 0.71
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0434
+    inst_drums: 0.0062
+    inst_woodwind: 0.2013
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.613
   - 0.655
@@ -227,9 +227,9 @@ songs:
   - 0.92
   - 0.03
   - 0.71
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0434
+  - 0.0062
+  - 0.2013
   - 0.0
   - 0.0
   - 0.0
@@ -238,12 +238,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_fcbe83fbbdf1e8233ece
+- id: song_fcbe83fbbdf1e8233ece
   title: The Corpse Had Receipts
   source_file: 02_.mp3
   source_sha256: fcbe83fbbdf1e8233ece383d2f69ef7cae869f47965b1e15c5954505fdda131d
   prepared_file: 02-the-corpse-had-receipts.mp3
-  path: /assets/legacy/audio/02-the-corpse-had-receipts.mp3
+  path: /assets/audio/02-the-corpse-had-receipts.mp3
   duration_s: 232.4
   tempo_bpm: 161.5
   features:
@@ -262,7 +262,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -291,7 +291,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-corpse-had-receipts
-  file: /assets/legacy/audio/02-the-corpse-had-receipts.mp3
+  file: /assets/audio/02-the-corpse-had-receipts.mp3
   sha256: fcbe83fbbdf1e8233ece383d2f69ef7cae869f47965b1e15c5954505fdda131d
   target:
     tempo: 1.0
@@ -310,16 +310,16 @@ songs:
     calm: 0.27
     focused: 0.03
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0062
+    inst_piano: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.751
   - 0.679
@@ -343,7 +343,7 @@ songs:
   - 0.39
   - 0.27
   - 0.03
-  - 0.0
+  - 0.0062
   - 0.0
   - 0.0
   - 0.0
@@ -354,12 +354,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_b9625734ccec345bb4a4
+- id: song_b9625734ccec345bb4a4
   title: A Very Suspicious Umbrella
   source_file: 03_.mp3
   source_sha256: b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54
   prepared_file: 03-a-very-suspicious-umbrella.mp3
-  path: /assets/legacy/audio/03-a-very-suspicious-umbrella.mp3
+  path: /assets/audio/03-a-very-suspicious-umbrella.mp3
   duration_s: 154.0
   tempo_bpm: 117.45
   features:
@@ -378,7 +378,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -407,7 +407,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: a-very-suspicious-umbrella
-  file: /assets/legacy/audio/03-a-very-suspicious-umbrella.mp3
+  file: /assets/audio/03-a-very-suspicious-umbrella.mp3
   sha256: b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54
   target:
     tempo: 0.49
@@ -426,16 +426,16 @@ songs:
     calm: 0.08
     focused: 0.28
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.7
   - 0.709
@@ -470,12 +470,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_20b4946bf84e2a35642b
+- id: song_20b4946bf84e2a35642b
   title: Dead Men Tell Bad Jokes
   source_file: 04_.mp3
   source_sha256: 20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6
   prepared_file: 04-dead-men-tell-bad-jokes.mp3
-  path: /assets/legacy/audio/04-dead-men-tell-bad-jokes.mp3
+  path: /assets/audio/04-dead-men-tell-bad-jokes.mp3
   duration_s: 152.72
   tempo_bpm: 92.29
   features:
@@ -494,7 +494,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -523,7 +523,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: dead-men-tell-bad-jokes
-  file: /assets/legacy/audio/04-dead-men-tell-bad-jokes.mp3
+  file: /assets/audio/04-dead-men-tell-bad-jokes.mp3
   sha256: 20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6
   target:
     tempo: 0.0
@@ -542,16 +542,16 @@ songs:
     calm: 0.35
     focused: 0.09
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0503
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.454
   - 0.62
@@ -575,7 +575,7 @@ songs:
   - 0.48
   - 0.35
   - 0.09
-  - 0.0
+  - 0.0503
   - 0.0
   - 0.0
   - 0.0
@@ -586,12 +586,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_ac1eb77acea583ac42c0
+- id: song_ac1eb77acea583ac42c0
   title: The Witness Wore Plaid
   source_file: 05_.mp3
   source_sha256: ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1
   prepared_file: 05-the-witness-wore-plaid.mp3
-  path: /assets/legacy/audio/05-the-witness-wore-plaid.mp3
+  path: /assets/audio/05-the-witness-wore-plaid.mp3
   duration_s: 174.96
   tempo_bpm: 92.29
   features:
@@ -610,7 +610,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -639,7 +639,7 @@ songs:
   analysis_confidence: 0.452
   role: case_open
   slug: the-witness-wore-plaid
-  file: /assets/legacy/audio/05-the-witness-wore-plaid.mp3
+  file: /assets/audio/05-the-witness-wore-plaid.mp3
   sha256: ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1
   target:
     tempo: 0.0
@@ -658,16 +658,16 @@ songs:
     calm: 0.24
     focused: 0.08
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.467
   - 0.358
@@ -702,12 +702,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_21b2c83e0c4bc0e3a615
+- id: song_21b2c83e0c4bc0e3a615
   title: Rain Checks the Crime Scene
   source_file: 06_.mp3
   source_sha256: 21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d
   prepared_file: 06-rain-checks-the-crime-scene.mp3
-  path: /assets/legacy/audio/06-rain-checks-the-crime-scene.mp3
+  path: /assets/audio/06-rain-checks-the-crime-scene.mp3
   duration_s: 145.82
   tempo_bpm: 107.67
   features:
@@ -726,7 +726,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-bright
@@ -755,7 +755,7 @@ songs:
   analysis_confidence: 0.458
   role: radio_gameplay
   slug: rain-checks-the-crime-scene
-  file: /assets/legacy/audio/06-rain-checks-the-crime-scene.mp3
+  file: /assets/audio/06-rain-checks-the-crime-scene.mp3
   sha256: 21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d
   target:
     tempo: 0.3
@@ -774,16 +774,16 @@ songs:
     calm: 0.0
     focused: 0.36
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.744
   - 0.694
@@ -818,12 +818,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_431e1e290131e8c8eec5
+- id: song_431e1e290131e8c8eec5
   title: The Knife Takes Notes
   source_file: 07_.mp3
   source_sha256: 431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436
   prepared_file: 07-the-knife-takes-notes.mp3
-  path: /assets/legacy/audio/07-the-knife-takes-notes.mp3
+  path: /assets/audio/07-the-knife-takes-notes.mp3
   duration_s: 85.76
   tempo_bpm: 143.55
   features:
@@ -842,7 +842,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-bright
@@ -871,7 +871,7 @@ songs:
   analysis_confidence: 0.458
   role: radio_gameplay
   slug: the-knife-takes-notes
-  file: /assets/legacy/audio/07-the-knife-takes-notes.mp3
+  file: /assets/audio/07-the-knife-takes-notes.mp3
   sha256: 431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436
   target:
     tempo: 1.0
@@ -890,16 +890,16 @@ songs:
     calm: 0.0
     focused: 0.26
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_woodwind: 0.0112
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.722
   - 0.734
@@ -923,7 +923,7 @@ songs:
   - 0.73
   - 0.0
   - 0.26
-  - 0.0
+  - 0.0112
   - 0.0
   - 0.0
   - 0.0
@@ -934,12 +934,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_15fb1cdab2d9b4f27c7f
+- id: song_15fb1cdab2d9b4f27c7f
   title: No Body, No Problem
   source_file: 08_.mp3
   source_sha256: 15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c
   prepared_file: 08-no-body-no-problem.mp3
-  path: /assets/legacy/audio/08-no-body-no-problem.mp3
+  path: /assets/audio/08-no-body-no-problem.mp3
   duration_s: 207.24
   tempo_bpm: 123.05
   features:
@@ -958,7 +958,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -987,7 +987,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: no-body,-no-problem
-  file: /assets/legacy/audio/08-no-body-no-problem.mp3
+  file: /assets/audio/08-no-body-no-problem.mp3
   sha256: 15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c
   target:
     tempo: 0.6
@@ -1006,16 +1006,16 @@ songs:
     calm: 0.15
     focused: 0.28
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0046
+    inst_bass: 0.0324
+    inst_brass: 0.0162
+    inst_drums: 0.0046
+    inst_strings: 0.0232
+    inst_woodwind: 0.0926
+    inst_piano: 0.0
+    inst_electric_guitar: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.596
   - 0.654
@@ -1039,23 +1039,23 @@ songs:
   - 0.58
   - 0.15
   - 0.28
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0046
+  - 0.0324
+  - 0.0162
+  - 0.0046
+  - 0.0232
+  - 0.0926
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d5712d7a0a21acd287a8
+- id: song_d5712d7a0a21acd287a8
   title: Evidence with a Pulse
   source_file: 09_.mp3
   source_sha256: d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674
   prepared_file: 09-evidence-with-a-pulse.mp3
-  path: /assets/legacy/audio/09-evidence-with-a-pulse.mp3
+  path: /assets/audio/09-evidence-with-a-pulse.mp3
   duration_s: 226.32
   tempo_bpm: 117.45
   features:
@@ -1074,7 +1074,7 @@ songs:
     texture_band: tonal
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -1103,7 +1103,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: evidence-with-a-pulse
-  file: /assets/legacy/audio/09-evidence-with-a-pulse.mp3
+  file: /assets/audio/09-evidence-with-a-pulse.mp3
   sha256: d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674
   target:
     tempo: 0.49
@@ -1122,16 +1122,16 @@ songs:
     calm: 0.76
     focused: 0.19
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0042
+    inst_bass: 0.0255
+    inst_strings: 0.0361
+    inst_woodwind: 0.0382
+    inst_piano: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.427
   - 0.609
@@ -1155,10 +1155,10 @@ songs:
   - 0.13
   - 0.76
   - 0.19
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0042
+  - 0.0255
+  - 0.0361
+  - 0.0382
   - 0.0
   - 0.0
   - 0.0
@@ -1166,12 +1166,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_f2d0bc36c2515474364c
+- id: song_f2d0bc36c2515474364c
   title: The Alibi Needs Coffee
   source_file: 10_.mp3
   source_sha256: f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107
   prepared_file: 10-the-alibi-needs-coffee.mp3
-  path: /assets/legacy/audio/10-the-alibi-needs-coffee.mp3
+  path: /assets/audio/10-the-alibi-needs-coffee.mp3
   duration_s: 165.6
   tempo_bpm: 107.67
   features:
@@ -1190,7 +1190,7 @@ songs:
     texture_band: tonal
     role: recovery
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-low
   - valence-neutral
@@ -1219,7 +1219,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-alibi-needs-coffee
-  file: /assets/legacy/audio/10-the-alibi-needs-coffee.mp3
+  file: /assets/audio/10-the-alibi-needs-coffee.mp3
   sha256: f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107
   target:
     tempo: 0.3
@@ -1238,16 +1238,16 @@ songs:
     calm: 0.86
     focused: 0.51
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0377
+    inst_strings: 0.0203
+    inst_woodwind: 0.0203
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.176
   - 0.63
@@ -1271,9 +1271,9 @@ songs:
   - 0.12
   - 0.86
   - 0.51
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0377
+  - 0.0203
+  - 0.0203
   - 0.0
   - 0.0
   - 0.0
@@ -1282,12 +1282,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_69ff452795e1f433926a
+- id: song_69ff452795e1f433926a
   title: Guilty Until Further Snacks
   source_file: 11_.mp3
   source_sha256: 69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03
   prepared_file: 11-guilty-until-further-snacks.mp3
-  path: /assets/legacy/audio/11-guilty-until-further-snacks.mp3
+  path: /assets/audio/11-guilty-until-further-snacks.mp3
   duration_s: 144.2
   tempo_bpm: 99.38
   features:
@@ -1306,7 +1306,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-bright
@@ -1335,7 +1335,7 @@ songs:
   analysis_confidence: 0.454
   role: radio_gameplay
   slug: guilty-until-further-snacks
-  file: /assets/legacy/audio/11-guilty-until-further-snacks.mp3
+  file: /assets/audio/11-guilty-until-further-snacks.mp3
   sha256: 69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03
   target:
     tempo: 0.14
@@ -1354,16 +1354,16 @@ songs:
     calm: 0.06
     focused: 0.66
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_drums: 0.0466
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.583
   - 0.673
@@ -1387,7 +1387,7 @@ songs:
   - 0.76
   - 0.06
   - 0.66
-  - 0.0
+  - 0.0466
   - 0.0
   - 0.0
   - 0.0
@@ -1398,12 +1398,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_b939f7b5a3e8eca7d2fe
+- id: song_b939f7b5a3e8eca7d2fe
   title: The Shadow Owes Rent
   source_file: 12_.mp3
   source_sha256: b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6
   prepared_file: 12-the-shadow-owes-rent.mp3
-  path: /assets/legacy/audio/12-the-shadow-owes-rent.mp3
+  path: /assets/audio/12-the-shadow-owes-rent.mp3
   duration_s: 168.28
   tempo_bpm: 99.38
   features:
@@ -1422,7 +1422,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -1451,7 +1451,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-shadow-owes-rent
-  file: /assets/legacy/audio/12-the-shadow-owes-rent.mp3
+  file: /assets/audio/12-the-shadow-owes-rent.mp3
   sha256: b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6
   target:
     tempo: 0.14
@@ -1470,16 +1470,16 @@ songs:
     calm: 0.74
     focused: 0.63
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_drums: 0.02
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.255
   - 0.629
@@ -1503,7 +1503,7 @@ songs:
   - 0.24
   - 0.74
   - 0.63
-  - 0.0
+  - 0.02
   - 0.0
   - 0.0
   - 0.0
@@ -1514,12 +1514,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_7e0ef4f7a7867ccf1a55
+- id: song_7e0ef4f7a7867ccf1a55
   title: A Body in the Bookkeeping
   source_file: 13_.mp3
   source_sha256: 7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27
   prepared_file: 13-a-body-in-the-bookkeeping.mp3
-  path: /assets/legacy/audio/13-a-body-in-the-bookkeeping.mp3
+  path: /assets/audio/13-a-body-in-the-bookkeeping.mp3
   duration_s: 282.4
   tempo_bpm: 123.05
   features:
@@ -1538,7 +1538,7 @@ songs:
     texture_band: tonal
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-dark
@@ -1567,7 +1567,7 @@ songs:
   analysis_confidence: 0.454
   role: radio_gameplay
   slug: a-body-in-the-bookkeeping
-  file: /assets/legacy/audio/13-a-body-in-the-bookkeeping.mp3
+  file: /assets/audio/13-a-body-in-the-bookkeeping.mp3
   sha256: 7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27
   target:
     tempo: 0.6
@@ -1586,16 +1586,16 @@ songs:
     calm: 0.34
     focused: 0.53
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0034
+    inst_bass: 0.0034
+    inst_brass: 0.0102
+    inst_piano: 0.0221
+    inst_strings: 0.051
+    inst_woodwind: 0.0493
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.346
   - 0.328
@@ -1619,23 +1619,23 @@ songs:
   - 0.65
   - 0.34
   - 0.53
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0034
+  - 0.0034
+  - 0.0102
+  - 0.0221
+  - 0.051
+  - 0.0493
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_7ae5dd906ae7253b8556
+- id: song_7ae5dd906ae7253b8556
   title: The Corpse Missed Its Deadline
   source_file: 14_.mp3
   source_sha256: 7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd
   prepared_file: 14-the-corpse-missed-its-deadline.mp3
-  path: /assets/legacy/audio/14-the-corpse-missed-its-deadline.mp3
+  path: /assets/audio/14-the-corpse-missed-its-deadline.mp3
   duration_s: 198.56
   tempo_bpm: 107.67
   features:
@@ -1654,7 +1654,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -1683,7 +1683,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: the-corpse-missed-its-deadline
-  file: /assets/legacy/audio/14-the-corpse-missed-its-deadline.mp3
+  file: /assets/audio/14-the-corpse-missed-its-deadline.mp3
   sha256: 7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd
   target:
     tempo: 0.3
@@ -1702,16 +1702,16 @@ songs:
     calm: 0.46
     focused: 0.62
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0145
+    inst_drums: 0.0314
+    inst_strings: 0.0145
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.464
   - 0.599
@@ -1735,9 +1735,9 @@ songs:
   - 0.37
   - 0.46
   - 0.62
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0145
+  - 0.0314
+  - 0.0145
   - 0.0
   - 0.0
   - 0.0
@@ -1746,12 +1746,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_6e077f3dbb15d051b356
+- id: song_6e077f3dbb15d051b356
   title: Clues in a Cheap Suit
   source_file: 15.mp3
   source_sha256: 6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515
   prepared_file: 15-clues-in-a-cheap-suit.mp3
-  path: /assets/legacy/audio/15-clues-in-a-cheap-suit.mp3
+  path: /assets/audio/15-clues-in-a-cheap-suit.mp3
   duration_s: 156.12
   tempo_bpm: 117.45
   features:
@@ -1770,7 +1770,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -1799,7 +1799,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: clues-in-a-cheap-suit
-  file: /assets/legacy/audio/15-clues-in-a-cheap-suit.mp3
+  file: /assets/audio/15-clues-in-a-cheap-suit.mp3
   sha256: 6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515
   target:
     tempo: 0.49
@@ -1818,16 +1818,16 @@ songs:
     calm: 0.0
     focused: 0.65
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0061
+    inst_strings: 0.0061
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.733
   - 0.665
@@ -1851,8 +1851,8 @@ songs:
   - 0.86
   - 0.0
   - 0.65
-  - 0.0
-  - 0.0
+  - 0.0061
+  - 0.0061
   - 0.0
   - 0.0
   - 0.0
@@ -1862,12 +1862,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d125c990542d0fa557ea
+- id: song_d125c990542d0fa557ea
   title: The Detective's Last Biscuit
   source_file: 16_.mp3
   source_sha256: d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4
   prepared_file: 16-the-detective-s-last-biscuit.mp3
-  path: /assets/legacy/audio/16-the-detective-s-last-biscuit.mp3
+  path: /assets/audio/16-the-detective-s-last-biscuit.mp3
   duration_s: 202.48
   tempo_bpm: 117.45
   features:
@@ -1886,7 +1886,7 @@ songs:
     texture_band: tonal
     role: recovery
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -1915,7 +1915,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-detective's-last-biscuit
-  file: /assets/legacy/audio/16-the-detective-s-last-biscuit.mp3
+  file: /assets/audio/16-the-detective-s-last-biscuit.mp3
   sha256: d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4
   target:
     tempo: 0.49
@@ -1934,16 +1934,16 @@ songs:
     calm: 0.75
     focused: 0.15
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0119
+    inst_piano: 0.0142
+    inst_woodwind: 0.0237
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.302
   - 0.609
@@ -1967,9 +1967,9 @@ songs:
   - 0.21
   - 0.75
   - 0.15
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0119
+  - 0.0142
+  - 0.0237
   - 0.0
   - 0.0
   - 0.0
@@ -1978,12 +1978,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_bb1d80a8c0caa04c28c6
+- id: song_bb1d80a8c0caa04c28c6
   title: Motive Pending, Coffee Hot
   source_file: 17_.mp3
   source_sha256: bb1d80a8c0caa04c28c6eadbffbcc43f408ad032855169a6e31eca4cd3a97748
   prepared_file: 17-motive-pending-coffee-hot.mp3
-  path: /assets/legacy/audio/17-motive-pending-coffee-hot.mp3
+  path: /assets/audio/17-motive-pending-coffee-hot.mp3
   duration_s: 276.92
   tempo_bpm: 161.5
   features:
@@ -2002,7 +2002,7 @@ songs:
     texture_band: tonal
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -2031,7 +2031,7 @@ songs:
   analysis_confidence: 0.456
   role: radio_gameplay
   slug: motive-pending,-coffee-hot
-  file: /assets/legacy/audio/17-motive-pending-coffee-hot.mp3
+  file: /assets/audio/17-motive-pending-coffee-hot.mp3
   sha256: bb1d80a8c0caa04c28c6eadbffbcc43f408ad032855169a6e31eca4cd3a97748
   target:
     tempo: 1.0
@@ -2050,16 +2050,16 @@ songs:
     calm: 0.35
     focused: 0.07
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0208
+    inst_strings: 0.0624
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.477
   - 0.652
@@ -2083,8 +2083,8 @@ songs:
   - 0.52
   - 0.35
   - 0.07
-  - 0.0
-  - 0.0
+  - 0.0208
+  - 0.0624
   - 0.0
   - 0.0
   - 0.0
@@ -2094,12 +2094,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_54fcf4ba03691cfd84be
+- id: song_54fcf4ba03691cfd84be
   title: The Suspect Has Left the Building
   source_file: 18_.mp3
   source_sha256: 54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d
   prepared_file: 18-the-suspect-has-left-the-building.mp3
-  path: /assets/legacy/audio/18-the-suspect-has-left-the-building.mp3
+  path: /assets/audio/18-the-suspect-has-left-the-building.mp3
   duration_s: 181.52
   tempo_bpm: 143.55
   features:
@@ -2118,7 +2118,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -2147,7 +2147,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: the-suspect-has-left-the-building
-  file: /assets/legacy/audio/18-the-suspect-has-left-the-building.mp3
+  file: /assets/audio/18-the-suspect-has-left-the-building.mp3
   sha256: 54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d
   target:
     tempo: 1.0
@@ -2166,16 +2166,16 @@ songs:
     calm: 0.3
     focused: 0.18
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0053
+    inst_brass: 0.0397
+    inst_woodwind: 0.0502
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.71
   - 0.388
@@ -2199,9 +2199,9 @@ songs:
   - 0.34
   - 0.3
   - 0.18
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0053
+  - 0.0397
+  - 0.0502
   - 0.0
   - 0.0
   - 0.0
@@ -2210,12 +2210,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_3c0a6f9565558d419c6b
+- id: song_3c0a6f9565558d419c6b
   title: A Dark Alley and a Worse Plan
   source_file: 19_.mp3
   source_sha256: 3c0a6f9565558d419c6b2baf380d89fa5673310d4a6ace16835d19a0d30cf842
   prepared_file: 19-a-dark-alley-and-a-worse-plan.mp3
-  path: /assets/legacy/audio/19-a-dark-alley-and-a-worse-plan.mp3
+  path: /assets/audio/19-a-dark-alley-and-a-worse-plan.mp3
   duration_s: 248.36
   tempo_bpm: 161.5
   features:
@@ -2234,7 +2234,7 @@ songs:
     texture_band: tonal
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -2263,7 +2263,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: a-dark-alley-and-a-worse-plan
-  file: /assets/legacy/audio/19-a-dark-alley-and-a-worse-plan.mp3
+  file: /assets/audio/19-a-dark-alley-and-a-worse-plan.mp3
   sha256: 3c0a6f9565558d419c6b2baf380d89fa5673310d4a6ace16835d19a0d30cf842
   target:
     tempo: 1.0
@@ -2282,16 +2282,16 @@ songs:
     calm: 0.11
     focused: 0.09
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0116
+    inst_strings: 0.2049
+    inst_woodwind: 0.0116
+    inst_piano: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.701
   - 0.379
@@ -2315,9 +2315,9 @@ songs:
   - 0.58
   - 0.11
   - 0.09
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0116
+  - 0.2049
+  - 0.0116
   - 0.0
   - 0.0
   - 0.0
@@ -2326,12 +2326,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_c4084fb1778fdcec0c81
+- id: song_c4084fb1778fdcec0c81
   title: The Fingerprint Has an Alibi
   source_file: 20.mp3
   source_sha256: c4084fb1778fdcec0c81a5e586554cea2b4e63562afdc66507451341b6e5466d
   prepared_file: 20-the-fingerprint-has-an-alibi.mp3
-  path: /assets/legacy/audio/20-the-fingerprint-has-an-alibi.mp3
+  path: /assets/audio/20-the-fingerprint-has-an-alibi.mp3
   duration_s: 163.04
   tempo_bpm: 161.5
   features:
@@ -2350,7 +2350,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-medium
   - valence-neutral
@@ -2379,7 +2379,7 @@ songs:
   analysis_confidence: 0.453
   role: radio_gameplay
   slug: the-fingerprint-has-an-alibi
-  file: /assets/legacy/audio/20-the-fingerprint-has-an-alibi.mp3
+  file: /assets/audio/20-the-fingerprint-has-an-alibi.mp3
   sha256: c4084fb1778fdcec0c81a5e586554cea2b4e63562afdc66507451341b6e5466d
   target:
     tempo: 1.0
@@ -2398,16 +2398,16 @@ songs:
     calm: 0.56
     focused: 0.13
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0118
+    inst_drums: 0.0088
+    inst_woodwind: 0.0088
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.538
   - 0.665
@@ -2431,9 +2431,9 @@ songs:
   - 0.11
   - 0.56
   - 0.13
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0118
+  - 0.0088
+  - 0.0088
   - 0.0
   - 0.0
   - 0.0
@@ -2442,12 +2442,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_671885aac6c687cd1395
+- id: song_671885aac6c687cd1395
   title: Case Closed, Wallet Open
   source_file: 21_.mp3
   source_sha256: 671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d
   prepared_file: 21-case-closed-wallet-open.mp3
-  path: /assets/legacy/audio/21-case-closed-wallet-open.mp3
+  path: /assets/audio/21-case-closed-wallet-open.mp3
   duration_s: 220.0
   tempo_bpm: 129.2
   features:
@@ -2466,7 +2466,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-medium
   - valence-neutral
@@ -2495,7 +2495,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: case-closed,-wallet-open
-  file: /assets/legacy/audio/21-case-closed-wallet-open.mp3
+  file: /assets/audio/21-case-closed-wallet-open.mp3
   sha256: 671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d
   target:
     tempo: 0.72
@@ -2514,16 +2514,16 @@ songs:
     calm: 0.24
     focused: 0.11
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0044
+    inst_piano: 0.0065
+    inst_strings: 0.0305
+    inst_woodwind: 0.0109
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.538
   - 0.382
@@ -2547,10 +2547,10 @@ songs:
   - 0.54
   - 0.24
   - 0.11
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0044
+  - 0.0065
+  - 0.0305
+  - 0.0109
   - 0.0
   - 0.0
   - 0.0
@@ -2558,12 +2558,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_386cc2059ee24f34411f
+- id: song_386cc2059ee24f34411f
   title: The Victim Hated Jazz
   source_file: 22_.mp3
   source_sha256: 386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1
   prepared_file: 22-the-victim-hated-jazz.mp3
-  path: /assets/legacy/audio/22-the-victim-hated-jazz.mp3
+  path: /assets/audio/22-the-victim-hated-jazz.mp3
   duration_s: 188.56
   tempo_bpm: 92.29
   features:
@@ -2582,7 +2582,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-low
   - valence-bright
@@ -2611,7 +2611,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: the-victim-hated-jazz
-  file: /assets/legacy/audio/22-the-victim-hated-jazz.mp3
+  file: /assets/audio/22-the-victim-hated-jazz.mp3
   sha256: 386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1
   target:
     tempo: 0.0
@@ -2630,16 +2630,16 @@ songs:
     calm: 0.42
     focused: 0.09
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0051
+    inst_drums: 0.0102
+    inst_piano: 0.0051
+    inst_woodwind: 0.0127
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.277
   - 0.67
@@ -2663,10 +2663,10 @@ songs:
   - 0.57
   - 0.42
   - 0.09
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0051
+  - 0.0102
+  - 0.0051
+  - 0.0127
   - 0.0
   - 0.0
   - 0.0
@@ -2674,12 +2674,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_5c3b1a1cd8eb35151811
+- id: song_5c3b1a1cd8eb35151811
   title: Nobody Asked the Knife
   source_file: 24_.mp3
   source_sha256: 5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee
   prepared_file: 23-nobody-asked-the-knife.mp3
-  path: /assets/legacy/audio/23-nobody-asked-the-knife.mp3
+  path: /assets/audio/23-nobody-asked-the-knife.mp3
   duration_s: 202.2
   tempo_bpm: 143.55
   features:
@@ -2698,7 +2698,7 @@ songs:
     texture_band: balanced
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-medium
   - valence-neutral
@@ -2727,7 +2727,7 @@ songs:
   analysis_confidence: 0.456
   role: radio_gameplay
   slug: nobody-asked-the-knife
-  file: /assets/legacy/audio/23-nobody-asked-the-knife.mp3
+  file: /assets/audio/23-nobody-asked-the-knife.mp3
   sha256: 5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee
   target:
     tempo: 1.0
@@ -2746,16 +2746,16 @@ songs:
     calm: 0.0
     focused: 0.17
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0119
+    inst_woodwind: 0.0142
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.735
   - 0.42
@@ -2779,8 +2779,8 @@ songs:
   - 0.78
   - 0.0
   - 0.17
-  - 0.0
-  - 0.0
+  - 0.0119
+  - 0.0142
   - 0.0
   - 0.0
   - 0.0
@@ -2790,12 +2790,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_fb5012c08fb229953419
+- id: song_fb5012c08fb229953419
   title: The Rain Knows Too Much
   source_file: 25_.mp3
   source_sha256: fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a
   prepared_file: 24-the-rain-knows-too-much.mp3
-  path: /assets/legacy/audio/24-the-rain-knows-too-much.mp3
+  path: /assets/audio/24-the-rain-knows-too-much.mp3
   duration_s: 219.72
   tempo_bpm: 143.55
   features:
@@ -2814,7 +2814,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -2843,7 +2843,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: the-rain-knows-too-much
-  file: /assets/legacy/audio/24-the-rain-knows-too-much.mp3
+  file: /assets/audio/24-the-rain-knows-too-much.mp3
   sha256: fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a
   target:
     tempo: 1.0
@@ -2862,16 +2862,16 @@ songs:
     calm: 0.35
     focused: 0.12
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0175
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.654
   - 0.378
@@ -2895,7 +2895,7 @@ songs:
   - 0.27
   - 0.35
   - 0.12
-  - 0.0
+  - 0.0175
   - 0.0
   - 0.0
   - 0.0
@@ -2906,12 +2906,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_17a8055858eb26c8abd7
+- id: song_17a8055858eb26c8abd7
   title: Witness Protection, Budget Edition
   source_file: 26_.mp3
   source_sha256: 17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453
   prepared_file: 25-witness-protection-budget-edition.mp3
-  path: /assets/legacy/audio/25-witness-protection-budget-edition.mp3
+  path: /assets/audio/25-witness-protection-budget-edition.mp3
   duration_s: 144.4
   tempo_bpm: 129.2
   features:
@@ -2930,7 +2930,7 @@ songs:
     texture_band: noisy
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -2959,7 +2959,7 @@ songs:
   analysis_confidence: 0.459
   role: radio_gameplay
   slug: witness-protection,-budget-edition
-  file: /assets/legacy/audio/25-witness-protection-budget-edition.mp3
+  file: /assets/audio/25-witness-protection-budget-edition.mp3
   sha256: 17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453
   target:
     tempo: 0.72
@@ -2978,16 +2978,16 @@ songs:
     calm: 0.27
     focused: 0.13
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0399
+    inst_drums: 0.0066
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.62
   - 0.694
@@ -3011,8 +3011,8 @@ songs:
   - 0.4
   - 0.27
   - 0.13
-  - 0.0
-  - 0.0
+  - 0.0399
+  - 0.0066
   - 0.0
   - 0.0
   - 0.0
@@ -3022,12 +3022,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_7924a5d6780fcf785008
+- id: song_7924a5d6780fcf785008
   title: The Corpse Was a Little Late
   source_file: 27_.mp3
   source_sha256: 7924a5d6780fcf785008ab400835826c0342282997c22c271566a6b1f94205c7
   prepared_file: 26-the-corpse-was-a-little-late.mp3
-  path: /assets/legacy/audio/26-the-corpse-was-a-little-late.mp3
+  path: /assets/audio/26-the-corpse-was-a-little-late.mp3
   duration_s: 172.88
   tempo_bpm: 161.5
   features:
@@ -3046,7 +3046,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -3075,7 +3075,7 @@ songs:
   analysis_confidence: 0.46
   role: radio_gameplay
   slug: the-corpse-was-a-little-late
-  file: /assets/legacy/audio/26-the-corpse-was-a-little-late.mp3
+  file: /assets/audio/26-the-corpse-was-a-little-late.mp3
   sha256: 7924a5d6780fcf785008ab400835826c0342282997c22c271566a6b1f94205c7
   target:
     tempo: 1.0
@@ -3094,16 +3094,16 @@ songs:
     calm: 0.18
     focused: 0.1
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_woodwind: 0.0056
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.784
   - 0.717
@@ -3127,7 +3127,7 @@ songs:
   - 0.49
   - 0.18
   - 0.1
-  - 0.0
+  - 0.0056
   - 0.0
   - 0.0
   - 0.0
@@ -3138,12 +3138,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_849bcc699c4eac01d288
+- id: song_849bcc699c4eac01d288
   title: An Envelope Full of Trouble
   source_file: 28_.mp3
   source_sha256: 849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde
   prepared_file: 27-an-envelope-full-of-trouble.mp3
-  path: /assets/legacy/audio/27-an-envelope-full-of-trouble.mp3
+  path: /assets/audio/27-an-envelope-full-of-trouble.mp3
   duration_s: 235.0
   tempo_bpm: 92.29
   features:
@@ -3162,7 +3162,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -3191,7 +3191,7 @@ songs:
   analysis_confidence: 0.453
   role: radio_gameplay
   slug: an-envelope-full-of-trouble
-  file: /assets/legacy/audio/27-an-envelope-full-of-trouble.mp3
+  file: /assets/audio/27-an-envelope-full-of-trouble.mp3
   sha256: 849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde
   target:
     tempo: 0.0
@@ -3210,16 +3210,16 @@ songs:
     calm: 0.13
     focused: 0.01
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0225
+    inst_drums: 0.0082
+    inst_strings: 0.0082
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.507
   - 0.607
@@ -3243,9 +3243,9 @@ songs:
   - 0.77
   - 0.13
   - 0.01
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0225
+  - 0.0082
+  - 0.0082
   - 0.0
   - 0.0
   - 0.0
@@ -3254,12 +3254,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_9db38e3f2350689512e5
+- id: song_9db38e3f2350689512e5
   title: The Missing Link Went Missing
   source_file: 29_.mp3
   source_sha256: 9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d
   prepared_file: 28-the-missing-link-went-missing.mp3
-  path: /assets/legacy/audio/28-the-missing-link-went-missing.mp3
+  path: /assets/audio/28-the-missing-link-went-missing.mp3
   duration_s: 218.68
   tempo_bpm: 89.1
   features:
@@ -3278,7 +3278,7 @@ songs:
     texture_band: tonal
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-slow
   - energy-medium
   - valence-neutral
@@ -3307,7 +3307,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-missing-link-went-missing
-  file: /assets/legacy/audio/28-the-missing-link-went-missing.mp3
+  file: /assets/audio/28-the-missing-link-went-missing.mp3
   sha256: 9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d
   target:
     tempo: 0.0
@@ -3326,16 +3326,16 @@ songs:
     calm: 0.66
     focused: 0.7
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0285
+    inst_woodwind: 0.0219
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.236
   - 0.596
@@ -3359,8 +3359,8 @@ songs:
   - 0.37
   - 0.66
   - 0.7
-  - 0.0
-  - 0.0
+  - 0.0285
+  - 0.0219
   - 0.0
   - 0.0
   - 0.0
@@ -3370,12 +3370,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_60f1561e052769bab76e
+- id: song_60f1561e052769bab76e
   title: The Gumshoe Has Shoe Problems
   source_file: 30_.mp3
   source_sha256: 60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2
   prepared_file: 29-the-gumshoe-has-shoe-problems.mp3
-  path: /assets/legacy/audio/29-the-gumshoe-has-shoe-problems.mp3
+  path: /assets/audio/29-the-gumshoe-has-shoe-problems.mp3
   duration_s: 168.08
   tempo_bpm: 117.45
   features:
@@ -3394,7 +3394,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -3423,7 +3423,7 @@ songs:
   analysis_confidence: 0.454
   role: radio_gameplay
   slug: the-gumshoe-has-shoe-problems
-  file: /assets/legacy/audio/29-the-gumshoe-has-shoe-problems.mp3
+  file: /assets/audio/29-the-gumshoe-has-shoe-problems.mp3
   sha256: 60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2
   target:
     tempo: 0.49
@@ -3442,16 +3442,16 @@ songs:
     calm: 0.15
     focused: 0.19
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0485
+    inst_piano: 0.0114
+    inst_woodwind: 0.1
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.606
   - 0.655
@@ -3475,9 +3475,9 @@ songs:
   - 0.58
   - 0.15
   - 0.19
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0485
+  - 0.0114
+  - 0.1
   - 0.0
   - 0.0
   - 0.0
@@ -3486,12 +3486,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_fe6add842d4d9cf942fc
+- id: song_fe6add842d4d9cf942fc
   title: A Briefcase of Bad Decisions
   source_file: 31_.mp3
   source_sha256: fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a
   prepared_file: 30-a-briefcase-of-bad-decisions.mp3
-  path: /assets/legacy/audio/30-a-briefcase-of-bad-decisions.mp3
+  path: /assets/audio/30-a-briefcase-of-bad-decisions.mp3
   duration_s: 195.44
   tempo_bpm: 129.2
   features:
@@ -3510,7 +3510,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -3539,7 +3539,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: a-briefcase-of-bad-decisions
-  file: /assets/legacy/audio/30-a-briefcase-of-bad-decisions.mp3
+  file: /assets/audio/30-a-briefcase-of-bad-decisions.mp3
   sha256: fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a
   target:
     tempo: 0.72
@@ -3558,16 +3558,16 @@ songs:
     calm: 0.05
     focused: 0.14
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0098
+    inst_brass: 0.0123
+    inst_woodwind: 0.1891
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.669
   - 0.688
@@ -3591,9 +3591,9 @@ songs:
   - 0.63
   - 0.05
   - 0.14
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0098
+  - 0.0123
+  - 0.1891
   - 0.0
   - 0.0
   - 0.0
@@ -3602,12 +3602,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d2fec3b6970f44a982c9
+- id: song_d2fec3b6970f44a982c9
   title: The Bloodstain Needs Editing
   source_file: 32_.mp3
   source_sha256: d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3
   prepared_file: 31-the-bloodstain-needs-editing.mp3
-  path: /assets/legacy/audio/31-the-bloodstain-needs-editing.mp3
+  path: /assets/audio/31-the-bloodstain-needs-editing.mp3
   duration_s: 137.6
   tempo_bpm: 92.29
   features:
@@ -3626,7 +3626,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -3655,7 +3655,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: the-bloodstain-needs-editing
-  file: /assets/legacy/audio/31-the-bloodstain-needs-editing.mp3
+  file: /assets/audio/31-the-bloodstain-needs-editing.mp3
   sha256: d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3
   target:
     tempo: 0.0
@@ -3674,16 +3674,16 @@ songs:
     calm: 0.17
     focused: 0.07
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_woodwind: 0.2721
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.484
   - 0.636
@@ -3707,7 +3707,7 @@ songs:
   - 0.69
   - 0.17
   - 0.07
-  - 0.0
+  - 0.2721
   - 0.0
   - 0.0
   - 0.0
@@ -3718,12 +3718,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_ad04da8c9cb9fe177e78
+- id: song_ad04da8c9cb9fe177e78
   title: The Culprit Was Overbooked
   source_file: 33_.mp3
   source_sha256: ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8
   prepared_file: 32-the-culprit-was-overbooked.mp3
-  path: /assets/legacy/audio/32-the-culprit-was-overbooked.mp3
+  path: /assets/audio/32-the-culprit-was-overbooked.mp3
   duration_s: 174.52
   tempo_bpm: 117.45
   features:
@@ -3742,7 +3742,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -3771,7 +3771,7 @@ songs:
   analysis_confidence: 0.456
   role: radio_gameplay
   slug: the-culprit-was-overbooked
-  file: /assets/legacy/audio/32-the-culprit-was-overbooked.mp3
+  file: /assets/audio/32-the-culprit-was-overbooked.mp3
   sha256: ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8
   target:
     tempo: 0.49
@@ -3790,16 +3790,16 @@ songs:
     calm: 0.0
     focused: 0.36
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_woodwind: 0.0165
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.817
   - 0.709
@@ -3823,7 +3823,7 @@ songs:
   - 0.91
   - 0.0
   - 0.36
-  - 0.0
+  - 0.0165
   - 0.0
   - 0.0
   - 0.0
@@ -3834,12 +3834,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_c5361efd33a44237d10d
+- id: song_c5361efd33a44237d10d
   title: Dead End with Customer Service
   source_file: 34_.mp3
   source_sha256: c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012
   prepared_file: 33-dead-end-with-customer-service.mp3
-  path: /assets/legacy/audio/33-dead-end-with-customer-service.mp3
+  path: /assets/audio/33-dead-end-with-customer-service.mp3
   duration_s: 129.88
   tempo_bpm: 129.2
   features:
@@ -3858,7 +3858,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -3887,7 +3887,7 @@ songs:
   analysis_confidence: 0.456
   role: radio_gameplay
   slug: dead-end-with-customer-service
-  file: /assets/legacy/audio/33-dead-end-with-customer-service.mp3
+  file: /assets/audio/33-dead-end-with-customer-service.mp3
   sha256: c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012
   target:
     tempo: 0.72
@@ -3906,16 +3906,16 @@ songs:
     calm: 0.54
     focused: 0.19
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0074
+    inst_brass: 0.0074
+    inst_drums: 0.0074
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.529
   - 0.659
@@ -3939,9 +3939,9 @@ songs:
   - 0.13
   - 0.54
   - 0.19
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0074
+  - 0.0074
+  - 0.0074
   - 0.0
   - 0.0
   - 0.0
@@ -3950,12 +3950,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_e6d1d6e50a32134297e9
+- id: song_e6d1d6e50a32134297e9
   title: The Alibi Came in Paperback
   source_file: 35_.mp3
   source_sha256: e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13
   prepared_file: 34-the-alibi-came-in-paperback.mp3
-  path: /assets/legacy/audio/34-the-alibi-came-in-paperback.mp3
+  path: /assets/audio/34-the-alibi-came-in-paperback.mp3
   duration_s: 139.36
   tempo_bpm: 117.45
   features:
@@ -3974,7 +3974,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-medium
   - valence-bright
@@ -4003,7 +4003,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-alibi-came-in-paperback
-  file: /assets/legacy/audio/34-the-alibi-came-in-paperback.mp3
+  file: /assets/audio/34-the-alibi-came-in-paperback.mp3
   sha256: e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13
   target:
     tempo: 0.49
@@ -4022,16 +4022,16 @@ songs:
     calm: 0.0
     focused: 0.82
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.653
   - 0.709
@@ -4066,12 +4066,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_269b910e0d8aaaf57258
+- id: song_269b910e0d8aaaf57258
   title: A Motive in Three Easy Payments
   source_file: 36_.mp3
   source_sha256: 269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a
   prepared_file: 35-a-motive-in-three-easy-payments.mp3
-  path: /assets/legacy/audio/35-a-motive-in-three-easy-payments.mp3
+  path: /assets/audio/35-a-motive-in-three-easy-payments.mp3
   duration_s: 139.96
   tempo_bpm: 92.29
   features:
@@ -4090,7 +4090,7 @@ songs:
     texture_band: noisy
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-bright
@@ -4119,7 +4119,7 @@ songs:
   analysis_confidence: 0.455
   role: case_close
   slug: a-motive-in-three-easy-payments
-  file: /assets/legacy/audio/35-a-motive-in-three-easy-payments.mp3
+  file: /assets/audio/35-a-motive-in-three-easy-payments.mp3
   sha256: 269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a
   target:
     tempo: 0.0
@@ -4138,16 +4138,16 @@ songs:
     calm: 0.5
     focused: 0.05
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0171
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.338
   - 0.67
@@ -4171,7 +4171,7 @@ songs:
   - 0.4
   - 0.5
   - 0.05
-  - 0.0
+  - 0.0171
   - 0.0
   - 0.0
   - 0.0
@@ -4182,12 +4182,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_96dace29b7f313fa78fe
+- id: song_96dace29b7f313fa78fe
   title: The Detective Charges by Clue
   source_file: 37_.mp3
   source_sha256: 96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f
   prepared_file: 36-the-detective-charges-by-clue.mp3
-  path: /assets/legacy/audio/36-the-detective-charges-by-clue.mp3
+  path: /assets/audio/36-the-detective-charges-by-clue.mp3
   duration_s: 224.96
   tempo_bpm: 92.29
   features:
@@ -4206,7 +4206,7 @@ songs:
     texture_band: noisy
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -4235,7 +4235,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: the-detective-charges-by-clue
-  file: /assets/legacy/audio/36-the-detective-charges-by-clue.mp3
+  file: /assets/audio/36-the-detective-charges-by-clue.mp3
   sha256: 96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f
   target:
     tempo: 0.0
@@ -4254,16 +4254,16 @@ songs:
     calm: 0.52
     focused: 0.09
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0128
+    inst_drums: 0.0043
+    inst_woodwind: 0.0043
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.399
   - 0.644
@@ -4287,9 +4287,9 @@ songs:
   - 0.31
   - 0.52
   - 0.09
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0128
+  - 0.0043
+  - 0.0043
   - 0.0
   - 0.0
   - 0.0
@@ -4298,12 +4298,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_b274902a2a370b872086
+- id: song_b274902a2a370b872086
   title: The Body Had a Backup Plan
   source_file: 38_.mp3
   source_sha256: b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5
   prepared_file: 37-the-body-had-a-backup-plan.mp3
-  path: /assets/legacy/audio/37-the-body-had-a-backup-plan.mp3
+  path: /assets/audio/37-the-body-had-a-backup-plan.mp3
   duration_s: 150.64
   tempo_bpm: 117.45
   features:
@@ -4322,7 +4322,7 @@ songs:
     texture_band: noisy
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-bright
@@ -4351,7 +4351,7 @@ songs:
   analysis_confidence: 0.458
   role: radio_gameplay
   slug: the-body-had-a-backup-plan
-  file: /assets/legacy/audio/37-the-body-had-a-backup-plan.mp3
+  file: /assets/audio/37-the-body-had-a-backup-plan.mp3
   sha256: b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5
   target:
     tempo: 0.49
@@ -4370,16 +4370,16 @@ songs:
     calm: 0.45
     focused: 0.63
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_drums: 0.0127
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.435
   - 0.705
@@ -4403,7 +4403,7 @@ songs:
   - 0.24
   - 0.45
   - 0.63
-  - 0.0
+  - 0.0127
   - 0.0
   - 0.0
   - 0.0
@@ -4414,12 +4414,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d4f012622a8e9cf9498a
+- id: song_d4f012622a8e9cf9498a
   title: A Hunch in a Trench Coat
   source_file: 39_.mp3
   source_sha256: d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae
   prepared_file: 38-a-hunch-in-a-trench-coat.mp3
-  path: /assets/legacy/audio/38-a-hunch-in-a-trench-coat.mp3
+  path: /assets/audio/38-a-hunch-in-a-trench-coat.mp3
   duration_s: 98.16
   tempo_bpm: 92.29
   features:
@@ -4438,7 +4438,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -4467,7 +4467,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: a-hunch-in-a-trench-coat
-  file: /assets/legacy/audio/38-a-hunch-in-a-trench-coat.mp3
+  file: /assets/audio/38-a-hunch-in-a-trench-coat.mp3
   sha256: d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae
   target:
     tempo: 0.0
@@ -4486,16 +4486,16 @@ songs:
     calm: 0.24
     focused: 0.06
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_drums: 0.0147
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_woodwind: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.379
   - 0.358
@@ -4519,7 +4519,7 @@ songs:
   - 0.81
   - 0.24
   - 0.06
-  - 0.0
+  - 0.0147
   - 0.0
   - 0.0
   - 0.0
@@ -4530,12 +4530,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_ccd663526d640d8b331b
+- id: song_ccd663526d640d8b331b
   title: The Case of the Nervous Lamp
   source_file: Baton Under Neon (1).mp3
   source_sha256: ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935
   prepared_file: 39-the-case-of-the-nervous-lamp.mp3
-  path: /assets/legacy/audio/39-the-case-of-the-nervous-lamp.mp3
+  path: /assets/audio/39-the-case-of-the-nervous-lamp.mp3
   duration_s: 185.13
   tempo_bpm: 107.67
   features:
@@ -4554,7 +4554,7 @@ songs:
     texture_band: balanced
     role: investigation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -4583,7 +4583,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-case-of-the-nervous-lamp
-  file: /assets/legacy/audio/39-the-case-of-the-nervous-lamp.mp3
+  file: /assets/audio/39-the-case-of-the-nervous-lamp.mp3
   sha256: ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935
   target:
     tempo: 0.3
@@ -4602,16 +4602,16 @@ songs:
     calm: 0.56
     focused: 0.83
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0674
+    inst_drums: 0.0804
+    inst_strings: 0.0259
+    inst_woodwind: 0.0285
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.394
   - 0.655
@@ -4635,10 +4635,10 @@ songs:
   - 0.31
   - 0.56
   - 0.83
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0674
+  - 0.0804
+  - 0.0259
+  - 0.0285
   - 0.0
   - 0.0
   - 0.0
@@ -4646,12 +4646,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_033393de09e84fbb33b1
+- id: song_033393de09e84fbb33b1
   title: A Suspicion with Benefits
   source_file: Baton Under Neon.mp3
   source_sha256: 033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b
   prepared_file: 40-a-suspicion-with-benefits.mp3
-  path: /assets/legacy/audio/40-a-suspicion-with-benefits.mp3
+  path: /assets/audio/40-a-suspicion-with-benefits.mp3
   duration_s: 180.81
   tempo_bpm: 107.67
   features:
@@ -4670,7 +4670,7 @@ songs:
     texture_band: noisy
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -4699,7 +4699,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: a-suspicion-with-benefits
-  file: /assets/legacy/audio/40-a-suspicion-with-benefits.mp3
+  file: /assets/audio/40-a-suspicion-with-benefits.mp3
   sha256: 033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b
   target:
     tempo: 0.3
@@ -4718,16 +4718,16 @@ songs:
     calm: 0.32
     focused: 0.51
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0133
+    inst_drums: 0.0265
+    inst_woodwind: 0.0372
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.516
   - 0.666
@@ -4751,9 +4751,9 @@ songs:
   - 0.45
   - 0.32
   - 0.51
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0133
+  - 0.0265
+  - 0.0372
   - 0.0
   - 0.0
   - 0.0
@@ -4762,12 +4762,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d7ca3a9851fb7eb2ce0c
+- id: song_d7ca3a9851fb7eb2ce0c
   title: The Crime Scene Needs Mopping
   source_file: Case of the Kipper (1).mp3
   source_sha256: d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2
   prepared_file: 41-the-crime-scene-needs-mopping.mp3
-  path: /assets/legacy/audio/41-the-crime-scene-needs-mopping.mp3
+  path: /assets/audio/41-the-crime-scene-needs-mopping.mp3
   duration_s: 286.21
   tempo_bpm: 143.55
   features:
@@ -4786,7 +4786,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-bright
@@ -4815,7 +4815,7 @@ songs:
   analysis_confidence: 0.456
   role: radio_gameplay
   slug: the-crime-scene-needs-mopping
-  file: /assets/legacy/audio/41-the-crime-scene-needs-mopping.mp3
+  file: /assets/audio/41-the-crime-scene-needs-mopping.mp3
   sha256: d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2
   target:
     tempo: 1.0
@@ -4834,16 +4834,16 @@ songs:
     calm: 0.02
     focused: 0.12
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0101
+    inst_brass: 0.0503
+    inst_piano: 0.0084
+    inst_strings: 0.0168
+    inst_woodwind: 0.4478
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.652
   - 0.695
@@ -4867,23 +4867,23 @@ songs:
   - 0.71
   - 0.02
   - 0.12
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0101
+  - 0.0503
+  - 0.0084
+  - 0.0168
+  - 0.4478
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_08f86a135d454eca4c8c
+- id: song_08f86a135d454eca4c8c
   title: The Informant Wants a Receipt
   source_file: Case of the Kipper.mp3
   source_sha256: 08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89
   prepared_file: 42-the-informant-wants-a-receipt.mp3
-  path: /assets/legacy/audio/42-the-informant-wants-a-receipt.mp3
+  path: /assets/audio/42-the-informant-wants-a-receipt.mp3
   duration_s: 248.89
   tempo_bpm: 143.55
   features:
@@ -4902,7 +4902,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-bright
@@ -4931,7 +4931,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-informant-wants-a-receipt
-  file: /assets/legacy/audio/42-the-informant-wants-a-receipt.mp3
+  file: /assets/audio/42-the-informant-wants-a-receipt.mp3
   sha256: 08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89
   target:
     tempo: 1.0
@@ -4950,16 +4950,16 @@ songs:
     calm: 0.05
     focused: 0.12
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0714
+    inst_piano: 0.0174
+    inst_woodwind: 0.3471
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.592
   - 0.696
@@ -4983,9 +4983,9 @@ songs:
   - 0.76
   - 0.05
   - 0.12
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0714
+  - 0.0174
+  - 0.3471
   - 0.0
   - 0.0
   - 0.0
@@ -4994,12 +4994,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_831137f8889af579e22e
+- id: song_831137f8889af579e22e
   title: The Suspect Is Technically Soup
   source_file: Case of the Missing Cat (1).mp3
   source_sha256: 831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63
   prepared_file: 43-the-suspect-is-technically-soup.mp3
-  path: /assets/legacy/audio/43-the-suspect-is-technically-soup.mp3
+  path: /assets/audio/43-the-suspect-is-technically-soup.mp3
   duration_s: 216.37
   tempo_bpm: 99.38
   features:
@@ -5018,7 +5018,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-low
   - valence-neutral
@@ -5047,7 +5047,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: the-suspect-is-technically-soup
-  file: /assets/legacy/audio/43-the-suspect-is-technically-soup.mp3
+  file: /assets/audio/43-the-suspect-is-technically-soup.mp3
   sha256: 831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63
   target:
     tempo: 0.14
@@ -5066,16 +5066,16 @@ songs:
     calm: 0.5
     focused: 0.47
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0111
+    inst_brass: 0.0599
+    inst_piano: 0.0044
+    inst_strings: 0.0111
+    inst_woodwind: 0.244
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.234
   - 0.637
@@ -5099,23 +5099,23 @@ songs:
   - 0.54
   - 0.5
   - 0.47
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0111
+  - 0.0599
+  - 0.0044
+  - 0.0111
+  - 0.244
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_bfd075962dd8143abf5c
+- id: song_bfd075962dd8143abf5c
   title: A Clue with Poor Timing
   source_file: Case of the Missing Cat.mp3
   source_sha256: bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b
   prepared_file: 44-a-clue-with-poor-timing.mp3
-  path: /assets/legacy/audio/44-a-clue-with-poor-timing.mp3
+  path: /assets/audio/44-a-clue-with-poor-timing.mp3
   duration_s: 183.01
   tempo_bpm: 117.45
   features:
@@ -5134,7 +5134,7 @@ songs:
     texture_band: balanced
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-neutral
@@ -5163,7 +5163,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: a-clue-with-poor-timing
-  file: /assets/legacy/audio/44-a-clue-with-poor-timing.mp3
+  file: /assets/audio/44-a-clue-with-poor-timing.mp3
   sha256: bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b
   target:
     tempo: 0.49
@@ -5182,16 +5182,16 @@ songs:
     calm: 0.02
     focused: 0.46
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0236
+    inst_drums: 0.0157
+    inst_piano: 0.0079
+    inst_woodwind: 0.0839
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.632
   - 0.664
@@ -5215,10 +5215,10 @@ songs:
   - 0.83
   - 0.02
   - 0.46
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0236
+  - 0.0157
+  - 0.0079
+  - 0.0839
   - 0.0
   - 0.0
   - 0.0
@@ -5226,12 +5226,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_d87577c90b952d3f948c
+- id: song_d87577c90b952d3f948c
   title: The Night Shift Found a Body
   source_file: Inkblot Case (1).mp3
   source_sha256: d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036
   prepared_file: 45-the-night-shift-found-a-body.mp3
-  path: /assets/legacy/audio/45-the-night-shift-found-a-body.mp3
+  path: /assets/audio/45-the-night-shift-found-a-body.mp3
   duration_s: 216.61
   tempo_bpm: 92.29
   features:
@@ -5250,7 +5250,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -5279,7 +5279,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: the-night-shift-found-a-body
-  file: /assets/legacy/audio/45-the-night-shift-found-a-body.mp3
+  file: /assets/audio/45-the-night-shift-found-a-body.mp3
   sha256: d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036
   target:
     tempo: 0.0
@@ -5298,16 +5298,16 @@ songs:
     calm: 0.17
     focused: 0.07
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0089
+    inst_brass: 0.1307
+    inst_drums: 0.0111
+    inst_strings: 0.0044
+    inst_woodwind: 0.1263
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.459
   - 0.66
@@ -5331,23 +5331,23 @@ songs:
   - 0.87
   - 0.17
   - 0.07
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0089
+  - 0.1307
+  - 0.0111
+  - 0.0044
+  - 0.1263
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_b81bc0c531eb29ca41b0
+- id: song_b81bc0c531eb29ca41b0
   title: The Evidence Is Feeling Moody
   source_file: Inkblot Case.mp3
   source_sha256: b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf
   prepared_file: 46-the-evidence-is-feeling-moody.mp3
-  path: /assets/legacy/audio/46-the-evidence-is-feeling-moody.mp3
+  path: /assets/audio/46-the-evidence-is-feeling-moody.mp3
   duration_s: 157.57
   tempo_bpm: 107.67
   features:
@@ -5366,7 +5366,7 @@ songs:
     texture_band: noisy
     role: pursuit
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-bright
@@ -5395,7 +5395,7 @@ songs:
   analysis_confidence: 0.451
   role: radio_gameplay
   slug: the-evidence-is-feeling-moody
-  file: /assets/legacy/audio/46-the-evidence-is-feeling-moody.mp3
+  file: /assets/audio/46-the-evidence-is-feeling-moody.mp3
   sha256: b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf
   target:
     tempo: 0.3
@@ -5414,16 +5414,16 @@ songs:
     calm: 0.0
     focused: 0.61
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0183
+    inst_drums: 0.0396
+    inst_woodwind: 0.1645
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.746
   - 0.694
@@ -5447,9 +5447,9 @@ songs:
   - 0.91
   - 0.0
   - 0.61
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0183
+  - 0.0396
+  - 0.1645
   - 0.0
   - 0.0
   - 0.0
@@ -5458,12 +5458,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_0d196331ac3e55f9e761
+- id: song_0d196331ac3e55f9e761
   title: The Murder Was Poorly Proofread
   source_file: Midnight Gumshoe (1).mp3
   source_sha256: 0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f
   prepared_file: 47-the-murder-was-poorly-proofread.mp3
-  path: /assets/legacy/audio/47-the-murder-was-poorly-proofread.mp3
+  path: /assets/audio/47-the-murder-was-poorly-proofread.mp3
   duration_s: 185.65
   tempo_bpm: 117.45
   features:
@@ -5482,7 +5482,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -5511,7 +5511,7 @@ songs:
   analysis_confidence: 0.453
   role: radio_gameplay
   slug: the-murder-was-poorly-proofread
-  file: /assets/legacy/audio/47-the-murder-was-poorly-proofread.mp3
+  file: /assets/audio/47-the-murder-was-poorly-proofread.mp3
   sha256: 0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f
   target:
     tempo: 0.49
@@ -5530,16 +5530,16 @@ songs:
     calm: 0.58
     focused: 0.3
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0879
+    inst_drums: 0.0052
+    inst_piano: 0.0052
+    inst_woodwind: 0.181
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.29
   - 0.643
@@ -5563,10 +5563,10 @@ songs:
   - 0.4
   - 0.58
   - 0.3
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0879
+  - 0.0052
+  - 0.0052
+  - 0.181
   - 0.0
   - 0.0
   - 0.0
@@ -5574,12 +5574,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_9b862685fc309554a6fb
+- id: song_9b862685fc309554a6fb
   title: The Cold Case Has a Fever
   source_file: Midnight Gumshoe.mp3
   source_sha256: 9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7
   prepared_file: 48-the-cold-case-has-a-fever.mp3
-  path: /assets/legacy/audio/48-the-cold-case-has-a-fever.mp3
+  path: /assets/audio/48-the-cold-case-has-a-fever.mp3
   duration_s: 221.13
   tempo_bpm: 117.45
   features:
@@ -5598,7 +5598,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-medium
   - valence-neutral
@@ -5627,7 +5627,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: the-cold-case-has-a-fever
-  file: /assets/legacy/audio/48-the-cold-case-has-a-fever.mp3
+  file: /assets/audio/48-the-cold-case-has-a-fever.mp3
   sha256: 9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7
   target:
     tempo: 0.49
@@ -5646,16 +5646,16 @@ songs:
     calm: 0.03
     focused: 0.44
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0738
+    inst_drums: 0.0043
+    inst_woodwind: 0.2778
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.623
   - 0.406
@@ -5679,9 +5679,9 @@ songs:
   - 0.67
   - 0.03
   - 0.44
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0738
+  - 0.0043
+  - 0.2778
   - 0.0
   - 0.0
   - 0.0
@@ -5690,12 +5690,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_bc1031a81f1a4e25ca0c
+- id: song_bc1031a81f1a4e25ca0c
   title: The Last Witness Forgot Why
   source_file: Midnight in the Rain (1).mp3
   source_sha256: bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df
   prepared_file: 49-the-last-witness-forgot-why.mp3
-  path: /assets/legacy/audio/49-the-last-witness-forgot-why.mp3
+  path: /assets/audio/49-the-last-witness-forgot-why.mp3
   duration_s: 134.21
   tempo_bpm: 92.29
   features:
@@ -5714,7 +5714,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -5743,7 +5743,7 @@ songs:
   analysis_confidence: 0.455
   role: radio_gameplay
   slug: the-last-witness-forgot-why
-  file: /assets/legacy/audio/49-the-last-witness-forgot-why.mp3
+  file: /assets/audio/49-the-last-witness-forgot-why.mp3
   sha256: bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df
   target:
     tempo: 0.0
@@ -5762,16 +5762,16 @@ songs:
     calm: 0.79
     focused: 0.08
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0286
+    inst_brass: 0.0179
+    inst_drums: 0.0465
+    inst_woodwind: 0.0179
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.204
   - 0.607
@@ -5795,10 +5795,10 @@ songs:
   - 0.24
   - 0.79
   - 0.08
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0286
+  - 0.0179
+  - 0.0465
+  - 0.0179
   - 0.0
   - 0.0
   - 0.0
@@ -5806,12 +5806,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_2c9f859af66d80879e0a
+- id: song_2c9f859af66d80879e0a
   title: The Detective's Expenses Are Alive
   source_file: Midnight in the Rain (4).mp3
   source_sha256: 2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad
   prepared_file: 50-the-detective-s-expenses-are-alive.mp3
-  path: /assets/legacy/audio/50-the-detective-s-expenses-are-alive.mp3
+  path: /assets/audio/50-the-detective-s-expenses-are-alive.mp3
   duration_s: 148.73
   tempo_bpm: 92.29
   features:
@@ -5830,7 +5830,7 @@ songs:
     texture_band: balanced
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-high
   - valence-neutral
@@ -5859,7 +5859,7 @@ songs:
   analysis_confidence: 0.453
   role: radio_gameplay
   slug: the-detective's-expenses-are-alive
-  file: /assets/legacy/audio/50-the-detective-s-expenses-are-alive.mp3
+  file: /assets/audio/50-the-detective-s-expenses-are-alive.mp3
   sha256: 2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad
   target:
     tempo: 0.0
@@ -5878,16 +5878,16 @@ songs:
     calm: 0.49
     focused: 0.06
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0194
+    inst_drums: 0.0194
+    inst_woodwind: 0.0226
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.396
   - 0.589
@@ -5911,9 +5911,9 @@ songs:
   - 0.4
   - 0.49
   - 0.06
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0194
+  - 0.0194
+  - 0.0226
   - 0.0
   - 0.0
   - 0.0
@@ -5922,12 +5922,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_225f25cd399ba4087924
+- id: song_225f25cd399ba4087924
   title: A Corpse with Excellent Manners
   source_file: Midnight in the Rain (5).mp3
   source_sha256: 225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763
   prepared_file: 51-a-corpse-with-excellent-manners.mp3
-  path: /assets/legacy/audio/51-a-corpse-with-excellent-manners.mp3
+  path: /assets/audio/51-a-corpse-with-excellent-manners.mp3
   duration_s: 163.65
   tempo_bpm: 107.67
   features:
@@ -5946,7 +5946,7 @@ songs:
     texture_band: noisy
     role: interrogation
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-bright
@@ -5975,7 +5975,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: a-corpse-with-excellent-manners
-  file: /assets/legacy/audio/51-a-corpse-with-excellent-manners.mp3
+  file: /assets/audio/51-a-corpse-with-excellent-manners.mp3
   sha256: 225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763
   target:
     tempo: 0.3
@@ -5994,16 +5994,16 @@ songs:
     calm: 0.12
     focused: 0.65
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0059
+    inst_drums: 0.0205
+    inst_woodwind: 0.0059
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.513
   - 0.684
@@ -6027,9 +6027,9 @@ songs:
   - 0.72
   - 0.12
   - 0.65
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0059
+  - 0.0205
+  - 0.0059
   - 0.0
   - 0.0
   - 0.0
@@ -6038,12 +6038,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_70c70fa6f1f7bb0f4188
+- id: song_70c70fa6f1f7bb0f4188
   title: The Motive Fell Downstairs
   source_file: Midnight in the Rain (6).mp3
   source_sha256: 70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877
   prepared_file: 52-the-motive-fell-downstairs.mp3
-  path: /assets/legacy/audio/52-the-motive-fell-downstairs.mp3
+  path: /assets/audio/52-the-motive-fell-downstairs.mp3
   duration_s: 156.41
   tempo_bpm: 92.29
   features:
@@ -6062,7 +6062,7 @@ songs:
     texture_band: tonal
     role: recovery
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -6091,7 +6091,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: the-motive-fell-downstairs
-  file: /assets/legacy/audio/52-the-motive-fell-downstairs.mp3
+  file: /assets/audio/52-the-motive-fell-downstairs.mp3
   sha256: 70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877
   target:
     tempo: 0.0
@@ -6110,16 +6110,16 @@ songs:
     calm: 0.9
     focused: 0.0
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0491
+    inst_drums: 0.0061
+    inst_woodwind: 0.0123
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.172
   - 0.57
@@ -6143,9 +6143,9 @@ songs:
   - 0.17
   - 0.9
   - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0491
+  - 0.0061
+  - 0.0123
   - 0.0
   - 0.0
   - 0.0
@@ -6154,12 +6154,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_3349fd2ea3927c37de6c
+- id: song_3349fd2ea3927c37de6c
   title: The Alibi Is on Hold
   source_file: Midnight in the Rain (7).mp3
   source_sha256: 3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9
   prepared_file: 53-the-alibi-is-on-hold.mp3
-  path: /assets/legacy/audio/53-the-alibi-is-on-hold.mp3
+  path: /assets/audio/53-the-alibi-is-on-hold.mp3
   duration_s: 164.49
   tempo_bpm: 92.29
   features:
@@ -6178,7 +6178,7 @@ songs:
     texture_band: tonal
     role: recovery
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-medium
   - valence-neutral
@@ -6207,7 +6207,7 @@ songs:
   analysis_confidence: 0.454
   role: radio_gameplay
   slug: the-alibi-is-on-hold
-  file: /assets/legacy/audio/53-the-alibi-is-on-hold.mp3
+  file: /assets/audio/53-the-alibi-is-on-hold.mp3
   sha256: 3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9
   target:
     tempo: 0.0
@@ -6226,16 +6226,16 @@ songs:
     calm: 0.83
     focused: 0.07
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0554
+    inst_drums: 0.0117
+    inst_woodwind: 0.0584
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_strings: 0.0
+    inst_brass: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.141
   - 0.57
@@ -6259,9 +6259,9 @@ songs:
   - 0.23
   - 0.83
   - 0.07
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0554
+  - 0.0117
+  - 0.0584
   - 0.0
   - 0.0
   - 0.0
@@ -6270,12 +6270,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_a43e15bcad9da7507d27
+- id: song_a43e15bcad9da7507d27
   title: A Knife, a Note, and No Refund
   source_file: Midnight in the Rain.mp3
   source_sha256: a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391
   prepared_file: 54-a-knife-a-note-and-no-refund.mp3
-  path: /assets/legacy/audio/54-a-knife-a-note-and-no-refund.mp3
+  path: /assets/audio/54-a-knife-a-note-and-no-refund.mp3
   duration_s: 133.89
   tempo_bpm: 92.29
   features:
@@ -6294,7 +6294,7 @@ songs:
     texture_band: tonal
     role: transition
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-mid
   - energy-low
   - valence-neutral
@@ -6323,7 +6323,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: a-knife,-a-note,-and-no-refund
-  file: /assets/legacy/audio/54-a-knife-a-note-and-no-refund.mp3
+  file: /assets/audio/54-a-knife-a-note-and-no-refund.mp3
   sha256: a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391
   target:
     tempo: 0.0
@@ -6342,16 +6342,16 @@ songs:
     calm: 0.75
     focused: 0.06
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0359
+    inst_drums: 0.0215
+    inst_woodwind: 0.0215
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.156
   - 0.57
@@ -6375,9 +6375,9 @@ songs:
   - 0.32
   - 0.75
   - 0.06
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0359
+  - 0.0215
+  - 0.0215
   - 0.0
   - 0.0
   - 0.0
@@ -6386,12 +6386,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_cd33e580b55542c0da1d
+- id: song_cd33e580b55542c0da1d
   title: The Shadow Has a Union
   source_file: SONG-INITIAL-NAVIGATION.mp3
   source_sha256: cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e
   prepared_file: 55-the-shadow-has-a-union.mp3
-  path: /assets/legacy/audio/55-the-shadow-has-a-union.mp3
+  path: /assets/audio/55-the-shadow-has-a-union.mp3
   duration_s: 224.16
   tempo_bpm: 129.2
   features:
@@ -6410,7 +6410,7 @@ songs:
     texture_band: balanced
     role: opening
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -6441,7 +6441,7 @@ songs:
   analysis_confidence: 0.458
   role: radio_gameplay
   slug: the-shadow-has-a-union
-  file: /assets/legacy/audio/55-the-shadow-has-a-union.mp3
+  file: /assets/audio/55-the-shadow-has-a-union.mp3
   sha256: cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e
   target:
     tempo: 0.72
@@ -6460,16 +6460,16 @@ songs:
     calm: 0.22
     focused: 0.13
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0214
+    inst_brass: 0.1092
+    inst_woodwind: 0.0171
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.453
   - 0.67
@@ -6493,9 +6493,9 @@ songs:
   - 0.66
   - 0.22
   - 0.13
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0214
+  - 0.1092
+  - 0.0171
   - 0.0
   - 0.0
   - 0.0
@@ -6504,12 +6504,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_64fb3dbf690dc8eaa378
+- id: song_64fb3dbf690dc8eaa378
   title: The Case Refuses to Behave
   source_file: SONG-P1-CONCLUSION.mp3
   source_sha256: 64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5
   prepared_file: 56-the-case-refuses-to-behave.mp3
-  path: /assets/legacy/audio/56-the-case-refuses-to-behave.mp3
+  path: /assets/audio/56-the-case-refuses-to-behave.mp3
   duration_s: 253.0
   tempo_bpm: 143.55
   features:
@@ -6528,7 +6528,7 @@ songs:
     texture_band: balanced
     role: closing
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-bright
@@ -6559,7 +6559,7 @@ songs:
   analysis_confidence: 0.45
   role: radio_gameplay
   slug: the-case-refuses-to-behave
-  file: /assets/legacy/audio/56-the-case-refuses-to-behave.mp3
+  file: /assets/audio/56-the-case-refuses-to-behave.mp3
   sha256: 64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5
   target:
     tempo: 1.0
@@ -6578,16 +6578,16 @@ songs:
     calm: 0.0
     focused: 0.16
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0645
+    inst_piano: 0.0076
+    inst_woodwind: 0.296
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.661
   - 0.698
@@ -6611,9 +6611,9 @@ songs:
   - 0.79
   - 0.0
   - 0.16
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0645
+  - 0.0076
+  - 0.296
   - 0.0
   - 0.0
   - 0.0
@@ -6622,12 +6622,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_44f059cedba33bfcec95
+- id: song_44f059cedba33bfcec95
   title: A Dead Quiet Panic
   source_file: SONG-P1-PRESENTATION .mp3
   source_sha256: 44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f
   prepared_file: 57-a-dead-quiet-panic.mp3
-  path: /assets/legacy/audio/57-a-dead-quiet-panic.mp3
+  path: /assets/audio/57-a-dead-quiet-panic.mp3
   duration_s: 302.76
   tempo_bpm: 117.45
   features:
@@ -6646,7 +6646,7 @@ songs:
     texture_band: balanced
     role: opening
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -6677,7 +6677,7 @@ songs:
   analysis_confidence: 0.452
   role: radio_gameplay
   slug: a-dead-quiet-panic
-  file: /assets/legacy/audio/57-a-dead-quiet-panic.mp3
+  file: /assets/audio/57-a-dead-quiet-panic.mp3
   sha256: 44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f
   target:
     tempo: 0.49
@@ -6696,16 +6696,16 @@ songs:
     calm: 0.24
     focused: 0.19
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_acoustic_guitar: 0.0032
+    inst_brass: 0.0254
+    inst_piano: 0.0032
+    inst_strings: 0.0032
+    inst_woodwind: 0.2537
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.382
   - 0.639
@@ -6729,23 +6729,23 @@ songs:
   - 0.73
   - 0.24
   - 0.19
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0032
+  - 0.0254
+  - 0.0032
+  - 0.0032
+  - 0.2537
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_76f9db1307ca4bc7f568
+- id: song_76f9db1307ca4bc7f568
   title: The Culprit Hired an Accountant
   source_file: SONG-P2-CONCLUSION.mp3
   source_sha256: 76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a
   prepared_file: 58-the-culprit-hired-an-accountant.mp3
-  path: /assets/legacy/audio/58-the-culprit-hired-an-accountant.mp3
+  path: /assets/audio/58-the-culprit-hired-an-accountant.mp3
   duration_s: 198.72
   tempo_bpm: 129.2
   features:
@@ -6764,7 +6764,7 @@ songs:
     texture_band: balanced
     role: closing
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-low
   - valence-neutral
@@ -6795,7 +6795,7 @@ songs:
   analysis_confidence: 0.454
   role: radio_gameplay
   slug: the-culprit-hired-an-accountant
-  file: /assets/legacy/audio/58-the-culprit-hired-an-accountant.mp3
+  file: /assets/audio/58-the-culprit-hired-an-accountant.mp3
   sha256: 76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a
   target:
     tempo: 0.72
@@ -6814,16 +6814,16 @@ songs:
     calm: 0.07
     focused: 0.2
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_brass: 0.0048
+    inst_woodwind: 0.3986
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_bass: 0.0
+    inst_drums: 0.0
+    inst_strings: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.572
   - 0.402
@@ -6847,8 +6847,8 @@ songs:
   - 0.89
   - 0.07
   - 0.2
-  - 0.0
-  - 0.0
+  - 0.0048
+  - 0.3986
   - 0.0
   - 0.0
   - 0.0
@@ -6858,12 +6858,12 @@ songs:
   - 0.0
   - 0.0
   override: null
-- id: legacy_audio_ac7654b191aaaeaf6443
+- id: song_ac7654b191aaaeaf6443
   title: The Final Clue Has Parking
   source_file: SONG-P2-PRESENTATION.mp3
   source_sha256: ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27
   prepared_file: 59-the-final-clue-has-parking.mp3
-  path: /assets/legacy/audio/59-the-final-clue-has-parking.mp3
+  path: /assets/audio/59-the-final-clue-has-parking.mp3
   duration_s: 215.4
   tempo_bpm: 143.55
   features:
@@ -6882,7 +6882,7 @@ songs:
     texture_band: balanced
     role: opening
   tags:
-  - legacy-radio
+  - radio-catalog
   - tempo-fast
   - energy-high
   - valence-bright
@@ -6913,7 +6913,7 @@ songs:
   analysis_confidence: 0.457
   role: radio_gameplay
   slug: the-final-clue-has-parking
-  file: /assets/legacy/audio/59-the-final-clue-has-parking.mp3
+  file: /assets/audio/59-the-final-clue-has-parking.mp3
   sha256: ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27
   target:
     tempo: 1.0
@@ -6932,16 +6932,16 @@ songs:
     calm: 0.14
     focused: 0.12
   instrument_memberships:
-    inst_piano: null
-    inst_acoustic_guitar: null
-    inst_electric_guitar: null
-    inst_bass: null
-    inst_drums: null
-    inst_strings: null
-    inst_brass: null
-    inst_woodwind: null
-    inst_synth: null
-    inst_voice: null
+    inst_bass: 0.0045
+    inst_brass: 0.049
+    inst_drums: 0.0357
+    inst_strings: 0.0045
+    inst_woodwind: 0.0045
+    inst_piano: 0.0
+    inst_acoustic_guitar: 0.0
+    inst_electric_guitar: 0.0
+    inst_synth: 0.0
+    inst_voice: 0.0
   vector:
   - 0.791
   - 0.682
@@ -6965,11 +6965,11 @@ songs:
   - 0.55
   - 0.14
   - 0.12
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0045
+  - 0.049
+  - 0.0357
+  - 0.0045
+  - 0.0045
   - 0.0
   - 0.0
   - 0.0

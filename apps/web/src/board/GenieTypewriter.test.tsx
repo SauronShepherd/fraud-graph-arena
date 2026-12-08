@@ -21,13 +21,21 @@ const completed = {
 };
 
 describe("GenieTypewriter query modes", () => {
-  it("offers four visible cumulative modes with their fixed costs", () => {
+  it("offers the three branded investigation engines with their fixed costs", () => {
     render(<GenieTypewriter workspace={workspace} />);
 
-    expect(screen.getByRole("button", { name: /Normal.*1 coin.*1m/i })).toBeVisible();
-    expect(screen.getByRole("button", { name: /GraphFrames.*2 coins.*2m/i })).toBeVisible();
-    expect(screen.getByRole("button", { name: /Zingg.*3 coins.*3m/i })).toBeVisible();
-    expect(screen.getByRole("button", { name: /Genie.*4 coins.*4m/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Normal.*1 coin.*1m/i })).toBeNull();
+  });
+
+  it("disables only engines that exceed the available credits", () => {
+    render(<GenieTypewriter workspace={workspace} creditsRemaining={2} />);
+
+    expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeDisabled();
   });
 
   it("sends the selected remote Genie mode and charges only completed responses", async () => {
@@ -35,12 +43,12 @@ describe("GenieTypewriter query modes", () => {
     const onCommandCost = vi.fn();
     render(<GenieTypewriter workspace={workspace} onCommandCost={onCommandCost} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Genie.*4 coins.*4m/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i }));
     fireEvent.change(screen.getByRole("textbox", { name: "Genie command" }), { target: { value: "Explain this case" } });
     fireEvent.click(screen.getByRole("button", { name: "Run Genie command" }));
 
-    await waitFor(() => expect(api.runGenieQuery).toHaveBeenCalledWith("round-mode-test", { question: "Explain this case", target: "GENIE", mode: "GENIE" }));
-    expect(onCommandCost).toHaveBeenCalledWith("genie", 4, 4);
+    await waitFor(() => expect(api.runGenieQuery).toHaveBeenCalledWith("round-mode-test", { question: "Explain this case", target: "GENIE", mode: "GENIE" }, expect.any(AbortSignal)));
+    expect(onCommandCost).toHaveBeenCalledWith("genie", 3, 3);
   });
 
   it("does not charge an inaccessible remote response", async () => {
@@ -48,11 +56,11 @@ describe("GenieTypewriter query modes", () => {
     const onCommandCost = vi.fn();
     render(<GenieTypewriter workspace={workspace} onCommandCost={onCommandCost} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Genie.*4 coins.*4m/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i }));
     fireEvent.change(screen.getByRole("textbox", { name: "Genie command" }), { target: { value: "Explain this case" } });
     fireEvent.click(screen.getByRole("button", { name: "Run Genie command" }));
 
-    await waitFor(() => expect(screen.getByText(/No he podido entender esa orden/i)).toBeVisible());
+    await waitFor(() => expect(screen.getByText(/El proveedor seleccionado no está disponible/i)).toBeVisible());
     expect(onCommandCost).not.toHaveBeenCalled();
   });
 });

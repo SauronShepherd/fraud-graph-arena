@@ -124,9 +124,11 @@ export function getWorkspace(roundId: string, signal?: AbortSignal): Promise<Wor
 export function runGenieQuery(
   roundId: string,
   input: { question: string; target?: GenieExecutionTarget; mode?: GenieQueryMode; max_operations?: number },
+  signal?: AbortSignal,
 ): Promise<GenieQueryResponse> {
   return request<GenieQueryResponse>(`/rounds/${encodeURIComponent(roundId)}/investigations/genie`, {
     method: "POST",
+    signal,
     body: JSON.stringify({ target: "AUTO", mode: "NORMAL", max_operations: 8, ...input }),
   });
 }

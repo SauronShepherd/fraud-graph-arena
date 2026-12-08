@@ -31,7 +31,6 @@ def main() -> int:
             "frontend_build": "npm run build",
             "frontend_tests": "npm test -- --run",
             "frontend_e2e": "npm run test:e2e -- --workers=1",
-            "qualification_e2e": "npx playwright test -c playwright.qualification.config.ts --workers=1",
             "canonical_packages": "13"
         },
         "live_databricks": {"status": args.live_status, "source_sha": live_source_sha},

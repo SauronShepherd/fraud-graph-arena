@@ -19,9 +19,10 @@ interface ClosingNarrativeProps {
 }
 
 function ClosingNarrative({ pages, sequence, variant, audioManager }: ClosingNarrativeProps) {
+  const [skipped, setSkipped] = useState(false);
   return <section className="resolution-dialogue" aria-labelledby="closing-title">
     <h2 id="closing-title">The closing note · {variant.toLowerCase()}</h2>
-    <PanelByPanelComic pages={pages} sequence={sequence} showNavigation onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} audioManager={audioManager} />
+    {skipped ? <p className="comic-skip-note" role="status">The closing comic was skipped. The case receipt remains available below.</p> : <PanelByPanelComic pages={pages} sequence={sequence} immersive onSkip={() => setSkipped(true)} onImageError={(pageId) => { audioManager.record("MISSING_ASSET", pageId); audioManager.record("FALLBACK_ACTIVATED", pageId); }} audioManager={audioManager} />}
   </section>;
 }
 

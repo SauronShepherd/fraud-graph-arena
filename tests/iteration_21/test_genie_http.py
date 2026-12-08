@@ -63,11 +63,10 @@ def _active_round(client: TestClient) -> str:
     return round_id
 
 
-def test_http_modes_use_the_four_fixed_costs_and_time_deductions() -> None:
+def test_http_local_modes_use_their_fixed_costs_and_time_deductions() -> None:
     expected = {
-        "NORMAL": (1, 1),
-        "GRAPHFRAMES": (2, 2),
-        "ZINGG": (3, 3),
+        "GRAPHFRAMES": (1, 1),
+        "ZINGG": (2, 2),
     }
     settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
     with TestClient(create_app(settings)) as client:
@@ -114,7 +113,7 @@ class _RemoteProvider:
         }
 
 
-def test_http_genie_mode_with_remote_access_charges_four_credits_and_minutes() -> None:
+def test_http_genie_mode_with_remote_access_charges_three_credits_and_minutes() -> None:
     settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
     app = create_app(settings)
     app.state.container.genie = GenieApplicationService(live_genie_backend=ExternalGenieBackend(_RemoteProvider()))
@@ -128,5 +127,5 @@ def test_http_genie_mode_with_remote_access_charges_four_credits_and_minutes() -
         assert response.status_code == 200, response.text
         assert response.json()["status"] == "COMPLETED"
         after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
-        assert before["credits_remaining"] - after["credits_remaining"] == 4
-        assert before["time_remaining_seconds"] - after["time_remaining_seconds"] == 4 * 60
+        assert before["credits_remaining"] - after["credits_remaining"] == 3
+        assert before["time_remaining_seconds"] - after["time_remaining_seconds"] == 3 * 60

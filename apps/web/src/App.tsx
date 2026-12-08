@@ -15,9 +15,10 @@ import { ScreenLoadCoordinator } from "./screen-system/loadCoordinator";
 import type { DataSourceId } from "./screen-system/contracts";
 import { LaunchGate } from "./components/LaunchGate";
 import { AUDIO_PREFERENCES_KEY } from "./narrative/audio";
-import { LEGACY_AUDIO_SOURCES, LEGACY_SELECTION_ART } from "./narrative/legacyAssets";
+import { LEGACY_SELECTION_ART } from "./narrative/legacyAssets";
+import { AUDIO_SOURCES } from "./narrative/audioSources";
 
-const DEFAULT_GAME_BACKGROUND = "/assets/legacy/cases/A1-COVER.png";
+const DEFAULT_GAME_BACKGROUND = "/assets/board/detective-office-variant-01.png";
 
 function backgroundForScreen(screen: string, pathId: unknown): string {
   if (screen === "PATH_SELECTION") return LEGACY_SELECTION_ART.path;
@@ -145,7 +146,7 @@ export function App() {
     <div className={`app-shell app-shell--${screen.toLowerCase()}`}>
       <img className="game-background" src={background} alt="" aria-hidden="true" />
       <div className="game-background__scrim" aria-hidden="true" />
-      <audio ref={navigationMusic} data-game-music data-navigation-music src={LEGACY_AUDIO_SOURCES["menu-selection"]} preload="auto" loop aria-label="Fraud Graph Arena menu music" />
+      <audio ref={navigationMusic} data-game-music data-navigation-music src={AUDIO_SOURCES["menu-selection"]} preload="auto" loop aria-label="Fraud Graph Arena menu music" />
       <div className="app-content" aria-hidden={screen === "LAUNCH" && !launchOpen ? true : undefined}>
         <TransitionCoordinator plan={transitionPlan} onComplete={handleTransitionComplete} />
         <header className="masthead">

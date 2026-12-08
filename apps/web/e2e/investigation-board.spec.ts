@@ -13,6 +13,13 @@ test.describe("integrated investigation board", () => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await openCase(page, 0, 1);
       await expect(page.locator(".board-hud__case h1")).toContainText("The Missing 120");
+      await expect(page.locator("[data-region=BOARD_STATUS]")).not.toContainText("SCORE");
+      await expect(page.locator(".board-hud__metric").filter({ hasText: "FRAUDS FOUND" })).toBeVisible();
+      await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toBeVisible();
+      await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toBeVisible();
+      await expect(page.locator(".board-radio")).toHaveAttribute("data-radio-state", "off");
+      await expect(page.getByRole("button", { name: "Turn radio on" })).toBeVisible();
+      await expect(page.locator(".typewriter-engine")).toHaveCount(3);
       await expect(page.locator("section.board-graph-region")).toBeVisible();
       await expect(page.locator(".graph-canvas")).toBeVisible();
       await assertNoScroll(page);
@@ -34,8 +41,36 @@ test.describe("integrated investigation board", () => {
     await expect(page.locator(".graph-canvas")).toBeVisible();
     await expect(page.getByText(/Select a node or relationship/i)).toBeVisible();
     await page.getByRole("button", { name: "Grid layout" }).click();
+    await page.getByRole("button", { name: "Native layout" }).click();
     await page.getByRole("button", { name: "Circle layout" }).click();
     await assertNoScroll(page);
+  });
+
+  test("completes the graph investigation loop from node dossier to working relationship", async ({ page }) => {
+    await openCase(page, 0, 2);
+    const nodes = page.locator(".graph-node");
+    await expect(nodes).toHaveCount(20);
+
+    await nodes.nth(0).click();
+    await expect(page.locator(".graph-context-panel")).toContainText("selected node");
+    await page.getByRole("button", { name: "Mark as fraud candidate" }).click();
+    await expect(page.getByRole("button", { name: "Remove fraud mark" })).toBeVisible();
+    await page.getByRole("button", { name: "Add to highlights" }).click();
+    await expect(page.getByRole("button", { name: "Remove from highlights" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Relate nodes" }).click();
+    await nodes.nth(0).click();
+    await nodes.nth(1).click();
+    await expect(page.locator(".graph-edge")).toHaveCount(1);
+    await page.locator(".graph-edge").first().click();
+    await expect(page.locator(".graph-context-panel")).toContainText("working relationship");
+    await page.getByRole("button", { name: "Delete working relationship" }).click();
+    await expect(page.locator(".graph-edge")).toHaveCount(0);
+
+    await nodes.nth(0).click();
+    await page.getByRole("button", { name: "Expand this node's published neighbourhood" }).click();
+    await expect(page.locator(".graph-edge")).toHaveCount(21, { timeout: 30_000 });
+    await expect(page.locator(".graph-context-panel")).toContainText("selected node");
   });
 
   test("starts with all case nodes and reveals relationships through the typewriter", async ({ page }) => {
@@ -44,22 +79,24 @@ test.describe("integrated investigation board", () => {
     await expect(graphCanvas).toBeVisible();
     await expect(page.locator(".graph-edge")).toHaveCount(0);
     await expect(page.locator(".graph-toolbar")).toContainText("20 visible nodes · 0 visible relationships");
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("20:00");
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("9");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("20:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("9");
 
-    await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+    await page.getByRole("button", { name: "GraphFrames, 1 coin, 1m" }).click();
     await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
     await page.getByRole("button", { name: "Run Genie command" }).click();
     await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator(".graph-edge").first()).toBeVisible({ timeout: 30_000 });
+    // Playwright reports SVG <g> bounding boxes as hidden in this scaled canvas;
+    // assert the rendered graph contract through the edge count and toolbar state.
+    await expect(page.locator(".graph-edge")).not.toHaveCount(0, { timeout: 30_000 });
     await expect(page.locator(".graph-toolbar")).not.toContainText("0 visible relationships");
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("18:00");
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("7");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("19:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("8");
 
     await page.getByRole("textbox", { name: "Genie command" }).fill("Tell me about the weather");
     await page.getByRole("button", { name: "Run Genie command" }).click();
     await expect(page.locator(".typewriter-line").filter({ hasText: "Tell me about the weather" })).toContainText("No he podido entender", { timeout: 30_000 });
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME LEFT" })).toContainText("18:00");
-    await expect(page.locator(".board-hud__metric").filter({ hasText: "MONEY" })).toContainText("7");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("19:00");
+    await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("8");
   });
 });

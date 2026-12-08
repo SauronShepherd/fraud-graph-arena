@@ -138,10 +138,6 @@ function loadCaseCatalog() {
 
 function caseSteps(caseDefinition) {
   const pathTarget = "path_" + caseDefinition.pathKey;
-  const comicSteps = Array.from({ length: 4 }, (_, panelIndex) => Array.from({ length: 3 }, (_, lineIndex) => [
-    { action: "click", target: "css:.panel-by-panel__stage", caseId: caseDefinition.id, why: `Reveal opening panel ${panelIndex + 1} line ${lineIndex + 1}.` },
-    { action: "press", key: "Space", caseId: caseDefinition.id, why: `Advance opening panel ${panelIndex + 1} after line ${lineIndex + 1}.` },
-  ])).flat(2);
   const graphFraudSteps = caseDefinition.id === "ACADEMY_T01"
     ? [
       { action: "click", target: "#genie-command", caseId: caseDefinition.id, why: "Return to the typewriter for a local graph command." },
@@ -149,7 +145,7 @@ function caseSteps(caseDefinition) {
       { action: "press", key: "Enter", caseId: caseDefinition.id, why: "Apply the fraud mark to the board graph." },
     ]
     : [
-      { action: "click", target: "css:[data-node-id]", first: true, caseId: caseDefinition.id, why: "Select a visible graph node for the fraud candidate." },
+      { action: "press", target: "css:[data-node-id]", first: true, key: "Enter", caseId: caseDefinition.id, why: "Focus and select a visible graph node for the fraud candidate." },
       { action: "click", target: "css:.graph-fraud-action", first: true, caseId: caseDefinition.id, why: "Mark the selected graph node as a fraud candidate." },
     ];
   const steps = [
@@ -158,7 +154,7 @@ function caseSteps(caseDefinition) {
     { action: "observe", ms: 1500, caseId: caseDefinition.id, why: "Read the launch gate and discover how to enter the game." },
     { action: "click", target: "launch_gate", caseId: caseDefinition.id, why: "Enter the main experience through the visible control." },
     { action: "observe", ms: 1200, caseId: caseDefinition.id, why: "Allow human reading time for the transition and clues." },
-    { action: "click", target: "choose_paths", caseId: caseDefinition.id, why: "Open the path catalogue discovered on screen." },
+    { action: "wait_for", target: `css:${PATH_TARGETS[caseDefinition.pathKey]}`, timeout: 15000, caseId: caseDefinition.id, why: "Confirm the path catalogue is visible after entering through the launch gate." },
     { action: "observe", ms: 1400, caseId: caseDefinition.id, why: "Inspect the four paths before deciding." },
     { action: "move", target: pathTarget, caseId: caseDefinition.id, why: "Move the cursor to the selected case path." },
     { action: "hover", target: pathTarget, caseId: caseDefinition.id, why: "Check the path highlight and interactive area." },
@@ -169,13 +165,14 @@ function caseSteps(caseDefinition) {
     { action: "click", target: "case_" + caseDefinition.caseIndex, caseId: caseDefinition.id, why: "Open the selected case file through the UI." },
     { action: "wait_for", target: "text:Press Escape to skip the comic.", caseId: caseDefinition.id, why: "Wait for the opening comic to be ready." },
     { action: "observe", ms: 900, caseId: caseDefinition.id, why: "Read the first panel before advancing its transcript." },
-    ...comicSteps,
+    { action: "play_comic", caseId: caseDefinition.id, why: "Inspect each embedded comic vignette as artwork and advance panel by panel until the board opens; no dialogue overlay should appear." },
     { action: "wait_for", target: "board", timeout: 30000, caseId: caseDefinition.id, why: "Confirm that the board appears after the comic." },
     { action: "assert_visible", target: "graph", caseId: caseDefinition.id, why: "Check that the central graph is available." },
     { action: "assert_visible", target: "css:.board-graph-dossier", caseId: caseDefinition.id, why: "Check that the graph dossier is persistent on the same board." },
     { action: "observe", ms: 1500, caseId: caseDefinition.id, why: "Read the HUD, graph and typewriter before investigating." },
-    { action: "click", target: "css:[data-node-id]", first: true, caseId: caseDefinition.id, why: "Select a graph node and open its persistent dossier." },
+    { action: "find_expandable_node", caseId: caseDefinition.id, why: "Explore the visible graph dossiers until the first node with a published neighbourhood is found." },
     { action: "assert_visible", target: "css:.graph-context-facts", caseId: caseDefinition.id, why: "Inspect the selected node's stable identity and provenance." },
+    { action: "wait_for", target: "css:[data-edge-id]", first: true, state: "attached", timeout: 30000, caseId: caseDefinition.id, why: "Confirm the graph expansion exposes authored relationships." },
     { action: "click", target: "css:[data-edge-id]", first: true, force: true, caseId: caseDefinition.id, why: "Select a graph edge and inspect its route." },
     { action: "press", target: "css:[data-edge-id]", first: true, key: "Enter", caseId: caseDefinition.id, why: "Confirm the selected edge is keyboard-operable when graph lines overlap." },
     { action: "assert_visible", target: "css:.graph-route", caseId: caseDefinition.id, why: "Inspect the selected edge's source and target." },
@@ -183,10 +180,13 @@ function caseSteps(caseDefinition) {
     { action: "type", text: "How many records are there?", caseId: caseDefinition.id, why: "Issue a bounded Genie query from the typewriter." },
     { action: "press", key: "Enter", caseId: caseDefinition.id, why: "Send the Genie query without leaving the board." },
     { action: "wait_for", target: "css:.typewriter-line", timeout: 30000, caseId: caseDefinition.id, why: "Read Genie's response in the typewriter feed." },
+    { action: "wait_for", target: "text:record_count=", timeout: 30000, caseId: caseDefinition.id, why: "Wait for the concrete Genie result rather than the command echo." },
     { action: "assert_visible", target: "text:record_count=", caseId: caseDefinition.id, why: "Confirm the typewriter prints the concrete Genie result, not only a completion status." },
     ...graphFraudSteps,
     { action: "assert_visible", target: "css:.graph-fraud-action.is-marked", caseId: caseDefinition.id, why: "Confirm the fraud mark is reflected in the graph dossier." },
-    { action: "click", target: "css:.submission-chip--claim", first: true, caseId: caseDefinition.id, why: "Select an evidence claim with a board-native button." },
+    { action: "use_first_claim", caseId: caseDefinition.id, why: "Attach the first visible evidence declaration through the typewriter command." },
+    { action: "assert_visible", target: "text:Evidence claim selection requested", caseId: caseDefinition.id, why: "Confirm the claim is attached to the investigation receipt." },
+    { action: "click", target: { text: "File investigation", exact: true }, caseId: caseDefinition.id, why: "Open the investigation receipt without changing the graph workspace." },
     { action: "click", target: { role: "button", name: "Submit investigation" }, caseId: caseDefinition.id, why: "Submit the investigation and check the resolution." },
     { action: "wait_for", target: "resolution", timeout: 30000, caseId: caseDefinition.id, why: "Wait for the case resolution screen." },
     { action: "click", target: "resolution_ledger", caseId: caseDefinition.id, why: "Open the ledger to check that the attempt was recorded." },
@@ -403,6 +403,7 @@ class PlayerEngine {
 
   async executeAction(step) {
     const action = step.action;
+    const caseDefinition = this.catalog.find((item) => item.id === step.caseId) || {};
     if (action === "mark") return;
     if (action === "open") {
       const url = new URL(step.url || "/", this.options.baseUrl).toString();
@@ -462,8 +463,80 @@ class PlayerEngine {
       await this.page.reload({ waitUntil: "domcontentloaded" });
       return;
     }
+    if (action === "play_comic") {
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        const state = await this.page.evaluate(() => {
+          if (document.querySelector("main.board-shell")) return "board";
+          const stage = document.querySelector(".panel-by-panel__stage");
+          if (!stage) return "done";
+          stage.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+          return "clicked";
+        });
+        if (state !== "clicked") break;
+        await this.page.waitForTimeout(Math.max(220, Math.round(420 * SPEEDS[this.options.speed])));
+      }
+      return;
+    }
+    if (action === "use_first_claim") {
+      const fileInvestigation = this.page.getByRole("button", { name: "File investigation" });
+      if (await fileInvestigation.count()) await fileInvestigation.click();
+      const claim = this.page.locator(".submission-reference code").first();
+      await claim.waitFor({ state: "visible", timeout: 15000 });
+      const claimId = (await claim.textContent())?.trim();
+      if (!claimId) throw new Error("The case exposes no player-facing evidence claim.");
+      const input = this.page.locator("#genie-command");
+      await input.click();
+      await input.type(`USE CLAIM ${claimId}`, { delay: Math.round(this.profile.type * SPEEDS[this.options.speed]) });
+      await input.press("Enter");
+      return;
+    }
+    if (action === "find_expandable_node") {
+      if (caseDefinition.graphNodeId) {
+        const selected = await this.page.evaluate((nodeId) => {
+          const node = document.querySelector(`[data-node-id="${nodeId}"]`);
+          if (!node) return false;
+          node.focus();
+          node.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+          return true;
+        }, caseDefinition.graphNodeId);
+        if (!selected) throw new Error(`Preferred graph node is not visible: ${caseDefinition.graphNodeId}`);
+        await this.page.waitForSelector(".graph-expand-action", { state: "visible", timeout: 5000 });
+        await this.page.locator(".graph-expand-action").first().evaluate((node) => node.click());
+        await this.page.waitForSelector("[data-edge-id]", { state: "attached", timeout: 15000 });
+        return;
+      }
+      const nodes = this.page.locator("[data-node-id]");
+      const count = await nodes.count();
+      const candidates = [...new Set([
+        ...Array.from({ length: Math.min(12, count) }, (_, index) => index),
+        ...Array.from({ length: Math.ceil(Math.min(300, count) / 10) }, (_, index) => index * 10),
+        Math.floor(count * .25), Math.floor(count * .5), Math.floor(count * .75), count - 1,
+      ])].filter((index) => index === -1 || (index >= 0 && index < count));
+      for (const index of candidates) {
+        const node = nodes.nth(index);
+        try {
+          await node.press("Enter", { timeout: 1200 });
+        } catch {
+          continue;
+        }
+        const expand = this.page.locator(".graph-expand-action").first();
+        if (!(await expand.count())) continue;
+        try {
+          await expand.click({ force: true, timeout: 1500 });
+        } catch {
+          continue;
+        }
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          if (await this.page.locator("[data-edge-id]").count()) return;
+          await this.page.waitForTimeout(250);
+        }
+      }
+      throw new Error("No visible graph node exposed a published neighbourhood.");
+    }
     if (action === "wait_for") {
-      await targetLocator(this.page, step.target).waitFor({
+      const locator = targetLocator(this.page, step.target);
+      const activeLocator = step.first ? locator.first() : locator;
+      await activeLocator.waitFor({
         state: step.state || "visible",
         timeout: Number(step.timeout || 15000),
       });

@@ -9,5 +9,8 @@ export const GRAPH_NODE_TOKENS = {
 
 export const GRAPH_RELATIONSHIP_TOKENS = {
   DIRECT_SOURCE: { stroke: "#d9b46c", label: "Direct source relationship" },
+  TRANSACTIONAL: { stroke: "#e58d55", label: "Transactional relationship" },
+  DEVICE_OBSERVATION: { stroke: "#79c6c0", label: "Device observation" },
+  SHARED_ATTRIBUTE: { stroke: "#d3a85e", label: "Shared attribute" },
   DEFAULT: { stroke: "#b6a384", label: "Published relationship" },
 } as const;

@@ -9,7 +9,7 @@ import yaml
 ROOT = Path(__file__).parents[2]
 YAML_PATH = ROOT / "config/audio/song_profiles.yaml"
 JSON_PATH = ROOT / "apps/web/public/audio/song_profiles.json"
-AUDIO_DIR = ROOT / "apps/web/public/assets/legacy/audio"
+AUDIO_DIR = ROOT / "apps/web/public/assets/audio"
 
 
 def test_static_catalog_has_one_profile_for_each_canonical_track() -> None:
@@ -49,7 +49,7 @@ def test_static_catalog_points_only_to_existing_audio_and_bounded_features() -> 
             "texture_band",
             "role",
         }
-        assert song["path"].startswith("/assets/legacy/audio/")
+        assert song["path"].startswith("/assets/audio/")
         assert song["path"].endswith(song["prepared_file"])
         expected_role = {
             "00-the-alibi-that-blinked.mp3": "menu",
@@ -75,19 +75,23 @@ def test_narrative_audio_roles_have_their_declared_emotional_contracts() -> None
 def test_generated_tag_document_is_bounded_and_instrument_status_is_honest() -> None:
     document = yaml.safe_load((ROOT / "config/audio/song_tags.yaml").read_text(encoding="utf-8"))
 
-    assert document["instrument_detection"]["status"] == "not_available"
-    assert all(
-        value is None
+    assert document["instrument_detection"]["status"] == "available"
+    instrument_values = [
+        value
         for song in document["songs"]
         for value in song["instrument_memberships"].values()
-    )
+    ]
+    assert all(0 <= value <= 1 for value in instrument_values)
+    assert any(value > 0 for value in instrument_values)
     assert all(
         0 <= value <= 1
         for song in document["songs"]
         for value in song["memberships"].values()
     )
     details = json.loads((ROOT / "apps/web/public/audio/song_tag_details.json").read_text(encoding="utf-8"))
-    assert all(value is None for song in details["songs"].values() for value in song["instrument_time_percent"].values())
+    percentages = [value for song in details["songs"].values() for value in song["instrument_time_percent"].values()]
+    assert all(0 <= value <= 100 for value in percentages)
+    assert any(value > 0 for value in percentages)
 
     graph = json.loads((ROOT / "apps/web/public/audio/song_graph.json").read_text(encoding="utf-8"))
-    assert graph["graph_weights"] == {"music": 1.0, "instruments": 0.0}
+    assert graph["graph_weights"] == {"music": 0.7, "instruments": 0.3}

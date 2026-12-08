@@ -22,6 +22,7 @@ function page(id: string, imageUrl: string, timelineImageUrl?: string): ComicPag
       transition: "fade",
       effect: "still",
       caption: `Timeline caption for ${id}`,
+      embedded_dialogue: true,
       bubbles: [
         {
           id: `${id}-detective`, speaker: "DETECTIVE", text: "A bounded question.", appear_ms: 0, visible_ms: 4000,
@@ -92,12 +93,12 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText(/Transcript for one/)).toBeInTheDocument();
   });
 
-  it("shows one closing bubble at a time when the comic is paused", () => {
+  it("renders the comic artwork without dialogue overlays", () => {
     render(<PanelByPanelComic pages={[page("one", "/one.png")]} sequence={sequence(false)} />);
 
-    expect(screen.getByText("Narration for one")).toBeVisible();
     expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
     expect(screen.queryByText("Then read the links.")).not.toBeInTheDocument();
+    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
   });
 
   it("does not duplicate speech balloons already embedded in a supplied vignette", () => {
@@ -108,6 +109,16 @@ describe("PanelByPanelComic", () => {
     expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("Open transcript"));
     expect(screen.getByText(/A bounded question\./)).toBeInTheDocument();
+  });
+
+  it("renders authored dialogue when the artwork has no embedded text", () => {
+    const textless = page("textless", "/textless.png");
+    textless.timeline = { ...textless.timeline!, embedded_dialogue: false };
+    render(<PanelByPanelComic pages={[textless]} sequence={sequence(false)} />);
+
+    expect(screen.getByRole("img", { name: "Alt for textless" })).toBeInTheDocument();
+    expect(screen.getByText("Hercule Perrot")).toBeInTheDocument();
+    expect(screen.getByText("A bounded question.")).toBeInTheDocument();
   });
 
   it("turns portrait comic sheets into navigable vignettes", () => {
@@ -124,20 +135,41 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText(/Vignette 2 of 6/)).toBeInTheDocument();
   });
 
-  it("reveals the complete bubble text before advancing the immersive comic", async () => {
+  it("advances one complete vignette per immersive input", async () => {
+    const onIndexChange = vi.fn();
+    const onComplete = vi.fn();
+    render(<PanelByPanelComic pages={[page("one", "/one.png"), page("two", "/two.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} onComplete={onComplete} />);
+
+    expect(screen.getByRole("img", { name: "Alt for one" })).toBeVisible();
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    await waitFor(() => expect(onIndexChange).toHaveBeenCalledWith(1));
+    expect(screen.getByRole("img", { name: "Alt for two" })).toBeVisible();
+    fireEvent.keyDown(window, { key: "a" });
+    expect(onComplete).toHaveBeenCalledOnce();
+  });
+
+  it("maps immersive pages to the matching frame in a composite sheet", async () => {
+    const onIndexChange = vi.fn();
+    render(<PanelByPanelComic pages={[page("one", "/sheet.png"), page("two", "/sheet.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
+
+    const image = screen.getByRole("img", { name: "Alt for one" });
+    Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
+    Object.defineProperty(image, "naturalHeight", { configurable: true, value: 1400 });
+    fireEvent.load(image);
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+
+    await waitFor(() => expect(onIndexChange).toHaveBeenCalledWith(1));
+    expect(document.querySelector(".panel-by-panel__stage")).toHaveStyle({ "--sheet-offset-x": "-50%" });
+  });
+
+  it("does not autoplay immersive vignettes", () => {
+    vi.useFakeTimers();
     const onIndexChange = vi.fn();
     render(<PanelByPanelComic pages={[page("one", "/one.png"), page("two", "/two.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
 
-    expect(screen.getByRole("img", { name: "Alt for one" })).toBeVisible();
-    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
-    fireEvent.keyDown(window, { key: "a" });
-    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
-    await waitFor(() => expect(screen.getByText("A bounded question.")).toBeVisible());
-    fireEvent.keyDown(window, { key: "a" });
-    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
-    fireEvent.keyDown(window, { key: "a" });
-    expect(onIndexChange).toHaveBeenCalledWith(1);
+    vi.advanceTimersByTime(10_000);
+    expect(onIndexChange).not.toHaveBeenCalled();
+    vi.useRealTimers();
   });
 
   it("skips the immersive comic with Escape", () => {

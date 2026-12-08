@@ -10,7 +10,6 @@ const appToken = process.env.FGA_APP_TOKEN?.trim();
 
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: ["**/qualification-exhibit.spec.ts", "**/performance-qualification.spec.ts", "**/renderer-manual-capture.spec.ts"],
   fullyParallel: false,
   workers: 1,
   retries: 0,

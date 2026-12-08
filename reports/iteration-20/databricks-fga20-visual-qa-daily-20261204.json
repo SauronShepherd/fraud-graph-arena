@@ -15,7 +15,7 @@
     "cases_completed": 13,
     "selection_surfaces": 5,
     "legacy_visual_images_decoded": 174,
-    "legacy_audio_urls_served": 65,
+    "song_urls_served": 65,
     "adversarial_and_navigation_suite": {"passed": 6, "failed": 0},
     "health_and_catalogue": "HTTP 200",
     "screenshots_attached_by_playwright": true

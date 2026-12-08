@@ -10,13 +10,14 @@ function newKey(): string {
 interface CaseSubmissionPanelProps {
   workspace: Workspace;
   graph: Graph;
+  creditsRemaining?: number | null;
   selectedSuspectIds?: readonly string[];
   selectedClaimIds?: readonly string[];
   onSuspectToggle?(id: string): void;
   onClaimToggle?(id: string): void;
 }
 
-export function CaseSubmissionPanel({ workspace, graph, selectedSuspectIds, selectedClaimIds, onSuspectToggle, onClaimToggle }: CaseSubmissionPanelProps) {
+export function CaseSubmissionPanel({ workspace, graph, creditsRemaining, selectedSuspectIds, selectedClaimIds, onSuspectToggle, onClaimToggle }: CaseSubmissionPanelProps) {
   const { dispatchAction, transitionLocked } = useScreenRuntime();
   const [localSuspects, setLocalSuspects] = useState<string[]>([]);
   const [localClaims, setLocalClaims] = useState<string[]>([]);
@@ -57,7 +58,7 @@ export function CaseSubmissionPanel({ workspace, graph, selectedSuspectIds, sele
 
   return <section className="case-submission-form" aria-labelledby="submission-title">
     <h2 id="submission-title">File the investigation</h2>
-    <p className="economy-receipt"><strong>{workspace.round.credits_remaining} credits left.</strong>{paidActions ? ` ${paidActions}.` : " Navigation is free."}</p>
+    <p className="economy-receipt"><strong>{creditsRemaining ?? workspace.round.money_remaining ?? workspace.round.credits_remaining} credits left.</strong>{paidActions ? ` ${paidActions}.` : " Navigation is free."}</p>
     <p className="submission-instruction">Mark suspects from the graph dossier or typewriter, then attach the claims that support the receipt.</p>
     <div className="submission-readout"><h3>Board selections</h3><p><strong>{suspects.length}</strong> fraud candidate{suspects.length === 1 ? "" : "s"} marked from the graph or typewriter.</p><p><strong>{selectedClaims.length}/{claims.length}</strong> evidence declarations attached from the typewriter.</p>{suspects.length ? <p className="submission-readout__ids">Candidates: {suspects.join(", ")}</p> : null}</div>
     <div className="submission-reference"><h3>Evidence declarations for Genie</h3>{claims.length ? <ul>{claims.map((claim) => <li key={claim.claim_id}><code>{claim.claim_id}</code> — {claim.label}{claim.required ? " · required" : ""}</li>)}</ul> : <p>No player-facing evidence declarations are available for this package.</p>}<p className="submission-reference__hint">Type <code>MARK FRAUD &lt;record-id&gt;</code> or <code>USE CLAIM &lt;claim-id&gt;</code> in the machine to update this receipt.</p></div>

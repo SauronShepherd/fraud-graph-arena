@@ -38,6 +38,11 @@ export async function openToolSection(page: Page, text: string) {
 }
 
 export async function submitFirstEvidence(page: Page) {
+  const openButton = page.getByRole("button", { name: "File investigation" });
+  await expect(openButton).toBeVisible();
+  await openButton.click();
+  const drawer = page.getByRole("dialog", { name: "File the investigation" });
+  await expect(drawer).toBeVisible();
   await page.getByRole("button", { name: "Submit investigation" }).click();
   await expect(page.locator("#resolution-title")).toBeVisible({ timeout: 30_000 });
 }

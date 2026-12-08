@@ -16,8 +16,8 @@ export interface SongGraphDocument { schema_version: string; source_tags_schema?
 export interface CasePressureInput { coinsLeft: number; coinsStart: number; timeLeftSeconds: number; timeStartSeconds: number; }
 export interface CasePressure { coinsLeft: number; coinsStart: number; timeLeftSeconds: number; timeStartSeconds: number; pressure: number; }
 export interface PressureCurve { tempo: { start: number; end: number }; energy: { start: number; end: number }; tension: { start: number; end: number }; }
-export interface RadioPolicyConfig { schema_version: string; graph_k: number; cooldown_ms: number; recent_limit: number; temperature: number; exploration: number; role_weights: Record<SongRole, number>; factor_weights: { target_fit: number; graph_affinity: number; novelty: number; role_weight: number; exploration: number }; pressure_curve: PressureCurve; }
-export type SelectionFactorName = "target_fit" | "graph_affinity" | "novelty" | "role_weight" | "exploration";
+export interface RadioPolicyConfig { schema_version: string; graph_k: number; cooldown_ms: number; recent_limit: number; temperature: number; exploration: number; role_weights: Record<SongRole, number>; factor_weights: { target_fit: number; graph_affinity: number; novelty: number; role_weight: number; exploration: number; personal_preference: number }; pressure_curve: PressureCurve; }
+export type SelectionFactorName = "target_fit" | "graph_affinity" | "novelty" | "role_weight" | "exploration" | "personal_preference";
 export interface SelectionFactor { factor: SelectionFactorName; value: number; contribution: number; }
 export interface CandidateDistributionItem { trackId: string; probability: number; }
 export interface CandidateExplanation { trackId: string; probability: number; score: number; factors: SelectionFactor[]; neighbours: Array<{ id: string; weight: number }>; distribution: CandidateDistributionItem[]; pressure: CasePressure; target: TargetVector; }
@@ -35,7 +35,7 @@ export const DEFAULT_RADIO_POLICY: RadioPolicyConfig = {
   temperature: 0.16,
   exploration: 0.08,
   role_weights: { menu: 0.18, case_open: 0.08, case_close: 0.08, radio_gameplay: 1, other: 0 },
-  factor_weights: { target_fit: 0.44, graph_affinity: 0.22, novelty: 0.24, role_weight: 0.06, exploration: 0.04 },
+  factor_weights: { target_fit: 0.44, graph_affinity: 0.22, novelty: 0.18, role_weight: 0.06, exploration: 0.04, personal_preference: 0.06 },
   pressure_curve: { tempo: { start: 0.18, end: 0.88 }, energy: { start: 0.16, end: 0.84 }, tension: { start: 0.22, end: 0.88 } },
 };
 
@@ -45,7 +45,12 @@ function copyPressure(value: CasePressure): CasePressure { return { ...value }; 
 function copyTarget(value: TargetVector): TargetVector { return { ...value }; }
 function featureDistance(left: MusicVector, right: MusicVector): number { return Math.abs(left.arousal - right.arousal) * 0.35 + Math.abs(left.valence - right.valence) * 0.25 + Math.abs(left.tension - right.tension) * 0.25 + Math.abs(left.focus - right.focus) * 0.15; }
 function vectorForSong(song: SongProfile): number[] { return song.vector?.length ? song.vector : [song.features.arousal, song.features.valence, song.features.tension, song.features.focus]; }
-function targetForSong(song: SongProfile): TargetVector { return song.target ?? { tempo: clamp(song.tempo_bpm / 180), energy: clamp(song.features.arousal), tension: clamp(song.features.tension) }; }
+function targetForSong(song: SongProfile): TargetVector {
+  // Use a fixed musical range instead of the catalogue min/max normalisation:
+  // the latter creates large plateaus in this deliberately small soundtrack.
+  const tempo = clamp((Number(song.tempo_bpm) - 80) / 80);
+  return { tempo, energy: clamp(song.target?.energy ?? song.features.arousal), tension: clamp(song.target?.tension ?? song.features.tension) };
+}
 function cosine(left: number[], right: number[], musicWeight = 1, instrumentWeight = 0): number { const length = Math.min(left.length, right.length); const instrumentStart = instrumentWeight > 0 ? Math.max(0, length - 10) : length; const dot = left.reduce((sum, value, index) => { if (index >= length) return sum; const weight = index < instrumentStart ? musicWeight : instrumentWeight; return sum + weight * value * (right[index] ?? 0); }, 0); const leftNorm = Math.sqrt(left.reduce((sum, value, index) => index < length ? sum + (index < instrumentStart ? musicWeight : instrumentWeight) * value * value : sum, 0)); const rightNorm = Math.sqrt(right.reduce((sum, value, index) => index < length ? sum + (index < instrumentStart ? musicWeight : instrumentWeight) * value * value : sum, 0)); return leftNorm && rightNorm ? clamp((dot / (leftNorm * rightNorm) + 1) / 2) : 0; }
 function isMusicVector(value: unknown): value is MusicVector { if (!value || typeof value !== "object") return false; const vector = value as Record<string, unknown>; return ["arousal", "valence", "tension", "focus"].every((key) => typeof vector[key] === "number" && Number.isFinite(vector[key]) && vector[key] >= 0 && vector[key] <= 1); }
 function isTargetVector(value: unknown): value is TargetVector { if (!value || typeof value !== "object") return false; const vector = value as Record<string, unknown>; return ["tempo", "energy", "tension"].every((key) => typeof vector[key] === "number" && Number.isFinite(vector[key]) && vector[key] >= 0 && vector[key] <= 1); }
@@ -123,6 +128,7 @@ export class AdaptiveRadioModel {
   private readonly explorationEnabled: boolean;
   private readonly graphEnabled: boolean;
   private readonly lastPlayedAt = new Map<string, number>();
+  private readonly stationChanges = new Map<string, number>();
   private readonly recentPath: string[] = [];
   private pressureValue: CasePressure = pressureFromCase({ coinsLeft: 1, coinsStart: 1, timeLeftSeconds: 1, timeStartSeconds: 1 });
   private currentTrackId: string | null = null;
@@ -145,6 +151,7 @@ export class AdaptiveRadioModel {
   get graphDocument(): SongGraphDocument { return this.graph; }
   get policyConfig(): RadioPolicyConfig { return this.policy; }
   get recentTrackIds(): string[] { return [...this.recentPath]; }
+  get stationChangeCounts(): ReadonlyMap<string, number> { return new Map(this.stationChanges); }
   track(trackId: string): SongProfile { const value = this.songsById.get(trackId); if (!value) throw new Error(`AUDIO_TRACK_UNKNOWN:${trackId}`); return value; }
   setCasePressure(input: CasePressureInput): CasePressure { this.pressureValue = pressureFromCase(input); if (this.currentTrackId !== null) this.plannedValue = null; return this.pressure; }
 
@@ -153,14 +160,14 @@ export class AdaptiveRadioModel {
     if (pressure) this.setCasePressure(pressure);
     if (!Number.isFinite(atMs) || atMs < 0) throw new Error("AUDIO_PLAN_INVALID_TIME");
     const candidates = this.availableCandidates(atMs);
-    const ranked = rankRadioCandidates({ songs: candidates.songs, graph: this.graph, policy: this.policy, currentTrackId: this.currentTrackId, target: this.target, lastPlayedAt: this.lastPlayedAt, atMs, explorationEnabled: this.explorationEnabled, graphEnabled: this.graphEnabled });
+    const ranked = rankRadioCandidates({ songs: candidates.songs, graph: this.graph, policy: this.policy, currentTrackId: this.currentTrackId, target: this.target, lastPlayedAt: this.lastPlayedAt, stationChanges: this.stationChanges, atMs, explorationEnabled: this.explorationEnabled, graphEnabled: this.graphEnabled });
     const selected = this.sample(ranked);
     if (!selected) throw new Error("AUDIO_NO_NEXT_TRACK");
     this.plannedValue = { track: selected.track, score: round(selected.score), probability: round(selected.probability), target: this.target, cooldownRelaxed: candidates.cooldownRelaxed, explanation: { trackId: selected.track.id, probability: round(selected.probability), score: round(selected.score), factors: selected.factors, neighbours: selected.neighbours, distribution: ranked.map((item) => ({ trackId: item.track.id, probability: round(item.probability) })), pressure: this.pressure, target: this.target } };
     return this.plannedValue;
   }
   finishTrack(atMs: number): PlannedTrack { if (this.currentTrackId === null || this.currentStartedAtMs === null) throw new Error("AUDIO_NO_ACTIVE_TRACK"); if (atMs < this.currentStartedAtMs) throw new Error("AUDIO_TRACK_FINISHED_TOO_EARLY"); const plan = this.plannedValue ?? this.planNext(atMs); this.activate(plan.track, atMs); this.plannedValue = null; return plan; }
-  changeStation(atMs: number): PlannedTrack { if (this.currentTrackId === null || this.currentStartedAtMs === null) throw new Error("AUDIO_NO_ACTIVE_TRACK"); if (atMs < this.currentStartedAtMs) throw new Error("AUDIO_STATION_CHANGED_TOO_EARLY"); return this.planNext(atMs); }
+  changeStation(atMs: number): PlannedTrack { if (this.currentTrackId === null || this.currentStartedAtMs === null) throw new Error("AUDIO_NO_ACTIVE_TRACK"); if (atMs < this.currentStartedAtMs) throw new Error("AUDIO_STATION_CHANGED_TOO_EARLY"); this.stationChanges.set(this.currentTrackId, (this.stationChanges.get(this.currentTrackId) ?? 0) + 1); return this.planNext(atMs); }
 
   private activate(track: SongProfile, atMs: number): void { this.currentTrackId = track.id; this.currentStartedAtMs = atMs; this.lastPlayedAt.set(track.id, atMs); this.recentPath.push(track.id); while (this.recentPath.length > this.policy.recent_limit) this.recentPath.shift(); }
   private selectable(): SongProfile[] { return [...this.songsById.values()].filter((song) => (this.policy.role_weights[song.role ?? "radio_gameplay"] ?? 0) > 0); }
@@ -169,10 +176,7 @@ export class AdaptiveRadioModel {
     const eligible = (relax: boolean) => pool.filter((song) => relax || this.lastPlayedAt.get(song.id) === undefined || atMs - (this.lastPlayedAt.get(song.id) ?? 0) >= this.policy.cooldown_ms);
     const fresh = eligible(false);
     const base = fresh.length ? fresh : eligible(true);
-    if (!this.graphEnabled || !this.currentTrackId) return { songs: base, cooldownRelaxed: fresh.length === 0 };
-    const neighbours = new Set(this.graph.edges.filter((edge) => edge.source === this.currentTrackId).map((edge) => edge.target));
-    const graphSongs = base.filter((song) => neighbours.has(song.id));
-    return { songs: graphSongs.length ? graphSongs : base, cooldownRelaxed: fresh.length === 0 };
+    return { songs: base, cooldownRelaxed: fresh.length === 0 };
   }
   private sample<T extends { probability: number }>(items: T[]): T | null { if (!items.length) return null; const target = clamp(this.random()); let cursor = 0; for (const item of items) { cursor += item.probability; if (target <= cursor) return item; } return items[items.length - 1]; }
 }

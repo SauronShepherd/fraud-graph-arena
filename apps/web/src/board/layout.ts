@@ -4,7 +4,6 @@ export type Rect = { x: number; y: number; width: number; height: number };
 export type ContainTransform = { scale: number; renderedWidth: number; renderedHeight: number; offsetX: number; offsetY: number };
 export type BoardMode = "FULL" | "COMPACT";
 export const BOARD_REGIONS = Object.freeze({
-  CASE_PAPER: { x: 120, y: 110, width: 600, height: 580 },
   GRAPH_VIEWPORT: { x: 760, y: 110, width: 720, height: 560 },
   TYPEWRITER_CONTROLS: { x: 240, y: 710, width: 800, height: 120 },
   BOARD_STATUS: { x: 40, y: 30, width: 1520, height: 60 },

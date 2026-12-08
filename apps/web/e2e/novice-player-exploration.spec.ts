@@ -17,7 +17,7 @@ test("a novice can recover from a wrong URL and still close a case", async ({ pa
   const screenshot = await page.screenshot({ animations: "disabled" });
   expect(screenshot.byteLength).toBeGreaterThan(10_000);
 
-  await page.getByRole("button", { name: "GraphFrames 2 coins · 2m" }).click();
+  await page.getByRole("button", { name: "GraphFrames, 1 coin, 1m" }).click();
   await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
   await page.getByRole("button", { name: "Run Genie command" }).click();
   await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });

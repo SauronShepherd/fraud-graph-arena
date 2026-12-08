@@ -84,6 +84,12 @@ class GenieApplicationService:
         return response
 
     def _run_remote(self, request: GenieRequest, command: str, operation_id: str) -> BackendResult:
+        # Hard safety refusals are decided locally before any external provider
+        # sees the player's text. Supported safe commands may still be sent to
+        # the explicitly selected remote Genie backend.
+        local_guard = self._run_backend(self.local_backend, request, command, operation_id)
+        if local_guard.status in {GenieStatus.REFUSED, GenieStatus.UNSAFE}:
+            return local_guard
         if self.live_genie_backend is None:
             return BackendResult(
                 status=GenieStatus.UNAVAILABLE,

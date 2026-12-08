@@ -13,9 +13,10 @@ role_weights:
 factor_weights:
   target_fit: 0.44
   graph_affinity: 0.22
-  novelty: 0.24
+  novelty: 0.18
   role_weight: 0.06
   exploration: 0.04
+  personal_preference: 0.06
 pressure_curve:
   tempo:
     start: 0.18

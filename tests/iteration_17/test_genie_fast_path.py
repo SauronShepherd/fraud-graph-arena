@@ -22,6 +22,17 @@ def test_simple_command_is_classified_before_provider_use():
     assert decision.intent.case_id == "ACADEMY_T02"
 
 
+def test_guided_connected_record_query_is_a_bounded_listing():
+    decision = LocalGenieEmulator().classify(
+        "Show the records connected to the 120 BSC shortage."
+    )
+
+    assert decision.route == LOCAL_FAST_PATH
+    assert decision.intent is not None
+    assert decision.intent.operation == "LIST"
+    assert decision.intent.subject == "RECORDS"
+
+
 @pytest.mark.parametrize(
     "question",
     [

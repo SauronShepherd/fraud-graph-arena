@@ -8,7 +8,7 @@ import yaml
 
 
 ROOT = Path(__file__).parents[2]
-AUDIO = ROOT / "apps/web/public/assets/legacy/audio"
+AUDIO = ROOT / "apps/web/public/assets/audio"
 
 
 def digest(path: Path) -> str:
@@ -20,6 +20,7 @@ def test_audio_layout_is_flat_zero_based_and_hashed() -> None:
     assert len(numbered) == 65
     assert [int(name[:2]) for name in numbered] == list(range(65))
     assert not (AUDIO / "archive").exists()
+    assert not (ROOT / "apps/web/public/assets/legacy/audio").exists()
     assert all(path.name[:2].isdigit() for path in AUDIO.glob("*.mp3"))
     manifest = json.loads((ROOT / "reports/audio-migration/00-audio-manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["entries"]) == 65
@@ -35,22 +36,26 @@ def test_canonical_catalog_and_browser_projection_match() -> None:
     assert yaml_document == json_document
     assert yaml_document["schema_version"] == "fga-radio-song-catalog-v1"
     assert len(yaml_document["songs"]) == 60
+    assert all(not str(song["id"]).startswith("legacy_") for song in yaml_document["songs"])
+    assert all("legacy" not in str(tag) for song in yaml_document["songs"] for tag in song.get("tags", []))
     assert [song["role"] for song in yaml_document["songs"]].count("menu") == 1
     assert yaml_document["songs"][0]["prepared_file"].startswith("00-")
     assert {song["role"] for song in yaml_document["songs"]} >= {"menu", "case_open", "case_close", "radio_gameplay"}
 
 
-def test_tag_outputs_have_no_instrument_fiction_and_graph_includes_low_weight_narrative_cues() -> None:
+def test_tag_outputs_include_verified_instrument_evidence_and_graph_weights() -> None:
     tags = yaml.safe_load((ROOT / "config/audio/song_tags.yaml").read_text(encoding="utf-8"))
     graph = json.loads((ROOT / "apps/web/public/audio/song_graph.json").read_text(encoding="utf-8"))
-    assert tags["instrument_detection"]["status"] == "not_available"
+    assert tags["instrument_detection"]["status"] == "available"
+    assert tags["instrument_detection"]["model_id"] == "yamnet-onnx-audioset-v1"
+    assert len(tags["instrument_detection"]["model_sha256"]) == 64
     assert len(graph["nodes"]) == 60
     assert {node["role"] for node in graph["nodes"]} >= {"menu", "case_open", "case_close", "radio_gameplay"}
     assert all(edge["source"] != edge["target"] and 0 <= edge["weight"] <= 1 for edge in graph["edges"])
-    assert graph["graph_weights"] == {"music": 1.0, "instruments": 0.0}
+    assert graph["graph_weights"] == {"music": 0.7, "instruments": 0.3}
 
 
 def test_runtime_narrative_cues_use_canonical_role_tracks() -> None:
-    source = (ROOT / "apps/web/src/narrative/legacyAssets.ts").read_text(encoding="utf-8")
-    assert '"radio-case-open": "/assets/legacy/audio/05-the-witness-wore-plaid.mp3"' in source
-    assert '"radio-case-close": "/assets/legacy/audio/35-a-motive-in-three-easy-payments.mp3"' in source
+    source = (ROOT / "apps/web/src/narrative/audioSources.ts").read_text(encoding="utf-8")
+    assert '"radio-case-open": "/assets/audio/05-the-witness-wore-plaid.mp3"' in source
+    assert '"radio-case-close": "/assets/audio/35-a-motive-in-three-easy-payments.mp3"' in source

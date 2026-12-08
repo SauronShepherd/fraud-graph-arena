@@ -27,7 +27,7 @@ def _player_node(value: Any) -> dict[str, Any]:
     on response-model validation to reject it later.
     """
     node = _plain(value)
-    return {
+    projected = {
         "record_id": node.get("record_id", ""),
         "record_type": node.get("record_type", ""),
         "label": node.get("label", ""),
@@ -36,6 +36,9 @@ def _player_node(value: Any) -> dict[str, Any]:
         "source_system_id": node.get("source_system_id", ""),
         "provenance_ref": node.get("provenance_ref", ""),
     }
+    if node.get("status") is not None:
+        projected["status"] = node["status"]
+    return projected
 
 
 def _player_edge(value: Any) -> dict[str, Any]:
@@ -53,7 +56,7 @@ def _player_edge(value: Any) -> dict[str, Any]:
     }
 
 
-def _graph(nodes: Iterable[Any], edges: Iterable[Any], *, node_limit: int = MAX_GRAPH_NODES, edge_limit: int = MAX_GRAPH_EDGES, partial: bool = False, omitted_nodes: int = 0, omitted_edges: int = 0, filters: tuple[str, ...] = (), snapshot_version: str = "") -> dict[str, Any]:
+def _graph(nodes: Iterable[Any], edges: Iterable[Any], *, node_limit: int = MAX_GRAPH_NODES, edge_limit: int = MAX_GRAPH_EDGES, partial: bool = False, omitted_nodes: int = 0, omitted_edges: int = 0, filters: tuple[str, ...] = (), snapshot_version: str = "", pinned_ids: Iterable[str] = ()) -> dict[str, Any]:
     if not 1 <= node_limit <= MAX_GRAPH_NODES:
         raise ValueError(f"node limit must be between 1 and {MAX_GRAPH_NODES}")
     if not 1 <= edge_limit <= MAX_GRAPH_EDGES:
@@ -61,6 +64,9 @@ def _graph(nodes: Iterable[Any], edges: Iterable[Any], *, node_limit: int = MAX_
     node_list = sorted((_player_node(node) for node in nodes), key=lambda item: item["record_id"])
     all_ids = {node["record_id"] for node in node_list}
     omitted_nodes += max(0, len(node_list) - node_limit)
+    pinned = [node for node in node_list if node["record_id"] in set(pinned_ids)]
+    pinned_ids_set = {node["record_id"] for node in pinned}
+    node_list = pinned + [node for node in node_list if node["record_id"] not in pinned_ids_set]
     node_list = node_list[:node_limit]
     ids = {node["record_id"] for node in node_list}
     candidates = sorted((_player_edge(edge) for edge in edges if edge["source_record_id"] in all_ids and edge["target_record_id"] in all_ids), key=lambda item: item["relationship_id"])
@@ -124,7 +130,8 @@ def expand(graph: dict[str, Any], visible: dict[str, Any], node_id: str, *, dept
     neighbours = {edge["target_record_id"] if edge["source_record_id"] == node_id else edge["source_record_id"] for edge in all_edges if node_id in (edge["source_record_id"], edge["target_record_id"])}
     expanded_ids = current | neighbours
     selected = [all_nodes[item] for item in expanded_ids if item in all_nodes]
-    return _graph(selected, all_edges, node_limit=limit, edge_limit=edge_limit, filters=requested_filters, snapshot_version=str(graph.get("snapshot_version", "")))
+    preferred = [node_id, *sorted(neighbours)]
+    return _graph(selected, all_edges, node_limit=limit, edge_limit=edge_limit, filters=requested_filters, snapshot_version=str(graph.get("snapshot_version", "")), pinned_ids=preferred)
 
 
 def filter_relationships(graph: dict[str, Any], families: Iterable[str], *, node_ids: Iterable[str] | None = None, edge_limit: int = MAX_GRAPH_EDGES) -> dict[str, Any]:

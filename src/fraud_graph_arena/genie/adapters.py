@@ -77,6 +77,7 @@ _MAX_PROVIDER_ROWS = 100
 _MAX_PROVIDER_COLUMNS = 32
 _MAX_PROVIDER_STRING_LENGTH = 2048
 _MAX_PROVIDER_RESPONSE_BYTES = 256_000
+_MAX_PROVIDER_EXPLANATION_LENGTH = 2_000
 
 
 class _ProviderResultGuardError(ValueError):
@@ -147,6 +148,24 @@ def _guard_provider_result(
     if len(encoded) > _MAX_PROVIDER_RESPONSE_BYTES:
         raise _ProviderResultGuardError("provider result exceeds the response size limit")
     return tuple(columns), tuple(rows)
+
+
+def _guard_provider_explanation(raw: Mapping[str, Any]) -> str | None:
+    value = raw.get("explanation")
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise _ProviderResultGuardError("provider explanation is not text")
+    explanation = value.strip()
+    if len(explanation) > _MAX_PROVIDER_EXPLANATION_LENGTH:
+        raise _ProviderResultGuardError("provider explanation is too long")
+    if truth_leak_paths(
+        {"explanation": explanation},
+        "provider",
+        protected_tokens=PLAYER_RESPONSE_PROTECTED_TOKENS,
+    ):
+        raise _ProviderResultGuardError("provider explanation contains protected data", protected=True)
+    return explanation
 
 
 def _bind_lakebase_sql(statement: SqlStatement) -> tuple[str, dict[str, Any]]:
@@ -297,7 +316,7 @@ class LocalGenieBackend:
             rows=rows,
             referenced_tables=statement.referenced_tables,
             safety=response.safety,
-            provenance={"rule_version": intent.rule_version, "operation_id": operation_id, "query_mode": request.mode},
+            provenance={"rule_version": intent.rule_version, "operation_id": operation_id, "query_mode": request.mode, "provider": self.name, "actual_engine_run": False, "execution_mode": "LOCAL_EMULATOR", "fallback_reason": "named_external_engine_not_configured"},
             stats=_stats(rows, columns, (perf_counter() - started) * 1000),
         )
 
@@ -350,7 +369,7 @@ class SqlBackend:
             _emit("genie.sql.response.received", {"operation_id": operation_id, "backend": self.name}, status="error")
             return BackendResult(status=GenieStatus.ERROR, route=f"{self.dialect}_FAST_PATH", backend=self.name, explanation="El motor SQL no pudo completar la consulta.", intent=intent, sql=statement, referenced_tables=statement.referenced_tables, error_code="SQL_EXECUTION_FAILED", provenance={"error_type": type(error).__name__}, stats=QueryStats(duration_ms=(perf_counter() - started) * 1000))
         _emit("genie.sql.response.received", {"operation_id": operation_id, "backend": self.name, "dialect": statement.dialect, "sql_fingerprint": statement.fingerprint, "row_count": len(execution.rows), "column_count": len(execution.columns), "execution_id": execution.execution_id, "truncated": execution.truncated, "duration_ms": execution.stats.duration_ms, "response_bytes": execution.stats.response_bytes}, result=execution.stats)
-        return BackendResult(status=GenieStatus.COMPLETED, route=f"{self.dialect}_FAST_PATH", backend=self.name, explanation="Consulta resuelta mediante el plan SQL seguro.", intent=intent, sql=statement, columns=execution.columns, rows=execution.rows, referenced_tables=statement.referenced_tables, safety={"truth_tables_queried": False, "player_safe_only": True, "read_only": True}, provenance={"rule_version": intent.rule_version, "operation_id": operation_id, "execution_id": execution.execution_id}, stats=execution.stats)
+        return BackendResult(status=GenieStatus.COMPLETED, route=f"{self.dialect}_FAST_PATH", backend=self.name, explanation="Consulta resuelta mediante el plan SQL seguro.", intent=intent, sql=statement, columns=execution.columns, rows=execution.rows, referenced_tables=statement.referenced_tables, safety={"truth_tables_queried": False, "player_safe_only": True, "read_only": True}, provenance={"rule_version": intent.rule_version, "operation_id": operation_id, "execution_id": execution.execution_id, "provider": self.name, "actual_engine_run": True, "execution_mode": str(self.dialect), "fallback_reason": None}, stats=execution.stats)
 
 
 class LakebaseSqlBackend(SqlBackend):
@@ -415,6 +434,7 @@ class ExternalGenieBackend:
             )
         try:
             columns, rows = _guard_provider_result(raw, request)
+            explanation = _guard_provider_explanation(raw)
         except _ProviderResultGuardError as error:
             if error.protected:
                 status = GenieStatus.REFUSED
@@ -461,9 +481,15 @@ class ExternalGenieBackend:
             status = str(GenieStatus.UNAVAILABLE)
         else:
             status = str(GenieStatus.ERROR)
+        if status == str(GenieStatus.COMPLETED) and not rows and sql is None and provider_intent is None:
+            status = str(GenieStatus.UNAVAILABLE)
+            error_code = "GENIE_EMPTY_RESULT"
+            explanation = "Genie remoto no devolvió una respuesta estructurada utilizable."
+        else:
+            error_code = None
         stats = QueryStats(duration_ms=float(raw.get("duration_ms", (perf_counter() - started) * 1000)), row_count=len(rows), column_count=len(columns), response_bytes=len(json.dumps(rows, default=str, separators=(",", ":")).encode("utf-8")), truncated=bool(raw.get("truncated", False)))
         _emit("genie.response.received", {"operation_id": operation_id, "backend": self.name, "provider_request_id": raw.get("provider_request_id"), "status": status, "row_count": len(rows), "column_count": len(columns), "duration_ms": stats.duration_ms, "response_bytes": stats.response_bytes, "sql_fingerprint": sql.fingerprint if sql else None, "provider_sql_fingerprint": provider_sql_fingerprint, "canonical_sql_exposed": sql is not None}, status="ok" if status == GenieStatus.COMPLETED else status.lower())
-        return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=str(raw.get("explanation")) if raw.get("explanation") is not None else None, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": True}, provenance={"provider": "external_genie", "operation_id": operation_id, "provider_sql_available": provider_sql_available, "canonical_sql_exposed": sql is not None, "safe_result_guard": "accepted"}, stats=stats, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
+        return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=explanation, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": True}, provenance={"provider": self.name, "operation_id": operation_id, "provider_sql_available": provider_sql_available, "canonical_sql_exposed": sql is not None, "safe_result_guard": "accepted", "actual_engine_run": status == str(GenieStatus.COMPLETED), "execution_mode": "REMOTE_GENIE", "fallback_reason": None}, stats=stats, error_code=error_code, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
 
 
 class DatabricksGenieBackend(ExternalGenieBackend):
@@ -478,12 +504,17 @@ class LakebaseSqlExecutor:
         if not statement.read_only or not statement.sql.lstrip().upper().startswith(("SELECT", "WITH")):
             raise ValueError("only read-only SELECT statements are accepted")
         started = perf_counter()
-        with self.connection.cursor() as cursor:
-            bound_sql, parameters = _bind_lakebase_sql(statement)
-            cursor.execute(bound_sql, parameters)
-            rows_raw = cursor.fetchall()
-            description = cursor.description or ()
-            columns = tuple(str(item.name if hasattr(item, "name") else item[0]) for item in description)
+        connection_context = self.connection.connection() if hasattr(self.connection, "connection") else None
+        if connection_context is None:
+            from contextlib import nullcontext
+            connection_context = nullcontext(self.connection)
+        with connection_context as connection:
+            with connection.cursor() as cursor:
+                bound_sql, parameters = _bind_lakebase_sql(statement)
+                cursor.execute(bound_sql, parameters)
+                rows_raw = cursor.fetchall()
+                description = cursor.description or ()
+                columns = tuple(str(item.name if hasattr(item, "name") else item[0]) for item in description)
         rows = tuple({column: value for column, value in zip(columns, row, strict=False)} for row in rows_raw)
         return SqlExecutionResult(columns=columns, rows=rows, duration_ms=(perf_counter() - started) * 1000)
 

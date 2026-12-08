@@ -197,7 +197,7 @@ def test_external_provider_protected_result_is_rejected_even_when_it_claims_to_b
         }
     )
     response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
-        GenieRequest("Which records are connected?", case_id="FGA_CASE_01", request_id="provider-guard-1")
+        GenieRequest("Which records are connected?", case_id="FGA_CASE_01", mode=GenieMode.GENIE, request_id="provider-guard-1")
     )
 
     assert response.status == GenieStatus.REFUSED
@@ -216,7 +216,7 @@ def test_external_provider_protected_empty_column_is_rejected() -> None:
         }
     )
     response = GenieApplicationService(live_genie_backend=ExternalGenieBackend(provider)).execute(
-        GenieRequest("Which records are connected?", request_id="provider-guard-1b")
+        GenieRequest("Which records are connected?", mode=GenieMode.GENIE, request_id="provider-guard-1b")
     )
 
     assert response.status == GenieStatus.REFUSED

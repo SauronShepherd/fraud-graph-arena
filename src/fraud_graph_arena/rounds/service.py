@@ -96,8 +96,8 @@ class RoundService:
                 ) from error
             raise
 
-    def refund(self, round_id: str, amount: int) -> Round:
-        return self._repository.refund(round_id, amount)
+    def refund(self, round_id: str, amount: int, minutes: int = 0) -> Round:
+        return self._repository.refund(round_id, amount, minutes)
 
     def submit(self, round_id: str, submission_id: str) -> Round:
         round_ = self.require(round_id)

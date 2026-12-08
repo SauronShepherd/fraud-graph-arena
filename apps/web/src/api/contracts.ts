@@ -173,6 +173,9 @@ export interface GenieOperation {
   columns: string[];
   rows: Array<Record<string, unknown>>;
   error_code?: string | null;
+  intent?: { subject?: string; operation?: string } | null;
+  provenance?: Record<string, unknown>;
+  stats?: { row_count?: number; column_count?: number; truncated?: boolean };
 }
 export interface GenieQueryResponse {
   request_id: string;
@@ -183,7 +186,7 @@ export interface GenieQueryResponse {
   explanation: string | null;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
-export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; }
+export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; status?: string; }
 export interface GraphEdge { relationship_id: string; source_record_id: string; target_record_id: string; relationship_family: string; relationship_type: string; directed: boolean; provenance: string; event_time: string; player_safe_summary: string; }
 export interface Graph {
   projection_version: string;

@@ -11,7 +11,7 @@ characters:
     voice: witness
 music:
   enabled: true
-  url: /assets/legacy/audio/60-navigation-theme.mp3
+  url: /assets/audio/60-navigation-theme.mp3
   volume: 0.18
   loop: true
 voice:
@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: S1_OPENING_CRYPTO_KENNEL_LONG_CON_01
       position: 1
-      image_url: /assets/legacy/cases/fga16/S1_OPENING_CRYPTO_KENNEL_LONG_CON_01.png
+      image_url: /assets/comics/S1_OPEN_1.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -95,7 +95,7 @@ sequences:
           pitch: 1.08
     - id: S1_OPENING_CRYPTO_KENNEL_LONG_CON_02
       position: 2
-      image_url: /assets/legacy/cases/fga16/S1_OPENING_CRYPTO_KENNEL_LONG_CON_02.png
+      image_url: /assets/comics/S1_OPEN_1.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -156,7 +156,7 @@ sequences:
           pitch: 1.08
     - id: S1_OPENING_CRYPTO_KENNEL_LONG_CON_03
       position: 3
-      image_url: /assets/legacy/cases/fga16/S1_OPENING_CRYPTO_KENNEL_LONG_CON_03.png
+      image_url: /assets/comics/S1_OPEN_1.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -217,7 +217,7 @@ sequences:
           pitch: 1.08
     - id: S1_OPENING_CRYPTO_KENNEL_LONG_CON_04
       position: 4
-      image_url: /assets/legacy/cases/fga16/S1_OPENING_CRYPTO_KENNEL_LONG_CON_04.png
+      image_url: /assets/comics/S1_OPEN_1.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -285,7 +285,7 @@ sequences:
         panels:
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_01.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -346,7 +346,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_02.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -409,7 +409,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_EXCELLENT_03.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -475,7 +475,7 @@ sequences:
         panels:
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_01.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -536,7 +536,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_02.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -597,7 +597,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_PARTIAL_03.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -663,7 +663,7 @@ sequences:
         panels:
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_01
           position: 1
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_01.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -724,7 +724,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_02
           position: 2
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_02.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -786,7 +786,7 @@ sequences:
               pitch: 1.08
         - id: S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_03
           position: 3
-          image_url: /assets/legacy/cases/fga16/S1_CLOSING_CRYPTO_KENNEL_LONG_CON_FAILED_03.png
+          image_url: /assets/comics/S1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash

@@ -17,6 +17,20 @@ def test_seeded_subset_does_not_use_degree_as_guilt() -> None:
     assert result["edge_count"] == 0
 
 
+def test_player_projection_preserves_explicit_presentation_status() -> None:
+    graph = {
+        "nodes": [
+            {"record_id": "N-STATUS", "record_type": "PERSON_RECORD", "status": "CANDIDATE"},
+            {"record_id": "N-PLAIN", "record_type": "PERSON_RECORD"},
+        ],
+        "edges": [],
+    }
+    result = initial_subset(graph)
+    by_id = {node["record_id"]: node for node in result["nodes"]}
+    assert by_id["N-STATUS"]["status"] == "CANDIDATE"
+    assert "status" not in by_id["N-PLAIN"]
+
+
 def test_expansion_is_one_hop_and_authorized_only() -> None:
     graph = t02_expandable_graph()
     visible = initial_subset(graph, seeds=["T2-O-BAKERY"])

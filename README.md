@@ -284,7 +284,7 @@ Se puede ejecutar un grupo de forma aislada con `--genie-group count_records` o 
 
 ## Genie service boundary
 
-El servicio común está en `fraud_graph_arena.genie`. Todas las consultas pasan primero por el emulador local y comparten el contrato `fga-genie-contract-v1`. Las intenciones seguras pueden ejecutarse mediante fixtures locales o renderizarse como el mismo SQL canónico para Lakebase y Databricks SQL. Una integración externa es un puerto opcional inyectable y no se configura ni se contacta en el runtime local por defecto; `DatabricksGenieBackend` queda preparado para Genie real y el SQL propietario que devuelva solo se expone si puede normalizarse a una intención canónica.
+El servicio común está en `fraud_graph_arena.genie`. Todas las consultas pasan primero por el clasificador local y comparten el contrato `fga-genie-contract-v1`. En el camino jugable, las intenciones seguras se resuelven mediante fixtures locales o Lakebase; Databricks SQL y `DatabricksGenieBackend` son extensiones opcionales de cualificación o integración remota, nunca una dependencia del juego. El SQL propietario que devuelva Genie solo se expone si puede normalizarse a una intención canónica.
 
 El endpoint jugable es `POST /api/v1/rounds/{round_id}/investigations/genie`. Acepta una orden, un destino (`AUTO`, `LOCAL`, `LAKEBASE`, `DATABRICKS_SQL` o `GENIE`) y hasta ocho operaciones explícitas en una petición. La trazabilidad registra la decisión local, las llamadas externas que sí se hagan, el SQL generado y enviado, y las estadísticas de filas, columnas, tamaño y latencia, aplicando la política de redacción existente. La arquitectura detallada está en [`docs/architecture/GENIE_SERVICE.md`](docs/architecture/GENIE_SERVICE.md).
 

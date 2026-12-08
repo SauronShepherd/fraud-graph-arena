@@ -17,8 +17,16 @@ apps/web/dist/
 apps/web/test-results/
 apps/web/playwright-report/
 apps/web/*.tsbuildinfo
+apps/web/.fga-playwright.sqlite3*
+apps/web/comic-reference-contact.png
+.fga-gameplay-captures-*/
+.fga-*.sqlite3
+.fga-*.sqlite3-*
+comic-reference-contact.png
 config/audio/.descriptor-cache.json
 tools/audio_tagger/.venv/
+tools/audio_tagger/.models/
+.fga-audio-models/
 coverage/
 
 qualification/.dist/

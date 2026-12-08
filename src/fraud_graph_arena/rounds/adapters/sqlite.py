@@ -178,21 +178,21 @@ class SqliteRoundRepository:
             row = connection.execute("SELECT * FROM rounds WHERE id = ?", (round_id,)).fetchone()
         return self._from_row(row)
 
-    def refund(self, round_id: str, amount: int) -> Round:
-        return self._refund(round_id, amount)
+    def refund(self, round_id: str, amount: int, minutes: int = 0) -> Round:
+        return self._refund(round_id, amount, minutes)
 
     @instrumented("repository.sqlite.round.refund")
-    def _refund(self, round_id: str, amount: int) -> Round:
+    def _refund(self, round_id: str, amount: int, minutes: int = 0) -> Round:
         if amount <= 0:
             raise ValueError("refund amount must be positive")
         with self._connect() as connection:
             cursor = connection.execute(
                 """
                 UPDATE rounds
-                   SET credits_remaining = credits_remaining + ?, version = version + 1
+                    SET credits_remaining = credits_remaining + ?, time_remaining_seconds = time_remaining_seconds + ?, version = version + 1
                  WHERE id = ?
                 """,
-                (amount, round_id),
+                (amount, minutes * 60, round_id),
             )
             if cursor.rowcount != 1:
                 raise KeyError(round_id)

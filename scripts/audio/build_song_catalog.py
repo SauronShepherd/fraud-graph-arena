@@ -1,6 +1,6 @@
-"""Build the canonical, enriched radio catalogue from the legacy profile import.
+"""Build the canonical, enriched radio catalogue from the source profile import.
 
-This is a deterministic migration command.  The resulting ``song_catalog`` is
+This is a deterministic catalogue command.  The resulting ``song_catalog`` is
 the source consumed by the tagger and browser projections; ``song_profiles`` is
 kept only as a compatibility projection for older tools.
 """
@@ -42,7 +42,7 @@ def build(source: Path, yaml_output: Path, json_output: Path) -> dict[str, Any]:
     result = {
         "schema_version": "fga-radio-song-catalog-v1",
         "catalog_version": "fga-radio-catalog-v5",
-        "audio_directory": "apps/web/public/assets/legacy/audio",
+        "audio_directory": "apps/web/public/assets/audio",
         "source_profile_schema": str(document.get("schema_version", "unknown")),
         "songs": songs,
     }
