@@ -23,9 +23,6 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
-  typewriter:
-    chars_per_second: 38
-    cursor: true
 sequences:
   opening:
     sequence_id: ACADEMY_T01_OPENING
@@ -42,11 +39,9 @@ sequences:
       alt_text: Rainy Biscuit Corner storefront at closing time.
       transcript: 'Biscuit Corner is closing when a register discrepancy is reported.
         NARRATOR: Biscuit Corner. Closing time.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_01-narrator
         speaker: NARRATOR
         text: Biscuit Corner. Closing time.
@@ -61,9 +56,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -80,11 +72,9 @@ sequences:
         Corner.
       transcript: 'Nell Newf asks the detective to investigate Register 2. NELL NEWF:
         Detective, thanks for coming so quickly. You said a register came up short?'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_02-nell-newf
         speaker: NELL NEWF
         text: Detective, thanks for coming so quickly. You said a register came up
@@ -100,9 +90,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -121,11 +108,9 @@ sequences:
       transcript: 'The register is short by 120 BSC, with 700 counted against an expected
         820. NELL NEWF: Register 2 is short by 120 BSC. DETECTIVE: How much should
         have been there? NELL NEWF: 820. We counted 700.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_03-nell-newf
         speaker: NELL NEWF
         text: Register 2 is short by 120 BSC.
@@ -140,9 +125,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -162,9 +144,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -184,9 +163,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -206,11 +182,9 @@ sequences:
         that he took the money. DETECTIVE: Who worked the drawer? NELL NEWF: Buster
         Bulldog handled the evening shift. Do you know if he took it? DETECTIVE: No.
         I only know the numbers don''t match.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_04-detective
         speaker: DETECTIVE
         text: Who worked the drawer?
@@ -225,9 +199,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -247,9 +218,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -269,9 +237,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -291,11 +256,9 @@ sequences:
         register activity and the missing amount. NELL NEWF: I loaded the opening
         records into the case. These tell us who worked, what the register did, and
         what was missing. DETECTIVE: Good. We start with what the board already shows.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_05-nell-newf
         speaker: NELL NEWF
         text: I loaded the opening records into the case. These tell us who worked,
@@ -311,9 +274,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -333,9 +293,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -355,11 +312,9 @@ sequences:
         the graph. DETECTIVE: Is Buster already our suspect? NELL NEWF: Not yet. DETECTIVE:
         Working Register 2 explains access. It does not prove guilt. Now we follow
         the graph.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: t1_opening_academy_t01_06-detective
         speaker: DETECTIVE
         text: Is Buster already our suspect?
@@ -374,9 +329,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -396,9 +348,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -419,9 +368,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -449,11 +395,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Excellent outcome: The missing
             amount is reconciled without inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_01-detective
             speaker: DETECTIVE
             text: All right. The case opens with four records.
@@ -468,9 +412,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -491,9 +432,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -514,11 +452,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Excellent outcome: The
             missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_02-nell-newf
             speaker: NELL NEWF
             text: Yes, it shows context.
@@ -533,9 +469,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -555,9 +488,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -577,9 +507,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -599,9 +526,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -619,11 +543,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Excellent outcome: The missing
             amount is reconciled without inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_03-detective
             speaker: DETECTIVE
             text: Genie, show the records connected to the 120 BSC shortage.
@@ -638,9 +560,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -660,9 +579,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -681,11 +597,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Excellent
             outcome: The missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_04-detective
             speaker: DETECTIVE
             text: Now we have a chain. Not just a suspect.
@@ -700,9 +614,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -724,11 +635,9 @@ sequences:
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Excellent outcome: The missing amount is reconciled without
             inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_05-detective
             speaker: DETECTIVE
             text: First, Buster logs into Register 2. Later, the drawer is opened
@@ -745,9 +654,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -768,11 +674,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Excellent
             outcome: The missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_excellent_06-detective
             speaker: DETECTIVE
             text: The graph gives you access, action, loss and admission.
@@ -787,9 +691,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -809,9 +710,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -831,9 +729,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -859,11 +754,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Partial outcome: The discrepancy
             is located, but one transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_01-detective
             speaker: DETECTIVE
             text: All right. The case opens with four records.
@@ -878,9 +771,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -901,9 +791,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -924,11 +811,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Partial outcome: The
             discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_02-nell-newf
             speaker: NELL NEWF
             text: Yes, it shows context.
@@ -943,9 +828,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -965,9 +847,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -987,9 +866,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1009,9 +885,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1029,11 +902,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Partial outcome: The discrepancy
             is located, but one transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_03-detective
             speaker: DETECTIVE
             text: Genie, show the records connected to the 120 BSC shortage.
@@ -1048,9 +919,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1070,9 +938,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1091,11 +956,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Partial
             outcome: The discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_04-detective
             speaker: DETECTIVE
             text: Now we have a chain. Not just a suspect.
@@ -1110,9 +973,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1134,11 +994,9 @@ sequences:
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Partial outcome: The discrepancy is located, but one
             transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_05-detective
             speaker: DETECTIVE
             text: First, Buster logs into Register 2. Later, the drawer is opened
@@ -1155,9 +1013,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1178,11 +1033,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Partial
             outcome: The discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_partial_06-detective
             speaker: DETECTIVE
             text: The graph gives you access, action, loss and admission.
@@ -1197,9 +1050,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1219,9 +1069,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1241,9 +1088,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1269,11 +1113,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Failed outcome: The first
             total was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_01-detective
             speaker: DETECTIVE
             text: All right. The case opens with four records.
@@ -1288,9 +1130,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1311,9 +1150,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1334,11 +1170,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Failed outcome: The first
             total was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_02-nell-newf
             speaker: NELL NEWF
             text: Yes, it shows context.
@@ -1353,9 +1187,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1375,9 +1206,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1397,9 +1225,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1419,9 +1244,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1439,11 +1261,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Failed outcome: The first total
             was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_03-detective
             speaker: DETECTIVE
             text: Genie, show the records connected to the 120 BSC shortage.
@@ -1458,9 +1278,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1480,9 +1297,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1501,11 +1315,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Failed
             outcome: The first total was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_04-detective
             speaker: DETECTIVE
             text: Now we have a chain. Not just a suspect.
@@ -1520,9 +1332,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1543,11 +1352,9 @@ sequences:
             logs into Register 2. Later, the drawer is opened with no sale. At closing,
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Failed outcome: The first total was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_05-detective
             speaker: DETECTIVE
             text: First, Buster logs into Register 2. Later, the drawer is opened
@@ -1564,9 +1371,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1587,11 +1391,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Failed outcome:
             The first total was trusted too quickly.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: t1_closing_academy_t01_failed_06-detective
             speaker: DETECTIVE
             text: The graph gives you access, action, loss and admission.
@@ -1606,9 +1408,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1628,9 +1427,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1650,9 +1446,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US

@@ -15,7 +15,6 @@ import type {
   Submission,
   ResolutionContext,
   GenieExecutionTarget,
-  GenieQueryMode,
   GenieQueryResponse,
 } from "./contracts";
 import { browserTraceId, recordFrontendError } from "../observability";
@@ -126,15 +125,11 @@ export function getWorkspace(roundId: string, signal?: AbortSignal): Promise<Wor
 
 export function runGenieQuery(
   roundId: string,
-  input: { question: string; target?: GenieExecutionTarget; mode?: GenieQueryMode; max_operations?: number },
-  signal?: AbortSignal,
+  input: { question: string; target?: GenieExecutionTarget; max_operations?: number },
 ): Promise<GenieQueryResponse> {
-  const idempotencyKey = crypto.randomUUID();
   return request<GenieQueryResponse>(`/rounds/${encodeURIComponent(roundId)}/investigations/genie`, {
     method: "POST",
-    signal,
-    headers: { "Idempotency-Key": idempotencyKey },
-    body: JSON.stringify({ target: "AUTO", mode: "NORMAL", max_operations: 8, idempotency_key: idempotencyKey, ...input }),
+    body: JSON.stringify({ target: "LOCAL", max_operations: 8, ...input }),
   });
 }
 

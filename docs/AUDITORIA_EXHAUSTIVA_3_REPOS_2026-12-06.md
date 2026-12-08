@@ -1,11 +1,5 @@
 # Auditoría exhaustiva de Fraud Graph Arena — 2026-12-06
 
-> **Nota de vigencia (2026-12-08):** este documento es un snapshot histórico.
-> Las referencias a `ArticleGraphLab`, `srcDoc`, la galería y el laboratorio de
-> cualificación describen una versión anterior y ya no son rutas del proyecto.
-> En el runtime actual de `apps/web/src` el único renderer es `GraphViewport`,
-> conectado al único engine activo `graph-engine/physics.ts`.
-
 ## Cierre ejecutivo
 
 **AUDIT-PASS-WITH-LIMITS.** La corrección solicitada en esta iteración se ha
@@ -57,7 +51,7 @@ Remotos locales observados: `SauronShepherd/fraud-graph-arena`,
 | Selección de paths | `apps/web/src/pages/PathSelectionPage.tsx:18` y `apps/web/src/styles.css:85-95` | `SELECT_PATH.png` a pantalla completa, sin scroll, hotspots por path, glow en hover/foco |
 | Selección de casos | `apps/web/src/pages/CaseSelectionPage.tsx:42-93` | cuatro láminas `SELECT_CASE_*.png`; tres/cuatro hotspots según arte; `ACADEMY_001` queda accesible fuera del arte para no romper el flujo técnico |
 | Mensajes | `apps/web/src/styles.css:57` | `Screen ready`, instrucciones auxiliares y paneles de metadatos pasan a solo accesibles; no aparecen como mensajes visuales sobre la lámina |
-| Grafo del artículo | histórico | La integración anterior por iframe fue retirada; el juego usa `GraphViewport` directamente |
+| Grafo del artículo | `apps/web/src/board/ArticleGraphLab.tsx:1-24` | iframe `srcDoc` del HTML local exacto `docs/iteration-06/examples/gallery.html` |
 | Servido local | `apps/web/vite.config.ts:9` | Vite permite el `?raw` del demo local; no necesita red ni Databricks |
 | Herramientas | `apps/web/src/board/InvestigationActions.tsx:354-414` | nombres visibles claros, estados `unavailable` y explicación de fallback determinista |
 | Radio | `apps/web/src/narrative/AdaptiveRadioControls.tsx:10-56` | carga diferida al pulsar; evita fetch prematuro durante navegación |
@@ -83,17 +77,18 @@ Remotos locales observados: `SauronShepherd/fraud-graph-arena`,
 
 | Feature | Evidencia actual | Estado |
 |---|---|---|
-| FGA-06, demo node-link | histórico | La demo fue retirada del runtime y no existe una segunda implementación cargada |
+| FGA-06, demo node-link | `docs/iteration-06/examples/gallery.html`, cargado por `ArticleGraphLab` | PASS |
 | Grafo live del board | `apps/web/src/board/GraphViewport.tsx`, fixture/caso según API | PASS local |
 | GraphFrames | `InvestigationActions.tsx`, recibo distingue runtime real de fallback | PASS de UI; runtime remoto no probado |
 | Zingg | `InvestigationActions.tsx`, botón y explicación de candidatos | PASS de UI; runtime remoto no probado |
 | Radio adaptativa | `AdaptiveRadioControls.tsx` + `AudioControls.tsx` | PASS local en suite; revisión auditiva completa REVIEW |
 | Láminas de selección | `apps/web/public/assets/legacy/selection/SELECT_*.png` | PASS visual local |
 
-La discrepancia histórica de recuentos del artículo FGA-06 queda fuera del
-runtime actual: se retiraron la galería y sus fixtures para evitar una segunda
-fuente de verdad del grafo. El juego consume exclusivamente la proyección de
-caso y la presentación de `GraphViewport`.
+Existe una discrepancia que no se ha ocultado: la prosa del artículo FGA-06
+menciona un recuento resumido de 18 nodos/26 relaciones, mientras que el HTML
+ejecutable actual de `docs/iteration-06/examples/gallery.html` contiene una
+galería más densa de 34 nodos/66 relaciones. El juego abre ahora el HTML
+ejecutable exacto, pero la cifra editorial requiere una decisión posterior.
 
 ## Hallazgos
 
@@ -101,7 +96,7 @@ caso y la presentación de `GraphViewport`.
 |---|---|---|---|---|---|---|---|---|
 | FGA-UI-001 | juego | UX/layout | P1 | `PathSelectionPage.tsx`, `CaseSelectionPage.tsx`, `styles.css` | bandas y mensajes visibles reproducidos en viewport estrecho | la lámina no parecía una pantalla completa | usar `object-fit: contain`, ocultar mensajes visuales y fijar `overflow:hidden` | FIXED + VERIFIED |
 | FGA-UI-002 | juego | correspondencia visual | P1 | `CaseSelectionPage.tsx` | Academy trae un caso técnico adicional que no está dibujado en la lámina | cuarta tarjeta fantasma o hotspot desalineado | mantenerlo accesible fuera del arte y mapear T1–T3 a las áreas visibles | FIXED + VERIFIED |
-| FGA-GRAPH-001 | juego/artículo | consistencia | P1 | snapshot histórico de FGA-06 | La antigua galería y su discrepancia fueron retiradas para dejar una única fuente de verdad | usar la proyección publicada y `GraphViewport` como fuente operativa | CLOSED |
+| FGA-GRAPH-001 | juego/artículo | consistencia | P1 | `docs/iteration-06/examples/gallery.html`, prosa FGA-06 | 18/26 en prosa frente a 34/66 en HTML | decidir cuál es la cifra editorial canónica y actualizar la fuente correspondiente | REVIEW |
 | FGA-REMOTE-001 | juego | entorno | P2 | alcance de esta ejecución | Databricks no se probó por petición explícita | no hay evidencia remota nueva | ejecutar una revisión read-only separada solo cuando se autorice | BLOCKED/OUT-OF-SCOPE |
 | FGA-E2E-001 | juego | cobertura | P2 | walkthrough actual | no se completaron 13 casos de principio a fin en esta pasada | no permite afirmar cobertura de resolución por caso | repetir walkthrough humano completo y registrar cada caso | REVIEW |
 

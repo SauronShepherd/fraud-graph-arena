@@ -17,12 +17,19 @@ def test_graph_api_returns_bounded_initial_projection(client):
     assert body["relationship_filters"] == []
 
 
-def test_workspace_starts_from_the_complete_case_dataset_without_relationships(client):
+def test_workspace_starts_from_authored_evidence_seeds(client):
     round_id = _active_t02(client)
     body = client.get(f"/api/v1/rounds/{round_id}/workspace").json()
-    assert body["graph"]["node_count"] == 20
-    assert body["graph"]["edge_count"] == 0
-    assert body["graph"]["omitted_edge_count"] == 21
+    assert {node["record_id"] for node in body["graph"]["nodes"]} == {
+        "T2-P-CIPHER-A",
+        "T2-P-CIPHER-B",
+        "T2-P-CYPHER",
+        "T2-O-ALPHA",
+        "T2-O-BETA",
+        "T2-O-GAMMA",
+        "T2-O-BAKERY",
+    }
+    assert body["graph"]["edge_count"] == 7
 
 
 def test_graph_api_rejects_non_positive_limits(client):

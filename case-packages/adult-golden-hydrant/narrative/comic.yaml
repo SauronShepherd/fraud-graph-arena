@@ -23,9 +23,6 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
-  typewriter:
-    chars_per_second: 38
-    cursor: true
 sequences:
   opening:
     sequence_id: GOLDEN_HYDRANT_OPENING
@@ -44,11 +41,9 @@ sequences:
       transcript: 'The Golden Hydrant contract arrives with a bid that shines too
         brightly. DETECTIVE: Competition is visible. Independence is not yet proven.
         PARTNER: Then we compare the bids, amendments and payments.'
-      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
-      bubbles:
       - id: a4_opening_golden_hydrant_01-detective
         speaker: DETECTIVE
         text: Competition is visible. Independence is not yet proven.
@@ -63,9 +58,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -85,9 +77,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -106,11 +95,9 @@ sequences:
       transcript: 'The procurement office has three vendors and one unusually comfortable
         winner. DETECTIVE: A preferred vendor is a lead, not a conviction. PARTNER:
         Good. The invoices still have to talk.'
-      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
-      bubbles:
       - id: a4_opening_golden_hydrant_02-detective
         speaker: DETECTIVE
         text: A preferred vendor is a lead, not a conviction.
@@ -125,9 +112,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +131,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -167,11 +148,9 @@ sequences:
       transcript: 'Subcontractors and gifts move beyond the award itself. DETECTIVE:
         The contract is the centre of the map, not the whole map. PARTNER: Follow
         the benefit without punishing the plumbing.'
-      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
-      bubbles:
       - id: a4_opening_golden_hydrant_03-detective
         speaker: DETECTIVE
         text: The contract is the centre of the map, not the whole map.
@@ -186,9 +165,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -208,9 +184,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -228,11 +201,9 @@ sequences:
       transcript: 'The case accepts a review of steering, competition and kickbacks.
         DETECTIVE: We will say who did what only when the evidence can carry it. PARTNER:
         The hydrant can wait for a proper inspection.'
-      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
-      bubbles:
       - id: a4_opening_golden_hydrant_04-detective
         speaker: DETECTIVE
         text: We will say who did what only when the evidence can carry it.
@@ -247,9 +218,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -269,9 +237,6 @@ sequences:
           x: 15
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -297,11 +262,9 @@ sequences:
           transcript: 'The supported procurement mechanism separates from ordinary
             vendor proximity. DETECTIVE: The award was steered through evidence, not
             colour. PARTNER: That is a contract worth filing.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_excellent_01-detective
             speaker: DETECTIVE
             text: The award was steered through evidence, not colour.
@@ -316,9 +279,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -338,9 +298,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -358,11 +315,9 @@ sequences:
           transcript: 'The money trail explains benefit without accusing every subcontractor.
             DETECTIVE: Control, custody and performance remain separate. PARTNER:
             The network keeps its legitimate edges.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_excellent_02-detective
             speaker: DETECTIVE
             text: Control, custody and performance remain separate.
@@ -377,9 +332,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -399,9 +351,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -419,11 +368,9 @@ sequences:
           transcript: 'The golden contract closes with a bounded receipt. DETECTIVE:
             The shine came from the mechanism. PARTNER: Not from the dog who happened
             to be nearby.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_excellent_03-detective
             speaker: DETECTIVE
             text: The shine came from the mechanism.
@@ -438,9 +385,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -460,9 +404,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -486,11 +427,9 @@ sequences:
           transcript: 'The bid pattern is credible, but the benefit route has one
             open link. DETECTIVE: We can support steering. We cannot fill the missing
             invoice. PARTNER: Leave it open and keep digging.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_partial_01-detective
             speaker: DETECTIVE
             text: We can support steering. We cannot fill the missing invoice.
@@ -505,9 +444,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -527,9 +463,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -547,11 +480,9 @@ sequences:
           transcript: 'The board preserves legitimate vendors as comparators. DETECTIVE:
             Competition requires a baseline, not a hunch. PARTNER: A clean comparator
             is a stubborn witness.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_partial_02-detective
             speaker: DETECTIVE
             text: Competition requires a baseline, not a hunch.
@@ -566,9 +497,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -588,9 +516,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -608,11 +533,9 @@ sequences:
           transcript: 'The contract closes with a precise next question. DETECTIVE:
             Partial, but no larger than the evidence. PARTNER: The hydrant remains
             golden and unresolved.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_partial_03-detective
             speaker: DETECTIVE
             text: Partial, but no larger than the evidence.
@@ -627,9 +550,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -649,9 +569,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -674,11 +591,9 @@ sequences:
           transcript: 'The first conclusion treated every vendor in the award as a
             conspirator. DETECTIVE: Procurement proximity is not steering. PARTNER:
             The contract deserves better nouns.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_failed_01-detective
             speaker: DETECTIVE
             text: Procurement proximity is not steering.
@@ -693,9 +608,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -715,9 +627,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -735,11 +644,9 @@ sequences:
           transcript: 'The graph''s density overwhelms the bid evidence. DETECTIVE:
             A busy network is not a guilty network. PARTNER: Then we return to the
             bids themselves.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_failed_02-detective
             speaker: DETECTIVE
             text: A busy network is not a guilty network.
@@ -754,9 +661,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -776,9 +680,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -796,11 +697,9 @@ sequences:
           transcript: 'The case goes cold without deleting the tender history. DETECTIVE:
             Start with competition, authorisation and benefit. PARTNER: No golden
             shortcuts.'
-          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
-          bubbles:
           - id: a4_closing_golden_hydrant_failed_03-detective
             speaker: DETECTIVE
             text: Start with competition, authorisation and benefit.
@@ -815,9 +714,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -837,9 +733,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US

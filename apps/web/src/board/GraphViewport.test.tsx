@@ -32,6 +32,15 @@ describe("GraphViewport", () => {
     expect(container.querySelectorAll(".graph-node-label[opacity=\"0\"]")).toHaveLength(300);
   });
 
+  it("uses a wider, label-on-focus layout for very dense graphs", () => {
+    const nodes = Array.from({ length: 300 }, (_, index) => ({ record_id: `N${index.toString().padStart(3, "0")}`, record_type: "PERSON_RECORD" as const, record_subtype: "", label: `Node ${index}`, source_system_id: "benchmark", provenance_ref: `r${index}`, safe_summary: "Published benchmark record." }));
+    const edges = nodes.slice(1).map((node, index) => ({ relationship_id: `E${index.toString().padStart(3, "0")}`, source_record_id: nodes[index].record_id, target_record_id: node.record_id, relationship_family: "DIRECT_SOURCE", relationship_type: "LINKED", directed: true, provenance: `e${index}`, event_time: "", player_safe_summary: "Published benchmark relationship." }));
+    const { container } = render(<GraphViewport graph={{ projection_version: "1", nodes, edges, node_count: nodes.length, edge_count: edges.length }} />);
+    expect(container.querySelector(".graph-canvas--very-dense")).not.toBeNull();
+    expect(container.querySelectorAll(".graph-node")).toHaveLength(300);
+    expect(container.querySelectorAll(".graph-node-label[opacity=\"0\"]")).toHaveLength(300);
+  });
+
   it("announces omitted graph content when the projection is partial", () => {
     render(<GraphViewport graph={{ ...graph, partial: true, omitted_node_count: 4, omitted_edge_count: 7 }} />);
     expect(screen.getByRole("status")).toHaveTextContent("Partial view · 4 nodes and 7 relationships omitted");

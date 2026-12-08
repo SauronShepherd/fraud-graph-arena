@@ -23,9 +23,6 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
-  typewriter:
-    chars_per_second: 38
-    cursor: true
 sequences:
   opening:
     sequence_id: CEO_BARKED_TWICE_OPENING
@@ -45,11 +42,9 @@ sequences:
       transcript: 'Copper Paw Tools reports a missing payment for real goods and a
         real invoice. DETECTIVE: Copper Paw Tools says a payment went missing. Real
         goods, real invoice—but the money never arrived.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_01-detective
         speaker: DETECTIVE
         text: Copper Paw Tools says a payment went missing. Real goods, real invoice—but
@@ -65,9 +60,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -86,11 +78,9 @@ sequences:
       transcript: 'Victor Hound confirms that the order and invoice were sent but
         the payment failed afterward. VICTOR HOUND: We shipped the order. We sent
         the invoice. But we haven''t been paid. Something went wrong after that.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_02-victor-hound
         speaker: VICTOR HOUND
         text: We shipped the order. We sent the invoice. But we haven't been paid.
@@ -106,9 +96,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -127,11 +114,9 @@ sequences:
         BEA BARKLEY: I''m Bea Barkley. I''m the CEO and I''m travelling all week.
         I did not authorize any exceptional payment. I didn''t even know there was
         an urgent request.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_03-bea-barkley
         speaker: BEA BARKLEY
         text: I'm Bea Barkley. I'm the CEO and I'm travelling all week. I did not
@@ -148,9 +133,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -168,11 +150,9 @@ sequences:
       transcript: 'Penny Pug followed an urgent email that appeared to come from Bea.
         PENNY PUG: I got an urgent email that looked like it was from Bea. It said
         pay today to meet a deadline. I followed our process.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_04-penny-pug
         speaker: PENNY PUG
         text: I got an urgent email that looked like it was from Bea. It said pay
@@ -188,9 +168,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -210,11 +187,9 @@ sequences:
         but use different beneficiary accounts. NARRATOR: Same numbers, different
         account. The lookalike domain and altered beneficiary account are the break
         in the trail.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_05-narrator
         speaker: NARRATOR
         text: Same numbers, different account. The lookalike domain and altered beneficiary
@@ -230,9 +205,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 34
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -251,11 +223,9 @@ sequences:
       transcript: 'The opening points to CEO impersonation, a compromised mailbox
         and invoice substitution. DETECTIVE: Looks like CEO impersonation, a compromised
         mailbox, an invoice substitution. Time to follow the facts—and the money.'
-      embedded_dialogue: true
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      art_source: illustrated-comic
+      art_variant: AUTHORED
       art_fallback: false
-      bubbles:
       - id: p2_opening_ceo_barked_twice_06-detective
         speaker: DETECTIVE
         text: Looks like CEO impersonation, a compromised mailbox, an invoice substitution.
@@ -271,9 +241,6 @@ sequences:
           x: 72
           y: 100
         style: speech
-        typewriter:
-          chars_per_second: 38
-          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -300,11 +267,9 @@ sequences:
             a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
             It was a stolen conversation. Excellent outcome: The duplicated voice
             separates from the real approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_01-detective
             speaker: DETECTIVE
             text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
@@ -319,9 +284,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -342,11 +304,9 @@ sequences:
             impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
             account. Excellent outcome: The duplicated voice separates from the real
             approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_02-detective
             speaker: DETECTIVE
             text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
@@ -362,9 +322,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -386,11 +343,9 @@ sequences:
             like a valid exception. VICTOR HOUND: We sent the real invoice, not the
             forged one. Excellent outcome: The duplicated voice separates from the
             real approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_03-bea-barkley
             speaker: BEA BARKLEY
             text: I never approved the exceptional payment.
@@ -405,9 +360,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -427,9 +379,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -449,9 +398,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -471,9 +417,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -494,11 +437,9 @@ sequences:
             domains hide the altered beneficiary account. The invoice numbers alone
             do not tell the whole story. Excellent outcome: The duplicated voice separates
             from the real approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_04-narrator
             speaker: NARRATOR
             text: Lookalike domains hide the altered beneficiary account. The invoice
@@ -514,9 +455,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -537,11 +475,9 @@ sequences:
             Nightjar Solutions. Later payments were held, returned or stopped before
             disbursement. Excellent outcome: The duplicated voice separates from the
             real approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_05-narrator
             speaker: NARRATOR
             text: The first payment reached Nightjar Solutions. Later payments were
@@ -557,9 +493,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -581,11 +514,9 @@ sequences:
             the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
             culprits. Case closed. Excellent outcome: The duplicated voice separates
             from the real approval chain.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_excellent_06-detective
             speaker: DETECTIVE
             text: CEO impersonation compromised the mailbox, forged the invoice and
@@ -603,9 +534,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -630,11 +558,9 @@ sequences:
             a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
             It was a stolen conversation. Partial outcome: The impersonation is clear,
             but the destination chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_01-detective
             speaker: DETECTIVE
             text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
@@ -649,9 +575,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -672,11 +595,9 @@ sequences:
             impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
             account. Partial outcome: The impersonation is clear, but the destination
             chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_02-detective
             speaker: DETECTIVE
             text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
@@ -692,9 +613,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -716,11 +634,9 @@ sequences:
             like a valid exception. VICTOR HOUND: We sent the real invoice, not the
             forged one. Partial outcome: The impersonation is clear, but the destination
             chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_03-bea-barkley
             speaker: BEA BARKLEY
             text: I never approved the exceptional payment.
@@ -735,9 +651,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -757,9 +670,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -779,9 +689,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -801,9 +708,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -824,11 +728,9 @@ sequences:
             domains hide the altered beneficiary account. The invoice numbers alone
             do not tell the whole story. Partial outcome: The impersonation is clear,
             but the destination chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_04-narrator
             speaker: NARRATOR
             text: Lookalike domains hide the altered beneficiary account. The invoice
@@ -844,9 +746,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -867,11 +766,9 @@ sequences:
             Nightjar Solutions. Later payments were held, returned or stopped before
             disbursement. Partial outcome: The impersonation is clear, but the destination
             chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_05-narrator
             speaker: NARRATOR
             text: The first payment reached Nightjar Solutions. Later payments were
@@ -887,9 +784,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -911,11 +805,9 @@ sequences:
             the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
             culprits. Case closed. Partial outcome: The impersonation is clear, but
             the destination chain has one open link.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_partial_06-detective
             speaker: DETECTIVE
             text: CEO impersonation compromised the mailbox, forged the invoice and
@@ -933,9 +825,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -960,11 +849,9 @@ sequences:
             a bad invoice. DETECTIVE: The pieces fit now. It wasn''t a bad invoice.
             It was a stolen conversation. Failed outcome: The first conclusion blamed
             the nearest employee for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_01-detective
             speaker: DETECTIVE
             text: The pieces fit now. It wasn't a bad invoice. It was a stolen conversation.
@@ -979,9 +866,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1002,11 +886,9 @@ sequences:
             impersonation. Ivy broke into Penny''s mailbox. Grant controlled the mule
             account. Failed outcome: The first conclusion blamed the nearest employee
             for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_02-detective
             speaker: DETECTIVE
             text: Rowan coordinated the impersonation. Ivy broke into Penny's mailbox.
@@ -1022,9 +904,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1046,11 +925,9 @@ sequences:
             like a valid exception. VICTOR HOUND: We sent the real invoice, not the
             forged one. Failed outcome: The first conclusion blamed the nearest employee
             for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_03-bea-barkley
             speaker: BEA BARKLEY
             text: I never approved the exceptional payment.
@@ -1065,9 +942,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1087,9 +961,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1109,9 +980,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1131,9 +999,6 @@ sequences:
               x: 15
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1154,11 +1019,9 @@ sequences:
             domains hide the altered beneficiary account. The invoice numbers alone
             do not tell the whole story. Failed outcome: The first conclusion blamed
             the nearest employee for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_04-narrator
             speaker: NARRATOR
             text: Lookalike domains hide the altered beneficiary account. The invoice
@@ -1174,9 +1037,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1197,11 +1057,9 @@ sequences:
             Nightjar Solutions. Later payments were held, returned or stopped before
             disbursement. Failed outcome: The first conclusion blamed the nearest
             employee for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_05-narrator
             speaker: NARRATOR
             text: The first payment reached Nightjar Solutions. Later payments were
@@ -1217,9 +1075,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 34
-              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -1241,11 +1096,9 @@ sequences:
             the money, then dispersed it. Bea, Penny, Conrad and Copper Paw were victims—not
             culprits. Case closed. Failed outcome: The first conclusion blamed the
             nearest employee for the forged instruction.'
-          embedded_dialogue: true
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          art_source: illustrated-comic
+          art_variant: AUTHORED
           art_fallback: false
-          bubbles:
           - id: p2_closing_ceo_barked_twice_failed_06-detective
             speaker: DETECTIVE
             text: CEO impersonation compromised the mailbox, forged the invoice and
@@ -1263,9 +1116,6 @@ sequences:
               x: 72
               y: 100
             style: speech
-            typewriter:
-              chars_per_second: 38
-              cursor: true
             voice:
               enabled: true
               language: en-US

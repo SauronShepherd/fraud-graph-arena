@@ -142,31 +142,13 @@ def build_web_container(settings: Settings) -> Container:
         package = package_for_round(round_service.require(round_id))
         if package is None or package.kind != "canonical":
             return authorized
-        # The playable board opens with the complete case cast visible, but
-        # relationships are knowledge the player must earn through Genie.
-        # Keep the authoritative graph available to the query/analytics
-        # services while exposing no edges in the initial board projection.
-        nodes = tuple(authorized.get("nodes", ()))[: min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)]
-        # The board starts with no authored relationships. A relationship that
-        # the player explicitly reviews is different: it is a player-created,
-        # safe discovery and should become visible without exposing the rest
-        # of the published relationship corpus.
-        discovered_edges = tuple(
-            edge
-            for edge in authorized.get("edges", ())
-            if getattr(edge, "relationship_type", "") == "PLAYER_REVIEWED_IDENTITY"
-        )
-        return {
-            **authorized,
-            "nodes": nodes,
-            "edges": discovered_edges,
-            "node_count": len(nodes),
-            "edge_count": len(discovered_edges),
-            "partial": len(nodes) < len(authorized.get("nodes", ())),
-            "omitted_node_count": max(0, len(authorized.get("nodes", ())) - len(nodes)),
-            "omitted_edge_count": max(0, len(authorized.get("edges", ())) - len(discovered_edges)),
-            "projection_version": f"{authorized.get('projection_version', 'published')}:board-initial",
+        limit = min(package.difficulty_profile.graph_node_limit, MAX_GRAPH_NODES)
+        available_ids = {
+            node.get("record_id") if isinstance(node, dict) else node.record_id
+            for node in authorized.get("nodes", ())
         }
+        seeds = tuple(record_id for record_id in package.initial_record_ids if record_id in available_ids)
+        return initial_subset(authorized, seeds=seeds or None, limit=limit, edge_limit=MAX_GRAPH_EDGES)
 
     command_repository: InvestigationCommandRepository
     if settings.round_repository == "memory":

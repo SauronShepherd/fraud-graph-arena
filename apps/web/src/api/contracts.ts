@@ -147,7 +147,6 @@ export interface Workspace {
   graph: Graph;
 }
 export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "DATABRICKS_SQL" | "GENIE";
-export type GenieQueryMode = "NORMAL" | "GRAPHFRAMES" | "ZINGG" | "GENIE";
 export interface GenieOperation {
   operation_id: string;
   command: string;
@@ -158,11 +157,6 @@ export interface GenieOperation {
   columns: string[];
   rows: Array<Record<string, unknown>>;
   error_code?: string | null;
-  intent?: { subject?: string; operation?: string } | null;
-  safety?: Record<string, unknown>;
-  provenance?: Record<string, unknown>;
-  stats?: { row_count?: number; column_count?: number; truncated?: boolean };
-  provider_request_id?: string | null;
 }
 export interface GenieQueryResponse {
   request_id: string;
@@ -171,10 +165,6 @@ export interface GenieQueryResponse {
   route: string;
   operations: GenieOperation[];
   explanation: string | null;
-  safety?: Record<string, unknown>;
-  provenance?: Record<string, unknown>;
-  credits_remaining?: number;
-  time_remaining_seconds?: number;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
 export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; status?: string; }
