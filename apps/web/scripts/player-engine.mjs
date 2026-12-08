@@ -234,7 +234,7 @@ class PlayerEngine {
       const j = Math.floor(this.random() * (i + 1));
       [captureCandidates[i], captureCandidates[j]] = [captureCandidates[j], captureCandidates[i]];
     }
-    this.captureStepIndexes = new Set(captureCandidates.slice(0, 10).map(({ index }) => index));
+    this.captureStepIndexes = new Set(captureCandidates.slice(0, 20).map(({ index }) => index));
     this.profile = PROFILES[options.profile];
     this.logDir = resolve(REPO_DIR, ".fga", "player-engine", "runs");
     mkdirSync(this.logDir, { recursive: true });
@@ -589,7 +589,7 @@ class PlayerEngine {
       await this.humanDelay("before");
       const outcome = await this.executeAction(step);
       await this.humanDelay("after");
-      const screenshot = this.options.screenshots && this.captureStepIndexes.has(this.index)
+      const screenshot = this.options.screenshots && this.screenshotCount < 10 && this.captureStepIndexes.has(this.index)
         ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0"))
         : null;
       this.publish({

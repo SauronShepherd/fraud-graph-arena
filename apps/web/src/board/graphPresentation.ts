@@ -84,42 +84,21 @@ function connectedComponents(graph: Graph): Map<string, string> {
 
 function initialPositions(graph: Graph): Map<string, { x: number; y: number }> {
   const positions = new Map<string, { x: number; y: number }>();
-  const clusters = connectedComponents(graph);
-  const groups = new Map<string, GraphNode[]>();
-  graph.nodes.forEach((node) =>
-    groups.set(clusters.get(node.record_id)!, [
-      ...(groups.get(clusters.get(node.record_id)!) ?? []),
-      node,
-    ]),
-  );
-  const groupEntries = [...groups.entries()];
-  const columns = Math.max(1, Math.ceil(Math.sqrt(groupEntries.length)));
-  const rows = Math.max(1, Math.ceil(groupEntries.length / columns));
-  const cellWidth = 1040 / columns;
-  const cellHeight = 500 / rows;
-  groupEntries.forEach(([clusterId, nodes], groupIndex) => {
-    const column = groupIndex % columns;
-    const row = Math.floor(groupIndex / columns);
-    const centerX = 40 + cellWidth * (column + .5);
-    const centerY = 60 + cellHeight * (row + .5);
-    const orbitX = Math.min(115, cellWidth * .28);
-    const orbitY = Math.min(75, cellHeight * .28);
-    const hub =
-      nodes.find((node) => hubTypes.has(node.record_type)) ?? nodes[0];
-    nodes.forEach((node, index) => {
-      if (node.record_id === hub?.record_id)
-        positions.set(node.record_id, { x: centerX, y: centerY });
-      else {
-        const angle =
-          -Math.PI / 2 +
-          ((Math.PI * 2) / Math.max(nodes.length - 1, 1)) * index;
-        positions.set(node.record_id, {
-          x: centerX + Math.cos(angle) * orbitX,
-          y: centerY + Math.sin(angle) * orbitY,
-        });
-      }
+  // Keep a deterministic minimum spacing for every node. The previous
+  // component-orbit layout collapsed large components into the same small
+  // ellipse, causing hundreds of nodes to overlap. Zoom and pan are the
+  // intended way to inspect dense graphs; the initial projection must remain
+  // legible and collision-free instead of pretending everything fits.
+  const columns = Math.max(1, Math.ceil(Math.sqrt(graph.nodes.length * 1.7)));
+  const horizontalGap = 48;
+  const verticalGap = 42;
+  const originX = 28;
+  const originY = 28;
+  graph.nodes.forEach((node, index) => {
+    positions.set(node.record_id, {
+      x: originX + (index % columns) * horizontalGap,
+      y: originY + Math.floor(index / columns) * verticalGap,
     });
-    void clusterId;
   });
   return positions;
 }
