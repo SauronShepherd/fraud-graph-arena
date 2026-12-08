@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -21,18 +20,13 @@ LAB_RESET = "$('radio-reset').addEventListener('click', () => stationChanges.cle
 LAB_RUNTIME = """function rank(){const goal=target(),graphOn=$('graph-toggle').checked,exploreOn=$('explore-toggle').checked;const lastPlayedAt=new Map(path.map((id,index)=>[id,index]));return window.FgaRadioSelector.rankRadioCandidates({songs,graph:GRAPH,policy:POLICY,currentTrackId:currentId,target:goal,lastPlayedAt,stationChanges,atMs:path.length,explorationEnabled:exploreOn,graphEnabled:graphOn}).map(item=>({...item,song:item.track}))}
 function selectNext(stationChange=false){const ranked=rank(),chosen=choose(ranked);if(!chosen)return;if(stationChange){stationChanges.set(currentId,(stationChanges.get(currentId)||0)+1);queuedId=chosen.song.id;trace.push({pressure:pressure(),target:target(),current:currentId,previous:previousId,queued:chosen.song.id,stationChange:true,stationChanges:stationChanges.get(currentId),probability:chosen.probability,factors:chosen.factors,neighbours:GRAPH.edges.filter(e=>e.source===currentId).map(e=>({id:e.target,weight:e.weight}))});renderRadio();return}previousId=currentId;currentId=queuedId||chosen.song.id;queuedId=null;path=[...path.filter(id=>id!==currentId),currentId].slice(-Number(POLICY.recent_limit));trace.push({pressure:pressure(),target:target(),current:currentId,previous:previousId,chosen:currentId,stationChange:false,probability:chosen.probability,factors:chosen.factors,neighbours:GRAPH.edges.filter(e=>e.source===previousId).map(e=>({id:e.target,weight:e.weight}))});selectedId=currentId;renderRadio()}"""
 
-def render(output: Path, *, audio_base: str | None = None) -> None:
+def render(output: Path) -> None:
     template = TEMPLATE.read_text(encoding="utf-8")
     tags = json.loads(TAGS.read_text(encoding="utf-8"))
     graph = json.loads(GRAPH.read_text(encoding="utf-8"))
     details = json.loads(DETAILS.read_text(encoding="utf-8"))
     rules = yaml.safe_load(RULES.read_text(encoding="utf-8"))
     policy = yaml.safe_load(POLICY.read_text(encoding="utf-8"))
-    if audio_base:
-        tags = deepcopy(tags)
-        base = audio_base.rstrip("/")
-        for song in tags.get("songs", []):
-            song["file"] = f"{base}/{Path(str(song.get('file', ''))).name}"
     selector_source = SELECTOR.read_text(encoding="utf-8").replace("export function rankRadioCandidates", "function rankRadioCandidates")
     selector = "(function () {\n" + selector_source + "\nwindow.FgaRadioSelector = { rankRadioCandidates };\n})();\n"
     rendered = template.replace("__FGA_RADIO_TAGS__", json.dumps(tags, ensure_ascii=False, separators=(",", ":")))
@@ -49,6 +43,5 @@ def render(output: Path, *, audio_base: str | None = None) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Render the standalone FGA radio lab.")
     parser.add_argument("--output", type=Path, default=ROOT / "apps/web/public/interactive/fga-radio-lab.html")
-    parser.add_argument("--audio-base", help="Base URL for browser audio previews in an exported demo.")
     args = parser.parse_args()
-    render(args.output, audio_base=args.audio_base)
+    render(args.output)
