@@ -360,9 +360,9 @@ h2 { margin-top: .2rem; }
 .typewriter-size-controls { display: flex; align-items: center; justify-content: flex-end; gap: .22rem; padding: 0 .8rem .1rem; color: rgba(50,34,21,.58); font: 700 .48rem ui-monospace, monospace; }
 .typewriter-size-controls button { min-width: 1.3rem; padding: .12rem .22rem; border: 1px solid rgba(74,49,26,.36); color: #4b321f; background: rgba(231,207,158,.28); cursor: pointer; font: inherit; }
 .typewriter-size-controls button:hover, .typewriter-size-controls button:focus-visible, .typewriter-size-controls button.is-active { border-color: #76501d; color: #1d130b; background: rgba(238,207,145,.65); outline: none; }
-.typewriter-engine-strip { position: absolute; top: 11%; right: -15%; display: grid; gap: .38rem; width: 13%; color: #f0d7a2; font: 700 .52rem/1.05 ui-monospace, monospace; text-transform: uppercase; }
-.typewriter-engine { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .24rem; width: 100%; padding: .3rem .28rem; border: 1px solid rgba(240,215,162,.3); color: #f0d7a2; background: rgba(15,10,7,.76); cursor: pointer; font: inherit; text-align: left; white-space: nowrap; }
-.typewriter-engine__mark { position: relative; display: block; width: 1.65rem; height: 1.65rem; flex: 0 0 1.65rem; border: 1px solid currentColor; border-radius: .18rem; background: rgba(0,0,0,.24); box-shadow: inset 0 0 0 2px rgba(0,0,0,.18), 0 0 6px rgba(0,0,0,.25); }
+.typewriter-engine-strip { position: absolute; top: 11%; right: 2%; z-index: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; width: 18%; color: #f0d7a2; font: 700 .52rem/1.05 ui-monospace, monospace; text-transform: uppercase; }
+.typewriter-engine { display: grid; grid-template-columns: 1fr; justify-items: center; gap: .18rem; width: 100%; padding: .34rem .24rem; border: 1px solid rgba(240,215,162,.3); color: #f0d7a2; background: linear-gradient(180deg, rgba(39,26,15,.9), rgba(15,10,7,.86)); cursor: pointer; font: inherit; text-align: center; white-space: nowrap; }
+.typewriter-engine__mark { position: relative; display: block; width: 2rem; height: 2rem; flex: 0 0 2rem; border: 1px solid currentColor; border-radius: .18rem; background: rgba(0,0,0,.24); box-shadow: inset 0 0 0 2px rgba(0,0,0,.18), 0 0 6px rgba(0,0,0,.25); }
 .typewriter-engine__mark i, .typewriter-engine__mark b, .typewriter-engine__mark em { position: absolute; display: block; font-style: normal; }
 .typewriter-engine__mark--graphframes i { top: .28rem; left: .28rem; width: .28rem; height: .28rem; border-radius: 50%; background: currentColor; box-shadow: .56rem .34rem 0 currentColor, .88rem -.12rem 0 currentColor, .74rem .8rem 0 currentColor; }
 .typewriter-engine__mark--graphframes b, .typewriter-engine__mark--graphframes b::before, .typewriter-engine__mark--graphframes b::after { width: .62rem; height: 1px; background: currentColor; transform-origin: left center; }
@@ -435,7 +435,7 @@ h2 { margin-top: .2rem; }
 
 /* FGA HUD refinement: integrated case plate, no score counter, and a readable
    period receiver drawn from the same brass/charcoal material language. */
-.board-hud { grid-template-columns: 22% 35.4% minmax(0, 1fr); }
+.board-hud { grid-template-columns: 22% 35.4% minmax(0, 1fr) 19%; }
 .board-hud__path { gap: .12rem; }
 .board-hud__path em { color: rgba(209,164,88,.62); font: 700 clamp(.34rem, .48vw, .52rem)/1 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
 .board-hud__stats { grid-template-columns: 1.12fr 1.2fr .9fr; background: linear-gradient(180deg, #0d0906, #050403); }
@@ -454,7 +454,7 @@ h2 { margin-top: .2rem; }
 .board-hud__metric--time-critical i b { background: #c94b35; box-shadow: 0 0 7px rgba(201,75,53,.72); }
 @keyframes board-time-alert { 0%, 100% { filter: none; } 50% { filter: brightness(1.35); } }
 
-.board-radio { position: absolute; top: 14.8%; right: 1.45%; z-index: 7; display: grid; grid-template-columns: 41% minmax(0, 1fr) 18%; grid-template-rows: auto 2.2rem auto auto; gap: .32rem .45rem; width: 11.6%; min-width: 10.5rem; padding: .48rem .55rem .5rem; border-color: #7d5422; background: linear-gradient(155deg, #2a1a0d, #0a0704 76%); box-shadow: inset 0 0 0 1px rgba(232,184,93,.14), inset 0 0 1.1rem rgba(0,0,0,.62), 0 5px 16px rgba(0,0,0,.72); }
+.board-radio { position: relative; top: auto; right: auto; z-index: 7; grid-column: 4; grid-row: 1; display: grid; grid-template-columns: 27% minmax(0, 1fr) 16%; grid-template-rows: auto 2.35rem auto auto; align-self: stretch; min-width: 0; width: auto; height: 100%; gap: .28rem .4rem; padding: .42rem .5rem .44rem; border: 1px solid #7d5422; border-radius: .2rem; color: #d9b36b; background: linear-gradient(155deg, #2a1a0d, #0a0704 76%); box-shadow: inset 0 0 0 1px rgba(232,184,93,.14), inset 0 0 1.1rem rgba(0,0,0,.62), 0 5px 16px rgba(0,0,0,.72); }
 .board-radio__topline { grid-column: 1 / -1; display: flex; align-items: center; gap: .35rem; padding-bottom: .18rem; border-bottom: 1px solid rgba(182,135,68,.3); color: #b98c4b; font: 700 .48rem/1 ui-monospace, monospace; letter-spacing: .1em; }
 .board-radio__topline small { margin-left: auto; color: #826133; font-size: .4rem; }
 .board-radio__pilot { width: .36rem; height: .36rem; border: 1px solid #70481d; border-radius: 50%; background: #28180b; }
@@ -483,7 +483,7 @@ h2 { margin-top: .2rem; }
 .board-radio--tuning .board-radio__knob i { animation: knob-turn 700ms ease-in-out infinite alternate; }
 @keyframes knob-turn { from { transform: translateY(-18%) rotate(-22deg); } to { transform: translateY(-18%) rotate(32deg); } }
 .board-radio__label { grid-column: 2 / -1; font-size: clamp(.56rem, .62vw, .72rem); line-height: 1.15; letter-spacing: .06em; }
-.board-radio__label strong { font-size: clamp(.7rem, .82vw, .96rem); }
+.board-radio__label strong { overflow: hidden; display: block; font-size: clamp(.7rem, .82vw, .96rem); text-overflow: ellipsis; white-space: nowrap; }
 .board-radio__label em { overflow: hidden; color: #d2a24d; font-size: clamp(.48rem, .52vw, .62rem); text-overflow: ellipsis; white-space: nowrap; }
 .board-radio__message--error { color: #d66b4b; }
 .board-radio__message--catalog { color: #c2a878; }
@@ -491,7 +491,8 @@ h2 { margin-top: .2rem; }
 .board-radio__control { flex: 1; min-width: 2.2rem; height: 1.35rem; font-size: .62rem; }
 
 @media (max-width: 900px) {
-  .board-radio { min-width: 8.5rem; }
+  .board-hud { grid-template-columns: 19% 33% minmax(0, 1fr) 25%; }
+  .board-radio { padding-inline: .3rem; }
   .board-radio__label small, .board-radio__tuning span { display: none; }
 }
 .launch-gate { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 2rem; background: #000; }
