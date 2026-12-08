@@ -38,6 +38,24 @@ describe("GenieTypewriter query modes", () => {
     expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeDisabled();
   });
 
+  it("disables engines that exceed the available time", () => {
+    render(<GenieTypewriter workspace={workspace} timeRemainingSeconds={60} />);
+
+    expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeDisabled();
+  });
+
+  it("routes branded local modes to the configured Lakebase boundary", async () => {
+    api.runGenieQuery.mockResolvedValue(completed);
+    render(<GenieTypewriter workspace={workspace} queryTarget="LAKEBASE" />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Genie command" }), { target: { value: "List relationships" } });
+    fireEvent.click(screen.getByRole("button", { name: "Run Genie command" }));
+
+    await waitFor(() => expect(api.runGenieQuery).toHaveBeenCalledWith("round-mode-test", { question: "List relationships", target: "LAKEBASE", mode: "GRAPHFRAMES" }, expect.any(AbortSignal)));
+  });
+
   it("sends the selected remote Genie mode and charges only completed responses", async () => {
     api.runGenieQuery.mockResolvedValue(completed);
     const onCommandCost = vi.fn();

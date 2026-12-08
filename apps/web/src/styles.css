@@ -347,13 +347,13 @@ h2 { margin-top: .2rem; }
 .typewriter-roll__brand { color: #2f2117; }
 .typewriter-roll__hint { margin-left: .55rem; color: #6f5638; font-size: .5rem; }
 .typewriter-roll__status { color: #5a4025; }
-.typewriter-feed { display: grid; align-content: end; gap: .22rem; min-height: 0; padding: .25rem .8rem .35rem; overflow: hidden; font: 600 clamp(.5rem, .8vw, .82rem)/1.22 ui-monospace, monospace; }
+.typewriter-feed { display: grid; align-content: end; gap: .22rem; min-height: 0; padding: .25rem .8rem .35rem; overflow: auto; scrollbar-width: thin; font: 600 clamp(.5rem, .8vw, .82rem)/1.22 ui-monospace, monospace; }
 .typewriter-feed__empty { margin: 0; color: rgba(50,34,21,.58); font-style: italic; }
 .typewriter-line { min-width: 0; padding: .18rem .35rem; border-left: 3px solid #2a2119; background: rgba(255,255,255,.16); }
 .typewriter-line__command { display: flex; align-items: baseline; gap: .3rem; min-width: 0; }
 .typewriter-line__command strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .typewriter-line__command small { margin-left: auto; font-size: .52rem; opacity: .7; }
-.typewriter-line p { overflow: hidden; margin: .08rem 0 0; text-overflow: ellipsis; white-space: nowrap; }
+.typewriter-line p { overflow-wrap: anywhere; margin: .08rem 0 0; }
 .typewriter-line--normal { border-color: #211b15; color: #18130f; }
 .typewriter-line--graphframes { border-color: #2b67a0; color: #214e80; }
 .typewriter-line--zingg { border-color: #7132a0; color: #5b267d; }

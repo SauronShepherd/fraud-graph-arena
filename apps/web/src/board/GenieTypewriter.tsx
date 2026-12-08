@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { runGenieQuery } from "../api/client";
-import type { GenieQueryResponse, Workspace } from "../api/contracts";
+import type { GenieExecutionTarget, GenieQueryResponse, Workspace } from "../api/contracts";
 import { BOARD_ENGINE_MODES, boardEngineMode, type BoardEngineId } from "./engineModes";
 
 export type ConsoleKind = "normal" | "graphframes" | "zingg" | "genie";
@@ -41,16 +41,20 @@ function readConsoleLines(roundId: string): ConsoleLine[] {
 }
 
 function compactOperation(response: GenieQueryResponse): string {
-  const operation = response.operations[response.operations.length - 1];
-  if (!operation) return response.explanation || response.status;
-  const row = operation.rows[0];
-  const rowSummary = row ? Object.entries(row).map(([key, value]) => `${key}=${String(value)}`).join(" · ") : "no rows";
-  const provider = String(operation.provenance?.provider ?? operation.backend);
-  const execution = operation.provenance?.actual_engine_run === false ? "fallback" : provider;
-  if (operation.explanation && operation.rows.length === 0) return `${operation.explanation} · ${execution}`;
-  return operation.explanation
-    ? `${operation.explanation} · ${rowSummary} · ${execution}`
-    : `${operation.status} · ${operation.route} · ${rowSummary}`;
+  if (!response.operations.length) return response.explanation || response.status;
+  const summaries = response.operations.map((operation, index) => {
+    const row = operation.rows[0];
+    const rowSummary = row ? Object.entries(row).map(([key, value]) => `${key}=${String(value)}`).join(" · ") : "no rows";
+    const provider = String(operation.provenance?.provider ?? operation.backend);
+    const execution = operation.provenance?.actual_engine_run === false ? "fallback" : provider;
+    const detail = operation.explanation && operation.rows.length === 0
+      ? operation.explanation
+      : operation.explanation
+        ? `${operation.explanation} · ${rowSummary}`
+        : `${operation.status} · ${operation.route} · ${rowSummary}`;
+    return `${response.operations.length > 1 ? `#${index + 1} ` : ""}${detail} · ${execution}`;
+  });
+  return summaries.join(" | ");
 }
 
 const NOT_UNDERSTOOD_MESSAGES = [
@@ -81,6 +85,8 @@ interface GenieTypewriterProps {
   onRelationshipsReveal?(rows: Record<string, unknown>[]): void;
   onCommandCost?(kind: ConsoleKind, credits: number, minutes: number): void;
   creditsRemaining?: number;
+  timeRemainingSeconds?: number;
+  queryTarget?: Exclude<GenieExecutionTarget, "AUTO" | "GENIE">;
 }
 
 function localCommand(command: string): { kind: ConsoleKind; output: string; status: string; action?: "node" | "edge" | "fraud" | "claim" | "clear"; id?: string } | null {
@@ -95,7 +101,7 @@ function localCommand(command: string): { kind: ConsoleKind; output: string; sta
   return null;
 }
 
-export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost, creditsRemaining }: GenieTypewriterProps) {
+export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost, creditsRemaining, timeRemainingSeconds, queryTarget = "LOCAL" }: GenieTypewriterProps) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -105,10 +111,16 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
   const [printedLength, setPrintedLength] = useState<number | null>(null);
   const requestAbort = useRef<AbortController | null>(null);
   const availableCredits = creditsRemaining ?? workspace.round.money_remaining ?? workspace.round.credits_remaining;
+  const availableSeconds = timeRemainingSeconds ?? workspace.round.time_remaining_seconds;
   const selectedMode = boardEngineMode(mode);
+  const executionHint = mode === "genie"
+    ? "REMOTE PROVIDER OPTIONAL"
+    : queryTarget === "LAKEBASE" ? "LAKEBASE PUBLISHED DATA" : "LOCAL CASE RUNTIME";
+  const insufficientCredits = availableCredits < selectedMode.cost;
+  const insufficientTime = availableSeconds !== undefined && availableSeconds < selectedMode.minutes * 60;
   const paidQueryUnavailable = question.trim().length > 0
     && localCommand(question) === null
-    && availableCredits < selectedMode.cost;
+    && (insufficientCredits || insufficientTime);
   const appendLine = (line: ConsoleLineInput) => setLines((current) => [...current, {
     ...line,
     id: `${workspace.round.id}-${Date.now()}-${current.length}`,
@@ -156,14 +168,15 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
         setQuestion("");
         return;
       }
-      if (availableCredits < selectedMode.cost) {
-        appendLine({ kind: "normal", command, output: `Not enough credits for ${selectedMode.label}. Choose an affordable engine or use a local board command.`, status: "INSUFFICIENT_CREDITS" });
+      if (insufficientCredits || insufficientTime) {
+        const reason = insufficientCredits ? "Not enough credits" : "Not enough time";
+        appendLine({ kind: "normal", command, output: `${reason} for ${selectedMode.label}. Choose an affordable engine or use a local board command.`, status: availableCredits < selectedMode.cost ? "INSUFFICIENT_CREDITS" : "INSUFFICIENT_TIME" });
         setQuestion("");
         return;
       }
       const controller = new AbortController();
       requestAbort.current = controller;
-      const response = await runGenieQuery(workspace.round.id, { question: command, target: mode === "genie" ? "GENIE" : "LOCAL", mode: selectedMode.api }, controller.signal);
+      const response = await runGenieQuery(workspace.round.id, { question: command, target: mode === "genie" ? "GENIE" : queryTarget, mode: selectedMode.api }, controller.signal);
       const completedRelationships = response.operations
         .filter((operation) => operation.status.toUpperCase() === "COMPLETED" && operation.intent?.subject === "RELATIONSHIPS")
         .flatMap((operation) => operation.rows);
@@ -192,20 +205,21 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
     <section className="typewriter" aria-labelledby="typewriter-title">
       <div className={`typewriter-roll typewriter-roll--${fontSize}`}>
         <div className="typewriter-roll__header">
-          <div><span className="typewriter-roll__brand">GENIE INTERPRETER</span><span className="typewriter-roll__hint">{mode === "genie" ? "REMOTE PROVIDER OPTIONAL" : "LOCAL CASE RUNTIME"}</span></div>
+          <div><span className="typewriter-roll__brand">GENIE INTERPRETER</span><span className="typewriter-roll__hint">{executionHint}</span></div>
           <span className="typewriter-roll__status" role="status">{busy ? "PROCESSING" : feedback || "READY"}</span>
         </div>
-        <div className="typewriter-feed" aria-live="off" aria-busy={busy}>
+        <div className="typewriter-feed" aria-busy={busy}>
           {lines.length ? lines.map((line) => <article className={`typewriter-line typewriter-line--${line.kind}`} key={line.id}>
             <div className="typewriter-line__command"><span aria-hidden="true">›</span><strong>{line.command}</strong><small>{line.status}</small></div>
             <p>{line === lines[lines.length - 1] && printedLength !== null ? line.output.slice(0, printedLength) : line.output}</p>
           </article>) : <p className="typewriter-feed__empty">Type a bounded question. The interpreter will print the receipt here.</p>}
         </div>
+        <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{lines[lines.length - 1]?.output ?? ""}</p>
         <form className="typewriter-prompt" onSubmit={(event) => void submit(event)}>
           <label htmlFor="genie-command">Genie command</label>
           <span aria-hidden="true">›</span>
-          <input id="genie-command" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a published record or relationship…" autoComplete="off" />
-          <button type="submit" aria-label="Run Genie command" disabled={busy || !question.trim() || paidQueryUnavailable} title={paidQueryUnavailable ? "Insufficient credits for the selected engine" : undefined}>{busy ? "Typing…" : "Run"}</button>
+          <input id="genie-command" value={question} maxLength={4000} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a published record or relationship…" autoComplete="off" />
+          <button type="submit" aria-label="Run Genie command" disabled={busy || !question.trim() || paidQueryUnavailable} title={paidQueryUnavailable ? insufficientCredits ? "Insufficient credits for the selected engine" : "Insufficient time for the selected engine" : undefined}>{busy ? "Typing…" : "Run"}</button>
         </form>
         <div className="typewriter-size-controls" aria-label="Typewriter text size">
           <span>TEXT</span>
@@ -214,9 +228,9 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
         </div>
       </div>
       <div className="typewriter-engine-strip" id="typewriter-title" aria-label="Query engine">
-        {QUERY_MODES.map((item) => <button key={item.id} type="button" className={`typewriter-engine typewriter-engine--${item.id}${mode === item.id ? " is-active" : ""}`} aria-pressed={mode === item.id} aria-label={`${item.label}, ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes}m`} disabled={availableCredits < item.cost} title={`${item.label}: ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes} minute${item.minutes === 1 ? "" : "s"}. Includes ${item.includes}.${availableCredits < item.cost ? " Insufficient credits." : ""}`} onClick={() => setMode(item.id)}>
+        {QUERY_MODES.map((item) => { const itemInsufficientCredits = availableCredits < item.cost; const itemInsufficientTime = availableSeconds !== undefined && availableSeconds < item.minutes * 60; return <button key={item.id} type="button" className={`typewriter-engine typewriter-engine--${item.id}${mode === item.id ? " is-active" : ""}`} aria-pressed={mode === item.id} aria-label={`${item.label}, ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes}m`} disabled={itemInsufficientCredits || itemInsufficientTime} title={`${item.label}: ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes} minute${item.minutes === 1 ? "" : "s"}. Includes ${item.includes}.${itemInsufficientCredits ? " Insufficient credits." : itemInsufficientTime ? " Insufficient time." : ""}`} onClick={() => setMode(item.id)}>
           <span className={`typewriter-engine__mark typewriter-engine__mark--${item.id}`} aria-hidden="true"><i /><b /><em /></span><span className="sr-only">{item.label}</span><small>{item.cost} coin{item.cost === 1 ? "" : "s"} · {item.minutes}m</small>
-        </button>)}
+        </button>; })}
       </div>
       <GenieConsoleContext.Provider value={appendLine}>
         <div className="typewriter-actions">{children}</div>

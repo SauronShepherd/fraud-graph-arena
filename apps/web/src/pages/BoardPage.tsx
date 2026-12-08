@@ -504,6 +504,7 @@ export function BoardPage() {
           aria-label="Genie typewriter"
         >
           <GenieTypewriter
+            key={workspace.round.id}
             workspace={workspace}
             onNodeSelect={selectNodeByCommand}
             onEdgeSelect={selectEdgeByCommand}
@@ -516,6 +517,7 @@ export function BoardPage() {
             onRelationshipsReveal={revealRelationships}
             onCommandCost={applyCommandCost}
             creditsRemaining={credits}
+            timeRemainingSeconds={timeRemaining}
           >
             <p className="typewriter-command-help">
               LOCAL BOARD COMMANDS · INSPECT NODE &lt;id&gt; · INSPECT EDGE

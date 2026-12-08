@@ -44,6 +44,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers
     });
   } catch (cause) {
+    if (init?.signal?.aborted || (cause instanceof DOMException && cause.name === "AbortError")) {
+      throw cause;
+    }
     recordFrontendError({ kind: "api", path, status: 503, code: "BACKEND_UNAVAILABLE", error_type: cause instanceof Error ? cause.name : "NetworkError" });
     throw new ApiProblem({
       type: "https://fraud-graph-arena.invalid/problems/backend-unavailable",
