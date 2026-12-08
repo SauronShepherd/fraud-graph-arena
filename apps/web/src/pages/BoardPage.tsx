@@ -318,29 +318,27 @@ export function BoardPage() {
     );
   const revealRelationships = (rows: Record<string, unknown>[]) => {
     const revealed = rows.flatMap((row) => {
-      const relationshipId = String(
-        row.relationship_id ?? row.relationshipId ?? "",
-      );
-      const source = String(row.source_record_id ?? row.sourceRecordId ?? "");
-      const target = String(row.target_record_id ?? row.targetRecordId ?? "");
-      if (!relationshipId || !source || !target) return [];
+      const readText = (value: unknown, fallback: string, maxLength = 200) => {
+        if (value === undefined || value === null) return fallback;
+        if (typeof value !== "string" && typeof value !== "number") return "";
+        const text = String(value).trim();
+        return text.length > 0 && text.length <= maxLength ? text : "";
+      };
+      const relationshipId = readText(row.relationship_id ?? row.relationshipId, "");
+      const source = readText(row.source_record_id ?? row.sourceRecordId, "");
+      const target = readText(row.target_record_id ?? row.targetRecordId, "");
+      if (!relationshipId || !source || !target || source === target) return [];
       return [
         {
           relationship_id: relationshipId,
           source_record_id: source,
           target_record_id: target,
-          relationship_family: String(
-            row.relationship_family ?? "QUERY_RESULT",
-          ),
-          relationship_type: String(
-            row.relationship_type ?? "DISCOVERED_RELATIONSHIP",
-          ),
+          relationship_family: readText(row.relationship_family, "QUERY_RESULT"),
+          relationship_type: readText(row.relationship_type, "DISCOVERED_RELATIONSHIP"),
           directed: String(row.directed ?? "true") !== "false",
-          provenance: String(row.provenance ?? "Genie query"),
-          event_time: String(row.event_time ?? ""),
-          player_safe_summary: String(
-            row.player_safe_summary ?? "Relationship revealed by Genie.",
-          ),
+          provenance: readText(row.provenance, "Genie query", 500),
+          event_time: readText(row.event_time, "", 80),
+          player_safe_summary: readText(row.player_safe_summary, "Relationship revealed by Genie.", 500),
         },
       ];
     });
@@ -372,6 +370,10 @@ export function BoardPage() {
       ),
     );
     setLocalTimeRemaining((value) => Math.max(0, value - minutes * 60));
+  };
+  const applyCommandBalance = (nextCredits: number, nextTime: number) => {
+    setLocalMoneyRemaining(nextCredits);
+    setLocalTimeRemaining(nextTime);
   };
 
   return (
@@ -516,6 +518,7 @@ export function BoardPage() {
             }}
             onRelationshipsReveal={revealRelationships}
             onCommandCost={applyCommandCost}
+            onBalanceUpdate={applyCommandBalance}
             creditsRemaining={credits}
             timeRemainingSeconds={timeRemaining}
             queryTarget="LAKEBASE"

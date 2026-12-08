@@ -10,6 +10,7 @@ export type ConsoleLineInput = Omit<ConsoleLine, "id">;
 export const QUERY_MODES = BOARD_ENGINE_MODES;
 
 const MAX_CONSOLE_LINES = 200;
+const CONSOLE_STORAGE_VERSION = 1;
 
 const GenieConsoleContext = createContext<((line: ConsoleLineInput) => void) | null>(null);
 
@@ -27,8 +28,8 @@ function readConsoleLines(roundId: string): ConsoleLine[] {
       ?? globalThis.sessionStorage?.getItem(consoleStorageKey(roundId));
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const validLines = parsed.filter((line): line is ConsoleLine => Boolean(line) && typeof line === "object"
+    const storedLines = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === "object" && "version" in parsed && (parsed as { version?: unknown }).version === CONSOLE_STORAGE_VERSION && Array.isArray((parsed as { lines?: unknown }).lines) ? (parsed as unknown as { lines: unknown[] }).lines : []);
+    const validLines = storedLines.filter((line): line is ConsoleLine => Boolean(line) && typeof line === "object"
       && typeof (line as ConsoleLine).id === "string"
       && ["normal", "graphframes", "zingg", "genie"].includes((line as ConsoleLine).kind)
       && typeof (line as ConsoleLine).command === "string"
@@ -84,6 +85,7 @@ interface GenieTypewriterProps {
   onClearSelection?(): void;
   onRelationshipsReveal?(rows: Record<string, unknown>[]): void;
   onCommandCost?(kind: ConsoleKind, credits: number, minutes: number): void;
+  onBalanceUpdate?(credits: number, timeRemainingSeconds: number): void;
   creditsRemaining?: number;
   timeRemainingSeconds?: number;
   queryTarget?: Exclude<GenieExecutionTarget, "AUTO" | "GENIE">;
@@ -101,10 +103,9 @@ function localCommand(command: string): { kind: ConsoleKind; output: string; sta
   return null;
 }
 
-export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost, creditsRemaining, timeRemainingSeconds, queryTarget = "LOCAL" }: GenieTypewriterProps) {
+export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelect, onFraudSelect, onClaimSelect, onClearSelection, onRelationshipsReveal, onCommandCost, onBalanceUpdate, creditsRemaining, timeRemainingSeconds, queryTarget = "LOCAL" }: GenieTypewriterProps) {
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
-  const [feedback, setFeedback] = useState("");
   const [lines, setLines] = useState<ConsoleLine[]>(() => readConsoleLines(workspace.round.id));
   const [fontSize, setFontSize] = useState<"small" | "medium" | "large">("medium");
   const [mode, setMode] = useState<BoardEngineId>("graphframes");
@@ -141,7 +142,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
 
   useEffect(() => {
     try {
-      globalThis.localStorage?.setItem(consoleStorageKey(workspace.round.id), JSON.stringify(lines.slice(-MAX_CONSOLE_LINES)));
+      globalThis.localStorage?.setItem(consoleStorageKey(workspace.round.id), JSON.stringify({ version: CONSOLE_STORAGE_VERSION, lines: lines.slice(-MAX_CONSOLE_LINES) }));
     } catch {
       // The console is still useful when storage is unavailable.
     }
@@ -154,7 +155,6 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
     const command = question.trim();
     if (!command || busy) return;
     setBusy(true);
-    setFeedback("");
     try {
       const local = localCommand(command);
       if (local) {
@@ -181,6 +181,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
         .filter((operation) => operation.status.toUpperCase() === "COMPLETED" && operation.intent?.subject === "RELATIONSHIPS")
         .flatMap((operation) => operation.rows);
       if (completedRelationships.length) onRelationshipsReveal?.(completedRelationships);
+      if (response.credits_remaining !== undefined && response.time_remaining_seconds !== undefined) onBalanceUpdate?.(response.credits_remaining, response.time_remaining_seconds);
       const kind = selectedMode.id;
       const completed = response.status.toUpperCase() === "COMPLETED";
       appendLine({
@@ -189,7 +190,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
         output: completed ? compactOperation(response) : narrativeFailure(response.status),
         status: completed ? response.status : response.status,
       });
-      if (completed) onCommandCost?.(kind, selectedMode.cost, selectedMode.minutes);
+      if (completed && response.credits_remaining === undefined) onCommandCost?.(kind, selectedMode.cost, selectedMode.minutes);
       setQuestion("");
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;
@@ -206,7 +207,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
       <div className={`typewriter-roll typewriter-roll--${fontSize}`}>
         <div className="typewriter-roll__header">
           <div><span className="typewriter-roll__brand">GENIE INTERPRETER</span><span className="typewriter-roll__hint">{executionHint}</span></div>
-          <span className="typewriter-roll__status" role="status">{busy ? "PROCESSING" : feedback || "READY"}</span>
+          <span className="typewriter-roll__status" role="status">{busy ? "PROCESSING" : "READY"}</span>
         </div>
         <div className="typewriter-feed" aria-busy={busy}>
           {lines.length ? lines.map((line) => <article className={`typewriter-line typewriter-line--${line.kind}`} key={line.id}>
@@ -219,7 +220,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
           <label htmlFor="genie-command">Genie command</label>
           <span aria-hidden="true">›</span>
           <input id="genie-command" value={question} maxLength={4000} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about a published record or relationship…" autoComplete="off" />
-          <button type="submit" aria-label="Run Genie command" disabled={busy || !question.trim() || paidQueryUnavailable} title={paidQueryUnavailable ? insufficientCredits ? "Insufficient credits for the selected engine" : "Insufficient time for the selected engine" : undefined}>{busy ? "Typing…" : "Run"}</button>
+          {busy ? <button type="button" aria-label="Cancel Genie command" onClick={() => requestAbort.current?.abort()}>Cancel</button> : <button type="submit" aria-label="Run Genie command" disabled={!question.trim() || paidQueryUnavailable} title={paidQueryUnavailable ? insufficientCredits ? "Insufficient credits for the selected engine" : "Insufficient time for the selected engine" : undefined}>Run</button>}
         </form>
         <div className="typewriter-size-controls" aria-label="Typewriter text size">
           <span>TEXT</span>

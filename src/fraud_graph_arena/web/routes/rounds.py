@@ -98,7 +98,10 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
     request_hash = request.app.state.container.economy.request_hash({"action": "GENIE_QUERY", "question": payload.question, "target": payload.target, "mode": payload.mode})
     reservation = request.app.state.container.economy.reserve(round_id, "GENIE_QUERY", idempotency_key, request_hash, cost=cost, minutes=minutes)
     if not reservation.created and reservation.replay_json:
-        return GenieQueryResponse.model_validate(json.loads(reservation.replay_json))
+        replay = json.loads(reservation.replay_json)
+        current = request.app.state.container.rounds.require(round_id)
+        replay.update(credits_remaining=current.credits_remaining, time_remaining_seconds=current.time_remaining_seconds)
+        return GenieQueryResponse.model_validate(replay)
     recorder = request.app.state.observability
     try:
         with recorder.bind(round_id=round_id, path_id=str(round_.path_id), case_id=round_.case_id):
@@ -113,7 +116,10 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
         serialize=lambda value: json.dumps(value.to_dict(), ensure_ascii=False),
         refund=not successful,
     )
-    return GenieQueryResponse.model_validate(result.to_dict())
+    current = request.app.state.container.rounds.require(round_id)
+    response = result.to_dict()
+    response.update(credits_remaining=current.credits_remaining, time_remaining_seconds=current.time_remaining_seconds)
+    return GenieQueryResponse.model_validate(response)
 
 
 @router.get("/{round_id}/investigations/history", response_model=InvestigationCommandListResponse)

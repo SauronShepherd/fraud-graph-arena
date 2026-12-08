@@ -166,6 +166,8 @@ class GenieQueryResponse(ApiModel):
     explanation: str | None = None
     safety: dict[str, Any]
     provenance: dict[str, Any]
+    credits_remaining: int | None = Field(default=None, ge=0)
+    time_remaining_seconds: int | None = Field(default=None, ge=0)
 
 
 class ComicPageResponse(ApiModel):

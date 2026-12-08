@@ -188,6 +188,8 @@ export interface GenieQueryResponse {
   explanation: string | null;
   safety?: Record<string, unknown>;
   provenance?: Record<string, unknown>;
+  credits_remaining?: number;
+  time_remaining_seconds?: number;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
 export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; status?: string; }
