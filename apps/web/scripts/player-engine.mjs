@@ -354,6 +354,8 @@ class PlayerEngine {
 
   async captureScreenshot(label = "manual") {
     if (!this.page) throw new Error("Chrome is not available for screenshots.");
+    const url = this.page.url();
+    if (/\/paths(?:\/|$)/i.test(url)) return null;
     this.screenshotCount += 1;
     const safeLabel = String(label).replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "") || "capture";
     const filename = String(this.screenshotCount).padStart(4, "0") + "-" + safeLabel + ".png";
