@@ -440,6 +440,15 @@ export function BoardPage() {
               <span className="board-hud__metric-note">CREDITS AVAILABLE</span>
             </div>
           </div>
+          <BoardRadio
+            manager={radioAudio}
+            pressure={{
+              coinsLeft: credits ?? 0,
+              coinsStart: localMoneyStart ?? credits ?? 0,
+              timeLeftSeconds: timeRemaining,
+              timeStartSeconds: localTimeStart,
+            }}
+          />
         </header>
         <section
           className="board-graph-region"
@@ -491,15 +500,6 @@ export function BoardPage() {
             />
           </aside>
         </section>
-        <BoardRadio
-          manager={radioAudio}
-          pressure={{
-            coinsLeft: credits ?? 0,
-            coinsStart: localMoneyStart ?? credits ?? 0,
-            timeLeftSeconds: timeRemaining,
-            timeStartSeconds: localTimeStart,
-          }}
-        />
         <section
           className="board-typewriter-region"
           data-region="TYPEWRITER_CONTROLS"

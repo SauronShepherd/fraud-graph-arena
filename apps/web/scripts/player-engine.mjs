@@ -427,7 +427,7 @@ class PlayerEngine {
     }
     if (action === "click") {
       const locator = targetLocator(this.page, step.target);
-      const activeLocator = step.first ? locator.first() : locator;
+      const activeLocator = locator.first();
       await this.moveTo(activeLocator);
       await this.humanDelay("before");
       await activeLocator.click({ delay: Math.round(80 * SPEEDS[this.options.speed]), force: Boolean(step.force) });
@@ -484,6 +484,8 @@ class PlayerEngine {
       await claim.waitFor({ state: "visible", timeout: 15000 });
       const claimId = (await claim.textContent())?.trim();
       if (!claimId) throw new Error("The case exposes no player-facing evidence claim.");
+      const closeInvestigation = this.page.locator(".board-investigator-modal__close").first();
+      if (await closeInvestigation.count()) await closeInvestigation.click();
       const input = this.page.locator("#genie-command");
       await input.click();
       await input.type(`USE CLAIM ${claimId}`, { delay: Math.round(this.profile.type * SPEEDS[this.options.speed]) });
@@ -535,7 +537,7 @@ class PlayerEngine {
     }
     if (action === "wait_for") {
       const locator = targetLocator(this.page, step.target);
-      const activeLocator = step.first ? locator.first() : locator;
+      const activeLocator = locator.first();
       await activeLocator.waitFor({
         state: step.state || "visible",
         timeout: Number(step.timeout || 15000),

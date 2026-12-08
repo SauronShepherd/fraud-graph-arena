@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 
 test("the opening comic can be skipped cleanly and reaches the board", async ({ page }) => {
   await page.goto("/paths");

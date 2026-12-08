@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 
 import { PATHS, assertNoScroll, openCase, submitFirstEvidence } from "./current-game";
 

@@ -60,6 +60,41 @@ def main() -> None:
                               safe_summary = EXCLUDED.safe_summary
                 """
             )
+            cursor.executemany(
+                """
+                INSERT INTO fga_genie.records
+                    (case_id, case_version, publication_id, profile_code, record_id,
+                     record_type, display_label, safe_summary, snapshot_version)
+                VALUES ('CASE_0042', 'V1', 'pub-smoke', 'PUBLIC', %s, %s, %s, %s, 'snapshot-smoke')
+                ON CONFLICT (case_id, case_version, publication_id, record_id)
+                DO UPDATE SET record_type = EXCLUDED.record_type,
+                              display_label = EXCLUDED.display_label,
+                              safe_summary = EXCLUDED.safe_summary
+                """,
+                [
+                    ("record-001", "ACCOUNT", "Northwind account", "Published account record for demonstration."),
+                    ("record-002", "TRANSACTION", "Invoice transaction", "Published transaction record for demonstration."),
+                    ("record-003", "DEVICE", "Review device", "Published device record for demonstration."),
+                ],
+            )
+            cursor.executemany(
+                """
+                INSERT INTO fga_genie.relationships
+                    (case_id, case_version, publication_id, profile_code, relationship_id,
+                     relationship_family, relationship_type, source_record_id, target_record_id,
+                     safe_summary, snapshot_version)
+                VALUES ('CASE_0042', 'V1', 'pub-smoke', 'PUBLIC', %s, 'ASSOCIATION', %s, %s, %s, %s, 'snapshot-smoke')
+                ON CONFLICT (case_id, case_version, publication_id, relationship_id)
+                DO UPDATE SET relationship_type = EXCLUDED.relationship_type,
+                              source_record_id = EXCLUDED.source_record_id,
+                              target_record_id = EXCLUDED.target_record_id,
+                              safe_summary = EXCLUDED.safe_summary
+                """,
+                [
+                    ("relationship-001", "ACCOUNT_TO_TRANSACTION", "record-001", "record-002", "Published account-to-transaction association."),
+                    ("relationship-002", "TRANSACTION_TO_DEVICE", "record-002", "record-003", "Published transaction-to-device association."),
+                ],
+            )
             cursor.execute(
                 """
                 INSERT INTO fga_genie.record_attributes
@@ -70,6 +105,21 @@ def main() -> None:
                 ON CONFLICT (case_id, case_version, publication_id, record_id, attribute_name, ordinal)
                 DO UPDATE SET string_value = EXCLUDED.string_value
                 """
+            )
+            cursor.executemany(
+                """
+                INSERT INTO fga_genie.record_attributes
+                    (case_id, case_version, publication_id, record_id, attribute_name,
+                     attribute_type, string_value, snapshot_version)
+                VALUES ('CASE_0042', 'V1', 'pub-smoke', %s, %s, 'TEXT', %s, 'snapshot-smoke')
+                ON CONFLICT (case_id, case_version, publication_id, record_id, attribute_name, ordinal)
+                DO UPDATE SET string_value = EXCLUDED.string_value
+                """,
+                [
+                    ("record-001", "region", "EU"),
+                    ("record-002", "channel", "invoice"),
+                    ("record-003", "status", "review"),
+                ],
             )
             cursor.execute(
                 "SELECT count(*) FROM fga_genie.fraud_case_records WHERE case_id = %s AND case_version = %s",

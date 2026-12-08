@@ -19,6 +19,14 @@ interface Props {
 const COMIC_SHEET_FRAME_COUNT = 6;
 const COMIC_PACING_FACTOR = 1.22;
 
+function staticComicSheetSource(pageId: string, kind: ComicSequence["kind"], index: number): string | null {
+  const match = pageId.match(/^([APTS]\d+)/);
+  if (!match) return null;
+  const sheet = Math.floor(index / COMIC_SHEET_FRAME_COUNT) + 1;
+  const side = kind === "OPENING" ? "OPEN" : "CLOSE";
+  return `/assets/comics/${match[1]}_${side}_${sheet}.png`;
+}
+
 export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError, audioManager, immersive = false, onComplete, onSkip }: Props) {
   const [fallbackAudioManager] = useState(() => new AudioManager());
   const manager = audioManager ?? fallbackAudioManager;
@@ -33,8 +41,9 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   const index = currentIndex ?? internalIndex;
   const page = pages[Math.min(Math.max(index, 0), pages.length - 1)];
   const timeline = page?.timeline;
-  const imageSource = timeline?.image_url ?? page?.image_url ?? "";
-  const isComicSheet = imageShape === "portrait";
+  const sheetSource = page ? staticComicSheetSource(page.id, sequence.kind, index) : null;
+  const imageSource = sheetSource ?? timeline?.image_url ?? page?.image_url ?? "";
+  const isComicSheet = Boolean(sheetSource) || imageShape === "portrait";
   const sheetColumn = sheetFrame % 2;
   const sheetRow = Math.floor(sheetFrame / 2);
   const sheetRowHeight = 100 / 3;
@@ -43,9 +52,6 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     url: AUDIO_SOURCES[sequence.kind === "OPENING" ? "radio-case-open" : "radio-case-close"],
   } : undefined;
   const audioEnabled = !audioPreferences.muted && !audioPreferences.reducedSensory && audioPreferences.master > 0;
-  const visibleBubbles = timeline?.embedded_dialogue === true ? [] : (timeline?.bubbles ?? []);
-  const displaySpeaker = (speaker: string) => speaker === "DETECTIVE" ? "Hercule Perrot" : speaker.replaceAll("_", " ");
-
   useEffect(() => manager.subscribe((event) => {
     if (event.type === "PREFERENCES_CHANGED" || event.type === "MUTE_CHANGED") setAudioPreferences(manager.snapshot());
   }), [manager]);
@@ -75,7 +81,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     if (!nextPage) return;
     const nextImage = new window.Image();
     nextImage.decoding = "async";
-    nextImage.src = nextPage.timeline?.image_url ?? nextPage.image_url;
+    nextImage.src = staticComicSheetSource(nextPage.id, sequence.kind, index + 1) ?? nextPage.timeline?.image_url ?? nextPage.image_url;
   }, [index, pages, sequence.preload_next]);
 
   useEffect(() => {
@@ -160,16 +166,6 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" onClick={immersive ? advanceOrReveal : undefined}>
     <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} style={{ "--sheet-offset-x": `${sheetColumn * -50}%`, "--sheet-offset-y": `${sheetRow * -sheetRowHeight}%` } as CSSProperties} key={page.id}>
       {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
-      {visibleBubbles.length > 0 ? <div className="panel-by-panel__bubbles" aria-label="Comic dialogue">
-        {visibleBubbles.map((bubble) => <div
-          className={`comic-bubble comic-bubble--${bubble.style}`}
-          key={bubble.id}
-          style={{ left: `${bubble.position.x}%`, top: `${bubble.position.y}%`, width: `${bubble.position.w}%`, height: `${bubble.position.h}%`, animationDelay: `${bubble.appear_ms}ms` }}
-        >
-          <span className="comic-bubble__speaker">{displaySpeaker(bubble.speaker)}</span>
-          <span className="comic-bubble__text">{bubble.text}</span>
-        </div>)}
-      </div> : null}
     </div>
     {immersive ? <p className="sr-only" role="status" aria-live="polite">Vignette {index + 1} of {pages.length}. Press any key or click to continue. Press Escape to skip the comic.</p> : <>
       <div className="panel-by-panel__toolbar">

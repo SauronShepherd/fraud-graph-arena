@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 import AxeBuilder from "@axe-core/playwright";
 
 import { assertNoScroll, openCase } from "./current-game";

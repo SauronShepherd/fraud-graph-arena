@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Fraud Graph Arena</title>
+  <rect width="64" height="64" rx="12" fill="#17130f"/>
+  <path d="M16 17h32v8H16zM16 29h32v8H16zM16 41h20v7H16z" fill="#d5a85f"/>
+  <circle cx="46" cy="44" r="8" fill="#17130f" stroke="#d5a85f" stroke-width="3"/>
+  <path d="m42 44 3 3 6-7" fill="none" stroke="#d5a85f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

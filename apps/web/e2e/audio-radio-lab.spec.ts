@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 
 test("radio lab exposes pressure, graph explanations and tagging checks", async ({ page }) => {
   const errors: string[] = [];

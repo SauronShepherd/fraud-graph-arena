@@ -18,7 +18,7 @@ import { AUDIO_PREFERENCES_KEY } from "./narrative/audio";
 import { LEGACY_SELECTION_ART } from "./narrative/legacyAssets";
 import { AUDIO_SOURCES } from "./narrative/audioSources";
 
-const DEFAULT_GAME_BACKGROUND = "/assets/board/detective-office-variant-01.png";
+const DEFAULT_GAME_BACKGROUND = "/assets/board/v1/candidates/detective-office-variant-01.png";
 
 function backgroundForScreen(screen: string, pathId: unknown): string {
   if (screen === "PATH_SELECTION") return LEGACY_SELECTION_ART.path;

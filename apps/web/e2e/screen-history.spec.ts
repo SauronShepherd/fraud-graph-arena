@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 
 import { enterPathsFromRoot, openCase } from "./current-game";
 

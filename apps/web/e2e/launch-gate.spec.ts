@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures/guarded-page";
 import AxeBuilder from "@axe-core/playwright";
 
 test("launch gate opens the fullscreen game shell with navigation music and full-bleed art", async ({ page }) => {
@@ -6,7 +6,11 @@ test("launch gate opens the fullscreen game shell with navigation music and full
 
   await expect(page.locator(".launch-gate")).toBeVisible();
   await expect(page.locator(".launch-gate__icon")).toHaveAttribute("src", /hercule-perrot-graph\.png$/);
-  await expect(page.locator(".game-background")).toHaveAttribute("src", /detective-office-variant-01\.png$/);
+  const background = page.locator(".game-background");
+  await expect(background).toHaveAttribute("src", "/assets/board/v1/candidates/detective-office-variant-01.png");
+  await expect.poll(() => background.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const backgroundResponse = await page.request.get("/assets/board/v1/candidates/detective-office-variant-01.png");
+  expect(backgroundResponse.status()).toBe(200);
   await expect(page.locator("audio[data-navigation-music]")).toHaveAttribute("src", /00-the-alibi-that-blinked\.mp3$/);
   await expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 

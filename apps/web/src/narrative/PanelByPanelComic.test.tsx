@@ -101,28 +101,24 @@ describe("PanelByPanelComic", () => {
     expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
   });
 
-  it("does not duplicate speech balloons already embedded in a supplied vignette", () => {
+  it("never adds an HTML dialogue layer over the artwork", () => {
     const embedded = page("embedded", "/embedded.png");
-    embedded.timeline = { ...embedded.timeline!, embedded_dialogue: true };
     render(<PanelByPanelComic pages={[embedded]} sequence={sequence(false)} />);
 
     expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByText("Open transcript"));
-    expect(screen.getByText(/A bounded question\./)).toBeInTheDocument();
+    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
   });
 
-  it("renders authored dialogue when the artwork has no embedded text", () => {
+  it("keeps the artwork as the only visual dialogue source", () => {
     const textless = page("textless", "/textless.png");
-    textless.timeline = { ...textless.timeline!, embedded_dialogue: false };
     render(<PanelByPanelComic pages={[textless]} sequence={sequence(false)} />);
 
     expect(screen.getByRole("img", { name: "Alt for textless" })).toBeInTheDocument();
-    expect(screen.getByText("Hercule Perrot")).toBeInTheDocument();
-    expect(screen.getByText("A bounded question.")).toBeInTheDocument();
+    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
   });
 
   it("turns portrait comic sheets into navigable vignettes", () => {
-    render(<PanelByPanelComic pages={[page("one", "/sheet.png")]} sequence={sequence(false)} showNavigation />);
+    render(<PanelByPanelComic pages={[page("T1_OPENING_01", "/sheet.png")]} sequence={sequence(false)} showNavigation />);
 
     const image = screen.getByAltText("Alt for one");
     Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
@@ -150,7 +146,7 @@ describe("PanelByPanelComic", () => {
 
   it("maps immersive pages to the matching frame in a composite sheet", async () => {
     const onIndexChange = vi.fn();
-    render(<PanelByPanelComic pages={[page("one", "/sheet.png"), page("two", "/sheet.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
+    render(<PanelByPanelComic pages={[page("T1_OPENING_01", "/sheet.png"), page("T1_OPENING_02", "/sheet.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
 
     const image = screen.getByRole("img", { name: "Alt for one" });
     Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
