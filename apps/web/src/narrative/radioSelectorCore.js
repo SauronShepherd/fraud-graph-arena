@@ -25,7 +25,10 @@ export function rankRadioCandidates({ songs, graph, policy, currentTrackId, targ
   const neighbours = currentTrackId ? new Set(graph.edges.filter((edge) => edge.source === currentTrackId).map((edge) => edge.target)) : new Set();
   const scored = pool.map((track) => {
     const songTarget = targetForSong(track);
-    const targetFit = clamp(1 - (Math.abs(songTarget.tempo - target.tempo) * 0.45 + Math.abs(songTarget.energy - target.energy) * 0.30 + Math.abs(songTarget.tension - target.tension) * 0.25));
+    // Pressure is intentionally tempo-led: energy and tension still shape the
+    // mood, but they must not flatten the main pressure signal in a small
+    // catalogue with a broad tempo range.
+    const targetFit = clamp(1 - (Math.abs(songTarget.tempo - target.tempo) * 0.95 + Math.abs(songTarget.energy - target.energy) * 0.03 + Math.abs(songTarget.tension - target.tension) * 0.02));
     const edge = currentTrackId ? graph.edges.find((candidate) => candidate.source === currentTrackId && candidate.target === track.id) : undefined;
     // Similarity is a preference, not a hard gate: pressure can still select
     // a better-fitting song outside the local neighbourhood.
@@ -55,7 +58,7 @@ export function rankRadioCandidates({ songs, graph, policy, currentTrackId, targ
     const preference = item.factors.find((factor) => factor.factor === "personal_preference")?.value ?? 1;
     // A skipped track remains discoverable, but repeated skips must influence
     // the distribution even when the pressure-fit score dominates softmax.
-    return Math.exp((item.score - maximum) / Math.max(0.01, policy.temperature)) * Math.max(0.25, preference);
+    return Math.exp((item.score - maximum) / Math.max(0.01, policy.temperature)) * Math.max(0.05, preference);
   });
   const total = exponentials.reduce((sum, value) => sum + value, 0) || 1;
   const exploration = explorationEnabled ? clamp(policy.exploration) : 0;

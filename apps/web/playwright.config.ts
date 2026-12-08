@@ -10,6 +10,7 @@ const appToken = process.env.FGA_APP_TOKEN?.trim();
 
 export default defineConfig({
   testDir: "./e2e",
+  testIgnore: process.env.FGA_QA_ARTIFACTS ? undefined : "**/visual-audit.spec.ts",
   fullyParallel: false,
   workers: 1,
   retries: 0,

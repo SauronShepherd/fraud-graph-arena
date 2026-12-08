@@ -3,7 +3,7 @@
   "graph_k": 4,
   "cooldown_ms": 600000,
   "recent_limit": 4,
-  "temperature": 0.16,
+  "temperature": 0.08,
   "exploration": 0.08,
   "role_weights": {
     "menu": 0.18,
@@ -13,9 +13,9 @@
     "other": 0.0
   },
   "factor_weights": {
-    "target_fit": 0.44,
-    "graph_affinity": 0.22,
-    "novelty": 0.18,
+    "target_fit": 0.65,
+    "graph_affinity": 0.08,
+    "novelty": 0.08,
     "role_weight": 0.06,
     "exploration": 0.04,
     "personal_preference": 0.06

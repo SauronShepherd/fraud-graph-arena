@@ -109,6 +109,8 @@ export function GraphViewport({
   } | null>(null);
   const frame = useRef<number | null>(null);
   const canvasRef = useRef<SVGSVGElement | null>(null);
+  const nodeElementsRef = useRef(new Map<string, SVGGElement>());
+  const edgeElementsRef = useRef(new Map<string, SVGGElement>());
   const panStart = useRef<{
     x: number;
     y: number;
@@ -172,6 +174,42 @@ export function GraphViewport({
   const titleId =
     instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
   const byId = new Map(snapshot.nodes.map((n) => [n.id, n]));
+  const edgeById = useMemo(
+    () => new Map(snapshot.edges.map((edge) => [edge.id, edge])),
+    [snapshot.edges],
+  );
+  const confidenceById = useMemo(
+    () => new Map(snapshot.edges.map((edge) => [edge.id, edge.confidence])),
+    [snapshot.edges],
+  );
+  const edgeByIdRef = useRef(edgeById);
+  edgeByIdRef.current = edgeById;
+
+  const applyDomPositions = (next: ReadonlyMap<string, { x: number; y: number }>, movingIds?: ReadonlySet<string>) => {
+    nodeElementsRef.current.forEach((element, id) => {
+      const point = next.get(id);
+      if (point) element.setAttribute("transform", `translate(${point.x} ${point.y})`);
+      element.classList.toggle("moving", movingIds?.has(id) ?? false);
+    });
+    edgeElementsRef.current.forEach((element, id) => {
+      const edge = edgeByIdRef.current.get(id);
+      if (!edge) return;
+      const source = next.get(edge.sourceId);
+      const target = next.get(edge.targetId);
+      if (!source || !target) return;
+      element.querySelectorAll("line").forEach((line) => {
+        line.setAttribute("x1", String(source.x));
+        line.setAttribute("y1", String(source.y));
+        line.setAttribute("x2", String(target.x));
+        line.setAttribute("y2", String(target.y));
+      });
+      const label = element.querySelector("text");
+      if (label) {
+        label.setAttribute("x", String((source.x + target.x) / 2));
+        label.setAttribute("y", String((source.y + target.y) / 2 - 10));
+      }
+    });
+  };
 
   const structureKey = `${snapshot.nodes.map((n) => n.id).join("|")}#${snapshot.edges.length}`;
   const snapshotRef = useRef(snapshot);
@@ -216,9 +254,7 @@ export function GraphViewport({
       const edges = visibleEdges.map((e) => ({
         sourceId: e.source_record_id,
         targetId: e.target_record_id,
-        idealLength: graphEdgeIdealLength(
-          snapshot.edges.find((x) => x.id === e.relationship_id)!,
-        ),
+        idealLength: graphEdgeIdealLength(edgeByIdRef.current.get(e.relationship_id)!),
       }));
       const result = stepGraphPhysics(nodes, edges, velocitiesRef.current, {
         dt: Math.min(0.032, Math.max(0.008, (now - last) / 1000)),
@@ -227,13 +263,13 @@ export function GraphViewport({
       last = now;
       positionsRef.current = new Map(result.positions);
       velocitiesRef.current = new Map(result.velocities);
-      setPositions(positionsRef.current);
-      setVelocities(velocitiesRef.current);
-      setMoving(new Set(result.movingIds));
+      applyDomPositions(positionsRef.current, result.movingIds);
       if (result.maxSpeed > 0.45 || result.maxOffset > 0.5)
         frame.current = requestAnimationFrame(tick);
       else {
         frame.current = null;
+        setPositions(new Map(positionsRef.current));
+        setVelocities(new Map(velocitiesRef.current));
         setPhysics(false);
         setMoving(new Set());
       }
@@ -246,7 +282,6 @@ export function GraphViewport({
   }, [
     dragId,
     physics,
-    snapshot.edges,
     visibleEdges,
     visibleNodes,
   ]);
@@ -293,11 +328,21 @@ export function GraphViewport({
     setFamilies(value);
     onRelationshipFamiliesChange?.(value);
   };
+  const commitLayout = (next: Map<string, { x: number; y: number }>, nextLayout?: string) => {
+    positionsRef.current = next;
+    anchorsRef.current = new Map([...next].map(([id, point]) => [id, { ...point }]));
+    velocitiesRef.current = new Map();
+    applyDomPositions(next);
+    setPositions(next);
+    setAnchors(anchorsRef.current);
+    setVelocities(new Map());
+    setMoving(new Set());
+    setPhysics(false);
+    if (nextLayout) setLayout(nextLayout);
+  };
   const reset = () => {
     const next = new Map(snapshot.nodes.map((n) => [n.id, { ...n.position }]));
-    setPositions(next);
-    setAnchors(new Map([...next].map(([id, p]) => [id, { ...p }])));
-    setVelocities(new Map());
+    commitLayout(next, "NATIVE");
     setCollapsed([]);
     setFocus(false);
     setFamilies(null);
@@ -333,10 +378,7 @@ export function GraphViewport({
         ] as const;
       }),
     );
-    setPositions(next);
-    setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
-    setVelocities(new Map());
-    setLayout("RADIAL");
+    commitLayout(next, "RADIAL");
     wake();
   };
   const applyGridLayout = () => {
@@ -351,10 +393,7 @@ export function GraphViewport({
         return [node.id, { x: 70 + cellWidth * (column + 0.5), y: 60 + cellHeight * (row + 0.5) }] as const;
       }),
     );
-    setPositions(next);
-    setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
-    setVelocities(new Map());
-    setLayout("GRID");
+    commitLayout(next, "GRID");
     wake();
   };
   const onPanDown = (e: ReactPointerEvent<SVGSVGElement>) => {
@@ -658,8 +697,12 @@ export function GraphViewport({
             return (
               <g
                 key={edge.relationship_id}
+                ref={(element) => {
+                  if (element) edgeElementsRef.current.set(edge.relationship_id, element);
+                  else edgeElementsRef.current.delete(edge.relationship_id);
+                }}
                 data-edge-id={edge.relationship_id}
-                className={`graph-edge graph-edge--confidence-${snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence ?? "medium"}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
+                className={`graph-edge graph-edge--confidence-${confidenceById.get(edge.relationship_id) ?? "medium"}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
                 role="button"
                 tabIndex={0}
                 aria-label={`${edge.relationship_type}, ${edge.relationship_id}`}
@@ -695,9 +738,9 @@ export function GraphViewport({
                   strokeDasharray={
                     userAddedEdgeIds?.has(edge.relationship_id)
                       ? "10 8"
-                      : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "low"
+                      : confidenceById.get(edge.relationship_id) === "low"
                         ? "3 6"
-                        : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "medium"
+                        : confidenceById.get(edge.relationship_id) === "medium"
                           ? "8 5"
                       : edge.relationship_family === "SHARED_ATTRIBUTE"
                         ? "8 5"
@@ -735,6 +778,10 @@ export function GraphViewport({
             return (
               <g
                 key={node.id}
+                ref={(element) => {
+                  if (element) nodeElementsRef.current.set(node.id, element);
+                  else nodeElementsRef.current.delete(node.id);
+                }}
                 className={`graph-node${relateSource === node.id ? " relate-source" : ""}${active ? " graph-node--selected selected" : ""}${moving.has(node.id) ? " moving" : ""}${!connected ? " dimmed" : ""}${favoriteRecordIds.includes(node.id) ? " graph-node--favorite" : ""}${hub ? " graph-node--hub" : ""}`}
                 data-node-id={node.id}
                 role="button"
@@ -859,7 +906,7 @@ export function GraphViewport({
         className="graph-semantic"
         aria-labelledby={`${titleId}-semantic`}
       >
-        <h3 id={`${titleId}-semantic`}>Semantic evidence list</h3>
+        <span id={`${titleId}-semantic`}>Semantic evidence list</span>
         <div>
           {visibleNodes.map((node) => (
             <button

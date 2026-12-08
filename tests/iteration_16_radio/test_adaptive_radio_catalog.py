@@ -95,3 +95,17 @@ def test_generated_tag_document_is_bounded_and_instrument_status_is_honest() -> 
 
     graph = json.loads((ROOT / "apps/web/public/audio/song_graph.json").read_text(encoding="utf-8"))
     assert graph["graph_weights"] == {"music": 0.7, "instruments": 0.3}
+
+
+def test_catalog_and_profiles_tempo_targets_are_derived_from_bpm() -> None:
+    catalog = yaml.safe_load((ROOT / "config/audio/song_catalog.yaml").read_text(encoding="utf-8"))
+    profiles = yaml.safe_load((ROOT / "config/audio/song_profiles.yaml").read_text(encoding="utf-8"))
+    catalog_json = json.loads((ROOT / "apps/web/public/audio/song_catalog.json").read_text(encoding="utf-8"))
+    profiles_json = json.loads((ROOT / "apps/web/public/audio/song_profiles.json").read_text(encoding="utf-8"))
+
+    def expected(tempo_bpm: float) -> float:
+        return round(max(0.0, min(1.0, (tempo_bpm - 80.0) / 80.0)), 2)
+
+    for document in (catalog, profiles, catalog_json, profiles_json):
+        for song in document["songs"]:
+            assert song["target"]["tempo"] == expected(song["tempo_bpm"])

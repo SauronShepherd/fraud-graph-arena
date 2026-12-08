@@ -21,3 +21,11 @@ export const BOARD_ENGINE_MODES: readonly BoardEngineMode[] = Object.freeze([
 export function boardEngineMode(id: BoardEngineId): BoardEngineMode {
   return BOARD_ENGINE_MODES.find((mode) => mode.id === id) ?? BOARD_ENGINE_MODES[0];
 }
+
+export function resolveBoardEngineModes(actionCosts?: Record<string, number>): readonly BoardEngineMode[] {
+  return BOARD_ENGINE_MODES.map((mode) => {
+    const aliases = [mode.api, mode.id.toUpperCase(), `${mode.api}_COST`, `${mode.id.toUpperCase()}_COST`, `ENGINE_${mode.id.toUpperCase()}`];
+    const cost = aliases.map((key) => actionCosts?.[key]).find((value) => typeof value === "number" && Number.isFinite(value));
+    return cost === undefined ? mode : { ...mode, cost };
+  });
+}

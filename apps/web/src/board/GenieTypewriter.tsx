@@ -230,7 +230,7 @@ export function GenieTypewriter({ workspace, children, onNodeSelect, onEdgeSelec
       </div>
       <div className="typewriter-engine-strip" id="typewriter-title" aria-label="Query engine">
         {QUERY_MODES.map((item) => { const itemInsufficientCredits = availableCredits < item.cost; const itemInsufficientTime = availableSeconds !== undefined && availableSeconds < item.minutes * 60; return <button key={item.id} type="button" className={`typewriter-engine typewriter-engine--${item.id}${mode === item.id ? " is-active" : ""}`} aria-pressed={mode === item.id} aria-label={`${item.label}, ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes}m`} disabled={itemInsufficientCredits || itemInsufficientTime} title={`${item.label}: ${item.cost} coin${item.cost === 1 ? "" : "s"}, ${item.minutes} minute${item.minutes === 1 ? "" : "s"}. Includes ${item.includes}.${itemInsufficientCredits ? " Insufficient credits." : itemInsufficientTime ? " Insufficient time." : ""}`} onClick={() => setMode(item.id)}>
-          <span className={`typewriter-engine__mark typewriter-engine__mark--${item.id}`} aria-hidden="true"><i /><b /><em /></span><span className="sr-only">{item.label}</span><small>{item.cost} coin{item.cost === 1 ? "" : "s"} · {item.minutes}m</small>
+          <span className={`typewriter-engine__mark typewriter-engine__mark--${item.id}`} aria-hidden="true"><i /><b /><em /></span><span className="typewriter-engine__name" aria-hidden="true">{item.id === "graphframes" ? "GRAPH" : item.id === "zingg" ? "MATCH" : "GENIE"}</span><span className="sr-only">{item.label}</span><small>{item.cost} coin{item.cost === 1 ? "" : "s"} · {item.minutes}m</small>
         </button>; })}
       </div>
       <GenieConsoleContext.Provider value={appendLine}>

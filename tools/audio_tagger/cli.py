@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import importlib.util
 import json
@@ -24,6 +25,9 @@ DEFAULT_GRAPH = ROOT / "apps/web/public/audio/song_graph.json"
 DEFAULT_CACHE = ROOT / "config/audio/.descriptor-cache.json"
 DEFAULT_INSTRUMENT_SEGMENTS = ROOT / "config/audio/instrument_segments.yaml"
 DEFAULT_DETAILS = ROOT / "apps/web/public/audio/song_tag_details.json"
+DEFAULT_CATALOG_JSON = ROOT / "apps/web/public/audio/song_catalog.json"
+DEFAULT_PROFILES = ROOT / "config/audio/song_profiles.yaml"
+DEFAULT_PROFILES_JSON = ROOT / "apps/web/public/audio/song_profiles.json"
 DEFAULT_INSTRUMENT_MODEL = "yamnet"
 DEFAULT_MODEL_CACHE = None
 
@@ -86,6 +90,55 @@ def _load_yaml(path: Path) -> dict[str, Any]:
     if not isinstance(value, dict):
         raise ValueError(f"{path}: expected a YAML object")
     return value
+
+
+def _normalise_catalog_targets(document: dict[str, Any]) -> dict[str, Any]:
+    """Return a catalog copy whose tempo targets follow the documented formula."""
+    result = copy.deepcopy(document)
+    for song in result.get("songs", []):
+        if not isinstance(song, dict):
+            continue
+        target = dict(song.get("target") or {})
+        target["tempo"] = round(_tempo_target(float(song["tempo_bpm"])), 2)
+        song["target"] = target
+    return result
+
+
+def _write_json_yaml(document: dict[str, Any], yaml_path: Path, json_path: Path) -> None:
+    yaml_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    yaml_path.write_text(yaml.safe_dump(document, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    json_path.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _write_catalog_and_profiles(
+    catalog_path: Path,
+    catalog_json_path: Path,
+    profiles_path: Path,
+    profiles_json_path: Path,
+    tags_document: dict[str, Any],
+) -> None:
+    catalog = _normalise_catalog_targets(_load_yaml(catalog_path))
+    _write_json_yaml(catalog, catalog_path, catalog_json_path)
+    tagged_by_id = {str(song["id"]): song for song in tags_document["songs"]}
+    profiles = {"schema_version": "fga16-radio-song-profile-v2"}
+    profiles["analysis"] = {
+        "classifier_version": "fga-radio-tagger-v1",
+        "method": "canonical song catalogue plus deterministic descriptors and declarative memberships",
+        "source_catalog": "config/audio/song_catalog.yaml",
+        "catalog_version": catalog.get("catalog_version", "unknown"),
+    }
+    profiles["songs"] = []
+    for source in catalog["songs"]:
+        song = copy.deepcopy(source)
+        tagged = tagged_by_id.get(str(source["id"]))
+        if tagged is None:
+            raise ValueError(f"missing generated tags for {source['id']}")
+        for key in ("tags", "features", "descriptors", "memberships", "instrument_memberships", "target", "vector", "override"):
+            if key in tagged:
+                song[key] = copy.deepcopy(tagged[key])
+        profiles["songs"].append(song)
+    _write_json_yaml(profiles, profiles_path, profiles_json_path)
 
 
 def _load_analyzer():
@@ -178,7 +231,7 @@ def _instrument_record(document: dict[str, Any], song: dict[str, Any]) -> dict[s
 
 
 def generate(*, catalog_path: Path, rules_path: Path, overrides_path: Path, output_path: Path, json_path: Path, cache_path: Path, instrument_segments_path: Path = DEFAULT_INSTRUMENT_SEGMENTS, details_path: Path = DEFAULT_DETAILS) -> dict[str, Any]:
-    catalog = _load_yaml(catalog_path)
+    catalog = _normalise_catalog_targets(_load_yaml(catalog_path))
     rules = _load_yaml(rules_path)
     overrides = _load_yaml(overrides_path)
     instrument_document = _load_yaml(instrument_segments_path) if instrument_segments_path.is_file() else {"status": "not_available", "method": "none", "songs": {}}
@@ -366,6 +419,9 @@ def main() -> None:
     parser.add_argument("--instrument-segments", type=Path, default=DEFAULT_INSTRUMENT_SEGMENTS)
     parser.add_argument("--graph-output", type=Path, default=DEFAULT_GRAPH)
     parser.add_argument("--details-output", type=Path, default=DEFAULT_DETAILS)
+    parser.add_argument("--catalog-json", type=Path, default=DEFAULT_CATALOG_JSON)
+    parser.add_argument("--profiles-output", type=Path, default=DEFAULT_PROFILES)
+    parser.add_argument("--profiles-json", type=Path, default=DEFAULT_PROFILES_JSON)
     parser.add_argument("--instrument-model", choices=("none", "yamnet"), default=DEFAULT_INSTRUMENT_MODEL)
     parser.add_argument("--model-cache", type=Path, default=DEFAULT_MODEL_CACHE)
     parser.add_argument("--instrument-threshold", type=float, default=0.35)
@@ -377,7 +433,10 @@ def main() -> None:
                 temp = Path(temp_dir)
                 document = generate(catalog_path=args.catalog, rules_path=args.rules, overrides_path=args.overrides, output_path=temp / "song_tags.yaml", json_path=temp / "song_tags.json", cache_path=temp / "cache.json", details_path=temp / "song_tag_details.json", instrument_segments_path=args.instrument_segments)
                 graph = build_graph(temp / "song_tags.yaml", temp / "song_graph.json", args.k)
-                expected_paths = ((args.output, temp / "song_tags.yaml"), (args.json_output, temp / "song_tags.json"), (args.graph_output, temp / "song_graph.json"), (args.details_output, temp / "song_tag_details.json"))
+                expected_catalog = _normalise_catalog_targets(_load_yaml(args.catalog))
+                _write_json_yaml(expected_catalog, temp / "song_catalog.yaml", temp / "song_catalog.json")
+                _write_catalog_and_profiles(temp / "song_catalog.yaml", temp / "song_catalog.json", temp / "song_profiles.yaml", temp / "song_profiles.json", document)
+                expected_paths = ((args.output, temp / "song_tags.yaml"), (args.json_output, temp / "song_tags.json"), (args.graph_output, temp / "song_graph.json"), (args.details_output, temp / "song_tag_details.json"), (args.catalog, temp / "song_catalog.yaml"), (args.catalog_json, temp / "song_catalog.json"), (args.profiles_output, temp / "song_profiles.yaml"), (args.profiles_json, temp / "song_profiles.json"))
                 if any(not actual.is_file() or actual.read_bytes() != generated.read_bytes() for actual, generated in expected_paths):
                     raise SystemExit("audio tag outputs are stale; run generate and commit the deterministic output")
         else:
@@ -396,6 +455,7 @@ def main() -> None:
                     instrument_segments_path = Path(temp_dir) / "instrument_segments.yaml"
                     write_unavailable_instrument_segments(instrument_segments_path)
                     document = generate(catalog_path=args.catalog, rules_path=args.rules, overrides_path=args.overrides, cache_path=args.cache, details_path=args.details_output, instrument_segments_path=instrument_segments_path, output_path=args.output, json_path=args.json_output)
+            _write_catalog_and_profiles(args.catalog, args.catalog_json, args.profiles_output, args.profiles_json, document)
             graph = build_graph(args.output, args.graph_output, args.k)
         print(f"{args.command}: {len(document['songs'])} songs, {len(graph['edges'])} graph edges")
     else:

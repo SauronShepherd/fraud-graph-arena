@@ -65,13 +65,13 @@ export function CaseSelectionPage() {
           <div className="selection-hotspots selection-hotspots--cases" aria-label={`${section.path.name} cases`}>
             {casesOutsideAcademyArtwork.map((caseItem) => (
               <button
-                className="sr-only"
+                className="selection-training-card"
                 key={caseItem.id}
                 type="button"
                 disabled={caseItem.status !== "OPEN" || openingCase !== null || transitionLocked}
                 onClick={() => void openCase(caseItem.id)}
               >
-                {caseItem.id} · {caseItem.name} · {openingCase === caseItem.id ? "Carrying the case file…" : caseItem.status === "OPEN" ? "Open training case" : `Case ${caseItem.status.toLowerCase()}`}
+                <span className="selection-training-card__eyebrow">Training file</span><strong>{caseItem.name}</strong><small>{openingCase === caseItem.id ? "Carrying the case file…" : caseItem.status === "OPEN" ? "Open training case" : `Case ${caseItem.status.toLowerCase()}`}</small>
               </button>
             ))}
             {casesInArtwork.map((caseItem, index) => (
@@ -82,7 +82,7 @@ export function CaseSelectionPage() {
                   aria-label={`${caseItem.id}. ${caseItem.name}. ${caseItem.description}. ${openingCase === caseItem.id ? "Carrying the case file" : caseItem.status === "OPEN" ? section.path.ranked ? "Open case file" : "Open training case" : `Case ${caseItem.status.toLowerCase()}`}`}
                   disabled={caseItem.status !== "OPEN" || openingCase !== null || transitionLocked}
                   onClick={() => void openCase(caseItem.id)}
-                />
+                ><span className="selection-hotspot__mobile-label">{caseItem.name}</span><small className="selection-hotspot__mobile-detail">{caseItem.status === "OPEN" ? "Open case file" : `Case ${caseItem.status.toLowerCase()}`}</small></button>
               </article>
             ))}
           </div>

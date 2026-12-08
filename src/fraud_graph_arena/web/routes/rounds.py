@@ -102,6 +102,8 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
         current = request.app.state.container.rounds.require(round_id)
         replay.update(credits_remaining=current.credits_remaining, time_remaining_seconds=current.time_remaining_seconds)
         return GenieQueryResponse.model_validate(replay)
+    if not reservation.created and reservation.replay_json is None and reservation.entry.status == "RESERVED":
+        raise HTTPException(status_code=409, detail="A request with this idempotency key is still in progress")
     recorder = request.app.state.observability
     try:
         with recorder.bind(round_id=round_id, path_id=str(round_.path_id), case_id=round_.case_id):

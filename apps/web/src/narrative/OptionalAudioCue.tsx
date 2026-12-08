@@ -26,7 +26,7 @@ export function OptionalAudioCue({ assetIds, manager }: Props) {
   return (
     <section className="optional-audio-cue" data-audio-assets={available.map((item) => item.id).join(",")} aria-labelledby="optional-audio-title">
       <div>
-        <p className="eyebrow">Legacy audio layer</p>
+        <p className="eyebrow">Audio cues</p>
         <h2 id="optional-audio-title">Listen if you want to</h2>
       </div>
       <p>The case remains complete without sound. This historical track is optional and starts only after an explicit action.</p>

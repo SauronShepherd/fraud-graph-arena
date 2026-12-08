@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import generatedCatalog from "../../public/audio/song_catalog.json";
+import generatedGraph from "../../public/audio/song_graph.json";
+import generatedPolicy from "../../public/audio/radio_policy.json";
 import { AdaptiveRadioModel, AdaptiveRadioPlayer, buildSongGraph, DEFAULT_RADIO_POLICY, pressureFromCase, targetForPressure, type SongProfile } from "./adaptiveRadio";
 import { rankRadioCandidates } from "./radioSelectorCore.js";
+import { AUDIO_SOURCES } from "./audioSources";
 
 function song(id: string, tempo: number, energy: number, tension: number, role: "menu" | "case_open" | "case_close" | "radio_gameplay" = "radio_gameplay"): SongProfile {
   return {
@@ -34,6 +38,24 @@ describe("FGA pressure-aware radio model", () => {
     expect(high.tempo).toBeGreaterThan(low.tempo);
     expect(high.energy).toBeGreaterThan(low.energy);
     expect(high.tension).toBeGreaterThan(low.tension);
+  });
+
+  it("keeps the expected selected tempo strongly aligned with a pressure ramp", () => {
+    const catalog = generatedCatalog as unknown as { songs: SongProfile[] };
+    const graph = generatedGraph as unknown as Parameters<typeof rankRadioCandidates>[0]["graph"];
+    const policy = generatedPolicy as unknown as typeof DEFAULT_RADIO_POLICY;
+    const pressures = Array.from({ length: 60 }, (_, index) => 0.05 + (0.9 * index) / 59);
+    const expectedTempos = pressures.map((pressure) => {
+      const target = targetForPressure(pressure, policy);
+      const distribution = rankRadioCandidates({ songs: catalog.songs, graph, policy, currentTrackId: null, target, lastPlayedAt: new Map(), stationChanges: new Map(), atMs: 0, explorationEnabled: true, graphEnabled: true });
+      return distribution.reduce((sum, item) => sum + item.probability * Math.min(1, Math.max(0, (item.track.tempo_bpm - 80) / 80)), 0);
+    });
+    const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+    const meanPressure = mean(pressures);
+    const meanTempo = mean(expectedTempos);
+    const correlation = pressures.reduce((sum, pressure, index) => sum + (pressure - meanPressure) * (expectedTempos[index] - meanTempo), 0)
+      / Math.sqrt(pressures.reduce((sum, pressure) => sum + (pressure - meanPressure) ** 2, 0) * expectedTempos.reduce((sum, tempo) => sum + (tempo - meanTempo) ** 2, 0));
+    expect(correlation).toBeGreaterThanOrEqual(0.5);
   });
 
   it("uses graph affinity without hard-blocking pressure-fit songs", () => {
@@ -122,5 +144,32 @@ describe("FGA pressure-aware radio model", () => {
     const disliked = rankRadioCandidates({ songs: catalogue, graph, policy: model.policyConfig, currentTrackId: "steady", target: targetForPressure(0), graphEnabled: false, stationChanges: new Map([["slow", 2]]) });
     expect(disliked.find((item) => item.track.id === "slow")?.probability).toBeLessThan(base.find((item) => item.track.id === "slow")?.probability ?? 1);
     model.finishTrack(120_000);
+  });
+
+  it("decays station-change preference strictly without making a track impossible", () => {
+    const graph = buildSongGraph(catalogue, 2);
+    const probabilities = [1, 2, 3, 5, 10].map((changes) => rankRadioCandidates({
+      songs: catalogue,
+      graph,
+      policy: DEFAULT_RADIO_POLICY,
+      currentTrackId: "steady",
+      target: targetForPressure(0),
+      graphEnabled: false,
+      stationChanges: new Map([["slow", changes]]),
+    }).find((item) => item.track.id === "slow")?.probability ?? 0);
+    expect(probabilities.every((value) => value > 0)).toBe(true);
+    expect(probabilities).toEqual([...probabilities].sort((a, b) => b - a));
+    expect(new Set(probabilities).size).toBe(probabilities.length);
+  });
+
+  it("keeps the checked-in policy and role sources synchronized", () => {
+    const generated = generatedPolicy;
+    const catalog = generatedCatalog as unknown as { songs: SongProfile[] };
+    expect(DEFAULT_RADIO_POLICY).toEqual(generated);
+    const rolePaths = Object.fromEntries(catalog.songs.filter((song) => ["menu", "case_open", "case_close"].includes(song.role ?? ""))
+      .map((song) => [song.role, song.path]));
+    expect(AUDIO_SOURCES["menu-selection"]).toBe(rolePaths.menu);
+    expect(AUDIO_SOURCES["radio-case-open"]).toBe(rolePaths.case_open);
+    expect(AUDIO_SOURCES["radio-case-close"]).toBe(rolePaths.case_close);
   });
 });

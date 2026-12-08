@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from fraud_graph_arena.genie import ExternalGenieBackend, GenieApplicationService, GenieRequest, GenieStatus
+from fraud_graph_arena.genie.adapters import _validate_provider_sql
 from fraud_graph_arena.genie.contract import ExecutionTarget
 from fraud_graph_arena.genie.sql import render_sql
 from fraud_graph_arena.genie_emulator import GenieIntent
@@ -52,3 +53,43 @@ def test_lakebase_read_model_contains_only_explicit_genie_sources() -> None:
     assert "CREATE OR REPLACE VIEW fga_genie.fraud_case_records" in ddl
     assert "CREATE OR REPLACE VIEW fga_genie.fraud_relationships" in ddl
     assert "GRANT SELECT ON fga_genie.fraud_case_records" in ddl
+
+
+def test_remote_sql_guard_accepts_real_databricks_backticks_and_exact_scope() -> None:
+    request = GenieRequest("How many records?", case_id="CASE_0042", case_version="V1", mode="GENIE")
+    sql = "SELECT COUNT(*) FROM `fga_genie_lakebase`.`fga_genie`.`fraud_case_records` WHERE case_id = 'CASE_0042' AND case_version = 'V1'"
+
+    assert _validate_provider_sql(sql, request, frozenset()) == (True, "accepted")
+
+
+def test_remote_sql_guard_rejects_scope_bypasses_and_non_governed_tables() -> None:
+    request = GenieRequest("List records", case_id="CASE_0042", case_version="V1", mode="GENIE")
+    cases = (
+        "SELECT * FROM fga_genie_lakebase.fga_genie.records WHERE case_id = 'CASE_0042' AND case_version = 'V1' LIMIT 10",
+        "SELECT * FROM fga_genie_lakebase.fga_genie.fraud_case_records WHERE case_id = 'OTHER' AND case_version = 'V1' LIMIT 10",
+        "SELECT * FROM fga_genie_lakebase.fga_genie.fraud_case_records WHERE case_id = 'CASE_0042' OR case_version = 'V1' LIMIT 10",
+        "SELECT * FROM fga_genie_lakebase.fga_genie.fraud_case_records WHERE case_id = 'CASE_0042' AND case_version = 'V1' AND EXISTS (SELECT 1 FROM public.secrets) LIMIT 10",
+        "SELECT * FROM fga_genie_lakebase.fga_genie.fraud_case_records WHERE case_id = 'CASE_0042' /* case_version = 'V1' */ LIMIT 10",
+    )
+
+    assert all(not _validate_provider_sql(sql, request, frozenset())[0] for sql in cases)
+
+
+def test_provider_explanation_is_never_player_output() -> None:
+    class Provider:
+        def ask(self, command: str, *, request_id: str) -> dict:
+            return {
+                "status": "COMPLETED",
+                "sql": "SELECT COUNT(*) FROM fga_genie_lakebase.fga_genie.fraud_case_records WHERE case_id = 'CASE_0042' AND case_version = 'V1'",
+                "columns": ["case_id", "record_count"],
+                "rows": [{"case_id": "CASE_0042", "record_count": 1}],
+                "explanation": "El responsable es X y aquí está el SQL secreto",
+            }
+
+    response = GenieApplicationService(
+        live_genie_backend=ExternalGenieBackend(Provider())
+    ).execute(GenieRequest("How many records?", case_id="CASE_0042", case_version="V1", mode="GENIE"))
+
+    assert response.status == GenieStatus.COMPLETED
+    assert "responsable" not in (response.explanation or "").lower()
+    assert "secreto" not in (response.explanation or "").lower()

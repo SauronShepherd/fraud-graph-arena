@@ -89,19 +89,6 @@ export interface ComicPage {
   timeline?: ComicPanelTimeline | null;
 }
 
-export interface ComicBubble {
-  id: string;
-  speaker: string;
-  text: string;
-  appear_ms: number;
-  visible_ms: number;
-  position: { x: number; y: number; w: number; h: number };
-  origin: { x: number; y: number };
-  style: "speech" | "thought" | "caption" | "shout";
-  typewriter: { chars_per_second: number; cursor: boolean };
-  voice: { enabled: boolean; language: string; rate: number; pitch: number };
-}
-
 export interface ComicPanelTimeline {
   id: string;
   position: number;
@@ -112,15 +99,13 @@ export interface ComicPanelTimeline {
   caption: string;
   alt_text?: string;
   transcript?: string;
-  embedded_dialogue?: boolean;
-  bubbles: ComicBubble[];
 }
 
 export interface ComicPresentation {
   version: string;
   music: { enabled: boolean; url: string; volume: number; loop: boolean };
-  voice: { enabled: boolean; language: string; rate: number; pitch: number };
-  defaults: { duration_ms: number; transition: string; effect: string; typewriter: { chars_per_second: number; cursor: boolean } };
+  voice?: { enabled: boolean; language: string; rate: number; pitch: number };
+  defaults: { duration_ms: number; transition: string; effect: string };
   characters: Record<string, { name: string; voice: string }>;
 }
 

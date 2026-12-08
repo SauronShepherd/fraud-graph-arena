@@ -97,7 +97,7 @@ function initialPositions(graph: Graph): Map<string, { x: number; y: number }> {
   const rows = Math.max(1, Math.ceil(groupEntries.length / columns));
   const cellWidth = 1040 / columns;
   const cellHeight = 500 / rows;
-  groupEntries.forEach(([clusterId, nodes], groupIndex) => {
+  groupEntries.forEach(([, nodes], groupIndex) => {
     const column = groupIndex % columns;
     const row = Math.floor(groupIndex / columns);
     const centerX = 40 + cellWidth * (column + .5);
@@ -119,7 +119,6 @@ function initialPositions(graph: Graph): Map<string, { x: number; y: number }> {
         });
       }
     });
-    void clusterId;
   });
   return positions;
 }

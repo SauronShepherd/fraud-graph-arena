@@ -129,3 +129,22 @@ def test_http_genie_mode_with_remote_access_charges_three_credits_and_minutes() 
         after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
         assert before["credits_remaining"] - after["credits_remaining"] == 3
         assert before["time_remaining_seconds"] - after["time_remaining_seconds"] == 3 * 60
+
+
+def test_http_genie_replay_with_same_idempotency_key_does_not_charge_twice() -> None:
+    settings = Settings(environment="test", round_repository="memory", frontend_dist="missing")
+    app = create_app(settings)
+    app.state.container.genie = GenieApplicationService(live_genie_backend=ExternalGenieBackend(_RemoteProvider()))
+    with TestClient(app) as client:
+        round_id = _active_round(client)
+        before = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+        payload = {"question": "Explain the case in natural language", "mode": "GENIE", "target": "GENIE", "idempotency_key": "typewriter-replay-1"}
+        first = client.post(f"/api/v1/rounds/{round_id}/investigations/genie", json=payload)
+        second = client.post(f"/api/v1/rounds/{round_id}/investigations/genie", json=payload)
+        after = client.get(f"/api/v1/rounds/{round_id}/workspace").json()["round"]
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert first.json()["request_id"] == second.json()["request_id"]
+    assert after["credits_remaining"] == before["credits_remaining"] - 3
+    assert after["time_remaining_seconds"] == before["time_remaining_seconds"] - 3 * 60

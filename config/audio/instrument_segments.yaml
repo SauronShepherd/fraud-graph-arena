@@ -7,7 +7,7 @@ model_sha256: 1510041dce24a2e9e84ec546807ac408ae496da6d1ed41bc3ccba649623f8e19
 class_map_sha256: cdf24d193e196d9e95912a2667051ae203e92a2ba09449218ccb40ef787c6df2
 license: Apache-2.0
 source: https://huggingface.co/rostrumstudios/yamnet/resolve/8a60ee8ab77a3306461331f5011a1df603f4b38b/yamnet.onnx
-min_confidence: 0.35
+min_confidence: 0.25
 note: Segments are derived locally from pinned YAMNet/AudioSet scores; model weights
   remain in the user cache.
 songs:
@@ -22,9 +22,25 @@ songs:
       end_s: 8.64
       confidence: 0.6736
     - instrument: inst_woodwind
+      start_s: 10.08
+      end_s: 11.04
+      confidence: 0.346
+    - instrument: inst_woodwind
+      start_s: 15.36
+      end_s: 16.32
+      confidence: 0.2856
+    - instrument: inst_woodwind
       start_s: 30.72
       end_s: 31.68
       confidence: 0.6965
+    - instrument: inst_woodwind
+      start_s: 34.08
+      end_s: 35.04
+      confidence: 0.2674
+    - instrument: inst_woodwind
+      start_s: 47.04
+      end_s: 48.0
+      confidence: 0.2709
     - instrument: inst_brass
       start_s: 57.12
       end_s: 58.08
@@ -38,6 +54,18 @@ songs:
       end_s: 59.04
       confidence: 0.5641
     - instrument: inst_brass
+      start_s: 62.4
+      end_s: 63.36
+      confidence: 0.2951
+    - instrument: inst_brass
+      start_s: 63.36
+      end_s: 64.32
+      confidence: 0.2616
+    - instrument: inst_woodwind
+      start_s: 63.36
+      end_s: 64.32
+      confidence: 0.2714
+    - instrument: inst_brass
       start_s: 64.8
       end_s: 65.76
       confidence: 0.4065
@@ -50,9 +78,17 @@ songs:
       end_s: 125.28
       confidence: 0.6791
     - instrument: inst_brass
+      start_s: 124.8
+      end_s: 125.76
+      confidence: 0.3401
+    - instrument: inst_brass
       start_s: 126.72
       end_s: 127.68
       confidence: 0.6566
+    - instrument: inst_brass
+      start_s: 127.2
+      end_s: 128.16
+      confidence: 0.3066
     - instrument: inst_brass
       start_s: 127.68
       end_s: 128.64
@@ -98,6 +134,10 @@ songs:
       end_s: 144.48
       confidence: 0.8051
     - instrument: inst_brass
+      start_s: 144.0
+      end_s: 144.96
+      confidence: 0.338
+    - instrument: inst_brass
       start_s: 147.36
       end_s: 148.32
       confidence: 0.6224
@@ -114,6 +154,10 @@ songs:
       end_s: 149.76
       confidence: 0.637
     - instrument: inst_brass
+      start_s: 149.76
+      end_s: 150.72
+      confidence: 0.2957
+    - instrument: inst_brass
       start_s: 150.24
       end_s: 151.2
       confidence: 0.5589
@@ -125,6 +169,10 @@ songs:
       start_s: 151.2
       end_s: 152.16
       confidence: 0.566
+    - instrument: inst_drums
+      start_s: 184.8
+      end_s: 185.76
+      confidence: 0.3233
     - instrument: inst_drums
       start_s: 185.28
       end_s: 186.24
@@ -145,6 +193,14 @@ songs:
       start_s: 199.2
       end_s: 200.16
       confidence: 0.7292
+    - instrument: inst_brass
+      start_s: 199.68
+      end_s: 200.64
+      confidence: 0.3309
+    - instrument: inst_brass
+      start_s: 211.68
+      end_s: 212.64
+      confidence: 0.2572
     - instrument: inst_woodwind
       start_s: 216.0
       end_s: 216.96
@@ -164,6 +220,10 @@ songs:
       end_s: 10.08
       confidence: 0.4207
     - instrument: inst_woodwind
+      start_s: 9.12
+      end_s: 10.08
+      confidence: 0.2878
+    - instrument: inst_woodwind
       start_s: 11.52
       end_s: 12.48
       confidence: 0.7739
@@ -172,9 +232,25 @@ songs:
       end_s: 12.96
       confidence: 0.5011
     - instrument: inst_woodwind
+      start_s: 12.0
+      end_s: 12.96
+      confidence: 0.3235
+    - instrument: inst_brass
+      start_s: 13.44
+      end_s: 14.4
+      confidence: 0.2919
+    - instrument: inst_woodwind
+      start_s: 13.92
+      end_s: 14.88
+      confidence: 0.2706
+    - instrument: inst_woodwind
       start_s: 14.4
       end_s: 15.36
       confidence: 0.4284
+    - instrument: inst_brass
+      start_s: 17.76
+      end_s: 18.72
+      confidence: 0.3102
     - instrument: inst_woodwind
       start_s: 17.76
       end_s: 18.72
@@ -223,6 +299,10 @@ songs:
       start_s: 41.28
       end_s: 42.24
       confidence: 0.5393
+    - instrument: inst_brass
+      start_s: 41.76
+      end_s: 42.72
+      confidence: 0.2575
     - instrument: inst_woodwind
       start_s: 41.76
       end_s: 42.72
@@ -243,10 +323,22 @@ songs:
       start_s: 75.36
       end_s: 76.32
       confidence: 0.5621
+    - instrument: inst_woodwind
+      start_s: 76.8
+      end_s: 77.76
+      confidence: 0.2999
     - instrument: inst_brass
       start_s: 77.28
       end_s: 78.24
       confidence: 0.3558
+    - instrument: inst_woodwind
+      start_s: 77.28
+      end_s: 78.24
+      confidence: 0.2995
+    - instrument: inst_brass
+      start_s: 77.76
+      end_s: 78.72
+      confidence: 0.3202
     - instrument: inst_brass
       start_s: 78.24
       end_s: 79.2
@@ -275,6 +367,10 @@ songs:
       start_s: 88.32
       end_s: 89.28
       confidence: 0.3702
+    - instrument: inst_brass
+      start_s: 88.8
+      end_s: 89.76
+      confidence: 0.2891
     - instrument: inst_woodwind
       start_s: 92.16
       end_s: 93.12
@@ -284,6 +380,10 @@ songs:
       end_s: 93.6
       confidence: 0.3673
     - instrument: inst_woodwind
+      start_s: 96.96
+      end_s: 97.92
+      confidence: 0.273
+    - instrument: inst_woodwind
       start_s: 97.44
       end_s: 98.4
       confidence: 0.7172
@@ -291,6 +391,10 @@ songs:
       start_s: 97.92
       end_s: 98.88
       confidence: 0.5325
+    - instrument: inst_woodwind
+      start_s: 98.4
+      end_s: 99.36
+      confidence: 0.3229
     - instrument: inst_woodwind
       start_s: 98.88
       end_s: 99.84
@@ -308,9 +412,17 @@ songs:
       end_s: 105.12
       confidence: 0.5766
     - instrument: inst_woodwind
+      start_s: 104.64
+      end_s: 105.6
+      confidence: 0.3348
+    - instrument: inst_woodwind
       start_s: 108.48
       end_s: 109.44
       confidence: 0.7568
+    - instrument: inst_woodwind
+      start_s: 108.96
+      end_s: 109.92
+      confidence: 0.3023
     - instrument: inst_woodwind
       start_s: 113.28
       end_s: 114.24
@@ -327,10 +439,18 @@ songs:
       start_s: 121.92
       end_s: 122.88
       confidence: 0.3874
+    - instrument: inst_brass
+      start_s: 122.4
+      end_s: 123.36
+      confidence: 0.3054
     - instrument: inst_woodwind
       start_s: 122.4
       end_s: 123.36
       confidence: 0.4583
+    - instrument: inst_woodwind
+      start_s: 122.88
+      end_s: 123.84
+      confidence: 0.2806
     - instrument: inst_woodwind
       start_s: 127.2
       end_s: 128.16
@@ -357,6 +477,10 @@ songs:
       confidence: 0.3722
   song_fcbe83fbbdf1e8233ece:
     segments:
+    - instrument: inst_bass
+      start_s: 4.32
+      end_s: 5.28
+      confidence: 0.3156
     - instrument: inst_acoustic_guitar
       start_s: 42.24
       end_s: 43.2
@@ -365,10 +489,18 @@ songs:
       start_s: 42.72
       end_s: 43.68
       confidence: 0.9422
+    - instrument: inst_woodwind
+      start_s: 164.64
+      end_s: 165.6
+      confidence: 0.2512
   song_b9625734ccec345bb4a4:
     segments: []
   song_20b4946bf84e2a35642b:
     segments:
+    - instrument: inst_strings
+      start_s: 49.92
+      end_s: 50.88
+      confidence: 0.2849
     - instrument: inst_brass
       start_s: 74.4
       end_s: 75.36
@@ -381,6 +513,10 @@ songs:
       start_s: 76.32
       end_s: 77.28
       confidence: 0.4509
+    - instrument: inst_brass
+      start_s: 76.8
+      end_s: 77.76
+      confidence: 0.2672
     - instrument: inst_brass
       start_s: 77.28
       end_s: 78.24
@@ -397,6 +533,10 @@ songs:
       start_s: 78.72
       end_s: 79.68
       confidence: 0.4243
+    - instrument: inst_woodwind
+      start_s: 106.56
+      end_s: 107.52
+      confidence: 0.2841
     - instrument: inst_brass
       start_s: 119.52
       end_s: 120.48
@@ -405,6 +545,14 @@ songs:
       start_s: 144.96
       end_s: 145.92
       confidence: 0.4563
+    - instrument: inst_brass
+      start_s: 145.44
+      end_s: 146.4
+      confidence: 0.2838
+    - instrument: inst_brass
+      start_s: 146.88
+      end_s: 147.84
+      confidence: 0.2804
     - instrument: inst_brass
       start_s: 147.36
       end_s: 148.32
@@ -433,6 +581,10 @@ songs:
       start_s: 16.8
       end_s: 17.76
       confidence: 0.3729
+    - instrument: inst_woodwind
+      start_s: 18.72
+      end_s: 19.68
+      confidence: 0.292
     - instrument: inst_bass
       start_s: 22.56
       end_s: 23.52
@@ -441,10 +593,22 @@ songs:
       start_s: 24.48
       end_s: 25.44
       confidence: 0.5654
+    - instrument: inst_brass
+      start_s: 26.88
+      end_s: 27.84
+      confidence: 0.2893
     - instrument: inst_woodwind
       start_s: 26.88
       end_s: 27.84
       confidence: 0.5926
+    - instrument: inst_brass
+      start_s: 27.36
+      end_s: 28.32
+      confidence: 0.3197
+    - instrument: inst_woodwind
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.2575
     - instrument: inst_woodwind
       start_s: 72.48
       end_s: 73.44
@@ -457,6 +621,14 @@ songs:
       start_s: 73.92
       end_s: 74.88
       confidence: 0.3519
+    - instrument: inst_woodwind
+      start_s: 74.4
+      end_s: 75.36
+      confidence: 0.269
+    - instrument: inst_woodwind
+      start_s: 74.88
+      end_s: 75.84
+      confidence: 0.3471
     - instrument: inst_brass
       start_s: 75.36
       end_s: 76.32
@@ -478,13 +650,33 @@ songs:
       end_s: 79.2
       confidence: 0.6318
     - instrument: inst_woodwind
+      start_s: 79.2
+      end_s: 80.16
+      confidence: 0.2556
+    - instrument: inst_woodwind
+      start_s: 79.68
+      end_s: 80.64
+      confidence: 0.334
+    - instrument: inst_woodwind
+      start_s: 81.12
+      end_s: 82.08
+      confidence: 0.3152
+    - instrument: inst_woodwind
       start_s: 81.6
       end_s: 82.56
       confidence: 0.4802
+    - instrument: inst_brass
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.2696
     - instrument: inst_woodwind
       start_s: 82.08
       end_s: 83.04
       confidence: 0.6872
+    - instrument: inst_brass
+      start_s: 82.56
+      end_s: 83.52
+      confidence: 0.326
     - instrument: inst_woodwind
       start_s: 82.56
       end_s: 83.52
@@ -493,6 +685,18 @@ songs:
       start_s: 83.04
       end_s: 84.0
       confidence: 0.4973
+    - instrument: inst_woodwind
+      start_s: 83.52
+      end_s: 84.48
+      confidence: 0.2599
+    - instrument: inst_woodwind
+      start_s: 84.0
+      end_s: 84.96
+      confidence: 0.2897
+    - instrument: inst_woodwind
+      start_s: 85.44
+      end_s: 86.4
+      confidence: 0.2524
     - instrument: inst_bass
       start_s: 87.36
       end_s: 88.32
@@ -529,6 +733,10 @@ songs:
       start_s: 97.44
       end_s: 98.4
       confidence: 0.3588
+    - instrument: inst_woodwind
+      start_s: 120.48
+      end_s: 121.44
+      confidence: 0.2537
     - instrument: inst_strings
       start_s: 125.76
       end_s: 126.72
@@ -537,6 +745,10 @@ songs:
       start_s: 126.24
       end_s: 127.2
       confidence: 0.3686
+    - instrument: inst_strings
+      start_s: 126.72
+      end_s: 127.68
+      confidence: 0.2809
     - instrument: inst_strings
       start_s: 127.2
       end_s: 128.16
@@ -557,6 +769,10 @@ songs:
       start_s: 157.92
       end_s: 158.88
       confidence: 0.7981
+    - instrument: inst_strings
+      start_s: 157.92
+      end_s: 158.88
+      confidence: 0.3479
     - instrument: inst_woodwind
       start_s: 160.8
       end_s: 161.76
@@ -570,9 +786,17 @@ songs:
       end_s: 164.16
       confidence: 0.3683
     - instrument: inst_woodwind
+      start_s: 163.68
+      end_s: 164.64
+      confidence: 0.3235
+    - instrument: inst_woodwind
       start_s: 164.64
       end_s: 165.6
       confidence: 0.37
+    - instrument: inst_bass
+      start_s: 166.08
+      end_s: 167.04
+      confidence: 0.3225
     - instrument: inst_bass
       start_s: 166.56
       end_s: 167.52
@@ -590,9 +814,21 @@ songs:
       end_s: 175.68
       confidence: 0.5139
     - instrument: inst_woodwind
+      start_s: 175.2
+      end_s: 176.16
+      confidence: 0.2855
+    - instrument: inst_woodwind
       start_s: 176.64
       end_s: 177.6
       confidence: 0.3689
+    - instrument: inst_acoustic_guitar
+      start_s: 181.92
+      end_s: 182.88
+      confidence: 0.2583
+    - instrument: inst_acoustic_guitar
+      start_s: 194.4
+      end_s: 195.36
+      confidence: 0.2948
     - instrument: inst_acoustic_guitar
       start_s: 194.88
       end_s: 195.84
@@ -631,6 +867,10 @@ songs:
       start_s: 4.32
       end_s: 5.28
       confidence: 0.5299
+    - instrument: inst_strings
+      start_s: 4.32
+      end_s: 5.28
+      confidence: 0.3114
     - instrument: inst_bass
       start_s: 4.8
       end_s: 5.76
@@ -659,14 +899,30 @@ songs:
       start_s: 16.32
       end_s: 17.28
       confidence: 0.3888
+    - instrument: inst_bass
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.2844
+    - instrument: inst_bass
+      start_s: 24.0
+      end_s: 24.96
+      confidence: 0.3168
     - instrument: inst_woodwind
       start_s: 29.28
       end_s: 30.24
       confidence: 0.6832
     - instrument: inst_woodwind
+      start_s: 29.76
+      end_s: 30.72
+      confidence: 0.3277
+    - instrument: inst_woodwind
       start_s: 30.72
       end_s: 31.68
       confidence: 0.5712
+    - instrument: inst_woodwind
+      start_s: 33.6
+      end_s: 34.56
+      confidence: 0.2966
     - instrument: inst_woodwind
       start_s: 34.08
       end_s: 35.04
@@ -679,6 +935,10 @@ songs:
       start_s: 35.04
       end_s: 36.0
       confidence: 0.39
+    - instrument: inst_woodwind
+      start_s: 36.48
+      end_s: 37.44
+      confidence: 0.3283
     - instrument: inst_woodwind
       start_s: 42.24
       end_s: 43.2
@@ -700,6 +960,18 @@ songs:
       end_s: 49.92
       confidence: 0.3774
     - instrument: inst_woodwind
+      start_s: 49.92
+      end_s: 50.88
+      confidence: 0.3233
+    - instrument: inst_woodwind
+      start_s: 50.4
+      end_s: 51.36
+      confidence: 0.2961
+    - instrument: inst_woodwind
+      start_s: 51.84
+      end_s: 52.8
+      confidence: 0.3107
+    - instrument: inst_woodwind
       start_s: 52.32
       end_s: 53.28
       confidence: 0.4703
@@ -707,6 +979,14 @@ songs:
       start_s: 91.68
       end_s: 92.64
       confidence: 0.384
+    - instrument: inst_woodwind
+      start_s: 119.52
+      end_s: 120.48
+      confidence: 0.3111
+    - instrument: inst_strings
+      start_s: 177.6
+      end_s: 178.56
+      confidence: 0.2781
     - instrument: inst_strings
       start_s: 178.08
       end_s: 179.04
@@ -721,6 +1001,22 @@ songs:
       confidence: 0.7042
   song_f2d0bc36c2515474364c:
     segments:
+    - instrument: inst_drums
+      start_s: 6.72
+      end_s: 7.68
+      confidence: 0.2947
+    - instrument: inst_drums
+      start_s: 7.2
+      end_s: 8.16
+      confidence: 0.2534
+    - instrument: inst_strings
+      start_s: 12.0
+      end_s: 12.96
+      confidence: 0.2616
+    - instrument: inst_drums
+      start_s: 21.12
+      end_s: 22.08
+      confidence: 0.3386
     - instrument: inst_woodwind
       start_s: 43.68
       end_s: 44.64
@@ -741,6 +1037,10 @@ songs:
       start_s: 52.8
       end_s: 53.76
       confidence: 0.3517
+    - instrument: inst_woodwind
+      start_s: 53.28
+      end_s: 54.24
+      confidence: 0.2735
     - instrument: inst_brass
       start_s: 89.76
       end_s: 90.72
@@ -753,10 +1053,50 @@ songs:
       start_s: 94.08
       end_s: 95.04
       confidence: 0.3936
+    - instrument: inst_woodwind
+      start_s: 94.08
+      end_s: 95.04
+      confidence: 0.3163
+    - instrument: inst_brass
+      start_s: 94.56
+      end_s: 95.52
+      confidence: 0.2684
+    - instrument: inst_woodwind
+      start_s: 103.2
+      end_s: 104.16
+      confidence: 0.3425
+    - instrument: inst_brass
+      start_s: 103.68
+      end_s: 104.64
+      confidence: 0.2775
+    - instrument: inst_brass
+      start_s: 109.92
+      end_s: 110.88
+      confidence: 0.3143
+    - instrument: inst_woodwind
+      start_s: 116.64
+      end_s: 117.6
+      confidence: 0.3195
+    - instrument: inst_strings
+      start_s: 117.12
+      end_s: 118.08
+      confidence: 0.2693
+    - instrument: inst_brass
+      start_s: 128.64
+      end_s: 129.6
+      confidence: 0.2635
     - instrument: inst_brass
       start_s: 134.88
       end_s: 135.84
       confidence: 0.5615
+    - instrument: inst_brass
+      start_s: 144.48
+      end_s: 145.44
+      confidence: 0.297
+    - instrument: inst_brass
+      start_s: 145.44
+      end_s: 146.4
+      confidence: 0.2747
     - instrument: inst_brass
       start_s: 146.4
       end_s: 147.36
@@ -765,6 +1105,26 @@ songs:
       start_s: 146.88
       end_s: 147.84
       confidence: 0.801
+    - instrument: inst_brass
+      start_s: 148.8
+      end_s: 149.76
+      confidence: 0.2659
+    - instrument: inst_strings
+      start_s: 154.08
+      end_s: 155.04
+      confidence: 0.2875
+    - instrument: inst_strings
+      start_s: 156.0
+      end_s: 156.96
+      confidence: 0.3001
+    - instrument: inst_strings
+      start_s: 159.36
+      end_s: 160.32
+      confidence: 0.2824
+    - instrument: inst_strings
+      start_s: 160.32
+      end_s: 161.28
+      confidence: 0.2704
     - instrument: inst_strings
       start_s: 161.28
       end_s: 162.24
@@ -777,6 +1137,10 @@ songs:
       start_s: 162.24
       end_s: 163.2
       confidence: 0.4712
+    - instrument: inst_bass
+      start_s: 162.72
+      end_s: 163.68
+      confidence: 0.3348
     - instrument: inst_strings
       start_s: 162.72
       end_s: 163.68
@@ -803,6 +1167,14 @@ songs:
       start_s: 37.44
       end_s: 38.4
       confidence: 0.4297
+    - instrument: inst_acoustic_guitar
+      start_s: 46.08
+      end_s: 47.04
+      confidence: 0.2553
+    - instrument: inst_electric_guitar
+      start_s: 55.2
+      end_s: 56.16
+      confidence: 0.2816
     - instrument: inst_drums
       start_s: 74.4
       end_s: 75.36
@@ -820,6 +1192,14 @@ songs:
       end_s: 132.0
       confidence: 0.7769
     - instrument: inst_drums
+      start_s: 131.52
+      end_s: 132.48
+      confidence: 0.2563
+    - instrument: inst_drums
+      start_s: 134.88
+      end_s: 135.84
+      confidence: 0.2838
+    - instrument: inst_drums
       start_s: 135.36
       end_s: 136.32
       confidence: 0.6098
@@ -827,8 +1207,16 @@ songs:
       start_s: 135.84
       end_s: 136.8
       confidence: 0.6594
+    - instrument: inst_drums
+      start_s: 139.68
+      end_s: 140.64
+      confidence: 0.2644
   song_b939f7b5a3e8eca7d2fe:
     segments:
+    - instrument: inst_piano
+      start_s: 11.04
+      end_s: 12.0
+      confidence: 0.3283
     - instrument: inst_drums
       start_s: 17.76
       end_s: 18.72
@@ -852,9 +1240,17 @@ songs:
   song_7e0ef4f7a7867ccf1a55:
     segments:
     - instrument: inst_piano
+      start_s: 0.0
+      end_s: 0.96
+      confidence: 0.3298
+    - instrument: inst_piano
       start_s: 0.48
       end_s: 1.44
       confidence: 0.7062
+    - instrument: inst_piano
+      start_s: 3.84
+      end_s: 4.8
+      confidence: 0.3052
     - instrument: inst_piano
       start_s: 4.32
       end_s: 5.28
@@ -895,10 +1291,18 @@ songs:
       start_s: 33.12
       end_s: 34.08
       confidence: 0.4266
+    - instrument: inst_strings
+      start_s: 33.6
+      end_s: 34.56
+      confidence: 0.3204
     - instrument: inst_piano
       start_s: 38.88
       end_s: 39.84
       confidence: 0.4759
+    - instrument: inst_piano
+      start_s: 39.36
+      end_s: 40.32
+      confidence: 0.2602
     - instrument: inst_woodwind
       start_s: 41.76
       end_s: 42.72
@@ -912,9 +1316,17 @@ songs:
       end_s: 43.68
       confidence: 0.7014
     - instrument: inst_strings
+      start_s: 45.6
+      end_s: 46.56
+      confidence: 0.2734
+    - instrument: inst_strings
       start_s: 48.0
       end_s: 48.96
       confidence: 0.8209
+    - instrument: inst_strings
+      start_s: 48.48
+      end_s: 49.44
+      confidence: 0.2946
     - instrument: inst_strings
       start_s: 51.36
       end_s: 52.32
@@ -923,6 +1335,10 @@ songs:
       start_s: 51.84
       end_s: 52.8
       confidence: 0.4984
+    - instrument: inst_strings
+      start_s: 53.28
+      end_s: 54.24
+      confidence: 0.2734
     - instrument: inst_strings
       start_s: 53.76
       end_s: 54.72
@@ -936,6 +1352,10 @@ songs:
       end_s: 57.12
       confidence: 0.4712
     - instrument: inst_brass
+      start_s: 58.08
+      end_s: 59.04
+      confidence: 0.2956
+    - instrument: inst_brass
       start_s: 58.56
       end_s: 59.52
       confidence: 0.5309
@@ -943,6 +1363,42 @@ songs:
       start_s: 59.04
       end_s: 60.0
       confidence: 0.5728
+    - instrument: inst_strings
+      start_s: 59.52
+      end_s: 60.48
+      confidence: 0.3291
+    - instrument: inst_woodwind
+      start_s: 62.4
+      end_s: 63.36
+      confidence: 0.2525
+    - instrument: inst_strings
+      start_s: 63.36
+      end_s: 64.32
+      confidence: 0.2671
+    - instrument: inst_piano
+      start_s: 66.24
+      end_s: 67.2
+      confidence: 0.3474
+    - instrument: inst_piano
+      start_s: 66.72
+      end_s: 67.68
+      confidence: 0.3016
+    - instrument: inst_strings
+      start_s: 72.48
+      end_s: 73.44
+      confidence: 0.2968
+    - instrument: inst_piano
+      start_s: 74.88
+      end_s: 75.84
+      confidence: 0.2701
+    - instrument: inst_woodwind
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.2807
+    - instrument: inst_woodwind
+      start_s: 80.64
+      end_s: 81.6
+      confidence: 0.2686
     - instrument: inst_woodwind
       start_s: 94.08
       end_s: 95.04
@@ -951,6 +1407,10 @@ songs:
       start_s: 94.56
       end_s: 95.52
       confidence: 0.3783
+    - instrument: inst_woodwind
+      start_s: 96.0
+      end_s: 96.96
+      confidence: 0.3394
     - instrument: inst_woodwind
       start_s: 96.48
       end_s: 97.44
@@ -972,29 +1432,73 @@ songs:
       end_s: 102.72
       confidence: 0.6836
     - instrument: inst_woodwind
+      start_s: 114.72
+      end_s: 115.68
+      confidence: 0.2607
+    - instrument: inst_woodwind
       start_s: 118.08
       end_s: 119.04
       confidence: 0.5166
+    - instrument: inst_brass
+      start_s: 118.56
+      end_s: 119.52
+      confidence: 0.3059
     - instrument: inst_woodwind
       start_s: 118.56
       end_s: 119.52
       confidence: 0.4753
+    - instrument: inst_woodwind
+      start_s: 125.28
+      end_s: 126.24
+      confidence: 0.2805
+    - instrument: inst_woodwind
+      start_s: 132.48
+      end_s: 133.44
+      confidence: 0.3017
+    - instrument: inst_strings
+      start_s: 132.96
+      end_s: 133.92
+      confidence: 0.2572
+    - instrument: inst_piano
+      start_s: 145.92
+      end_s: 146.88
+      confidence: 0.2514
     - instrument: inst_brass
       start_s: 164.16
       end_s: 165.12
       confidence: 0.5185
     - instrument: inst_woodwind
+      start_s: 164.64
+      end_s: 165.6
+      confidence: 0.3019
+    - instrument: inst_woodwind
       start_s: 178.56
       end_s: 179.52
       confidence: 0.6125
+    - instrument: inst_woodwind
+      start_s: 179.04
+      end_s: 180.0
+      confidence: 0.2794
     - instrument: inst_strings
       start_s: 188.16
       end_s: 189.12
       confidence: 0.5144
+    - instrument: inst_strings
+      start_s: 194.88
+      end_s: 195.84
+      confidence: 0.3144
+    - instrument: inst_strings
+      start_s: 195.36
+      end_s: 196.32
+      confidence: 0.3282
     - instrument: inst_acoustic_guitar
       start_s: 202.08
       end_s: 203.04
       confidence: 0.4261
+    - instrument: inst_acoustic_guitar
+      start_s: 204.48
+      end_s: 205.44
+      confidence: 0.2612
     - instrument: inst_strings
       start_s: 213.12
       end_s: 214.08
@@ -1007,6 +1511,18 @@ songs:
       start_s: 214.56
       end_s: 215.52
       confidence: 0.3866
+    - instrument: inst_strings
+      start_s: 218.4
+      end_s: 219.36
+      confidence: 0.3258
+    - instrument: inst_woodwind
+      start_s: 250.08
+      end_s: 251.04
+      confidence: 0.2615
+    - instrument: inst_woodwind
+      start_s: 251.04
+      end_s: 252.0
+      confidence: 0.3237
     - instrument: inst_woodwind
       start_s: 251.52
       end_s: 252.48
@@ -1019,10 +1535,26 @@ songs:
       start_s: 256.8
       end_s: 257.76
       confidence: 0.3793
+    - instrument: inst_woodwind
+      start_s: 257.28
+      end_s: 258.24
+      confidence: 0.2901
+    - instrument: inst_woodwind
+      start_s: 257.76
+      end_s: 258.72
+      confidence: 0.3038
+    - instrument: inst_piano
+      start_s: 259.68
+      end_s: 260.64
+      confidence: 0.2629
     - instrument: inst_piano
       start_s: 261.12
       end_s: 262.08
       confidence: 0.6352
+    - instrument: inst_piano
+      start_s: 261.6
+      end_s: 262.56
+      confidence: 0.2976
     - instrument: inst_woodwind
       start_s: 264.0
       end_s: 264.96
@@ -1035,6 +1567,22 @@ songs:
       start_s: 265.92
       end_s: 266.88
       confidence: 0.5644
+    - instrument: inst_strings
+      start_s: 269.28
+      end_s: 270.24
+      confidence: 0.2894
+    - instrument: inst_bass
+      start_s: 269.76
+      end_s: 270.72
+      confidence: 0.3128
+    - instrument: inst_strings
+      start_s: 269.76
+      end_s: 270.72
+      confidence: 0.2891
+    - instrument: inst_woodwind
+      start_s: 270.24
+      end_s: 271.2
+      confidence: 0.3178
   song_7ae5dd906ae7253b8556:
     segments:
     - instrument: inst_bass
@@ -1054,6 +1602,10 @@ songs:
       end_s: 2.4
       confidence: 0.4017
     - instrument: inst_bass
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.2978
+    - instrument: inst_bass
       start_s: 5.76
       end_s: 6.72
       confidence: 0.5643
@@ -1061,6 +1613,10 @@ songs:
       start_s: 5.76
       end_s: 6.72
       confidence: 0.4806
+    - instrument: inst_drums
+      start_s: 48.0
+      end_s: 48.96
+      confidence: 0.304
     - instrument: inst_drums
       start_s: 67.68
       end_s: 68.64
@@ -1090,6 +1646,10 @@ songs:
       end_s: 128.16
       confidence: 0.4978
     - instrument: inst_drums
+      start_s: 127.68
+      end_s: 128.64
+      confidence: 0.2946
+    - instrument: inst_drums
       start_s: 156.96
       end_s: 157.92
       confidence: 0.6222
@@ -1097,22 +1657,46 @@ songs:
       start_s: 157.44
       end_s: 158.4
       confidence: 0.7166
+    - instrument: inst_drums
+      start_s: 157.92
+      end_s: 158.88
+      confidence: 0.3182
   song_6e077f3dbb15d051b356:
     segments:
+    - instrument: inst_strings
+      start_s: 39.36
+      end_s: 40.32
+      confidence: 0.3429
     - instrument: inst_strings
       start_s: 39.84
       end_s: 40.8
       confidence: 0.4325
     - instrument: inst_piano
+      start_s: 148.32
+      end_s: 149.28
+      confidence: 0.2579
+    - instrument: inst_piano
       start_s: 148.8
       end_s: 149.76
       confidence: 0.3643
+    - instrument: inst_piano
+      start_s: 149.28
+      end_s: 150.24
+      confidence: 0.3137
+    - instrument: inst_piano
+      start_s: 149.76
+      end_s: 150.72
+      confidence: 0.2917
   song_d125c990542d0fa557ea:
     segments:
     - instrument: inst_piano
       start_s: 2.4
       end_s: 3.36
       confidence: 0.3616
+    - instrument: inst_strings
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.2822
     - instrument: inst_piano
       start_s: 27.36
       end_s: 28.32
@@ -1121,10 +1705,26 @@ songs:
       start_s: 54.72
       end_s: 55.68
       confidence: 0.7588
+    - instrument: inst_acoustic_guitar
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.3114
+    - instrument: inst_brass
+      start_s: 57.12
+      end_s: 58.08
+      confidence: 0.2972
+    - instrument: inst_woodwind
+      start_s: 58.08
+      end_s: 59.04
+      confidence: 0.2986
     - instrument: inst_piano
       start_s: 94.56
       end_s: 95.52
       confidence: 0.4208
+    - instrument: inst_piano
+      start_s: 95.04
+      end_s: 96.0
+      confidence: 0.2931
     - instrument: inst_acoustic_guitar
       start_s: 120.96
       end_s: 121.92
@@ -1133,6 +1733,10 @@ songs:
       start_s: 121.44
       end_s: 122.4
       confidence: 0.4238
+    - instrument: inst_woodwind
+      start_s: 122.4
+      end_s: 123.36
+      confidence: 0.3393
     - instrument: inst_woodwind
       start_s: 163.2
       end_s: 164.16
@@ -1175,6 +1779,14 @@ songs:
       start_s: 7.2
       end_s: 8.16
       confidence: 0.4587
+    - instrument: inst_strings
+      start_s: 7.2
+      end_s: 8.16
+      confidence: 0.3053
+    - instrument: inst_bass
+      start_s: 7.68
+      end_s: 8.64
+      confidence: 0.2838
     - instrument: inst_bass
       start_s: 8.16
       end_s: 9.12
@@ -1220,9 +1832,21 @@ songs:
       end_s: 12.48
       confidence: 0.4238
     - instrument: inst_strings
+      start_s: 15.84
+      end_s: 16.8
+      confidence: 0.2638
+    - instrument: inst_strings
+      start_s: 23.04
+      end_s: 24.0
+      confidence: 0.3144
+    - instrument: inst_strings
       start_s: 25.92
       end_s: 26.88
       confidence: 0.5108
+    - instrument: inst_bass
+      start_s: 26.4
+      end_s: 27.36
+      confidence: 0.2931
     - instrument: inst_strings
       start_s: 26.4
       end_s: 27.36
@@ -1235,6 +1859,10 @@ songs:
       start_s: 29.28
       end_s: 30.24
       confidence: 0.7571
+    - instrument: inst_drums
+      start_s: 38.88
+      end_s: 39.84
+      confidence: 0.3035
     - instrument: inst_bass
       start_s: 41.28
       end_s: 42.24
@@ -1248,13 +1876,45 @@ songs:
       end_s: 42.72
       confidence: 0.6427
     - instrument: inst_strings
+      start_s: 42.72
+      end_s: 43.68
+      confidence: 0.2948
+    - instrument: inst_woodwind
+      start_s: 44.16
+      end_s: 45.12
+      confidence: 0.2943
+    - instrument: inst_woodwind
+      start_s: 44.64
+      end_s: 45.6
+      confidence: 0.2959
+    - instrument: inst_strings
       start_s: 50.4
       end_s: 51.36
       confidence: 0.6549
+    - instrument: inst_drums
+      start_s: 100.32
+      end_s: 101.28
+      confidence: 0.3099
     - instrument: inst_strings
       start_s: 102.24
       end_s: 103.2
       confidence: 0.5416
+    - instrument: inst_strings
+      start_s: 106.08
+      end_s: 107.04
+      confidence: 0.3052
+    - instrument: inst_strings
+      start_s: 124.32
+      end_s: 125.28
+      confidence: 0.3312
+    - instrument: inst_strings
+      start_s: 139.2
+      end_s: 140.16
+      confidence: 0.2879
+    - instrument: inst_woodwind
+      start_s: 176.16
+      end_s: 177.12
+      confidence: 0.2768
     - instrument: inst_strings
       start_s: 177.6
       end_s: 178.56
@@ -1264,9 +1924,29 @@ songs:
       end_s: 180.0
       confidence: 0.3687
     - instrument: inst_strings
+      start_s: 179.52
+      end_s: 180.48
+      confidence: 0.2838
+    - instrument: inst_piano
+      start_s: 187.68
+      end_s: 188.64
+      confidence: 0.283
+    - instrument: inst_piano
+      start_s: 192.0
+      end_s: 192.96
+      confidence: 0.2872
+    - instrument: inst_strings
       start_s: 200.16
       end_s: 201.12
       confidence: 0.73
+    - instrument: inst_woodwind
+      start_s: 200.64
+      end_s: 201.6
+      confidence: 0.3252
+    - instrument: inst_strings
+      start_s: 202.08
+      end_s: 203.04
+      confidence: 0.2585
     - instrument: inst_strings
       start_s: 202.56
       end_s: 203.52
@@ -1275,6 +1955,14 @@ songs:
       start_s: 203.04
       end_s: 204.0
       confidence: 0.3815
+    - instrument: inst_woodwind
+      start_s: 204.0
+      end_s: 204.96
+      confidence: 0.343
+    - instrument: inst_strings
+      start_s: 204.96
+      end_s: 205.92
+      confidence: 0.2902
     - instrument: inst_strings
       start_s: 205.92
       end_s: 206.88
@@ -1287,12 +1975,36 @@ songs:
       start_s: 227.52
       end_s: 228.48
       confidence: 0.427
+    - instrument: inst_strings
+      start_s: 239.52
+      end_s: 240.48
+      confidence: 0.2802
+    - instrument: inst_strings
+      start_s: 242.88
+      end_s: 243.84
+      confidence: 0.2658
   song_54fcf4ba03691cfd84be:
     segments:
+    - instrument: inst_brass
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.2503
     - instrument: inst_woodwind
       start_s: 5.28
       end_s: 6.24
       confidence: 0.7016
+    - instrument: inst_woodwind
+      start_s: 6.24
+      end_s: 7.2
+      confidence: 0.2933
+    - instrument: inst_brass
+      start_s: 12.0
+      end_s: 12.96
+      confidence: 0.3336
+    - instrument: inst_brass
+      start_s: 17.28
+      end_s: 18.24
+      confidence: 0.2771
     - instrument: inst_brass
       start_s: 17.76
       end_s: 18.72
@@ -1321,10 +2033,26 @@ songs:
       start_s: 25.44
       end_s: 26.4
       confidence: 0.4059
+    - instrument: inst_woodwind
+      start_s: 40.32
+      end_s: 41.28
+      confidence: 0.2706
     - instrument: inst_brass
       start_s: 40.8
       end_s: 41.76
       confidence: 0.579
+    - instrument: inst_bass
+      start_s: 56.16
+      end_s: 57.12
+      confidence: 0.3004
+    - instrument: inst_bass
+      start_s: 62.88
+      end_s: 63.84
+      confidence: 0.3167
+    - instrument: inst_woodwind
+      start_s: 72.48
+      end_s: 73.44
+      confidence: 0.309
     - instrument: inst_woodwind
       start_s: 76.32
       end_s: 77.28
@@ -1354,6 +2082,10 @@ songs:
       end_s: 101.28
       confidence: 0.6279
     - instrument: inst_woodwind
+      start_s: 100.8
+      end_s: 101.76
+      confidence: 0.3101
+    - instrument: inst_woodwind
       start_s: 104.64
       end_s: 105.6
       confidence: 0.5954
@@ -1381,6 +2113,10 @@ songs:
       start_s: 106.56
       end_s: 107.52
       confidence: 0.9578
+    - instrument: inst_brass
+      start_s: 107.04
+      end_s: 108.0
+      confidence: 0.2719
     - instrument: inst_woodwind
       start_s: 107.04
       end_s: 108.0
@@ -1391,6 +2127,10 @@ songs:
       confidence: 0.4565
   song_3c0a6f9565558d419c6b:
     segments:
+    - instrument: inst_piano
+      start_s: 0.96
+      end_s: 1.92
+      confidence: 0.2973
     - instrument: inst_acoustic_guitar
       start_s: 38.4
       end_s: 39.36
@@ -1424,6 +2164,10 @@ songs:
       end_s: 60.0
       confidence: 0.7537
     - instrument: inst_strings
+      start_s: 59.52
+      end_s: 60.48
+      confidence: 0.2599
+    - instrument: inst_strings
       start_s: 66.72
       end_s: 67.68
       confidence: 0.4807
@@ -1443,6 +2187,14 @@ songs:
       start_s: 72.0
       end_s: 72.96
       confidence: 0.6223
+    - instrument: inst_strings
+      start_s: 72.96
+      end_s: 73.92
+      confidence: 0.2686
+    - instrument: inst_strings
+      start_s: 73.44
+      end_s: 74.4
+      confidence: 0.2627
     - instrument: inst_strings
       start_s: 79.2
       end_s: 80.16
@@ -1464,6 +2216,14 @@ songs:
       end_s: 90.24
       confidence: 0.3948
     - instrument: inst_strings
+      start_s: 89.76
+      end_s: 90.72
+      confidence: 0.3182
+    - instrument: inst_strings
+      start_s: 91.2
+      end_s: 92.16
+      confidence: 0.3451
+    - instrument: inst_strings
       start_s: 91.68
       end_s: 92.64
       confidence: 0.5152
@@ -1476,9 +2236,29 @@ songs:
       end_s: 96.48
       confidence: 0.5742
     - instrument: inst_strings
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.2975
+    - instrument: inst_strings
       start_s: 103.2
       end_s: 104.16
       confidence: 0.4851
+    - instrument: inst_strings
+      start_s: 103.68
+      end_s: 104.64
+      confidence: 0.2519
+    - instrument: inst_strings
+      start_s: 104.16
+      end_s: 105.12
+      confidence: 0.277
+    - instrument: inst_strings
+      start_s: 105.12
+      end_s: 106.08
+      confidence: 0.338
+    - instrument: inst_strings
+      start_s: 108.96
+      end_s: 109.92
+      confidence: 0.3073
     - instrument: inst_strings
       start_s: 110.88
       end_s: 111.84
@@ -1487,6 +2267,10 @@ songs:
       start_s: 133.44
       end_s: 134.4
       confidence: 0.3618
+    - instrument: inst_woodwind
+      start_s: 133.92
+      end_s: 134.88
+      confidence: 0.2501
     - instrument: inst_woodwind
       start_s: 137.76
       end_s: 138.72
@@ -1516,9 +2300,17 @@ songs:
       end_s: 151.68
       confidence: 0.4327
     - instrument: inst_strings
+      start_s: 151.68
+      end_s: 152.64
+      confidence: 0.3267
+    - instrument: inst_strings
       start_s: 155.52
       end_s: 156.48
       confidence: 0.4974
+    - instrument: inst_woodwind
+      start_s: 156.0
+      end_s: 156.96
+      confidence: 0.2663
     - instrument: inst_strings
       start_s: 157.92
       end_s: 158.88
@@ -1532,6 +2324,10 @@ songs:
       end_s: 167.04
       confidence: 0.5828
     - instrument: inst_strings
+      start_s: 166.56
+      end_s: 167.52
+      confidence: 0.2738
+    - instrument: inst_strings
       start_s: 168.96
       end_s: 169.92
       confidence: 0.4636
@@ -1539,6 +2335,14 @@ songs:
       start_s: 169.44
       end_s: 170.4
       confidence: 0.3755
+    - instrument: inst_strings
+      start_s: 171.36
+      end_s: 172.32
+      confidence: 0.2833
+    - instrument: inst_woodwind
+      start_s: 176.16
+      end_s: 177.12
+      confidence: 0.2944
     - instrument: inst_woodwind
       start_s: 176.64
       end_s: 177.6
@@ -1592,6 +2396,14 @@ songs:
       end_s: 210.24
       confidence: 0.4895
     - instrument: inst_strings
+      start_s: 209.76
+      end_s: 210.72
+      confidence: 0.3153
+    - instrument: inst_strings
+      start_s: 212.16
+      end_s: 213.12
+      confidence: 0.2636
+    - instrument: inst_strings
       start_s: 212.64
       end_s: 213.6
       confidence: 0.4344
@@ -1611,6 +2423,10 @@ songs:
       start_s: 214.56
       end_s: 215.52
       confidence: 0.5448
+    - instrument: inst_strings
+      start_s: 215.04
+      end_s: 216.0
+      confidence: 0.2848
     - instrument: inst_strings
       start_s: 215.52
       end_s: 216.48
@@ -1684,6 +2500,10 @@ songs:
       end_s: 229.44
       confidence: 0.5204
     - instrument: inst_strings
+      start_s: 229.92
+      end_s: 230.88
+      confidence: 0.2909
+    - instrument: inst_strings
       start_s: 230.88
       end_s: 231.84
       confidence: 0.3773
@@ -1692,13 +2512,29 @@ songs:
       end_s: 232.32
       confidence: 0.719
     - instrument: inst_strings
+      start_s: 232.32
+      end_s: 233.28
+      confidence: 0.324
+    - instrument: inst_strings
+      start_s: 233.28
+      end_s: 234.24
+      confidence: 0.2703
+    - instrument: inst_strings
       start_s: 234.24
       end_s: 235.2
       confidence: 0.4931
     - instrument: inst_strings
+      start_s: 235.68
+      end_s: 236.64
+      confidence: 0.2607
+    - instrument: inst_strings
       start_s: 236.16
       end_s: 237.12
       confidence: 0.3946
+    - instrument: inst_strings
+      start_s: 236.64
+      end_s: 237.6
+      confidence: 0.3439
     - instrument: inst_strings
       start_s: 237.12
       end_s: 238.08
@@ -1707,16 +2543,44 @@ songs:
       start_s: 238.08
       end_s: 239.04
       confidence: 0.6832
+    - instrument: inst_strings
+      start_s: 239.52
+      end_s: 240.48
+      confidence: 0.2775
   song_c4084fb1778fdcec0c81:
     segments:
+    - instrument: inst_bass
+      start_s: 0.48
+      end_s: 1.44
+      confidence: 0.3458
     - instrument: inst_bass
       start_s: 0.96
       end_s: 1.92
       confidence: 0.3915
     - instrument: inst_bass
+      start_s: 1.44
+      end_s: 2.4
+      confidence: 0.2796
+    - instrument: inst_bass
       start_s: 2.4
       end_s: 3.36
       confidence: 0.3553
+    - instrument: inst_bass
+      start_s: 2.88
+      end_s: 3.84
+      confidence: 0.3182
+    - instrument: inst_bass
+      start_s: 3.84
+      end_s: 4.8
+      confidence: 0.331
+    - instrument: inst_woodwind
+      start_s: 24.48
+      end_s: 25.44
+      confidence: 0.2641
+    - instrument: inst_drums
+      start_s: 47.52
+      end_s: 48.48
+      confidence: 0.3351
     - instrument: inst_drums
       start_s: 64.8
       end_s: 65.76
@@ -1725,6 +2589,10 @@ songs:
       start_s: 65.28
       end_s: 66.24
       confidence: 0.4166
+    - instrument: inst_drums
+      start_s: 83.04
+      end_s: 84.0
+      confidence: 0.2678
     - instrument: inst_woodwind
       start_s: 146.88
       end_s: 147.84
@@ -1743,10 +2611,34 @@ songs:
       start_s: 15.36
       end_s: 16.32
       confidence: 0.4237
+    - instrument: inst_piano
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.2611
+    - instrument: inst_piano
+      start_s: 27.36
+      end_s: 28.32
+      confidence: 0.255
+    - instrument: inst_acoustic_guitar
+      start_s: 34.08
+      end_s: 35.04
+      confidence: 0.2635
+    - instrument: inst_acoustic_guitar
+      start_s: 44.64
+      end_s: 45.6
+      confidence: 0.2529
     - instrument: inst_woodwind
       start_s: 63.36
       end_s: 64.32
       confidence: 0.3822
+    - instrument: inst_woodwind
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.2759
+    - instrument: inst_acoustic_guitar
+      start_s: 85.92
+      end_s: 86.88
+      confidence: 0.2728
     - instrument: inst_acoustic_guitar
       start_s: 86.4
       end_s: 87.36
@@ -1755,6 +2647,10 @@ songs:
       start_s: 88.8
       end_s: 89.76
       confidence: 0.434
+    - instrument: inst_acoustic_guitar
+      start_s: 94.56
+      end_s: 95.52
+      confidence: 0.333
     - instrument: inst_strings
       start_s: 132.48
       end_s: 133.44
@@ -1768,9 +2664,17 @@ songs:
       end_s: 134.4
       confidence: 0.3654
     - instrument: inst_strings
+      start_s: 133.92
+      end_s: 134.88
+      confidence: 0.2913
+    - instrument: inst_strings
       start_s: 136.8
       end_s: 137.76
       confidence: 0.636
+    - instrument: inst_woodwind
+      start_s: 170.4
+      end_s: 171.36
+      confidence: 0.3184
     - instrument: inst_woodwind
       start_s: 170.88
       end_s: 171.84
@@ -1787,6 +2691,10 @@ songs:
       start_s: 179.04
       end_s: 180.0
       confidence: 0.8037
+    - instrument: inst_acoustic_guitar
+      start_s: 180.48
+      end_s: 181.44
+      confidence: 0.314
     - instrument: inst_strings
       start_s: 196.8
       end_s: 197.76
@@ -1795,6 +2703,10 @@ songs:
       start_s: 197.28
       end_s: 198.24
       confidence: 0.5094
+    - instrument: inst_strings
+      start_s: 199.2
+      end_s: 200.16
+      confidence: 0.3007
   song_386cc2059ee24f34411f:
     segments:
     - instrument: inst_woodwind
@@ -1825,8 +2737,36 @@ songs:
       start_s: 61.92
       end_s: 62.88
       confidence: 0.6889
+    - instrument: inst_brass
+      start_s: 66.72
+      end_s: 67.68
+      confidence: 0.3004
+    - instrument: inst_brass
+      start_s: 67.2
+      end_s: 68.16
+      confidence: 0.2872
+    - instrument: inst_brass
+      start_s: 71.04
+      end_s: 72.0
+      confidence: 0.2901
+    - instrument: inst_brass
+      start_s: 112.8
+      end_s: 113.76
+      confidence: 0.2638
+    - instrument: inst_drums
+      start_s: 145.44
+      end_s: 146.4
+      confidence: 0.3321
   song_5c3b1a1cd8eb35151811:
     segments:
+    - instrument: inst_acoustic_guitar
+      start_s: 36.0
+      end_s: 36.96
+      confidence: 0.3078
+    - instrument: inst_strings
+      start_s: 56.16
+      end_s: 57.12
+      confidence: 0.2513
     - instrument: inst_woodwind
       start_s: 76.32
       end_s: 77.28
@@ -1835,14 +2775,38 @@ songs:
       start_s: 80.16
       end_s: 81.12
       confidence: 0.4205
+    - instrument: inst_acoustic_guitar
+      start_s: 83.52
+      end_s: 84.48
+      confidence: 0.313
+    - instrument: inst_woodwind
+      start_s: 114.72
+      end_s: 115.68
+      confidence: 0.2824
+    - instrument: inst_woodwind
+      start_s: 126.24
+      end_s: 127.2
+      confidence: 0.267
     - instrument: inst_woodwind
       start_s: 129.6
       end_s: 130.56
       confidence: 0.4847
+    - instrument: inst_woodwind
+      start_s: 130.08
+      end_s: 131.04
+      confidence: 0.341
+    - instrument: inst_woodwind
+      start_s: 161.76
+      end_s: 162.72
+      confidence: 0.3151
     - instrument: inst_piano
       start_s: 181.92
       end_s: 182.88
       confidence: 0.5395
+    - instrument: inst_piano
+      start_s: 182.4
+      end_s: 183.36
+      confidence: 0.2711
     - instrument: inst_piano
       start_s: 182.88
       end_s: 183.84
@@ -1851,12 +2815,24 @@ songs:
       start_s: 183.36
       end_s: 184.32
       confidence: 0.4553
+    - instrument: inst_piano
+      start_s: 183.84
+      end_s: 184.8
+      confidence: 0.2809
   song_fb5012c08fb229953419:
     segments:
+    - instrument: inst_piano
+      start_s: 24.96
+      end_s: 25.92
+      confidence: 0.2599
     - instrument: inst_bass
       start_s: 55.68
       end_s: 56.64
       confidence: 0.4538
+    - instrument: inst_woodwind
+      start_s: 72.96
+      end_s: 73.92
+      confidence: 0.2548
     - instrument: inst_bass
       start_s: 141.6
       end_s: 142.56
@@ -1880,6 +2856,14 @@ songs:
       end_s: 31.2
       confidence: 0.406
     - instrument: inst_brass
+      start_s: 30.72
+      end_s: 31.68
+      confidence: 0.3158
+    - instrument: inst_brass
+      start_s: 33.6
+      end_s: 34.56
+      confidence: 0.3481
+    - instrument: inst_brass
       start_s: 34.08
       end_s: 35.04
       confidence: 0.4353
@@ -1887,6 +2871,10 @@ songs:
       start_s: 58.56
       end_s: 59.52
       confidence: 0.8319
+    - instrument: inst_brass
+      start_s: 71.04
+      end_s: 72.0
+      confidence: 0.2944
     - instrument: inst_brass
       start_s: 78.72
       end_s: 79.68
@@ -1903,12 +2891,32 @@ songs:
       start_s: 137.76
       end_s: 138.72
       confidence: 0.3887
+    - instrument: inst_brass
+      start_s: 138.24
+      end_s: 139.2
+      confidence: 0.2892
   song_7924a5d6780fcf785008:
     segments:
     - instrument: inst_woodwind
       start_s: 74.88
       end_s: 75.84
       confidence: 0.4236
+    - instrument: inst_woodwind
+      start_s: 103.68
+      end_s: 104.64
+      confidence: 0.3047
+    - instrument: inst_piano
+      start_s: 157.92
+      end_s: 158.88
+      confidence: 0.3471
+    - instrument: inst_piano
+      start_s: 160.8
+      end_s: 161.76
+      confidence: 0.28
+    - instrument: inst_piano
+      start_s: 161.76
+      end_s: 162.72
+      confidence: 0.2538
   song_849bcc699c4eac01d288:
     segments:
     - instrument: inst_bass
@@ -1920,6 +2928,10 @@ songs:
       end_s: 1.92
       confidence: 0.44
     - instrument: inst_bass
+      start_s: 1.92
+      end_s: 2.88
+      confidence: 0.2925
+    - instrument: inst_bass
       start_s: 2.4
       end_s: 3.36
       confidence: 0.4225
@@ -1927,6 +2939,10 @@ songs:
       start_s: 4.8
       end_s: 5.76
       confidence: 0.6109
+    - instrument: inst_bass
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.3268
     - instrument: inst_bass
       start_s: 5.76
       end_s: 6.72
@@ -1940,6 +2956,10 @@ songs:
       end_s: 7.2
       confidence: 0.501
     - instrument: inst_bass
+      start_s: 6.72
+      end_s: 7.68
+      confidence: 0.3367
+    - instrument: inst_bass
       start_s: 7.2
       end_s: 8.16
       confidence: 0.395
@@ -1951,12 +2971,36 @@ songs:
       start_s: 9.6
       end_s: 10.56
       confidence: 0.7885
+    - instrument: inst_acoustic_guitar
+      start_s: 142.56
+      end_s: 143.52
+      confidence: 0.3247
+    - instrument: inst_woodwind
+      start_s: 194.4
+      end_s: 195.36
+      confidence: 0.2979
   song_9db38e3f2350689512e5:
     segments:
+    - instrument: inst_bass
+      start_s: 27.84
+      end_s: 28.8
+      confidence: 0.2736
+    - instrument: inst_woodwind
+      start_s: 85.92
+      end_s: 86.88
+      confidence: 0.2797
     - instrument: inst_woodwind
       start_s: 107.04
       end_s: 108.0
       confidence: 0.3511
+    - instrument: inst_acoustic_guitar
+      start_s: 109.92
+      end_s: 110.88
+      confidence: 0.3393
+    - instrument: inst_brass
+      start_s: 116.16
+      end_s: 117.12
+      confidence: 0.2953
     - instrument: inst_woodwind
       start_s: 116.16
       end_s: 117.12
@@ -1973,6 +3017,14 @@ songs:
       start_s: 123.36
       end_s: 124.32
       confidence: 0.4678
+    - instrument: inst_brass
+      start_s: 128.16
+      end_s: 129.12
+      confidence: 0.3392
+    - instrument: inst_woodwind
+      start_s: 188.16
+      end_s: 189.12
+      confidence: 0.2954
     - instrument: inst_brass
       start_s: 189.12
       end_s: 190.08
@@ -2006,6 +3058,10 @@ songs:
       end_s: 196.32
       confidence: 0.4592
     - instrument: inst_brass
+      start_s: 200.64
+      end_s: 201.6
+      confidence: 0.29
+    - instrument: inst_brass
       start_s: 201.12
       end_s: 202.08
       confidence: 0.4226
@@ -2019,6 +3075,10 @@ songs:
       start_s: 17.28
       end_s: 18.24
       confidence: 0.3541
+    - instrument: inst_brass
+      start_s: 19.68
+      end_s: 20.64
+      confidence: 0.2675
     - instrument: inst_woodwind
       start_s: 28.32
       end_s: 29.28
@@ -2028,9 +3088,29 @@ songs:
       end_s: 36.96
       confidence: 0.6924
     - instrument: inst_woodwind
+      start_s: 39.84
+      end_s: 40.8
+      confidence: 0.3421
+    - instrument: inst_woodwind
+      start_s: 40.32
+      end_s: 41.28
+      confidence: 0.3438
+    - instrument: inst_woodwind
       start_s: 44.16
       end_s: 45.12
       confidence: 0.4223
+    - instrument: inst_woodwind
+      start_s: 45.12
+      end_s: 46.08
+      confidence: 0.3101
+    - instrument: inst_woodwind
+      start_s: 45.6
+      end_s: 46.56
+      confidence: 0.3145
+    - instrument: inst_brass
+      start_s: 46.08
+      end_s: 47.04
+      confidence: 0.2618
     - instrument: inst_woodwind
       start_s: 46.08
       end_s: 47.04
@@ -2044,13 +3124,45 @@ songs:
       end_s: 50.4
       confidence: 0.7315
     - instrument: inst_woodwind
+      start_s: 49.92
+      end_s: 50.88
+      confidence: 0.2706
+    - instrument: inst_woodwind
+      start_s: 51.36
+      end_s: 52.32
+      confidence: 0.2572
+    - instrument: inst_brass
+      start_s: 58.56
+      end_s: 59.52
+      confidence: 0.2849
+    - instrument: inst_woodwind
       start_s: 58.56
       end_s: 59.52
       confidence: 0.5391
+    - instrument: inst_brass
+      start_s: 59.04
+      end_s: 60.0
+      confidence: 0.2584
     - instrument: inst_woodwind
       start_s: 59.04
       end_s: 60.0
       confidence: 0.6
+    - instrument: inst_woodwind
+      start_s: 65.76
+      end_s: 66.72
+      confidence: 0.3313
+    - instrument: inst_woodwind
+      start_s: 66.72
+      end_s: 67.68
+      confidence: 0.2541
+    - instrument: inst_acoustic_guitar
+      start_s: 67.68
+      end_s: 68.64
+      confidence: 0.2823
+    - instrument: inst_woodwind
+      start_s: 70.56
+      end_s: 71.52
+      confidence: 0.3025
     - instrument: inst_brass
       start_s: 74.88
       end_s: 75.84
@@ -2059,6 +3171,18 @@ songs:
       start_s: 74.88
       end_s: 75.84
       confidence: 0.5505
+    - instrument: inst_brass
+      start_s: 75.36
+      end_s: 76.32
+      confidence: 0.3246
+    - instrument: inst_woodwind
+      start_s: 75.36
+      end_s: 76.32
+      confidence: 0.2504
+    - instrument: inst_woodwind
+      start_s: 75.84
+      end_s: 76.8
+      confidence: 0.2856
     - instrument: inst_piano
       start_s: 88.8
       end_s: 89.76
@@ -2075,6 +3199,30 @@ songs:
       start_s: 100.32
       end_s: 101.28
       confidence: 0.4492
+    - instrument: inst_woodwind
+      start_s: 100.8
+      end_s: 101.76
+      confidence: 0.3146
+    - instrument: inst_woodwind
+      start_s: 105.12
+      end_s: 106.08
+      confidence: 0.3206
+    - instrument: inst_woodwind
+      start_s: 105.6
+      end_s: 106.56
+      confidence: 0.328
+    - instrument: inst_woodwind
+      start_s: 106.08
+      end_s: 107.04
+      confidence: 0.2909
+    - instrument: inst_woodwind
+      start_s: 107.52
+      end_s: 108.48
+      confidence: 0.2764
+    - instrument: inst_woodwind
+      start_s: 108.48
+      end_s: 109.44
+      confidence: 0.2694
     - instrument: inst_woodwind
       start_s: 112.8
       end_s: 113.76
@@ -2099,10 +3247,18 @@ songs:
       start_s: 126.72
       end_s: 127.68
       confidence: 0.3892
+    - instrument: inst_woodwind
+      start_s: 127.2
+      end_s: 128.16
+      confidence: 0.2824
     - instrument: inst_brass
       start_s: 139.68
       end_s: 140.64
       confidence: 0.4723
+    - instrument: inst_brass
+      start_s: 140.16
+      end_s: 141.12
+      confidence: 0.2741
     - instrument: inst_brass
       start_s: 143.04
       end_s: 144.0
@@ -2161,18 +3317,42 @@ songs:
       start_s: 20.16
       end_s: 21.12
       confidence: 0.4353
+    - instrument: inst_woodwind
+      start_s: 20.16
+      end_s: 21.12
+      confidence: 0.2509
     - instrument: inst_bass
       start_s: 22.56
       end_s: 23.52
       confidence: 0.4706
     - instrument: inst_woodwind
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.2984
+    - instrument: inst_woodwind
       start_s: 24.0
       end_s: 24.96
       confidence: 0.3753
     - instrument: inst_woodwind
+      start_s: 24.48
+      end_s: 25.44
+      confidence: 0.3269
+    - instrument: inst_woodwind
+      start_s: 24.96
+      end_s: 25.92
+      confidence: 0.2831
+    - instrument: inst_woodwind
+      start_s: 25.44
+      end_s: 26.4
+      confidence: 0.3354
+    - instrument: inst_woodwind
       start_s: 25.92
       end_s: 26.88
       confidence: 0.5082
+    - instrument: inst_brass
+      start_s: 26.4
+      end_s: 27.36
+      confidence: 0.2515
     - instrument: inst_woodwind
       start_s: 29.28
       end_s: 30.24
@@ -2194,6 +3374,14 @@ songs:
       end_s: 32.16
       confidence: 0.3524
     - instrument: inst_woodwind
+      start_s: 32.16
+      end_s: 33.12
+      confidence: 0.2706
+    - instrument: inst_woodwind
+      start_s: 33.6
+      end_s: 34.56
+      confidence: 0.2507
+    - instrument: inst_woodwind
       start_s: 34.08
       end_s: 35.04
       confidence: 0.3951
@@ -2210,9 +3398,17 @@ songs:
       end_s: 38.4
       confidence: 0.4584
     - instrument: inst_woodwind
+      start_s: 38.4
+      end_s: 39.36
+      confidence: 0.2533
+    - instrument: inst_woodwind
       start_s: 38.88
       end_s: 39.84
       confidence: 0.4852
+    - instrument: inst_woodwind
+      start_s: 40.32
+      end_s: 41.28
+      confidence: 0.33
     - instrument: inst_woodwind
       start_s: 40.8
       end_s: 41.76
@@ -2238,6 +3434,10 @@ songs:
       end_s: 81.12
       confidence: 0.3778
     - instrument: inst_woodwind
+      start_s: 85.92
+      end_s: 86.88
+      confidence: 0.2699
+    - instrument: inst_woodwind
       start_s: 86.88
       end_s: 87.84
       confidence: 0.6259
@@ -2254,9 +3454,17 @@ songs:
       end_s: 92.16
       confidence: 0.6227
     - instrument: inst_bass
+      start_s: 91.68
+      end_s: 92.64
+      confidence: 0.3316
+    - instrument: inst_bass
       start_s: 93.6
       end_s: 94.56
       confidence: 0.5631
+    - instrument: inst_brass
+      start_s: 95.04
+      end_s: 96.0
+      confidence: 0.2547
     - instrument: inst_woodwind
       start_s: 95.04
       end_s: 96.0
@@ -2266,9 +3474,17 @@ songs:
       end_s: 97.92
       confidence: 0.7775
     - instrument: inst_woodwind
+      start_s: 97.44
+      end_s: 98.4
+      confidence: 0.2986
+    - instrument: inst_woodwind
       start_s: 97.92
       end_s: 98.88
       confidence: 0.7152
+    - instrument: inst_brass
+      start_s: 98.4
+      end_s: 99.36
+      confidence: 0.3028
     - instrument: inst_woodwind
       start_s: 98.4
       end_s: 99.36
@@ -2278,17 +3494,49 @@ songs:
       end_s: 101.28
       confidence: 0.3748
     - instrument: inst_woodwind
+      start_s: 100.8
+      end_s: 101.76
+      confidence: 0.2893
+    - instrument: inst_woodwind
+      start_s: 106.56
+      end_s: 107.52
+      confidence: 0.2882
+    - instrument: inst_woodwind
+      start_s: 112.32
+      end_s: 113.28
+      confidence: 0.2824
+    - instrument: inst_woodwind
       start_s: 113.76
       end_s: 114.72
       confidence: 0.3565
+    - instrument: inst_woodwind
+      start_s: 114.24
+      end_s: 115.2
+      confidence: 0.2644
     - instrument: inst_woodwind
       start_s: 116.16
       end_s: 117.12
       confidence: 0.3557
     - instrument: inst_woodwind
+      start_s: 117.12
+      end_s: 118.08
+      confidence: 0.3138
+    - instrument: inst_woodwind
+      start_s: 119.52
+      end_s: 120.48
+      confidence: 0.284
+    - instrument: inst_woodwind
+      start_s: 120.0
+      end_s: 120.96
+      confidence: 0.2571
+    - instrument: inst_woodwind
       start_s: 121.44
       end_s: 122.4
       confidence: 0.437
+    - instrument: inst_brass
+      start_s: 126.24
+      end_s: 127.2
+      confidence: 0.2938
     - instrument: inst_woodwind
       start_s: 126.24
       end_s: 127.2
@@ -2297,6 +3545,10 @@ songs:
       start_s: 128.64
       end_s: 129.6
       confidence: 0.494
+    - instrument: inst_woodwind
+      start_s: 133.92
+      end_s: 134.88
+      confidence: 0.3395
     - instrument: inst_woodwind
       start_s: 134.88
       end_s: 135.84
@@ -2309,14 +3561,26 @@ songs:
       start_s: 138.24
       end_s: 139.2
       confidence: 0.5401
+    - instrument: inst_brass
+      start_s: 138.72
+      end_s: 139.68
+      confidence: 0.2767
     - instrument: inst_woodwind
       start_s: 138.72
       end_s: 139.68
       confidence: 0.6848
+    - instrument: inst_brass
+      start_s: 139.2
+      end_s: 140.16
+      confidence: 0.3296
     - instrument: inst_woodwind
       start_s: 139.2
       end_s: 140.16
       confidence: 0.4532
+    - instrument: inst_woodwind
+      start_s: 139.68
+      end_s: 140.64
+      confidence: 0.2568
     - instrument: inst_woodwind
       start_s: 142.08
       end_s: 143.04
@@ -2325,6 +3589,10 @@ songs:
       start_s: 145.44
       end_s: 146.4
       confidence: 0.4431
+    - instrument: inst_woodwind
+      start_s: 152.16
+      end_s: 153.12
+      confidence: 0.2958
     - instrument: inst_woodwind
       start_s: 153.12
       end_s: 154.08
@@ -2345,12 +3613,32 @@ songs:
       start_s: 157.92
       end_s: 158.88
       confidence: 0.3599
+    - instrument: inst_woodwind
+      start_s: 159.84
+      end_s: 160.8
+      confidence: 0.3383
+    - instrument: inst_brass
+      start_s: 160.32
+      end_s: 161.28
+      confidence: 0.2888
+    - instrument: inst_woodwind
+      start_s: 160.32
+      end_s: 161.28
+      confidence: 0.2977
   song_d2fec3b6970f44a982c9:
     segments:
+    - instrument: inst_woodwind
+      start_s: 31.2
+      end_s: 32.16
+      confidence: 0.3222
     - instrument: inst_woodwind
       start_s: 31.68
       end_s: 32.64
       confidence: 0.7205
+    - instrument: inst_woodwind
+      start_s: 32.16
+      end_s: 33.12
+      confidence: 0.3101
     - instrument: inst_woodwind
       start_s: 34.08
       end_s: 35.04
@@ -2384,9 +3672,17 @@ songs:
       end_s: 41.76
       confidence: 0.5601
     - instrument: inst_woodwind
+      start_s: 50.4
+      end_s: 51.36
+      confidence: 0.2761
+    - instrument: inst_woodwind
       start_s: 50.88
       end_s: 51.84
       confidence: 0.6986
+    - instrument: inst_woodwind
+      start_s: 53.76
+      end_s: 54.72
+      confidence: 0.2791
     - instrument: inst_woodwind
       start_s: 60.48
       end_s: 61.44
@@ -2407,6 +3703,18 @@ songs:
       start_s: 64.32
       end_s: 65.28
       confidence: 0.7962
+    - instrument: inst_woodwind
+      start_s: 65.28
+      end_s: 66.24
+      confidence: 0.2906
+    - instrument: inst_woodwind
+      start_s: 66.72
+      end_s: 67.68
+      confidence: 0.2973
+    - instrument: inst_woodwind
+      start_s: 67.2
+      end_s: 68.16
+      confidence: 0.2831
     - instrument: inst_woodwind
       start_s: 68.16
       end_s: 69.12
@@ -2439,6 +3747,14 @@ songs:
       start_s: 72.48
       end_s: 73.44
       confidence: 0.3605
+    - instrument: inst_woodwind
+      start_s: 74.4
+      end_s: 75.36
+      confidence: 0.2867
+    - instrument: inst_woodwind
+      start_s: 76.8
+      end_s: 77.76
+      confidence: 0.2709
     - instrument: inst_woodwind
       start_s: 79.68
       end_s: 80.64
@@ -2484,6 +3800,14 @@ songs:
       end_s: 95.52
       confidence: 0.5837
     - instrument: inst_woodwind
+      start_s: 95.04
+      end_s: 96.0
+      confidence: 0.3166
+    - instrument: inst_woodwind
+      start_s: 95.52
+      end_s: 96.48
+      confidence: 0.2528
+    - instrument: inst_woodwind
       start_s: 96.48
       end_s: 97.44
       confidence: 0.8409
@@ -2495,6 +3819,14 @@ songs:
       start_s: 97.44
       end_s: 98.4
       confidence: 0.8524
+    - instrument: inst_woodwind
+      start_s: 98.4
+      end_s: 99.36
+      confidence: 0.3191
+    - instrument: inst_woodwind
+      start_s: 98.88
+      end_s: 99.84
+      confidence: 0.3265
     - instrument: inst_woodwind
       start_s: 99.36
       end_s: 100.32
@@ -2516,6 +3848,10 @@ songs:
       end_s: 102.72
       confidence: 0.3552
     - instrument: inst_woodwind
+      start_s: 102.24
+      end_s: 103.2
+      confidence: 0.2825
+    - instrument: inst_woodwind
       start_s: 102.72
       end_s: 103.68
       confidence: 0.6864
@@ -2532,6 +3868,10 @@ songs:
       end_s: 105.6
       confidence: 0.4594
     - instrument: inst_woodwind
+      start_s: 105.12
+      end_s: 106.08
+      confidence: 0.2868
+    - instrument: inst_woodwind
       start_s: 106.08
       end_s: 107.04
       confidence: 0.3706
@@ -2544,9 +3884,29 @@ songs:
       end_s: 108.0
       confidence: 0.6533
     - instrument: inst_woodwind
+      start_s: 107.52
+      end_s: 108.48
+      confidence: 0.3398
+    - instrument: inst_woodwind
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.2672
+    - instrument: inst_woodwind
       start_s: 109.92
       end_s: 110.88
       confidence: 0.5847
+    - instrument: inst_woodwind
+      start_s: 110.4
+      end_s: 111.36
+      confidence: 0.3482
+    - instrument: inst_woodwind
+      start_s: 110.88
+      end_s: 111.84
+      confidence: 0.2619
+    - instrument: inst_woodwind
+      start_s: 111.84
+      end_s: 112.8
+      confidence: 0.2742
     - instrument: inst_woodwind
       start_s: 112.8
       end_s: 113.76
@@ -2555,6 +3915,10 @@ songs:
       start_s: 113.28
       end_s: 114.24
       confidence: 0.8029
+    - instrument: inst_woodwind
+      start_s: 113.76
+      end_s: 114.72
+      confidence: 0.2967
     - instrument: inst_woodwind
       start_s: 132.96
       end_s: 133.92
@@ -2567,12 +3931,24 @@ songs:
       start_s: 133.92
       end_s: 134.88
       confidence: 0.5447
+    - instrument: inst_woodwind
+      start_s: 134.4
+      end_s: 135.36
+      confidence: 0.3144
   song_ad04da8c9cb9fe177e78:
     segments:
+    - instrument: inst_bass
+      start_s: 19.2
+      end_s: 20.16
+      confidence: 0.3276
     - instrument: inst_woodwind
       start_s: 33.12
       end_s: 34.08
       confidence: 0.4869
+    - instrument: inst_woodwind
+      start_s: 35.04
+      end_s: 36.0
+      confidence: 0.2944
     - instrument: inst_woodwind
       start_s: 45.6
       end_s: 46.56
@@ -2581,12 +3957,28 @@ songs:
       start_s: 134.88
       end_s: 135.84
       confidence: 0.4396
+    - instrument: inst_piano
+      start_s: 171.84
+      end_s: 172.8
+      confidence: 0.3016
+    - instrument: inst_piano
+      start_s: 172.32
+      end_s: 173.28
+      confidence: 0.3408
   song_c5361efd33a44237d10d:
     segments:
     - instrument: inst_bass
       start_s: 8.64
       end_s: 9.6
       confidence: 0.6202
+    - instrument: inst_strings
+      start_s: 8.64
+      end_s: 9.6
+      confidence: 0.2536
+    - instrument: inst_bass
+      start_s: 12.96
+      end_s: 13.92
+      confidence: 0.2593
     - instrument: inst_brass
       start_s: 21.12
       end_s: 22.08
@@ -2600,6 +3992,22 @@ songs:
   song_269b910e0d8aaaf57258:
     segments:
     - instrument: inst_brass
+      start_s: 10.08
+      end_s: 11.04
+      confidence: 0.3232
+    - instrument: inst_bass
+      start_s: 17.76
+      end_s: 18.72
+      confidence: 0.2739
+    - instrument: inst_drums
+      start_s: 41.28
+      end_s: 42.24
+      confidence: 0.2928
+    - instrument: inst_brass
+      start_s: 84.96
+      end_s: 85.92
+      confidence: 0.3108
+    - instrument: inst_brass
       start_s: 86.88
       end_s: 87.84
       confidence: 0.7575
@@ -2608,11 +4016,19 @@ songs:
       end_s: 88.32
       confidence: 0.5858
     - instrument: inst_brass
+      start_s: 92.16
+      end_s: 93.12
+      confidence: 0.2616
+    - instrument: inst_brass
       start_s: 92.64
       end_s: 93.6
       confidence: 0.5174
   song_96dace29b7f313fa78fe:
     segments:
+    - instrument: inst_brass
+      start_s: 70.08
+      end_s: 71.04
+      confidence: 0.2803
     - instrument: inst_woodwind
       start_s: 70.08
       end_s: 71.04
@@ -2625,10 +4041,22 @@ songs:
       start_s: 110.4
       end_s: 111.36
       confidence: 0.8544
+    - instrument: inst_drums
+      start_s: 149.76
+      end_s: 150.72
+      confidence: 0.3344
+    - instrument: inst_drums
+      start_s: 150.72
+      end_s: 151.68
+      confidence: 0.2932
     - instrument: inst_brass
       start_s: 160.8
       end_s: 161.76
       confidence: 0.7089
+    - instrument: inst_woodwind
+      start_s: 191.04
+      end_s: 192.0
+      confidence: 0.2533
     - instrument: inst_drums
       start_s: 211.2
       end_s: 212.16
@@ -2646,6 +4074,14 @@ songs:
   song_d4f012622a8e9cf9498a:
     segments:
     - instrument: inst_drums
+      start_s: 4.32
+      end_s: 5.28
+      confidence: 0.2846
+    - instrument: inst_drums
+      start_s: 93.12
+      end_s: 94.08
+      confidence: 0.267
+    - instrument: inst_drums
       start_s: 93.6
       end_s: 94.56
       confidence: 0.5349
@@ -2655,6 +4091,10 @@ songs:
       confidence: 0.4754
   song_ccd663526d640d8b331b:
     segments:
+    - instrument: inst_woodwind
+      start_s: 7.68
+      end_s: 8.64
+      confidence: 0.2751
     - instrument: inst_woodwind
       start_s: 8.64
       end_s: 9.6
@@ -2684,9 +4124,17 @@ songs:
       end_s: 38.4
       confidence: 0.5068
     - instrument: inst_strings
+      start_s: 43.2
+      end_s: 44.16
+      confidence: 0.3403
+    - instrument: inst_strings
       start_s: 43.68
       end_s: 44.64
       confidence: 0.4269
+    - instrument: inst_brass
+      start_s: 46.56
+      end_s: 47.52
+      confidence: 0.2598
     - instrument: inst_woodwind
       start_s: 46.56
       end_s: 47.52
@@ -2700,6 +4148,10 @@ songs:
       end_s: 56.64
       confidence: 0.6679
     - instrument: inst_woodwind
+      start_s: 58.08
+      end_s: 59.04
+      confidence: 0.2928
+    - instrument: inst_woodwind
       start_s: 60.48
       end_s: 61.44
       confidence: 0.4746
@@ -2707,6 +4159,18 @@ songs:
       start_s: 62.88
       end_s: 63.84
       confidence: 0.6118
+    - instrument: inst_woodwind
+      start_s: 83.52
+      end_s: 84.48
+      confidence: 0.2569
+    - instrument: inst_woodwind
+      start_s: 84.0
+      end_s: 84.96
+      confidence: 0.3276
+    - instrument: inst_woodwind
+      start_s: 84.48
+      end_s: 85.44
+      confidence: 0.2828
     - instrument: inst_drums
       start_s: 93.6
       end_s: 94.56
@@ -2735,6 +4199,10 @@ songs:
       start_s: 99.84
       end_s: 100.8
       confidence: 0.5177
+    - instrument: inst_drums
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.2578
     - instrument: inst_brass
       start_s: 104.64
       end_s: 105.6
@@ -2788,6 +4256,14 @@ songs:
       end_s: 122.88
       confidence: 0.6832
     - instrument: inst_drums
+      start_s: 122.88
+      end_s: 123.84
+      confidence: 0.3104
+    - instrument: inst_drums
+      start_s: 125.28
+      end_s: 126.24
+      confidence: 0.2881
+    - instrument: inst_drums
       start_s: 125.76
       end_s: 126.72
       confidence: 0.5071
@@ -2799,10 +4275,18 @@ songs:
       start_s: 131.52
       end_s: 132.48
       confidence: 0.5618
+    - instrument: inst_drums
+      start_s: 132.0
+      end_s: 132.96
+      confidence: 0.3168
     - instrument: inst_brass
       start_s: 133.92
       end_s: 134.88
       confidence: 0.7792
+    - instrument: inst_brass
+      start_s: 134.4
+      end_s: 135.36
+      confidence: 0.3069
     - instrument: inst_woodwind
       start_s: 135.36
       end_s: 136.32
@@ -2828,6 +4312,10 @@ songs:
       end_s: 146.88
       confidence: 0.6174
     - instrument: inst_drums
+      start_s: 149.28
+      end_s: 150.24
+      confidence: 0.2585
+    - instrument: inst_drums
       start_s: 149.76
       end_s: 150.72
       confidence: 0.413
@@ -2848,6 +4336,10 @@ songs:
       end_s: 155.52
       confidence: 0.713
     - instrument: inst_brass
+      start_s: 156.48
+      end_s: 157.44
+      confidence: 0.3262
+    - instrument: inst_brass
       start_s: 156.96
       end_s: 157.92
       confidence: 0.6605
@@ -2859,8 +4351,20 @@ songs:
       start_s: 164.64
       end_s: 165.6
       confidence: 0.4466
+    - instrument: inst_woodwind
+      start_s: 164.64
+      end_s: 165.6
+      confidence: 0.3399
+    - instrument: inst_piano
+      start_s: 180.96
+      end_s: 181.92
+      confidence: 0.2751
   song_033393de09e84fbb33b1:
     segments:
+    - instrument: inst_woodwind
+      start_s: 1.44
+      end_s: 2.4
+      confidence: 0.2934
     - instrument: inst_brass
       start_s: 15.36
       end_s: 16.32
@@ -2869,6 +4373,18 @@ songs:
       start_s: 15.84
       end_s: 16.8
       confidence: 0.5085
+    - instrument: inst_brass
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.2619
+    - instrument: inst_brass
+      start_s: 24.0
+      end_s: 24.96
+      confidence: 0.2601
+    - instrument: inst_drums
+      start_s: 38.4
+      end_s: 39.36
+      confidence: 0.2509
     - instrument: inst_drums
       start_s: 38.88
       end_s: 39.84
@@ -2882,9 +4398,17 @@ songs:
       end_s: 61.44
       confidence: 0.589
     - instrument: inst_woodwind
+      start_s: 60.96
+      end_s: 61.92
+      confidence: 0.3037
+    - instrument: inst_woodwind
       start_s: 61.44
       end_s: 62.4
       confidence: 0.6154
+    - instrument: inst_woodwind
+      start_s: 61.92
+      end_s: 62.88
+      confidence: 0.3409
     - instrument: inst_brass
       start_s: 62.4
       end_s: 63.36
@@ -2898,13 +4422,25 @@ songs:
       end_s: 63.84
       confidence: 0.6544
     - instrument: inst_woodwind
+      start_s: 63.36
+      end_s: 64.32
+      confidence: 0.3034
+    - instrument: inst_woodwind
       start_s: 87.84
       end_s: 88.8
       confidence: 0.5848
     - instrument: inst_woodwind
+      start_s: 98.4
+      end_s: 99.36
+      confidence: 0.3494
+    - instrument: inst_woodwind
       start_s: 98.88
       end_s: 99.84
       confidence: 0.3614
+    - instrument: inst_woodwind
+      start_s: 100.8
+      end_s: 101.76
+      confidence: 0.3012
     - instrument: inst_woodwind
       start_s: 103.68
       end_s: 104.64
@@ -2940,13 +4476,29 @@ songs:
       end_s: 1.44
       confidence: 0.3867
     - instrument: inst_piano
+      start_s: 0.96
+      end_s: 1.92
+      confidence: 0.315
+    - instrument: inst_piano
       start_s: 4.32
       end_s: 5.28
       confidence: 0.5106
+    - instrument: inst_piano
+      start_s: 4.8
+      end_s: 5.76
+      confidence: 0.2683
+    - instrument: inst_piano
+      start_s: 7.2
+      end_s: 8.16
+      confidence: 0.2963
     - instrument: inst_bass
       start_s: 10.56
       end_s: 11.52
       confidence: 0.4109
+    - instrument: inst_piano
+      start_s: 21.6
+      end_s: 22.56
+      confidence: 0.3147
     - instrument: inst_brass
       start_s: 24.48
       end_s: 25.44
@@ -2956,13 +4508,29 @@ songs:
       end_s: 25.92
       confidence: 0.7915
     - instrument: inst_brass
+      start_s: 25.44
+      end_s: 26.4
+      confidence: 0.2633
+    - instrument: inst_brass
       start_s: 25.92
       end_s: 26.88
       confidence: 0.4173
     - instrument: inst_brass
+      start_s: 26.4
+      end_s: 27.36
+      confidence: 0.2621
+    - instrument: inst_brass
       start_s: 26.88
       end_s: 27.84
       confidence: 0.5
+    - instrument: inst_brass
+      start_s: 27.36
+      end_s: 28.32
+      confidence: 0.3426
+    - instrument: inst_brass
+      start_s: 27.84
+      end_s: 28.8
+      confidence: 0.2698
     - instrument: inst_woodwind
       start_s: 27.84
       end_s: 28.8
@@ -2979,6 +4547,10 @@ songs:
       start_s: 29.28
       end_s: 30.24
       confidence: 0.5051
+    - instrument: inst_piano
+      start_s: 29.76
+      end_s: 30.72
+      confidence: 0.3169
     - instrument: inst_woodwind
       start_s: 29.76
       end_s: 30.72
@@ -2988,13 +4560,29 @@ songs:
       end_s: 34.08
       confidence: 0.5405
     - instrument: inst_woodwind
+      start_s: 33.6
+      end_s: 34.56
+      confidence: 0.3207
+    - instrument: inst_woodwind
+      start_s: 34.08
+      end_s: 35.04
+      confidence: 0.2935
+    - instrument: inst_woodwind
       start_s: 35.04
       end_s: 36.0
       confidence: 0.3688
     - instrument: inst_woodwind
+      start_s: 35.52
+      end_s: 36.48
+      confidence: 0.2707
+    - instrument: inst_woodwind
       start_s: 36.96
       end_s: 37.92
       confidence: 0.372
+    - instrument: inst_brass
+      start_s: 38.88
+      end_s: 39.84
+      confidence: 0.2556
     - instrument: inst_woodwind
       start_s: 38.88
       end_s: 39.84
@@ -3007,6 +4595,10 @@ songs:
       start_s: 39.36
       end_s: 40.32
       confidence: 0.6021
+    - instrument: inst_brass
+      start_s: 39.84
+      end_s: 40.8
+      confidence: 0.2794
     - instrument: inst_woodwind
       start_s: 39.84
       end_s: 40.8
@@ -3027,6 +4619,14 @@ songs:
       start_s: 41.28
       end_s: 42.24
       confidence: 0.4319
+    - instrument: inst_brass
+      start_s: 41.76
+      end_s: 42.72
+      confidence: 0.3123
+    - instrument: inst_woodwind
+      start_s: 42.24
+      end_s: 43.2
+      confidence: 0.3034
     - instrument: inst_woodwind
       start_s: 42.72
       end_s: 43.68
@@ -3036,9 +4636,21 @@ songs:
       end_s: 44.64
       confidence: 0.6486
     - instrument: inst_woodwind
+      start_s: 44.16
+      end_s: 45.12
+      confidence: 0.3062
+    - instrument: inst_woodwind
+      start_s: 46.08
+      end_s: 47.04
+      confidence: 0.2976
+    - instrument: inst_woodwind
       start_s: 47.52
       end_s: 48.48
       confidence: 0.6769
+    - instrument: inst_brass
+      start_s: 48.0
+      end_s: 48.96
+      confidence: 0.2596
     - instrument: inst_woodwind
       start_s: 48.0
       end_s: 48.96
@@ -3047,6 +4659,10 @@ songs:
       start_s: 48.48
       end_s: 49.44
       confidence: 0.7425
+    - instrument: inst_woodwind
+      start_s: 48.96
+      end_s: 49.92
+      confidence: 0.3418
     - instrument: inst_woodwind
       start_s: 49.44
       end_s: 50.4
@@ -3068,6 +4684,14 @@ songs:
       end_s: 51.84
       confidence: 0.3733
     - instrument: inst_woodwind
+      start_s: 52.8
+      end_s: 53.76
+      confidence: 0.3002
+    - instrument: inst_brass
+      start_s: 53.28
+      end_s: 54.24
+      confidence: 0.3096
+    - instrument: inst_woodwind
       start_s: 53.28
       end_s: 54.24
       confidence: 0.817
@@ -3075,6 +4699,10 @@ songs:
       start_s: 53.76
       end_s: 54.72
       confidence: 0.723
+    - instrument: inst_woodwind
+      start_s: 54.24
+      end_s: 55.2
+      confidence: 0.2632
     - instrument: inst_bass
       start_s: 54.72
       end_s: 55.68
@@ -3127,6 +4755,10 @@ songs:
       start_s: 63.84
       end_s: 64.8
       confidence: 0.7132
+    - instrument: inst_woodwind
+      start_s: 64.8
+      end_s: 65.76
+      confidence: 0.3292
     - instrument: inst_brass
       start_s: 65.28
       end_s: 66.24
@@ -3148,6 +4780,10 @@ songs:
       end_s: 67.68
       confidence: 0.7884
     - instrument: inst_woodwind
+      start_s: 68.16
+      end_s: 69.12
+      confidence: 0.2529
+    - instrument: inst_woodwind
       start_s: 68.64
       end_s: 69.6
       confidence: 0.3963
@@ -3167,6 +4803,10 @@ songs:
       start_s: 70.08
       end_s: 71.04
       confidence: 0.4469
+    - instrument: inst_woodwind
+      start_s: 70.08
+      end_s: 71.04
+      confidence: 0.3172
     - instrument: inst_woodwind
       start_s: 70.56
       end_s: 71.52
@@ -3188,6 +4828,10 @@ songs:
       end_s: 73.44
       confidence: 0.3747
     - instrument: inst_woodwind
+      start_s: 72.96
+      end_s: 73.92
+      confidence: 0.2724
+    - instrument: inst_woodwind
       start_s: 73.44
       end_s: 74.4
       confidence: 0.3973
@@ -3196,9 +4840,21 @@ songs:
       end_s: 75.36
       confidence: 0.5479
     - instrument: inst_woodwind
+      start_s: 75.84
+      end_s: 76.8
+      confidence: 0.3094
+    - instrument: inst_brass
+      start_s: 76.32
+      end_s: 77.28
+      confidence: 0.3093
+    - instrument: inst_woodwind
       start_s: 76.32
       end_s: 77.28
       confidence: 0.7
+    - instrument: inst_brass
+      start_s: 76.8
+      end_s: 77.76
+      confidence: 0.2901
     - instrument: inst_woodwind
       start_s: 76.8
       end_s: 77.76
@@ -3211,10 +4867,18 @@ songs:
       start_s: 77.28
       end_s: 78.24
       confidence: 0.8241
+    - instrument: inst_brass
+      start_s: 77.76
+      end_s: 78.72
+      confidence: 0.2716
     - instrument: inst_woodwind
       start_s: 77.76
       end_s: 78.72
       confidence: 0.5107
+    - instrument: inst_brass
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.2518
     - instrument: inst_woodwind
       start_s: 78.24
       end_s: 79.2
@@ -3232,6 +4896,10 @@ songs:
       end_s: 80.64
       confidence: 0.6282
     - instrument: inst_woodwind
+      start_s: 80.16
+      end_s: 81.12
+      confidence: 0.3007
+    - instrument: inst_woodwind
       start_s: 82.08
       end_s: 83.04
       confidence: 0.4757
@@ -3239,6 +4907,10 @@ songs:
       start_s: 82.56
       end_s: 83.52
       confidence: 0.5876
+    - instrument: inst_woodwind
+      start_s: 84.0
+      end_s: 84.96
+      confidence: 0.3388
     - instrument: inst_brass
       start_s: 86.4
       end_s: 87.36
@@ -3255,6 +4927,18 @@ songs:
       start_s: 87.36
       end_s: 88.32
       confidence: 0.4856
+    - instrument: inst_woodwind
+      start_s: 87.84
+      end_s: 88.8
+      confidence: 0.341
+    - instrument: inst_bass
+      start_s: 88.32
+      end_s: 89.28
+      confidence: 0.2722
+    - instrument: inst_woodwind
+      start_s: 89.76
+      end_s: 90.72
+      confidence: 0.3331
     - instrument: inst_woodwind
       start_s: 90.24
       end_s: 91.2
@@ -3279,6 +4963,10 @@ songs:
       start_s: 98.4
       end_s: 99.36
       confidence: 0.6522
+    - instrument: inst_brass
+      start_s: 98.88
+      end_s: 99.84
+      confidence: 0.3265
     - instrument: inst_woodwind
       start_s: 98.88
       end_s: 99.84
@@ -3287,6 +4975,10 @@ songs:
       start_s: 99.36
       end_s: 100.32
       confidence: 0.4472
+    - instrument: inst_brass
+      start_s: 99.84
+      end_s: 100.8
+      confidence: 0.3451
     - instrument: inst_woodwind
       start_s: 99.84
       end_s: 100.8
@@ -3299,6 +4991,10 @@ songs:
       start_s: 100.8
       end_s: 101.76
       confidence: 0.4888
+    - instrument: inst_woodwind
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.2815
     - instrument: inst_woodwind
       start_s: 103.2
       end_s: 104.16
@@ -3344,6 +5040,10 @@ songs:
       end_s: 116.64
       confidence: 0.4701
     - instrument: inst_bass
+      start_s: 116.64
+      end_s: 117.6
+      confidence: 0.3391
+    - instrument: inst_bass
       start_s: 117.12
       end_s: 118.08
       confidence: 0.4126
@@ -3375,10 +5075,18 @@ songs:
       start_s: 126.72
       end_s: 127.68
       confidence: 0.5301
+    - instrument: inst_brass
+      start_s: 127.2
+      end_s: 128.16
+      confidence: 0.3147
     - instrument: inst_woodwind
       start_s: 127.2
       end_s: 128.16
       confidence: 0.6539
+    - instrument: inst_brass
+      start_s: 127.68
+      end_s: 128.64
+      confidence: 0.2717
     - instrument: inst_woodwind
       start_s: 127.68
       end_s: 128.64
@@ -3408,6 +5116,10 @@ songs:
       end_s: 132.96
       confidence: 0.3966
     - instrument: inst_woodwind
+      start_s: 133.44
+      end_s: 134.4
+      confidence: 0.3069
+    - instrument: inst_woodwind
       start_s: 135.84
       end_s: 136.8
       confidence: 0.501
@@ -3415,10 +5127,18 @@ songs:
       start_s: 136.32
       end_s: 137.28
       confidence: 0.6732
+    - instrument: inst_brass
+      start_s: 137.28
+      end_s: 138.24
+      confidence: 0.3093
     - instrument: inst_woodwind
       start_s: 137.28
       end_s: 138.24
       confidence: 0.7206
+    - instrument: inst_woodwind
+      start_s: 137.76
+      end_s: 138.72
+      confidence: 0.2843
     - instrument: inst_woodwind
       start_s: 138.72
       end_s: 139.68
@@ -3435,6 +5155,10 @@ songs:
       start_s: 145.44
       end_s: 146.4
       confidence: 0.6835
+    - instrument: inst_brass
+      start_s: 145.92
+      end_s: 146.88
+      confidence: 0.2633
     - instrument: inst_woodwind
       start_s: 145.92
       end_s: 146.88
@@ -3448,9 +5172,25 @@ songs:
       end_s: 147.84
       confidence: 0.4788
     - instrument: inst_woodwind
+      start_s: 147.36
+      end_s: 148.32
+      confidence: 0.2753
+    - instrument: inst_woodwind
       start_s: 150.24
       end_s: 151.2
       confidence: 0.7046
+    - instrument: inst_woodwind
+      start_s: 150.72
+      end_s: 151.68
+      confidence: 0.3449
+    - instrument: inst_woodwind
+      start_s: 152.64
+      end_s: 153.6
+      confidence: 0.2809
+    - instrument: inst_woodwind
+      start_s: 153.12
+      end_s: 154.08
+      confidence: 0.2525
     - instrument: inst_brass
       start_s: 154.08
       end_s: 155.04
@@ -3467,6 +5207,10 @@ songs:
       start_s: 157.92
       end_s: 158.88
       confidence: 0.5095
+    - instrument: inst_brass
+      start_s: 158.4
+      end_s: 159.36
+      confidence: 0.2508
     - instrument: inst_woodwind
       start_s: 158.4
       end_s: 159.36
@@ -3479,6 +5223,10 @@ songs:
       start_s: 160.8
       end_s: 161.76
       confidence: 0.7674
+    - instrument: inst_brass
+      start_s: 161.28
+      end_s: 162.24
+      confidence: 0.288
     - instrument: inst_woodwind
       start_s: 161.28
       end_s: 162.24
@@ -3504,6 +5252,10 @@ songs:
       end_s: 164.64
       confidence: 0.3525
     - instrument: inst_woodwind
+      start_s: 164.16
+      end_s: 165.12
+      confidence: 0.2701
+    - instrument: inst_woodwind
       start_s: 165.6
       end_s: 166.56
       confidence: 0.5496
@@ -3515,6 +5267,10 @@ songs:
       start_s: 169.44
       end_s: 170.4
       confidence: 0.6725
+    - instrument: inst_brass
+      start_s: 170.4
+      end_s: 171.36
+      confidence: 0.2561
     - instrument: inst_woodwind
       start_s: 170.4
       end_s: 171.36
@@ -3523,6 +5279,10 @@ songs:
       start_s: 173.76
       end_s: 174.72
       confidence: 0.3975
+    - instrument: inst_woodwind
+      start_s: 204.0
+      end_s: 204.96
+      confidence: 0.2572
     - instrument: inst_woodwind
       start_s: 204.48
       end_s: 205.44
@@ -3539,6 +5299,10 @@ songs:
       start_s: 205.92
       end_s: 206.88
       confidence: 0.7502
+    - instrument: inst_brass
+      start_s: 206.4
+      end_s: 207.36
+      confidence: 0.2705
     - instrument: inst_woodwind
       start_s: 206.4
       end_s: 207.36
@@ -3583,6 +5347,10 @@ songs:
       start_s: 215.52
       end_s: 216.48
       confidence: 0.7941
+    - instrument: inst_brass
+      start_s: 216.96
+      end_s: 217.92
+      confidence: 0.2724
     - instrument: inst_woodwind
       start_s: 216.96
       end_s: 217.92
@@ -3592,6 +5360,14 @@ songs:
       end_s: 218.4
       confidence: 0.5663
     - instrument: inst_woodwind
+      start_s: 218.4
+      end_s: 219.36
+      confidence: 0.2857
+    - instrument: inst_brass
+      start_s: 219.36
+      end_s: 220.32
+      confidence: 0.2626
+    - instrument: inst_woodwind
       start_s: 219.36
       end_s: 220.32
       confidence: 0.8158
@@ -3599,6 +5375,10 @@ songs:
       start_s: 219.84
       end_s: 220.8
       confidence: 0.595
+    - instrument: inst_brass
+      start_s: 220.32
+      end_s: 221.28
+      confidence: 0.3276
     - instrument: inst_woodwind
       start_s: 220.32
       end_s: 221.28
@@ -3611,6 +5391,10 @@ songs:
       start_s: 221.28
       end_s: 222.24
       confidence: 0.79
+    - instrument: inst_woodwind
+      start_s: 222.72
+      end_s: 223.68
+      confidence: 0.289
     - instrument: inst_woodwind
       start_s: 223.2
       end_s: 224.16
@@ -3628,6 +5412,14 @@ songs:
       end_s: 226.08
       confidence: 0.5181
     - instrument: inst_woodwind
+      start_s: 225.6
+      end_s: 226.56
+      confidence: 0.3171
+    - instrument: inst_woodwind
+      start_s: 227.04
+      end_s: 228.0
+      confidence: 0.3491
+    - instrument: inst_woodwind
       start_s: 227.52
       end_s: 228.48
       confidence: 0.6726
@@ -3643,6 +5435,10 @@ songs:
       start_s: 229.92
       end_s: 230.88
       confidence: 0.7471
+    - instrument: inst_woodwind
+      start_s: 230.4
+      end_s: 231.36
+      confidence: 0.3026
     - instrument: inst_woodwind
       start_s: 232.32
       end_s: 233.28
@@ -3660,9 +5456,17 @@ songs:
       end_s: 235.2
       confidence: 0.3536
     - instrument: inst_woodwind
+      start_s: 234.72
+      end_s: 235.68
+      confidence: 0.3187
+    - instrument: inst_woodwind
       start_s: 235.2
       end_s: 236.16
       confidence: 0.4898
+    - instrument: inst_woodwind
+      start_s: 236.64
+      end_s: 237.6
+      confidence: 0.3486
     - instrument: inst_woodwind
       start_s: 237.12
       end_s: 238.08
@@ -3671,6 +5475,10 @@ songs:
       start_s: 238.08
       end_s: 239.04
       confidence: 0.4479
+    - instrument: inst_woodwind
+      start_s: 238.56
+      end_s: 239.52
+      confidence: 0.2501
     - instrument: inst_woodwind
       start_s: 239.04
       end_s: 240.0
@@ -3708,6 +5516,10 @@ songs:
       end_s: 246.72
       confidence: 0.3695
     - instrument: inst_woodwind
+      start_s: 247.68
+      end_s: 248.64
+      confidence: 0.2747
+    - instrument: inst_woodwind
       start_s: 248.16
       end_s: 249.12
       confidence: 0.6954
@@ -3715,6 +5527,10 @@ songs:
       start_s: 248.64
       end_s: 249.6
       confidence: 0.5966
+    - instrument: inst_woodwind
+      start_s: 249.12
+      end_s: 250.08
+      confidence: 0.2828
     - instrument: inst_woodwind
       start_s: 249.6
       end_s: 250.56
@@ -3732,6 +5548,10 @@ songs:
       end_s: 258.72
       confidence: 0.6136
     - instrument: inst_strings
+      start_s: 258.24
+      end_s: 259.2
+      confidence: 0.3153
+    - instrument: inst_strings
       start_s: 258.72
       end_s: 259.68
       confidence: 0.8778
@@ -3748,9 +5568,21 @@ songs:
       end_s: 261.6
       confidence: 0.6781
     - instrument: inst_woodwind
+      start_s: 261.12
+      end_s: 262.08
+      confidence: 0.2865
+    - instrument: inst_woodwind
+      start_s: 262.08
+      end_s: 263.04
+      confidence: 0.2756
+    - instrument: inst_woodwind
       start_s: 262.56
       end_s: 263.52
       confidence: 0.6501
+    - instrument: inst_woodwind
+      start_s: 263.04
+      end_s: 264.0
+      confidence: 0.3149
     - instrument: inst_woodwind
       start_s: 263.52
       end_s: 264.48
@@ -3776,6 +5608,10 @@ songs:
       end_s: 268.32
       confidence: 0.3933
     - instrument: inst_woodwind
+      start_s: 268.32
+      end_s: 269.28
+      confidence: 0.2907
+    - instrument: inst_woodwind
       start_s: 269.28
       end_s: 270.24
       confidence: 0.667
@@ -3791,6 +5627,10 @@ songs:
       start_s: 270.72
       end_s: 271.68
       confidence: 0.6579
+    - instrument: inst_brass
+      start_s: 271.2
+      end_s: 272.16
+      confidence: 0.3166
     - instrument: inst_woodwind
       start_s: 271.2
       end_s: 272.16
@@ -3805,6 +5645,18 @@ songs:
       confidence: 0.7981
   song_08f86a135d454eca4c8c:
     segments:
+    - instrument: inst_piano
+      start_s: 0.0
+      end_s: 0.96
+      confidence: 0.3335
+    - instrument: inst_piano
+      start_s: 5.76
+      end_s: 6.72
+      confidence: 0.2801
+    - instrument: inst_woodwind
+      start_s: 6.24
+      end_s: 7.2
+      confidence: 0.3193
     - instrument: inst_woodwind
       start_s: 6.72
       end_s: 7.68
@@ -3813,6 +5665,10 @@ songs:
       start_s: 7.2
       end_s: 8.16
       confidence: 0.4536
+    - instrument: inst_woodwind
+      start_s: 8.16
+      end_s: 9.12
+      confidence: 0.3127
     - instrument: inst_woodwind
       start_s: 8.64
       end_s: 9.6
@@ -3830,9 +5686,17 @@ songs:
       end_s: 13.44
       confidence: 0.6869
     - instrument: inst_woodwind
+      start_s: 12.96
+      end_s: 13.92
+      confidence: 0.2822
+    - instrument: inst_woodwind
       start_s: 13.44
       end_s: 14.4
       confidence: 0.454
+    - instrument: inst_brass
+      start_s: 14.4
+      end_s: 15.36
+      confidence: 0.2988
     - instrument: inst_woodwind
       start_s: 14.4
       end_s: 15.36
@@ -3877,6 +5741,10 @@ songs:
       start_s: 19.68
       end_s: 20.64
       confidence: 0.7344
+    - instrument: inst_brass
+      start_s: 20.16
+      end_s: 21.12
+      confidence: 0.2664
     - instrument: inst_woodwind
       start_s: 20.16
       end_s: 21.12
@@ -3893,10 +5761,18 @@ songs:
       start_s: 22.56
       end_s: 23.52
       confidence: 0.675
+    - instrument: inst_brass
+      start_s: 23.04
+      end_s: 24.0
+      confidence: 0.2858
     - instrument: inst_woodwind
       start_s: 23.04
       end_s: 24.0
       confidence: 0.4339
+    - instrument: inst_woodwind
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.295
     - instrument: inst_woodwind
       start_s: 27.84
       end_s: 28.8
@@ -3922,6 +5798,14 @@ songs:
       end_s: 30.72
       confidence: 0.758
     - instrument: inst_woodwind
+      start_s: 30.24
+      end_s: 31.2
+      confidence: 0.3004
+    - instrument: inst_brass
+      start_s: 34.56
+      end_s: 35.52
+      confidence: 0.3343
+    - instrument: inst_woodwind
       start_s: 34.56
       end_s: 35.52
       confidence: 0.6873
@@ -3933,6 +5817,14 @@ songs:
       start_s: 35.04
       end_s: 36.0
       confidence: 0.6156
+    - instrument: inst_woodwind
+      start_s: 35.52
+      end_s: 36.48
+      confidence: 0.3498
+    - instrument: inst_brass
+      start_s: 36.0
+      end_s: 36.96
+      confidence: 0.3465
     - instrument: inst_woodwind
       start_s: 36.0
       end_s: 36.96
@@ -3946,6 +5838,10 @@ songs:
       end_s: 38.4
       confidence: 0.3571
     - instrument: inst_woodwind
+      start_s: 37.92
+      end_s: 38.88
+      confidence: 0.2827
+    - instrument: inst_woodwind
       start_s: 41.28
       end_s: 42.24
       confidence: 0.8306
@@ -3954,9 +5850,21 @@ songs:
       end_s: 42.72
       confidence: 0.6702
     - instrument: inst_woodwind
+      start_s: 42.72
+      end_s: 43.68
+      confidence: 0.3103
+    - instrument: inst_woodwind
       start_s: 43.2
       end_s: 44.16
       confidence: 0.3905
+    - instrument: inst_woodwind
+      start_s: 45.6
+      end_s: 46.56
+      confidence: 0.3469
+    - instrument: inst_piano
+      start_s: 51.84
+      end_s: 52.8
+      confidence: 0.3264
     - instrument: inst_piano
       start_s: 54.24
       end_s: 55.2
@@ -3969,6 +5877,18 @@ songs:
       start_s: 63.36
       end_s: 64.32
       confidence: 0.3632
+    - instrument: inst_piano
+      start_s: 63.84
+      end_s: 64.8
+      confidence: 0.3087
+    - instrument: inst_piano
+      start_s: 72.0
+      end_s: 72.96
+      confidence: 0.2805
+    - instrument: inst_brass
+      start_s: 74.88
+      end_s: 75.84
+      confidence: 0.2981
     - instrument: inst_woodwind
       start_s: 74.88
       end_s: 75.84
@@ -3985,6 +5905,10 @@ songs:
       start_s: 75.84
       end_s: 76.8
       confidence: 0.6875
+    - instrument: inst_acoustic_guitar
+      start_s: 76.32
+      end_s: 77.28
+      confidence: 0.2581
     - instrument: inst_woodwind
       start_s: 77.28
       end_s: 78.24
@@ -4006,6 +5930,10 @@ songs:
       end_s: 80.64
       confidence: 0.4507
     - instrument: inst_woodwind
+      start_s: 80.16
+      end_s: 81.12
+      confidence: 0.3389
+    - instrument: inst_woodwind
       start_s: 80.64
       end_s: 81.6
       confidence: 0.5109
@@ -4022,9 +5950,21 @@ songs:
       end_s: 82.56
       confidence: 0.5131
     - instrument: inst_woodwind
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.2836
+    - instrument: inst_piano
+      start_s: 85.92
+      end_s: 86.88
+      confidence: 0.2634
+    - instrument: inst_woodwind
       start_s: 86.88
       end_s: 87.84
       confidence: 0.7962
+    - instrument: inst_brass
+      start_s: 87.36
+      end_s: 88.32
+      confidence: 0.3179
     - instrument: inst_woodwind
       start_s: 87.36
       end_s: 88.32
@@ -4033,6 +5973,10 @@ songs:
       start_s: 87.84
       end_s: 88.8
       confidence: 0.7941
+    - instrument: inst_woodwind
+      start_s: 89.28
+      end_s: 90.24
+      confidence: 0.3448
     - instrument: inst_woodwind
       start_s: 89.76
       end_s: 90.72
@@ -4054,9 +5998,21 @@ songs:
       end_s: 92.64
       confidence: 0.5174
     - instrument: inst_woodwind
+      start_s: 92.16
+      end_s: 93.12
+      confidence: 0.3291
+    - instrument: inst_woodwind
       start_s: 92.64
       end_s: 93.6
       confidence: 0.8896
+    - instrument: inst_woodwind
+      start_s: 93.12
+      end_s: 94.08
+      confidence: 0.3164
+    - instrument: inst_acoustic_guitar
+      start_s: 96.48
+      end_s: 97.44
+      confidence: 0.3254
     - instrument: inst_woodwind
       start_s: 100.32
       end_s: 101.28
@@ -4089,6 +6045,10 @@ songs:
       start_s: 107.52
       end_s: 108.48
       confidence: 0.5501
+    - instrument: inst_brass
+      start_s: 110.4
+      end_s: 111.36
+      confidence: 0.3129
     - instrument: inst_woodwind
       start_s: 110.4
       end_s: 111.36
@@ -4098,6 +6058,10 @@ songs:
       end_s: 111.84
       confidence: 0.4653
     - instrument: inst_woodwind
+      start_s: 113.28
+      end_s: 114.24
+      confidence: 0.3154
+    - instrument: inst_woodwind
       start_s: 116.16
       end_s: 117.12
       confidence: 0.7372
@@ -4105,10 +6069,18 @@ songs:
       start_s: 122.4
       end_s: 123.36
       confidence: 0.4324
+    - instrument: inst_brass
+      start_s: 122.88
+      end_s: 123.84
+      confidence: 0.2555
     - instrument: inst_woodwind
       start_s: 122.88
       end_s: 123.84
       confidence: 0.4284
+    - instrument: inst_brass
+      start_s: 124.8
+      end_s: 125.76
+      confidence: 0.2946
     - instrument: inst_woodwind
       start_s: 124.8
       end_s: 125.76
@@ -4138,6 +6110,18 @@ songs:
       end_s: 128.16
       confidence: 0.4235
     - instrument: inst_woodwind
+      start_s: 128.16
+      end_s: 129.12
+      confidence: 0.2781
+    - instrument: inst_brass
+      start_s: 128.64
+      end_s: 129.6
+      confidence: 0.3135
+    - instrument: inst_woodwind
+      start_s: 130.08
+      end_s: 131.04
+      confidence: 0.3487
+    - instrument: inst_woodwind
       start_s: 130.56
       end_s: 131.52
       confidence: 0.866
@@ -4146,6 +6130,10 @@ songs:
       end_s: 132.0
       confidence: 0.7725
     - instrument: inst_woodwind
+      start_s: 131.52
+      end_s: 132.48
+      confidence: 0.2586
+    - instrument: inst_woodwind
       start_s: 132.0
       end_s: 132.96
       confidence: 0.6646
@@ -4153,10 +6141,18 @@ songs:
       start_s: 132.48
       end_s: 133.44
       confidence: 0.6376
+    - instrument: inst_brass
+      start_s: 137.28
+      end_s: 138.24
+      confidence: 0.3305
     - instrument: inst_woodwind
       start_s: 137.28
       end_s: 138.24
       confidence: 0.6774
+    - instrument: inst_brass
+      start_s: 137.76
+      end_s: 138.72
+      confidence: 0.2556
     - instrument: inst_woodwind
       start_s: 137.76
       end_s: 138.72
@@ -4190,6 +6186,14 @@ songs:
       end_s: 144.48
       confidence: 0.532
     - instrument: inst_woodwind
+      start_s: 144.0
+      end_s: 144.96
+      confidence: 0.2776
+    - instrument: inst_brass
+      start_s: 146.4
+      end_s: 147.36
+      confidence: 0.2678
+    - instrument: inst_woodwind
       start_s: 146.4
       end_s: 147.36
       confidence: 0.7335
@@ -4197,6 +6201,10 @@ songs:
       start_s: 146.88
       end_s: 147.84
       confidence: 0.6623
+    - instrument: inst_woodwind
+      start_s: 147.36
+      end_s: 148.32
+      confidence: 0.2805
     - instrument: inst_woodwind
       start_s: 147.84
       end_s: 148.8
@@ -4225,6 +6233,10 @@ songs:
       start_s: 152.64
       end_s: 153.6
       confidence: 0.7579
+    - instrument: inst_brass
+      start_s: 153.12
+      end_s: 154.08
+      confidence: 0.2988
     - instrument: inst_woodwind
       start_s: 153.12
       end_s: 154.08
@@ -4242,13 +6254,25 @@ songs:
       end_s: 155.52
       confidence: 0.4075
     - instrument: inst_woodwind
+      start_s: 157.44
+      end_s: 158.4
+      confidence: 0.2539
+    - instrument: inst_woodwind
       start_s: 158.4
       end_s: 159.36
       confidence: 0.5165
     - instrument: inst_woodwind
+      start_s: 158.88
+      end_s: 159.84
+      confidence: 0.3344
+    - instrument: inst_woodwind
       start_s: 159.84
       end_s: 160.8
       confidence: 0.4271
+    - instrument: inst_brass
+      start_s: 160.32
+      end_s: 161.28
+      confidence: 0.3256
     - instrument: inst_woodwind
       start_s: 160.32
       end_s: 161.28
@@ -4258,13 +6282,33 @@ songs:
       end_s: 161.76
       confidence: 0.3667
     - instrument: inst_woodwind
+      start_s: 161.28
+      end_s: 162.24
+      confidence: 0.3007
+    - instrument: inst_brass
+      start_s: 161.76
+      end_s: 162.72
+      confidence: 0.3025
+    - instrument: inst_woodwind
+      start_s: 161.76
+      end_s: 162.72
+      confidence: 0.2814
+    - instrument: inst_woodwind
       start_s: 162.24
       end_s: 163.2
       confidence: 0.6363
+    - instrument: inst_brass
+      start_s: 162.72
+      end_s: 163.68
+      confidence: 0.2664
     - instrument: inst_woodwind
       start_s: 162.72
       end_s: 163.68
       confidence: 0.729
+    - instrument: inst_brass
+      start_s: 163.2
+      end_s: 164.16
+      confidence: 0.3443
     - instrument: inst_woodwind
       start_s: 163.2
       end_s: 164.16
@@ -4286,6 +6330,10 @@ songs:
       end_s: 194.4
       confidence: 0.5883
     - instrument: inst_woodwind
+      start_s: 193.44
+      end_s: 194.4
+      confidence: 0.3115
+    - instrument: inst_woodwind
       start_s: 193.92
       end_s: 194.88
       confidence: 0.3941
@@ -4293,10 +6341,18 @@ songs:
       start_s: 194.88
       end_s: 195.84
       confidence: 0.6243
+    - instrument: inst_woodwind
+      start_s: 195.36
+      end_s: 196.32
+      confidence: 0.3449
     - instrument: inst_brass
       start_s: 197.76
       end_s: 198.72
       confidence: 0.4956
+    - instrument: inst_brass
+      start_s: 198.24
+      end_s: 199.2
+      confidence: 0.2736
     - instrument: inst_woodwind
       start_s: 198.24
       end_s: 199.2
@@ -4338,6 +6394,10 @@ songs:
       end_s: 209.76
       confidence: 0.3504
     - instrument: inst_woodwind
+      start_s: 209.28
+      end_s: 210.24
+      confidence: 0.3296
+    - instrument: inst_woodwind
       start_s: 209.76
       end_s: 210.72
       confidence: 0.6016
@@ -4350,9 +6410,21 @@ songs:
       end_s: 211.68
       confidence: 0.5128
     - instrument: inst_woodwind
+      start_s: 215.52
+      end_s: 216.48
+      confidence: 0.2541
+    - instrument: inst_woodwind
+      start_s: 216.48
+      end_s: 217.44
+      confidence: 0.2824
+    - instrument: inst_woodwind
       start_s: 216.96
       end_s: 217.92
       confidence: 0.3603
+    - instrument: inst_woodwind
+      start_s: 217.44
+      end_s: 218.4
+      confidence: 0.2771
     - instrument: inst_woodwind
       start_s: 217.92
       end_s: 218.88
@@ -4386,6 +6458,14 @@ songs:
       end_s: 226.08
       confidence: 0.5158
     - instrument: inst_brass
+      start_s: 228.0
+      end_s: 228.96
+      confidence: 0.3253
+    - instrument: inst_woodwind
+      start_s: 228.0
+      end_s: 228.96
+      confidence: 0.3011
+    - instrument: inst_brass
       start_s: 228.48
       end_s: 229.44
       confidence: 0.5792
@@ -4397,10 +6477,18 @@ songs:
       start_s: 228.96
       end_s: 229.92
       confidence: 0.5765
+    - instrument: inst_brass
+      start_s: 229.92
+      end_s: 230.88
+      confidence: 0.3396
     - instrument: inst_woodwind
       start_s: 230.4
       end_s: 231.36
       confidence: 0.4005
+    - instrument: inst_brass
+      start_s: 230.88
+      end_s: 231.84
+      confidence: 0.251
     - instrument: inst_woodwind
       start_s: 230.88
       end_s: 231.84
@@ -4427,6 +6515,10 @@ songs:
       confidence: 0.363
   song_831137f8889af579e22e:
     segments:
+    - instrument: inst_piano
+      start_s: 13.92
+      end_s: 14.88
+      confidence: 0.2534
     - instrument: inst_woodwind
       start_s: 20.16
       end_s: 21.12
@@ -4443,6 +6535,10 @@ songs:
       start_s: 21.6
       end_s: 22.56
       confidence: 0.4551
+    - instrument: inst_brass
+      start_s: 24.48
+      end_s: 25.44
+      confidence: 0.3298
     - instrument: inst_woodwind
       start_s: 24.48
       end_s: 25.44
@@ -4463,18 +6559,34 @@ songs:
       start_s: 32.16
       end_s: 33.12
       confidence: 0.4165
+    - instrument: inst_brass
+      start_s: 34.56
+      end_s: 35.52
+      confidence: 0.2504
     - instrument: inst_woodwind
       start_s: 34.56
       end_s: 35.52
       confidence: 0.5974
+    - instrument: inst_brass
+      start_s: 35.04
+      end_s: 36.0
+      confidence: 0.3397
     - instrument: inst_woodwind
       start_s: 35.04
       end_s: 36.0
       confidence: 0.8368
+    - instrument: inst_brass
+      start_s: 35.52
+      end_s: 36.48
+      confidence: 0.3242
     - instrument: inst_woodwind
       start_s: 35.52
       end_s: 36.48
       confidence: 0.8427
+    - instrument: inst_bass
+      start_s: 36.48
+      end_s: 37.44
+      confidence: 0.3094
     - instrument: inst_woodwind
       start_s: 40.8
       end_s: 41.76
@@ -4492,6 +6604,10 @@ songs:
       end_s: 43.2
       confidence: 0.7752
     - instrument: inst_woodwind
+      start_s: 42.72
+      end_s: 43.68
+      confidence: 0.2533
+    - instrument: inst_woodwind
       start_s: 44.64
       end_s: 45.6
       confidence: 0.4665
@@ -4503,6 +6619,14 @@ songs:
       start_s: 45.6
       end_s: 46.56
       confidence: 0.4785
+    - instrument: inst_brass
+      start_s: 46.56
+      end_s: 47.52
+      confidence: 0.3315
+    - instrument: inst_woodwind
+      start_s: 46.56
+      end_s: 47.52
+      confidence: 0.3371
     - instrument: inst_woodwind
       start_s: 51.36
       end_s: 52.32
@@ -4512,9 +6636,17 @@ songs:
       end_s: 52.8
       confidence: 0.7374
     - instrument: inst_woodwind
+      start_s: 52.32
+      end_s: 53.28
+      confidence: 0.2627
+    - instrument: inst_woodwind
       start_s: 55.2
       end_s: 56.16
       confidence: 0.5365
+    - instrument: inst_brass
+      start_s: 55.68
+      end_s: 56.64
+      confidence: 0.3118
     - instrument: inst_woodwind
       start_s: 55.68
       end_s: 56.64
@@ -4531,6 +6663,14 @@ songs:
       start_s: 65.76
       end_s: 66.72
       confidence: 0.476
+    - instrument: inst_brass
+      start_s: 66.72
+      end_s: 67.68
+      confidence: 0.322
+    - instrument: inst_brass
+      start_s: 67.2
+      end_s: 68.16
+      confidence: 0.2673
     - instrument: inst_brass
       start_s: 68.16
       end_s: 69.12
@@ -4568,6 +6708,10 @@ songs:
       end_s: 76.32
       confidence: 0.5254
     - instrument: inst_brass
+      start_s: 75.84
+      end_s: 76.8
+      confidence: 0.3321
+    - instrument: inst_brass
       start_s: 76.8
       end_s: 77.76
       confidence: 0.4096
@@ -4580,6 +6724,18 @@ songs:
       end_s: 79.2
       confidence: 0.7646
     - instrument: inst_woodwind
+      start_s: 83.04
+      end_s: 84.0
+      confidence: 0.2572
+    - instrument: inst_woodwind
+      start_s: 83.52
+      end_s: 84.48
+      confidence: 0.3038
+    - instrument: inst_woodwind
+      start_s: 86.4
+      end_s: 87.36
+      confidence: 0.3167
+    - instrument: inst_woodwind
       start_s: 87.36
       end_s: 88.32
       confidence: 0.4082
@@ -4588,9 +6744,21 @@ songs:
       end_s: 94.56
       confidence: 0.3643
     - instrument: inst_woodwind
+      start_s: 96.48
+      end_s: 97.44
+      confidence: 0.3015
+    - instrument: inst_woodwind
+      start_s: 96.96
+      end_s: 97.92
+      confidence: 0.3442
+    - instrument: inst_woodwind
       start_s: 97.44
       end_s: 98.4
       confidence: 0.6592
+    - instrument: inst_acoustic_guitar
+      start_s: 97.92
+      end_s: 98.88
+      confidence: 0.3281
     - instrument: inst_woodwind
       start_s: 98.4
       end_s: 99.36
@@ -4636,6 +6804,14 @@ songs:
       end_s: 108.48
       confidence: 0.4028
     - instrument: inst_woodwind
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.2787
+    - instrument: inst_brass
+      start_s: 113.76
+      end_s: 114.72
+      confidence: 0.2616
+    - instrument: inst_woodwind
       start_s: 113.76
       end_s: 114.72
       confidence: 0.6052
@@ -4643,6 +6819,18 @@ songs:
       start_s: 114.24
       end_s: 115.2
       confidence: 0.6282
+    - instrument: inst_brass
+      start_s: 114.72
+      end_s: 115.68
+      confidence: 0.3274
+    - instrument: inst_woodwind
+      start_s: 114.72
+      end_s: 115.68
+      confidence: 0.2953
+    - instrument: inst_brass
+      start_s: 115.68
+      end_s: 116.64
+      confidence: 0.3337
     - instrument: inst_woodwind
       start_s: 115.68
       end_s: 116.64
@@ -4651,6 +6839,18 @@ songs:
       start_s: 116.16
       end_s: 117.12
       confidence: 0.7051
+    - instrument: inst_woodwind
+      start_s: 116.64
+      end_s: 117.6
+      confidence: 0.2744
+    - instrument: inst_woodwind
+      start_s: 117.6
+      end_s: 118.56
+      confidence: 0.2655
+    - instrument: inst_woodwind
+      start_s: 120.96
+      end_s: 121.92
+      confidence: 0.3282
     - instrument: inst_woodwind
       start_s: 121.44
       end_s: 122.4
@@ -4663,6 +6863,10 @@ songs:
       start_s: 122.4
       end_s: 123.36
       confidence: 0.4068
+    - instrument: inst_woodwind
+      start_s: 122.88
+      end_s: 123.84
+      confidence: 0.3239
     - instrument: inst_woodwind
       start_s: 125.76
       end_s: 126.72
@@ -4687,6 +6891,10 @@ songs:
       start_s: 129.12
       end_s: 130.08
       confidence: 0.5898
+    - instrument: inst_woodwind
+      start_s: 132.48
+      end_s: 133.44
+      confidence: 0.3399
     - instrument: inst_woodwind
       start_s: 132.96
       end_s: 133.92
@@ -4719,10 +6927,22 @@ songs:
       start_s: 139.68
       end_s: 140.64
       confidence: 0.3964
+    - instrument: inst_woodwind
+      start_s: 140.16
+      end_s: 141.12
+      confidence: 0.3283
+    - instrument: inst_brass
+      start_s: 150.24
+      end_s: 151.2
+      confidence: 0.3049
     - instrument: inst_brass
       start_s: 150.72
       end_s: 151.68
       confidence: 0.6617
+    - instrument: inst_brass
+      start_s: 153.6
+      end_s: 154.56
+      confidence: 0.2681
     - instrument: inst_woodwind
       start_s: 156.0
       end_s: 156.96
@@ -4731,6 +6951,10 @@ songs:
       start_s: 158.4
       end_s: 159.36
       confidence: 0.4842
+    - instrument: inst_brass
+      start_s: 158.88
+      end_s: 159.84
+      confidence: 0.2587
     - instrument: inst_woodwind
       start_s: 158.88
       end_s: 159.84
@@ -4747,6 +6971,10 @@ songs:
       start_s: 180.0
       end_s: 180.96
       confidence: 0.36
+    - instrument: inst_brass
+      start_s: 185.76
+      end_s: 186.72
+      confidence: 0.3165
     - instrument: inst_woodwind
       start_s: 185.76
       end_s: 186.72
@@ -4791,6 +7019,10 @@ songs:
       start_s: 200.16
       end_s: 201.12
       confidence: 0.5947
+    - instrument: inst_woodwind
+      start_s: 200.64
+      end_s: 201.6
+      confidence: 0.2803
     - instrument: inst_brass
       start_s: 201.6
       end_s: 202.56
@@ -4824,9 +7056,29 @@ songs:
       end_s: 205.44
       confidence: 0.87
     - instrument: inst_piano
+      start_s: 208.32
+      end_s: 209.28
+      confidence: 0.2668
+    - instrument: inst_piano
+      start_s: 208.8
+      end_s: 209.76
+      confidence: 0.2524
+    - instrument: inst_piano
       start_s: 209.28
       end_s: 210.24
       confidence: 0.5079
+    - instrument: inst_piano
+      start_s: 211.68
+      end_s: 212.64
+      confidence: 0.3492
+    - instrument: inst_piano
+      start_s: 212.16
+      end_s: 213.12
+      confidence: 0.3119
+    - instrument: inst_piano
+      start_s: 213.12
+      end_s: 214.08
+      confidence: 0.3362
   song_bfd075962dd8143abf5c:
     segments:
     - instrument: inst_piano
@@ -4849,10 +7101,18 @@ songs:
       start_s: 19.68
       end_s: 20.64
       confidence: 0.4651
+    - instrument: inst_brass
+      start_s: 21.12
+      end_s: 22.08
+      confidence: 0.2884
     - instrument: inst_woodwind
       start_s: 21.12
       end_s: 22.08
       confidence: 0.6329
+    - instrument: inst_woodwind
+      start_s: 21.6
+      end_s: 22.56
+      confidence: 0.3308
     - instrument: inst_woodwind
       start_s: 23.04
       end_s: 24.0
@@ -4862,13 +7122,29 @@ songs:
       end_s: 24.48
       confidence: 0.6242
     - instrument: inst_woodwind
+      start_s: 27.36
+      end_s: 28.32
+      confidence: 0.3108
+    - instrument: inst_woodwind
+      start_s: 35.04
+      end_s: 36.0
+      confidence: 0.2697
+    - instrument: inst_woodwind
       start_s: 35.52
       end_s: 36.48
       confidence: 0.4771
     - instrument: inst_woodwind
+      start_s: 39.36
+      end_s: 40.32
+      confidence: 0.3257
+    - instrument: inst_woodwind
       start_s: 45.6
       end_s: 46.56
       confidence: 0.4849
+    - instrument: inst_brass
+      start_s: 50.88
+      end_s: 51.84
+      confidence: 0.303
     - instrument: inst_brass
       start_s: 53.76
       end_s: 54.72
@@ -4878,9 +7154,21 @@ songs:
       end_s: 55.2
       confidence: 0.3983
     - instrument: inst_brass
+      start_s: 54.72
+      end_s: 55.68
+      confidence: 0.3291
+    - instrument: inst_brass
+      start_s: 55.2
+      end_s: 56.16
+      confidence: 0.2783
+    - instrument: inst_brass
       start_s: 57.12
       end_s: 58.08
       confidence: 0.4036
+    - instrument: inst_brass
+      start_s: 57.6
+      end_s: 58.56
+      confidence: 0.3108
     - instrument: inst_brass
       start_s: 61.44
       end_s: 62.4
@@ -4889,6 +7177,18 @@ songs:
       start_s: 61.44
       end_s: 62.4
       confidence: 0.7112
+    - instrument: inst_brass
+      start_s: 64.32
+      end_s: 65.28
+      confidence: 0.2618
+    - instrument: inst_brass
+      start_s: 67.68
+      end_s: 68.64
+      confidence: 0.3173
+    - instrument: inst_brass
+      start_s: 74.88
+      end_s: 75.84
+      confidence: 0.2606
     - instrument: inst_brass
       start_s: 75.36
       end_s: 76.32
@@ -4921,6 +7221,10 @@ songs:
       start_s: 116.64
       end_s: 117.6
       confidence: 0.5906
+    - instrument: inst_woodwind
+      start_s: 118.56
+      end_s: 119.52
+      confidence: 0.2524
     - instrument: inst_drums
       start_s: 148.8
       end_s: 149.76
@@ -4934,6 +7238,10 @@ songs:
       end_s: 150.72
       confidence: 0.8121
     - instrument: inst_woodwind
+      start_s: 155.04
+      end_s: 156.0
+      confidence: 0.3439
+    - instrument: inst_woodwind
       start_s: 163.2
       end_s: 164.16
       confidence: 0.4033
@@ -4945,8 +7253,20 @@ songs:
       start_s: 177.6
       end_s: 178.56
       confidence: 0.4443
+    - instrument: inst_woodwind
+      start_s: 178.56
+      end_s: 179.52
+      confidence: 0.2754
+    - instrument: inst_woodwind
+      start_s: 179.04
+      end_s: 180.0
+      confidence: 0.3185
   song_d87577c90b952d3f948c:
     segments:
+    - instrument: inst_woodwind
+      start_s: 0.96
+      end_s: 1.92
+      confidence: 0.2805
     - instrument: inst_woodwind
       start_s: 1.44
       end_s: 2.4
@@ -4956,9 +7276,25 @@ songs:
       end_s: 2.88
       confidence: 0.5439
     - instrument: inst_woodwind
+      start_s: 2.4
+      end_s: 3.36
+      confidence: 0.2794
+    - instrument: inst_woodwind
       start_s: 12.0
       end_s: 12.96
       confidence: 0.5778
+    - instrument: inst_woodwind
+      start_s: 12.48
+      end_s: 13.44
+      confidence: 0.2898
+    - instrument: inst_woodwind
+      start_s: 13.92
+      end_s: 14.88
+      confidence: 0.2598
+    - instrument: inst_woodwind
+      start_s: 17.76
+      end_s: 18.72
+      confidence: 0.2807
     - instrument: inst_woodwind
       start_s: 22.56
       end_s: 23.52
@@ -4971,6 +7307,10 @@ songs:
       start_s: 23.52
       end_s: 24.48
       confidence: 0.4091
+    - instrument: inst_brass
+      start_s: 26.88
+      end_s: 27.84
+      confidence: 0.3357
     - instrument: inst_woodwind
       start_s: 26.88
       end_s: 27.84
@@ -4979,6 +7319,22 @@ songs:
       start_s: 27.36
       end_s: 28.32
       confidence: 0.4729
+    - instrument: inst_brass
+      start_s: 28.32
+      end_s: 29.28
+      confidence: 0.2741
+    - instrument: inst_brass
+      start_s: 29.28
+      end_s: 30.24
+      confidence: 0.3261
+    - instrument: inst_brass
+      start_s: 30.72
+      end_s: 31.68
+      confidence: 0.3032
+    - instrument: inst_brass
+      start_s: 31.2
+      end_s: 32.16
+      confidence: 0.289
     - instrument: inst_brass
       start_s: 31.68
       end_s: 32.64
@@ -4995,6 +7351,10 @@ songs:
       start_s: 37.44
       end_s: 38.4
       confidence: 0.4351
+    - instrument: inst_woodwind
+      start_s: 37.44
+      end_s: 38.4
+      confidence: 0.347
     - instrument: inst_brass
       start_s: 37.92
       end_s: 38.88
@@ -5015,6 +7375,18 @@ songs:
       start_s: 42.24
       end_s: 43.2
       confidence: 0.3843
+    - instrument: inst_brass
+      start_s: 43.68
+      end_s: 44.64
+      confidence: 0.3263
+    - instrument: inst_woodwind
+      start_s: 43.68
+      end_s: 44.64
+      confidence: 0.2754
+    - instrument: inst_brass
+      start_s: 48.0
+      end_s: 48.96
+      confidence: 0.3442
     - instrument: inst_woodwind
       start_s: 48.0
       end_s: 48.96
@@ -5039,14 +7411,38 @@ songs:
       start_s: 59.52
       end_s: 60.48
       confidence: 0.3726
+    - instrument: inst_brass
+      start_s: 60.96
+      end_s: 61.92
+      confidence: 0.2857
+    - instrument: inst_brass
+      start_s: 63.84
+      end_s: 64.8
+      confidence: 0.2824
     - instrument: inst_woodwind
       start_s: 63.84
       end_s: 64.8
       confidence: 0.492
     - instrument: inst_woodwind
+      start_s: 68.16
+      end_s: 69.12
+      confidence: 0.3403
+    - instrument: inst_brass
+      start_s: 71.52
+      end_s: 72.48
+      confidence: 0.3101
+    - instrument: inst_woodwind
       start_s: 71.52
       end_s: 72.48
       confidence: 0.4572
+    - instrument: inst_woodwind
+      start_s: 76.32
+      end_s: 77.28
+      confidence: 0.2793
+    - instrument: inst_drums
+      start_s: 81.12
+      end_s: 82.08
+      confidence: 0.2752
     - instrument: inst_woodwind
       start_s: 82.56
       end_s: 83.52
@@ -5056,6 +7452,10 @@ songs:
       end_s: 84.0
       confidence: 0.4535
     - instrument: inst_woodwind
+      start_s: 83.04
+      end_s: 84.0
+      confidence: 0.3255
+    - instrument: inst_woodwind
       start_s: 85.44
       end_s: 86.4
       confidence: 0.3602
@@ -5063,6 +7463,10 @@ songs:
       start_s: 85.92
       end_s: 86.88
       confidence: 0.5073
+    - instrument: inst_brass
+      start_s: 86.88
+      end_s: 87.84
+      confidence: 0.3346
     - instrument: inst_woodwind
       start_s: 89.76
       end_s: 90.72
@@ -5088,6 +7492,10 @@ songs:
       end_s: 94.56
       confidence: 0.6218
     - instrument: inst_woodwind
+      start_s: 96.0
+      end_s: 96.96
+      confidence: 0.32
+    - instrument: inst_woodwind
       start_s: 96.96
       end_s: 97.92
       confidence: 0.3516
@@ -5096,9 +7504,21 @@ songs:
       end_s: 98.4
       confidence: 0.7812
     - instrument: inst_woodwind
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.333
+    - instrument: inst_woodwind
       start_s: 103.2
       end_s: 104.16
       confidence: 0.6714
+    - instrument: inst_woodwind
+      start_s: 107.52
+      end_s: 108.48
+      confidence: 0.3277
+    - instrument: inst_woodwind
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.3213
     - instrument: inst_brass
       start_s: 110.4
       end_s: 111.36
@@ -5119,6 +7539,10 @@ songs:
       start_s: 124.32
       end_s: 125.28
       confidence: 0.4648
+    - instrument: inst_woodwind
+      start_s: 125.28
+      end_s: 126.24
+      confidence: 0.3194
     - instrument: inst_woodwind
       start_s: 130.56
       end_s: 131.52
@@ -5143,6 +7567,10 @@ songs:
       start_s: 132.48
       end_s: 133.44
       confidence: 0.5611
+    - instrument: inst_brass
+      start_s: 133.92
+      end_s: 134.88
+      confidence: 0.3253
     - instrument: inst_brass
       start_s: 134.4
       end_s: 135.36
@@ -5180,9 +7608,17 @@ songs:
       end_s: 141.12
       confidence: 0.5478
     - instrument: inst_brass
+      start_s: 142.08
+      end_s: 143.04
+      confidence: 0.2992
+    - instrument: inst_brass
       start_s: 143.52
       end_s: 144.48
       confidence: 0.4092
+    - instrument: inst_brass
+      start_s: 144.48
+      end_s: 145.44
+      confidence: 0.3193
     - instrument: inst_brass
       start_s: 144.96
       end_s: 145.92
@@ -5191,6 +7627,10 @@ songs:
       start_s: 145.92
       end_s: 146.88
       confidence: 0.3754
+    - instrument: inst_brass
+      start_s: 148.32
+      end_s: 149.28
+      confidence: 0.2731
     - instrument: inst_brass
       start_s: 151.68
       end_s: 152.64
@@ -5203,6 +7643,14 @@ songs:
       start_s: 154.08
       end_s: 155.04
       confidence: 0.4969
+    - instrument: inst_brass
+      start_s: 182.88
+      end_s: 183.84
+      confidence: 0.3026
+    - instrument: inst_brass
+      start_s: 188.64
+      end_s: 189.6
+      confidence: 0.2882
     - instrument: inst_brass
       start_s: 189.12
       end_s: 190.08
@@ -5278,13 +7726,25 @@ songs:
       end_s: 1.44
       confidence: 0.7101
     - instrument: inst_woodwind
+      start_s: 0.96
+      end_s: 1.92
+      confidence: 0.3307
+    - instrument: inst_woodwind
       start_s: 4.8
       end_s: 5.76
       confidence: 0.589
     - instrument: inst_woodwind
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.2762
+    - instrument: inst_woodwind
       start_s: 5.76
       end_s: 6.72
       confidence: 0.3648
+    - instrument: inst_woodwind
+      start_s: 6.24
+      end_s: 7.2
+      confidence: 0.32
     - instrument: inst_woodwind
       start_s: 9.6
       end_s: 10.56
@@ -5293,6 +7753,10 @@ songs:
       start_s: 10.08
       end_s: 11.04
       confidence: 0.7249
+    - instrument: inst_woodwind
+      start_s: 10.56
+      end_s: 11.52
+      confidence: 0.3196
     - instrument: inst_woodwind
       start_s: 11.52
       end_s: 12.48
@@ -5306,9 +7770,17 @@ songs:
       end_s: 13.44
       confidence: 0.7646
     - instrument: inst_woodwind
+      start_s: 12.96
+      end_s: 13.92
+      confidence: 0.3256
+    - instrument: inst_woodwind
       start_s: 22.56
       end_s: 23.52
       confidence: 0.3779
+    - instrument: inst_brass
+      start_s: 26.88
+      end_s: 27.84
+      confidence: 0.2835
     - instrument: inst_woodwind
       start_s: 26.88
       end_s: 27.84
@@ -5325,10 +7797,18 @@ songs:
       start_s: 28.8
       end_s: 29.76
       confidence: 0.3576
+    - instrument: inst_brass
+      start_s: 29.28
+      end_s: 30.24
+      confidence: 0.2875
     - instrument: inst_woodwind
       start_s: 29.28
       end_s: 30.24
       confidence: 0.8939
+    - instrument: inst_brass
+      start_s: 29.76
+      end_s: 30.72
+      confidence: 0.2918
     - instrument: inst_woodwind
       start_s: 29.76
       end_s: 30.72
@@ -5402,9 +7882,17 @@ songs:
       end_s: 92.64
       confidence: 0.3635
     - instrument: inst_woodwind
+      start_s: 92.16
+      end_s: 93.12
+      confidence: 0.3252
+    - instrument: inst_woodwind
       start_s: 93.12
       end_s: 94.08
       confidence: 0.3896
+    - instrument: inst_brass
+      start_s: 102.24
+      end_s: 103.2
+      confidence: 0.2846
     - instrument: inst_woodwind
       start_s: 102.24
       end_s: 103.2
@@ -5422,6 +7910,10 @@ songs:
       end_s: 104.16
       confidence: 0.3931
     - instrument: inst_drums
+      start_s: 116.64
+      end_s: 117.6
+      confidence: 0.3233
+    - instrument: inst_drums
       start_s: 120.48
       end_s: 121.44
       confidence: 0.655
@@ -5429,6 +7921,10 @@ songs:
       start_s: 120.96
       end_s: 121.92
       confidence: 0.6115
+    - instrument: inst_woodwind
+      start_s: 127.68
+      end_s: 128.64
+      confidence: 0.259
     - instrument: inst_woodwind
       start_s: 130.08
       end_s: 131.04
@@ -5457,10 +7953,18 @@ songs:
       start_s: 132.96
       end_s: 133.92
       confidence: 0.8298
+    - instrument: inst_brass
+      start_s: 145.44
+      end_s: 146.4
+      confidence: 0.2529
     - instrument: inst_woodwind
       start_s: 146.88
       end_s: 147.84
       confidence: 0.7531
+    - instrument: inst_woodwind
+      start_s: 148.8
+      end_s: 149.76
+      confidence: 0.2938
     - instrument: inst_woodwind
       start_s: 149.28
       end_s: 150.24
@@ -5495,6 +7999,10 @@ songs:
       start_s: 22.08
       end_s: 23.04
       confidence: 0.4895
+    - instrument: inst_piano
+      start_s: 23.04
+      end_s: 24.0
+      confidence: 0.272
     - instrument: inst_woodwind
       start_s: 24.96
       end_s: 25.92
@@ -5503,6 +8011,14 @@ songs:
       start_s: 25.44
       end_s: 26.4
       confidence: 0.4543
+    - instrument: inst_brass
+      start_s: 25.92
+      end_s: 26.88
+      confidence: 0.329
+    - instrument: inst_woodwind
+      start_s: 26.4
+      end_s: 27.36
+      confidence: 0.2899
     - instrument: inst_brass
       start_s: 28.32
       end_s: 29.28
@@ -5520,9 +8036,29 @@ songs:
       end_s: 30.72
       confidence: 0.4522
     - instrument: inst_woodwind
+      start_s: 29.76
+      end_s: 30.72
+      confidence: 0.2972
+    - instrument: inst_brass
+      start_s: 30.24
+      end_s: 31.2
+      confidence: 0.2922
+    - instrument: inst_woodwind
+      start_s: 30.24
+      end_s: 31.2
+      confidence: 0.2962
+    - instrument: inst_brass
+      start_s: 30.72
+      end_s: 31.68
+      confidence: 0.2507
+    - instrument: inst_woodwind
       start_s: 30.72
       end_s: 31.68
       confidence: 0.5038
+    - instrument: inst_woodwind
+      start_s: 33.12
+      end_s: 34.08
+      confidence: 0.2956
     - instrument: inst_woodwind
       start_s: 33.6
       end_s: 34.56
@@ -5543,6 +8079,14 @@ songs:
       start_s: 40.32
       end_s: 41.28
       confidence: 0.6661
+    - instrument: inst_acoustic_guitar
+      start_s: 41.28
+      end_s: 42.24
+      confidence: 0.3233
+    - instrument: inst_brass
+      start_s: 42.24
+      end_s: 43.2
+      confidence: 0.3253
     - instrument: inst_brass
       start_s: 42.72
       end_s: 43.68
@@ -5551,6 +8095,10 @@ songs:
       start_s: 45.12
       end_s: 46.08
       confidence: 0.3746
+    - instrument: inst_brass
+      start_s: 46.08
+      end_s: 47.04
+      confidence: 0.2784
     - instrument: inst_brass
       start_s: 46.56
       end_s: 47.52
@@ -5563,6 +8111,10 @@ songs:
       start_s: 48.96
       end_s: 49.92
       confidence: 0.7045
+    - instrument: inst_brass
+      start_s: 49.44
+      end_s: 50.4
+      confidence: 0.2964
     - instrument: inst_woodwind
       start_s: 49.44
       end_s: 50.4
@@ -5575,6 +8127,10 @@ songs:
       start_s: 51.36
       end_s: 52.32
       confidence: 0.488
+    - instrument: inst_brass
+      start_s: 52.32
+      end_s: 53.28
+      confidence: 0.265
     - instrument: inst_woodwind
       start_s: 52.8
       end_s: 53.76
@@ -5583,6 +8139,10 @@ songs:
       start_s: 53.28
       end_s: 54.24
       confidence: 0.572
+    - instrument: inst_brass
+      start_s: 53.76
+      end_s: 54.72
+      confidence: 0.3162
     - instrument: inst_woodwind
       start_s: 53.76
       end_s: 54.72
@@ -5616,13 +8176,29 @@ songs:
       end_s: 58.08
       confidence: 0.4496
     - instrument: inst_woodwind
+      start_s: 57.6
+      end_s: 58.56
+      confidence: 0.2958
+    - instrument: inst_woodwind
       start_s: 58.08
       end_s: 59.04
       confidence: 0.4087
     - instrument: inst_woodwind
+      start_s: 59.04
+      end_s: 60.0
+      confidence: 0.2999
+    - instrument: inst_woodwind
       start_s: 61.92
       end_s: 62.88
       confidence: 0.7429
+    - instrument: inst_woodwind
+      start_s: 62.4
+      end_s: 63.36
+      confidence: 0.2923
+    - instrument: inst_brass
+      start_s: 63.36
+      end_s: 64.32
+      confidence: 0.3356
     - instrument: inst_woodwind
       start_s: 65.28
       end_s: 66.24
@@ -5643,6 +8219,10 @@ songs:
       start_s: 66.72
       end_s: 67.68
       confidence: 0.7667
+    - instrument: inst_brass
+      start_s: 67.2
+      end_s: 68.16
+      confidence: 0.3078
     - instrument: inst_woodwind
       start_s: 67.2
       end_s: 68.16
@@ -5660,6 +8240,10 @@ songs:
       end_s: 73.92
       confidence: 0.4531
     - instrument: inst_woodwind
+      start_s: 75.84
+      end_s: 76.8
+      confidence: 0.3367
+    - instrument: inst_woodwind
       start_s: 76.32
       end_s: 77.28
       confidence: 0.4586
@@ -5667,18 +8251,50 @@ songs:
       start_s: 76.8
       end_s: 77.76
       confidence: 0.4532
+    - instrument: inst_woodwind
+      start_s: 77.28
+      end_s: 78.24
+      confidence: 0.255
+    - instrument: inst_woodwind
+      start_s: 77.76
+      end_s: 78.72
+      confidence: 0.2865
+    - instrument: inst_woodwind
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.2504
     - instrument: inst_brass
       start_s: 78.72
       end_s: 79.68
       confidence: 0.4164
+    - instrument: inst_woodwind
+      start_s: 78.72
+      end_s: 79.68
+      confidence: 0.3145
     - instrument: inst_brass
       start_s: 81.12
       end_s: 82.08
       confidence: 0.3993
     - instrument: inst_woodwind
+      start_s: 81.12
+      end_s: 82.08
+      confidence: 0.335
+    - instrument: inst_brass
+      start_s: 81.6
+      end_s: 82.56
+      confidence: 0.3179
+    - instrument: inst_woodwind
       start_s: 81.6
       end_s: 82.56
       confidence: 0.4999
+    - instrument: inst_woodwind
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.2989
+    - instrument: inst_woodwind
+      start_s: 84.0
+      end_s: 84.96
+      confidence: 0.2752
     - instrument: inst_woodwind
       start_s: 84.48
       end_s: 85.44
@@ -5699,6 +8315,10 @@ songs:
       start_s: 89.76
       end_s: 90.72
       confidence: 0.8887
+    - instrument: inst_brass
+      start_s: 90.24
+      end_s: 91.2
+      confidence: 0.3008
     - instrument: inst_woodwind
       start_s: 90.24
       end_s: 91.2
@@ -5720,6 +8340,10 @@ songs:
       end_s: 151.2
       confidence: 0.5857
     - instrument: inst_woodwind
+      start_s: 153.6
+      end_s: 154.56
+      confidence: 0.2906
+    - instrument: inst_woodwind
       start_s: 154.56
       end_s: 155.52
       confidence: 0.6709
@@ -5728,13 +8352,29 @@ songs:
       end_s: 156.0
       confidence: 0.3846
     - instrument: inst_woodwind
+      start_s: 161.28
+      end_s: 162.24
+      confidence: 0.2965
+    - instrument: inst_woodwind
+      start_s: 162.72
+      end_s: 163.68
+      confidence: 0.2589
+    - instrument: inst_woodwind
       start_s: 165.12
       end_s: 166.08
       confidence: 0.3501
+    - instrument: inst_woodwind
+      start_s: 165.6
+      end_s: 166.56
+      confidence: 0.3428
     - instrument: inst_brass
       start_s: 170.88
       end_s: 171.84
       confidence: 0.3777
+    - instrument: inst_brass
+      start_s: 172.8
+      end_s: 173.76
+      confidence: 0.3366
     - instrument: inst_woodwind
       start_s: 172.8
       end_s: 173.76
@@ -5753,6 +8393,10 @@ songs:
       start_s: 1.44
       end_s: 2.4
       confidence: 0.5698
+    - instrument: inst_brass
+      start_s: 1.92
+      end_s: 2.88
+      confidence: 0.2508
     - instrument: inst_woodwind
       start_s: 1.92
       end_s: 2.88
@@ -5761,14 +8405,30 @@ songs:
       start_s: 10.08
       end_s: 11.04
       confidence: 0.5003
+    - instrument: inst_brass
+      start_s: 10.56
+      end_s: 11.52
+      confidence: 0.2623
     - instrument: inst_woodwind
       start_s: 10.56
       end_s: 11.52
       confidence: 0.7467
     - instrument: inst_woodwind
+      start_s: 11.04
+      end_s: 12.0
+      confidence: 0.3462
+    - instrument: inst_woodwind
       start_s: 12.0
       end_s: 12.96
       confidence: 0.4229
+    - instrument: inst_woodwind
+      start_s: 14.4
+      end_s: 15.36
+      confidence: 0.292
+    - instrument: inst_woodwind
+      start_s: 14.88
+      end_s: 15.84
+      confidence: 0.3184
     - instrument: inst_woodwind
       start_s: 15.36
       end_s: 16.32
@@ -5777,10 +8437,26 @@ songs:
       start_s: 15.84
       end_s: 16.8
       confidence: 0.3527
+    - instrument: inst_brass
+      start_s: 18.72
+      end_s: 19.68
+      confidence: 0.25
     - instrument: inst_woodwind
       start_s: 18.72
       end_s: 19.68
       confidence: 0.4668
+    - instrument: inst_brass
+      start_s: 26.88
+      end_s: 27.84
+      confidence: 0.3257
+    - instrument: inst_woodwind
+      start_s: 35.52
+      end_s: 36.48
+      confidence: 0.3414
+    - instrument: inst_brass
+      start_s: 36.0
+      end_s: 36.96
+      confidence: 0.2999
     - instrument: inst_woodwind
       start_s: 36.0
       end_s: 36.96
@@ -5793,6 +8469,10 @@ songs:
       start_s: 36.96
       end_s: 37.92
       confidence: 0.679
+    - instrument: inst_woodwind
+      start_s: 37.44
+      end_s: 38.4
+      confidence: 0.3065
     - instrument: inst_woodwind
       start_s: 40.32
       end_s: 41.28
@@ -5814,6 +8494,14 @@ songs:
       end_s: 46.56
       confidence: 0.4769
     - instrument: inst_woodwind
+      start_s: 46.08
+      end_s: 47.04
+      confidence: 0.2589
+    - instrument: inst_woodwind
+      start_s: 46.56
+      end_s: 47.52
+      confidence: 0.3224
+    - instrument: inst_woodwind
       start_s: 48.96
       end_s: 49.92
       confidence: 0.4617
@@ -5821,10 +8509,26 @@ songs:
       start_s: 49.44
       end_s: 50.4
       confidence: 0.6569
+    - instrument: inst_woodwind
+      start_s: 49.92
+      end_s: 50.88
+      confidence: 0.2768
+    - instrument: inst_woodwind
+      start_s: 50.88
+      end_s: 51.84
+      confidence: 0.2556
     - instrument: inst_brass
       start_s: 51.84
       end_s: 52.8
       confidence: 0.3646
+    - instrument: inst_woodwind
+      start_s: 51.84
+      end_s: 52.8
+      confidence: 0.3446
+    - instrument: inst_brass
+      start_s: 55.2
+      end_s: 56.16
+      confidence: 0.323
     - instrument: inst_woodwind
       start_s: 55.2
       end_s: 56.16
@@ -5837,6 +8541,10 @@ songs:
       start_s: 56.16
       end_s: 57.12
       confidence: 0.4008
+    - instrument: inst_woodwind
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.3456
     - instrument: inst_woodwind
       start_s: 57.12
       end_s: 58.08
@@ -5853,6 +8561,10 @@ songs:
       start_s: 63.36
       end_s: 64.32
       confidence: 0.5502
+    - instrument: inst_brass
+      start_s: 63.84
+      end_s: 64.8
+      confidence: 0.2692
     - instrument: inst_woodwind
       start_s: 63.84
       end_s: 64.8
@@ -5873,6 +8585,10 @@ songs:
       start_s: 70.56
       end_s: 71.52
       confidence: 0.8988
+    - instrument: inst_brass
+      start_s: 71.04
+      end_s: 72.0
+      confidence: 0.3165
     - instrument: inst_woodwind
       start_s: 71.04
       end_s: 72.0
@@ -5889,6 +8605,18 @@ songs:
       start_s: 72.48
       end_s: 73.44
       confidence: 0.5488
+    - instrument: inst_acoustic_guitar
+      start_s: 73.44
+      end_s: 74.4
+      confidence: 0.2772
+    - instrument: inst_acoustic_guitar
+      start_s: 73.92
+      end_s: 74.88
+      confidence: 0.2763
+    - instrument: inst_brass
+      start_s: 74.4
+      end_s: 75.36
+      confidence: 0.2523
     - instrument: inst_woodwind
       start_s: 74.4
       end_s: 75.36
@@ -5901,6 +8629,10 @@ songs:
       start_s: 74.88
       end_s: 75.84
       confidence: 0.7643
+    - instrument: inst_brass
+      start_s: 75.36
+      end_s: 76.32
+      confidence: 0.2643
     - instrument: inst_woodwind
       start_s: 75.36
       end_s: 76.32
@@ -5913,6 +8645,14 @@ songs:
       start_s: 76.8
       end_s: 77.76
       confidence: 0.6566
+    - instrument: inst_woodwind
+      start_s: 77.76
+      end_s: 78.72
+      confidence: 0.3307
+    - instrument: inst_brass
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.2676
     - instrument: inst_woodwind
       start_s: 78.24
       end_s: 79.2
@@ -5945,6 +8685,14 @@ songs:
       start_s: 84.0
       end_s: 84.96
       confidence: 0.847
+    - instrument: inst_woodwind
+      start_s: 84.48
+      end_s: 85.44
+      confidence: 0.2983
+    - instrument: inst_woodwind
+      start_s: 95.52
+      end_s: 96.48
+      confidence: 0.2542
     - instrument: inst_brass
       start_s: 97.92
       end_s: 98.88
@@ -5953,10 +8701,18 @@ songs:
       start_s: 105.12
       end_s: 106.08
       confidence: 0.3524
+    - instrument: inst_woodwind
+      start_s: 105.12
+      end_s: 106.08
+      confidence: 0.2863
     - instrument: inst_brass
       start_s: 105.6
       end_s: 106.56
       confidence: 0.5471
+    - instrument: inst_woodwind
+      start_s: 110.4
+      end_s: 111.36
+      confidence: 0.291
     - instrument: inst_woodwind
       start_s: 121.92
       end_s: 122.88
@@ -5965,6 +8721,18 @@ songs:
       start_s: 122.88
       end_s: 123.84
       confidence: 0.5828
+    - instrument: inst_woodwind
+      start_s: 123.36
+      end_s: 124.32
+      confidence: 0.314
+    - instrument: inst_bass
+      start_s: 125.76
+      end_s: 126.72
+      confidence: 0.2999
+    - instrument: inst_brass
+      start_s: 126.24
+      end_s: 127.2
+      confidence: 0.2631
     - instrument: inst_woodwind
       start_s: 126.24
       end_s: 127.2
@@ -5985,6 +8753,10 @@ songs:
       start_s: 130.08
       end_s: 131.04
       confidence: 0.81
+    - instrument: inst_woodwind
+      start_s: 130.56
+      end_s: 131.52
+      confidence: 0.2713
     - instrument: inst_woodwind
       start_s: 132.96
       end_s: 133.92
@@ -6017,18 +8789,38 @@ songs:
       start_s: 139.68
       end_s: 140.64
       confidence: 0.7689
+    - instrument: inst_brass
+      start_s: 140.16
+      end_s: 141.12
+      confidence: 0.2593
     - instrument: inst_woodwind
       start_s: 140.16
       end_s: 141.12
       confidence: 0.6128
     - instrument: inst_woodwind
+      start_s: 146.88
+      end_s: 147.84
+      confidence: 0.3478
+    - instrument: inst_woodwind
       start_s: 154.08
       end_s: 155.04
       confidence: 0.4239
     - instrument: inst_woodwind
+      start_s: 155.52
+      end_s: 156.48
+      confidence: 0.2885
+    - instrument: inst_brass
+      start_s: 156.0
+      end_s: 156.96
+      confidence: 0.2926
+    - instrument: inst_woodwind
       start_s: 156.0
       end_s: 156.96
       confidence: 0.6728
+    - instrument: inst_woodwind
+      start_s: 156.48
+      end_s: 157.44
+      confidence: 0.3343
     - instrument: inst_woodwind
       start_s: 163.2
       end_s: 164.16
@@ -6042,6 +8834,10 @@ songs:
       end_s: 164.64
       confidence: 0.9387
     - instrument: inst_woodwind
+      start_s: 164.16
+      end_s: 165.12
+      confidence: 0.2861
+    - instrument: inst_woodwind
       start_s: 165.12
       end_s: 166.08
       confidence: 0.7615
@@ -6053,6 +8849,10 @@ songs:
       start_s: 165.6
       end_s: 166.56
       confidence: 0.87
+    - instrument: inst_brass
+      start_s: 166.08
+      end_s: 167.04
+      confidence: 0.2843
     - instrument: inst_woodwind
       start_s: 166.08
       end_s: 167.04
@@ -6077,6 +8877,10 @@ songs:
       start_s: 177.12
       end_s: 178.08
       confidence: 0.3861
+    - instrument: inst_brass
+      start_s: 177.6
+      end_s: 178.56
+      confidence: 0.2609
     - instrument: inst_woodwind
       start_s: 177.6
       end_s: 178.56
@@ -6094,17 +8898,37 @@ songs:
       end_s: 180.0
       confidence: 0.5209
     - instrument: inst_brass
+      start_s: 180.96
+      end_s: 181.92
+      confidence: 0.3488
+    - instrument: inst_brass
       start_s: 181.44
       end_s: 182.4
       confidence: 0.4991
+    - instrument: inst_woodwind
+      start_s: 181.44
+      end_s: 182.4
+      confidence: 0.3289
     - instrument: inst_brass
       start_s: 181.92
       end_s: 182.88
       confidence: 0.3759
+    - instrument: inst_brass
+      start_s: 182.4
+      end_s: 183.36
+      confidence: 0.3424
+    - instrument: inst_woodwind
+      start_s: 182.4
+      end_s: 183.36
+      confidence: 0.2576
     - instrument: inst_woodwind
       start_s: 186.24
       end_s: 187.2
       confidence: 0.3565
+    - instrument: inst_brass
+      start_s: 187.68
+      end_s: 188.64
+      confidence: 0.3058
     - instrument: inst_woodwind
       start_s: 187.68
       end_s: 188.64
@@ -6122,9 +8946,25 @@ songs:
       end_s: 192.0
       confidence: 0.4013
     - instrument: inst_woodwind
+      start_s: 192.0
+      end_s: 192.96
+      confidence: 0.334
+    - instrument: inst_woodwind
       start_s: 194.4
       end_s: 195.36
       confidence: 0.378
+    - instrument: inst_woodwind
+      start_s: 194.88
+      end_s: 195.84
+      confidence: 0.3271
+    - instrument: inst_woodwind
+      start_s: 195.36
+      end_s: 196.32
+      confidence: 0.3377
+    - instrument: inst_woodwind
+      start_s: 195.84
+      end_s: 196.8
+      confidence: 0.3048
     - instrument: inst_woodwind
       start_s: 196.32
       end_s: 197.28
@@ -6149,6 +8989,10 @@ songs:
       start_s: 204.96
       end_s: 205.92
       confidence: 0.7462
+    - instrument: inst_brass
+      start_s: 205.44
+      end_s: 206.4
+      confidence: 0.2513
     - instrument: inst_woodwind
       start_s: 205.44
       end_s: 206.4
@@ -6165,10 +9009,18 @@ songs:
       start_s: 213.6
       end_s: 214.56
       confidence: 0.5252
+    - instrument: inst_brass
+      start_s: 214.08
+      end_s: 215.04
+      confidence: 0.2974
     - instrument: inst_woodwind
       start_s: 214.08
       end_s: 215.04
       confidence: 0.7903
+    - instrument: inst_brass
+      start_s: 214.56
+      end_s: 215.52
+      confidence: 0.3095
     - instrument: inst_woodwind
       start_s: 214.56
       end_s: 215.52
@@ -6183,6 +9035,10 @@ songs:
       start_s: 8.64
       end_s: 9.6
       confidence: 0.8632
+    - instrument: inst_brass
+      start_s: 9.12
+      end_s: 10.08
+      confidence: 0.2969
     - instrument: inst_woodwind
       start_s: 9.12
       end_s: 10.08
@@ -6212,6 +9068,10 @@ songs:
       end_s: 28.32
       confidence: 0.5844
     - instrument: inst_drums
+      start_s: 49.44
+      end_s: 50.4
+      confidence: 0.3354
+    - instrument: inst_drums
       start_s: 49.92
       end_s: 50.88
       confidence: 0.6281
@@ -6236,6 +9096,10 @@ songs:
       end_s: 72.48
       confidence: 0.7424
     - instrument: inst_bass
+      start_s: 72.0
+      end_s: 72.96
+      confidence: 0.3174
+    - instrument: inst_bass
       start_s: 76.8
       end_s: 77.76
       confidence: 0.4771
@@ -6243,6 +9107,14 @@ songs:
       start_s: 77.28
       end_s: 78.24
       confidence: 0.4586
+    - instrument: inst_bass
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.2817
+    - instrument: inst_drums
+      start_s: 87.36
+      end_s: 88.32
+      confidence: 0.3005
     - instrument: inst_drums
       start_s: 87.84
       end_s: 88.8
@@ -6281,10 +9153,22 @@ songs:
       start_s: 52.8
       end_s: 53.76
       confidence: 0.4309
+    - instrument: inst_drums
+      start_s: 61.44
+      end_s: 62.4
+      confidence: 0.3121
+    - instrument: inst_drums
+      start_s: 62.4
+      end_s: 63.36
+      confidence: 0.2566
     - instrument: inst_woodwind
       start_s: 64.32
       end_s: 65.28
       confidence: 0.5755
+    - instrument: inst_woodwind
+      start_s: 70.56
+      end_s: 71.52
+      confidence: 0.2505
     - instrument: inst_woodwind
       start_s: 75.84
       end_s: 76.8
@@ -6301,6 +9185,10 @@ songs:
       start_s: 77.28
       end_s: 78.24
       confidence: 0.5438
+    - instrument: inst_woodwind
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.3033
     - instrument: inst_drums
       start_s: 120.48
       end_s: 121.44
@@ -6315,18 +9203,46 @@ songs:
       start_s: 0.48
       end_s: 1.44
       confidence: 0.6816
+    - instrument: inst_brass
+      start_s: 23.04
+      end_s: 24.0
+      confidence: 0.2857
+    - instrument: inst_woodwind
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.2562
     - instrument: inst_drums
       start_s: 69.12
       end_s: 70.08
       confidence: 0.7506
+    - instrument: inst_drums
+      start_s: 69.6
+      end_s: 70.56
+      confidence: 0.3234
     - instrument: inst_woodwind
       start_s: 70.08
       end_s: 71.04
       confidence: 0.5543
+    - instrument: inst_woodwind
+      start_s: 82.08
+      end_s: 83.04
+      confidence: 0.3442
+    - instrument: inst_woodwind
+      start_s: 83.52
+      end_s: 84.48
+      confidence: 0.281
+    - instrument: inst_woodwind
+      start_s: 86.4
+      end_s: 87.36
+      confidence: 0.3189
     - instrument: inst_bass
       start_s: 90.72
       end_s: 91.68
       confidence: 0.3878
+    - instrument: inst_drums
+      start_s: 131.04
+      end_s: 132.0
+      confidence: 0.305
     - instrument: inst_drums
       start_s: 140.64
       end_s: 141.6
@@ -6341,6 +9257,10 @@ songs:
       start_s: 19.68
       end_s: 20.64
       confidence: 0.4865
+    - instrument: inst_bass
+      start_s: 20.16
+      end_s: 21.12
+      confidence: 0.3009
     - instrument: inst_bass
       start_s: 20.64
       end_s: 21.6
@@ -6361,6 +9281,10 @@ songs:
       start_s: 29.76
       end_s: 30.72
       confidence: 0.4885
+    - instrument: inst_woodwind
+      start_s: 30.24
+      end_s: 31.2
+      confidence: 0.2741
     - instrument: inst_bass
       start_s: 42.72
       end_s: 43.68
@@ -6370,9 +9294,17 @@ songs:
       end_s: 45.12
       confidence: 0.5964
     - instrument: inst_woodwind
+      start_s: 66.24
+      end_s: 67.2
+      confidence: 0.3313
+    - instrument: inst_woodwind
       start_s: 66.72
       end_s: 67.68
       confidence: 0.7322
+    - instrument: inst_piano
+      start_s: 94.08
+      end_s: 95.04
+      confidence: 0.3068
     - instrument: inst_bass
       start_s: 97.44
       end_s: 98.4
@@ -6381,10 +9313,26 @@ songs:
       start_s: 97.92
       end_s: 98.88
       confidence: 0.6192
+    - instrument: inst_woodwind
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.294
     - instrument: inst_bass
       start_s: 112.8
       end_s: 113.76
       confidence: 0.3807
+    - instrument: inst_bass
+      start_s: 114.24
+      end_s: 115.2
+      confidence: 0.3402
+    - instrument: inst_woodwind
+      start_s: 114.72
+      end_s: 115.68
+      confidence: 0.2774
+    - instrument: inst_bass
+      start_s: 136.8
+      end_s: 137.76
+      confidence: 0.2831
   song_3349fd2ea3927c37de6c:
     segments:
     - instrument: inst_drums
@@ -6392,9 +9340,25 @@ songs:
       end_s: 0.96
       confidence: 0.6794
     - instrument: inst_woodwind
+      start_s: 11.52
+      end_s: 12.48
+      confidence: 0.2769
+    - instrument: inst_woodwind
       start_s: 14.4
       end_s: 15.36
       confidence: 0.4905
+    - instrument: inst_piano
+      start_s: 21.12
+      end_s: 22.08
+      confidence: 0.254
+    - instrument: inst_woodwind
+      start_s: 22.56
+      end_s: 23.52
+      confidence: 0.2649
+    - instrument: inst_bass
+      start_s: 24.96
+      end_s: 25.92
+      confidence: 0.3084
     - instrument: inst_bass
       start_s: 30.72
       end_s: 31.68
@@ -6428,25 +9392,65 @@ songs:
       end_s: 37.92
       confidence: 0.4301
     - instrument: inst_woodwind
+      start_s: 37.92
+      end_s: 38.88
+      confidence: 0.2947
+    - instrument: inst_woodwind
+      start_s: 41.28
+      end_s: 42.24
+      confidence: 0.2778
+    - instrument: inst_woodwind
+      start_s: 41.76
+      end_s: 42.72
+      confidence: 0.3083
+    - instrument: inst_woodwind
       start_s: 58.08
       end_s: 59.04
       confidence: 0.5471
     - instrument: inst_woodwind
+      start_s: 67.68
+      end_s: 68.64
+      confidence: 0.3085
+    - instrument: inst_woodwind
       start_s: 68.16
       end_s: 69.12
       confidence: 0.4856
+    - instrument: inst_woodwind
+      start_s: 68.64
+      end_s: 69.6
+      confidence: 0.256
+    - instrument: inst_bass
+      start_s: 76.32
+      end_s: 77.28
+      confidence: 0.2922
+    - instrument: inst_drums
+      start_s: 79.68
+      end_s: 80.64
+      confidence: 0.3121
     - instrument: inst_drums
       start_s: 80.16
       end_s: 81.12
       confidence: 0.5303
+    - instrument: inst_bass
+      start_s: 98.88
+      end_s: 99.84
+      confidence: 0.296
     - instrument: inst_woodwind
       start_s: 100.32
       end_s: 101.28
       confidence: 0.4024
+    - instrument: inst_brass
+      start_s: 102.24
+      end_s: 103.2
+      confidence: 0.2719
     - instrument: inst_woodwind
       start_s: 102.24
       end_s: 103.2
       confidence: 0.5692
+    - instrument: inst_woodwind
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.3418
     - instrument: inst_woodwind
       start_s: 103.2
       end_s: 104.16
@@ -6455,6 +9459,10 @@ songs:
       start_s: 103.68
       end_s: 104.64
       confidence: 0.5173
+    - instrument: inst_brass
+      start_s: 104.64
+      end_s: 105.6
+      confidence: 0.2843
     - instrument: inst_woodwind
       start_s: 104.64
       end_s: 105.6
@@ -6467,6 +9475,14 @@ songs:
       start_s: 107.52
       end_s: 108.48
       confidence: 0.4155
+    - instrument: inst_bass
+      start_s: 112.8
+      end_s: 113.76
+      confidence: 0.2523
+    - instrument: inst_drums
+      start_s: 121.92
+      end_s: 122.88
+      confidence: 0.2795
     - instrument: inst_bass
       start_s: 122.4
       end_s: 123.36
@@ -6492,6 +9508,10 @@ songs:
       end_s: 132.0
       confidence: 0.3941
     - instrument: inst_bass
+      start_s: 132.0
+      end_s: 132.96
+      confidence: 0.2943
+    - instrument: inst_bass
       start_s: 139.68
       end_s: 140.64
       confidence: 0.3657
@@ -6509,10 +9529,18 @@ songs:
       start_s: 0.48
       end_s: 1.44
       confidence: 0.6582
+    - instrument: inst_woodwind
+      start_s: 5.28
+      end_s: 6.24
+      confidence: 0.2949
     - instrument: inst_brass
       start_s: 17.28
       end_s: 18.24
       confidence: 0.5237
+    - instrument: inst_brass
+      start_s: 17.76
+      end_s: 18.72
+      confidence: 0.3395
     - instrument: inst_brass
       start_s: 18.72
       end_s: 19.68
@@ -6534,6 +9562,10 @@ songs:
       end_s: 38.4
       confidence: 0.7555
     - instrument: inst_drums
+      start_s: 43.68
+      end_s: 44.64
+      confidence: 0.3112
+    - instrument: inst_drums
       start_s: 62.88
       end_s: 63.84
       confidence: 0.6345
@@ -6549,6 +9581,14 @@ songs:
       start_s: 123.84
       end_s: 124.8
       confidence: 0.4676
+    - instrument: inst_synth
+      start_s: 124.32
+      end_s: 125.28
+      confidence: 0.2715
+    - instrument: inst_drums
+      start_s: 125.28
+      end_s: 126.24
+      confidence: 0.3351
     - instrument: inst_woodwind
       start_s: 128.16
       end_s: 129.12
@@ -6560,6 +9600,14 @@ songs:
   song_cd33e580b55542c0da1d:
     segments:
     - instrument: inst_bass
+      start_s: 0.0
+      end_s: 0.96
+      confidence: 0.3472
+    - instrument: inst_bass
+      start_s: 0.96
+      end_s: 1.92
+      confidence: 0.3459
+    - instrument: inst_bass
       start_s: 3.36
       end_s: 4.32
       confidence: 0.6286
@@ -6567,6 +9615,10 @@ songs:
       start_s: 3.84
       end_s: 4.8
       confidence: 0.4034
+    - instrument: inst_strings
+      start_s: 3.84
+      end_s: 4.8
+      confidence: 0.3152
     - instrument: inst_bass
       start_s: 4.32
       end_s: 5.28
@@ -6579,10 +9631,22 @@ songs:
       start_s: 36.0
       end_s: 36.96
       confidence: 0.3717
+    - instrument: inst_woodwind
+      start_s: 36.0
+      end_s: 36.96
+      confidence: 0.2768
     - instrument: inst_brass
       start_s: 36.48
       end_s: 37.44
       confidence: 0.5169
+    - instrument: inst_brass
+      start_s: 39.84
+      end_s: 40.8
+      confidence: 0.3348
+    - instrument: inst_brass
+      start_s: 43.2
+      end_s: 44.16
+      confidence: 0.2604
     - instrument: inst_brass
       start_s: 46.08
       end_s: 47.04
@@ -6616,6 +9680,10 @@ songs:
       end_s: 52.32
       confidence: 0.6889
     - instrument: inst_brass
+      start_s: 51.84
+      end_s: 52.8
+      confidence: 0.3243
+    - instrument: inst_brass
       start_s: 52.8
       end_s: 53.76
       confidence: 0.4158
@@ -6628,9 +9696,41 @@ songs:
       end_s: 54.72
       confidence: 0.3903
     - instrument: inst_woodwind
+      start_s: 54.24
+      end_s: 55.2
+      confidence: 0.3074
+    - instrument: inst_woodwind
+      start_s: 54.72
+      end_s: 55.68
+      confidence: 0.3424
+    - instrument: inst_woodwind
       start_s: 55.68
       end_s: 56.64
       confidence: 0.4021
+    - instrument: inst_brass
+      start_s: 56.16
+      end_s: 57.12
+      confidence: 0.3373
+    - instrument: inst_brass
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.2622
+    - instrument: inst_piano
+      start_s: 59.52
+      end_s: 60.48
+      confidence: 0.2844
+    - instrument: inst_piano
+      start_s: 60.0
+      end_s: 60.96
+      confidence: 0.255
+    - instrument: inst_acoustic_guitar
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.2779
+    - instrument: inst_brass
+      start_s: 110.88
+      end_s: 111.84
+      confidence: 0.2632
     - instrument: inst_brass
       start_s: 115.2
       end_s: 116.16
@@ -6647,6 +9747,10 @@ songs:
       start_s: 116.64
       end_s: 117.6
       confidence: 0.5528
+    - instrument: inst_brass
+      start_s: 117.12
+      end_s: 118.08
+      confidence: 0.3021
     - instrument: inst_woodwind
       start_s: 117.12
       end_s: 118.08
@@ -6675,6 +9779,10 @@ songs:
       start_s: 121.44
       end_s: 122.4
       confidence: 0.9011
+    - instrument: inst_brass
+      start_s: 122.4
+      end_s: 123.36
+      confidence: 0.2623
     - instrument: inst_brass
       start_s: 127.68
       end_s: 128.64
@@ -6727,6 +9835,14 @@ songs:
       start_s: 135.84
       end_s: 136.8
       confidence: 0.4275
+    - instrument: inst_woodwind
+      start_s: 135.84
+      end_s: 136.8
+      confidence: 0.2532
+    - instrument: inst_woodwind
+      start_s: 137.76
+      end_s: 138.72
+      confidence: 0.2954
     - instrument: inst_brass
       start_s: 141.12
       end_s: 142.08
@@ -6743,10 +9859,18 @@ songs:
       start_s: 162.72
       end_s: 163.68
       confidence: 0.6512
+    - instrument: inst_brass
+      start_s: 163.2
+      end_s: 164.16
+      confidence: 0.2758
     - instrument: inst_bass
       start_s: 164.16
       end_s: 165.12
       confidence: 0.7328
+    - instrument: inst_strings
+      start_s: 164.16
+      end_s: 165.12
+      confidence: 0.2755
     - instrument: inst_brass
       start_s: 165.12
       end_s: 166.08
@@ -6769,14 +9893,26 @@ songs:
       start_s: 0.96
       end_s: 1.92
       confidence: 0.9573
+    - instrument: inst_brass
+      start_s: 1.44
+      end_s: 2.4
+      confidence: 0.2577
     - instrument: inst_woodwind
       start_s: 1.44
       end_s: 2.4
       confidence: 0.635
+    - instrument: inst_brass
+      start_s: 1.92
+      end_s: 2.88
+      confidence: 0.3333
     - instrument: inst_woodwind
       start_s: 1.92
       end_s: 2.88
       confidence: 0.6934
+    - instrument: inst_brass
+      start_s: 5.76
+      end_s: 6.72
+      confidence: 0.3397
     - instrument: inst_woodwind
       start_s: 5.76
       end_s: 6.72
@@ -6838,6 +9974,14 @@ songs:
       end_s: 24.96
       confidence: 0.6187
     - instrument: inst_piano
+      start_s: 33.12
+      end_s: 34.08
+      confidence: 0.3292
+    - instrument: inst_drums
+      start_s: 35.04
+      end_s: 36.0
+      confidence: 0.2773
+    - instrument: inst_piano
       start_s: 43.2
       end_s: 44.16
       confidence: 0.3769
@@ -6869,6 +10013,10 @@ songs:
       start_s: 52.32
       end_s: 53.28
       confidence: 0.9667
+    - instrument: inst_brass
+      start_s: 52.8
+      end_s: 53.76
+      confidence: 0.2636
     - instrument: inst_woodwind
       start_s: 52.8
       end_s: 53.76
@@ -6881,6 +10029,10 @@ songs:
       start_s: 56.16
       end_s: 57.12
       confidence: 0.8556
+    - instrument: inst_brass
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.3311
     - instrument: inst_woodwind
       start_s: 56.64
       end_s: 57.6
@@ -6901,6 +10053,14 @@ songs:
       start_s: 62.4
       end_s: 63.36
       confidence: 0.5345
+    - instrument: inst_woodwind
+      start_s: 62.88
+      end_s: 63.84
+      confidence: 0.3342
+    - instrument: inst_brass
+      start_s: 66.24
+      end_s: 67.2
+      confidence: 0.308
     - instrument: inst_woodwind
       start_s: 66.24
       end_s: 67.2
@@ -6945,6 +10105,10 @@ songs:
       start_s: 85.44
       end_s: 86.4
       confidence: 0.8571
+    - instrument: inst_brass
+      start_s: 85.92
+      end_s: 86.88
+      confidence: 0.2777
     - instrument: inst_woodwind
       start_s: 85.92
       end_s: 86.88
@@ -6969,10 +10133,18 @@ songs:
       start_s: 89.28
       end_s: 90.24
       confidence: 0.3617
+    - instrument: inst_brass
+      start_s: 94.56
+      end_s: 95.52
+      confidence: 0.295
     - instrument: inst_woodwind
       start_s: 94.56
       end_s: 95.52
       confidence: 0.5645
+    - instrument: inst_brass
+      start_s: 95.04
+      end_s: 96.0
+      confidence: 0.2573
     - instrument: inst_woodwind
       start_s: 95.04
       end_s: 96.0
@@ -6994,21 +10166,41 @@ songs:
       end_s: 98.4
       confidence: 0.6426
     - instrument: inst_woodwind
+      start_s: 97.92
+      end_s: 98.88
+      confidence: 0.2639
+    - instrument: inst_woodwind
       start_s: 102.24
       end_s: 103.2
       confidence: 0.4491
+    - instrument: inst_brass
+      start_s: 102.72
+      end_s: 103.68
+      confidence: 0.2578
     - instrument: inst_woodwind
       start_s: 102.72
       end_s: 103.68
       confidence: 0.8198
+    - instrument: inst_brass
+      start_s: 103.2
+      end_s: 104.16
+      confidence: 0.2739
     - instrument: inst_woodwind
       start_s: 103.2
       end_s: 104.16
       confidence: 0.622
+    - instrument: inst_piano
+      start_s: 126.24
+      end_s: 127.2
+      confidence: 0.2682
     - instrument: inst_woodwind
       start_s: 132.0
       end_s: 132.96
       confidence: 0.6426
+    - instrument: inst_brass
+      start_s: 132.48
+      end_s: 133.44
+      confidence: 0.3003
     - instrument: inst_woodwind
       start_s: 132.48
       end_s: 133.44
@@ -7025,6 +10217,10 @@ songs:
       start_s: 134.88
       end_s: 135.84
       confidence: 0.7143
+    - instrument: inst_woodwind
+      start_s: 135.36
+      end_s: 136.32
+      confidence: 0.2899
     - instrument: inst_brass
       start_s: 137.28
       end_s: 138.24
@@ -7038,9 +10234,17 @@ songs:
       end_s: 138.72
       confidence: 0.5378
     - instrument: inst_woodwind
+      start_s: 138.24
+      end_s: 139.2
+      confidence: 0.3214
+    - instrument: inst_woodwind
       start_s: 139.68
       end_s: 140.64
       confidence: 0.7884
+    - instrument: inst_brass
+      start_s: 140.16
+      end_s: 141.12
+      confidence: 0.3313
     - instrument: inst_woodwind
       start_s: 140.16
       end_s: 141.12
@@ -7053,6 +10257,10 @@ songs:
       start_s: 140.64
       end_s: 141.6
       confidence: 0.9164
+    - instrument: inst_brass
+      start_s: 142.08
+      end_s: 143.04
+      confidence: 0.3294
     - instrument: inst_woodwind
       start_s: 142.08
       end_s: 143.04
@@ -7073,10 +10281,18 @@ songs:
       start_s: 146.88
       end_s: 147.84
       confidence: 0.3705
+    - instrument: inst_brass
+      start_s: 147.36
+      end_s: 148.32
+      confidence: 0.2894
     - instrument: inst_woodwind
       start_s: 147.36
       end_s: 148.32
       confidence: 0.8578
+    - instrument: inst_brass
+      start_s: 147.84
+      end_s: 148.8
+      confidence: 0.3022
     - instrument: inst_woodwind
       start_s: 147.84
       end_s: 148.8
@@ -7101,26 +10317,54 @@ songs:
       start_s: 150.24
       end_s: 151.2
       confidence: 0.8957
+    - instrument: inst_brass
+      start_s: 152.64
+      end_s: 153.6
+      confidence: 0.3035
     - instrument: inst_woodwind
       start_s: 152.64
       end_s: 153.6
       confidence: 0.7409
+    - instrument: inst_brass
+      start_s: 153.12
+      end_s: 154.08
+      confidence: 0.2537
     - instrument: inst_woodwind
       start_s: 153.12
       end_s: 154.08
       confidence: 0.7761
+    - instrument: inst_brass
+      start_s: 153.6
+      end_s: 154.56
+      confidence: 0.3466
     - instrument: inst_woodwind
       start_s: 153.6
       end_s: 154.56
       confidence: 0.8604
     - instrument: inst_woodwind
+      start_s: 156.96
+      end_s: 157.92
+      confidence: 0.2603
+    - instrument: inst_woodwind
+      start_s: 157.44
+      end_s: 158.4
+      confidence: 0.2517
+    - instrument: inst_woodwind
       start_s: 187.68
       end_s: 188.64
       confidence: 0.7524
+    - instrument: inst_brass
+      start_s: 188.16
+      end_s: 189.12
+      confidence: 0.262
     - instrument: inst_woodwind
       start_s: 188.16
       end_s: 189.12
       confidence: 0.8335
+    - instrument: inst_brass
+      start_s: 188.64
+      end_s: 189.6
+      confidence: 0.2969
     - instrument: inst_woodwind
       start_s: 188.64
       end_s: 189.6
@@ -7158,13 +10402,29 @@ songs:
       end_s: 193.92
       confidence: 0.5995
     - instrument: inst_woodwind
+      start_s: 193.44
+      end_s: 194.4
+      confidence: 0.3228
+    - instrument: inst_brass
+      start_s: 195.36
+      end_s: 196.32
+      confidence: 0.291
+    - instrument: inst_woodwind
       start_s: 195.36
       end_s: 196.32
       confidence: 0.9208
+    - instrument: inst_brass
+      start_s: 195.84
+      end_s: 196.8
+      confidence: 0.2996
     - instrument: inst_woodwind
       start_s: 195.84
       end_s: 196.8
       confidence: 0.9552
+    - instrument: inst_brass
+      start_s: 196.32
+      end_s: 197.28
+      confidence: 0.255
     - instrument: inst_woodwind
       start_s: 196.32
       end_s: 197.28
@@ -7178,6 +10438,10 @@ songs:
       end_s: 198.24
       confidence: 0.4401
     - instrument: inst_woodwind
+      start_s: 199.2
+      end_s: 200.16
+      confidence: 0.3056
+    - instrument: inst_woodwind
       start_s: 200.16
       end_s: 201.12
       confidence: 0.4408
@@ -7185,6 +10449,10 @@ songs:
       start_s: 202.56
       end_s: 203.52
       confidence: 0.566
+    - instrument: inst_brass
+      start_s: 203.04
+      end_s: 204.0
+      confidence: 0.2942
     - instrument: inst_woodwind
       start_s: 203.04
       end_s: 204.0
@@ -7222,6 +10490,14 @@ songs:
       end_s: 210.24
       confidence: 0.7684
     - instrument: inst_woodwind
+      start_s: 209.76
+      end_s: 210.72
+      confidence: 0.3235
+    - instrument: inst_woodwind
+      start_s: 210.24
+      end_s: 211.2
+      confidence: 0.2858
+    - instrument: inst_woodwind
       start_s: 216.0
       end_s: 216.96
       confidence: 0.7137
@@ -7233,6 +10509,10 @@ songs:
       start_s: 216.48
       end_s: 217.44
       confidence: 0.8665
+    - instrument: inst_brass
+      start_s: 216.96
+      end_s: 217.92
+      confidence: 0.321
     - instrument: inst_woodwind
       start_s: 216.96
       end_s: 217.92
@@ -7250,9 +10530,17 @@ songs:
       end_s: 223.68
       confidence: 0.5733
     - instrument: inst_woodwind
+      start_s: 224.16
+      end_s: 225.12
+      confidence: 0.2742
+    - instrument: inst_woodwind
       start_s: 229.44
       end_s: 230.4
       confidence: 0.4368
+    - instrument: inst_brass
+      start_s: 229.92
+      end_s: 230.88
+      confidence: 0.268
     - instrument: inst_woodwind
       start_s: 229.92
       end_s: 230.88
@@ -7297,6 +10585,10 @@ songs:
       start_s: 233.76
       end_s: 234.72
       confidence: 0.6184
+    - instrument: inst_brass
+      start_s: 235.2
+      end_s: 236.16
+      confidence: 0.3183
     - instrument: inst_woodwind
       start_s: 235.2
       end_s: 236.16
@@ -7331,6 +10623,10 @@ songs:
       start_s: 17.76
       end_s: 18.72
       confidence: 0.4128
+    - instrument: inst_brass
+      start_s: 18.24
+      end_s: 19.2
+      confidence: 0.2906
     - instrument: inst_woodwind
       start_s: 18.24
       end_s: 19.2
@@ -7344,9 +10640,17 @@ songs:
       end_s: 22.08
       confidence: 0.5987
     - instrument: inst_woodwind
+      start_s: 21.6
+      end_s: 22.56
+      confidence: 0.2526
+    - instrument: inst_woodwind
       start_s: 22.56
       end_s: 23.52
       confidence: 0.6344
+    - instrument: inst_woodwind
+      start_s: 23.52
+      end_s: 24.48
+      confidence: 0.255
     - instrument: inst_woodwind
       start_s: 24.48
       end_s: 25.44
@@ -7359,18 +10663,38 @@ songs:
       start_s: 24.96
       end_s: 25.92
       confidence: 0.6708
+    - instrument: inst_brass
+      start_s: 25.44
+      end_s: 26.4
+      confidence: 0.2776
     - instrument: inst_woodwind
       start_s: 25.44
       end_s: 26.4
       confidence: 0.7606
+    - instrument: inst_brass
+      start_s: 25.92
+      end_s: 26.88
+      confidence: 0.3205
     - instrument: inst_woodwind
       start_s: 25.92
       end_s: 26.88
       confidence: 0.5054
     - instrument: inst_woodwind
+      start_s: 26.4
+      end_s: 27.36
+      confidence: 0.3262
+    - instrument: inst_woodwind
       start_s: 26.88
       end_s: 27.84
       confidence: 0.6236
+    - instrument: inst_acoustic_guitar
+      start_s: 30.24
+      end_s: 31.2
+      confidence: 0.3071
+    - instrument: inst_woodwind
+      start_s: 34.08
+      end_s: 35.04
+      confidence: 0.2854
     - instrument: inst_woodwind
       start_s: 35.04
       end_s: 36.0
@@ -7379,6 +10703,10 @@ songs:
       start_s: 35.52
       end_s: 36.48
       confidence: 0.8791
+    - instrument: inst_brass
+      start_s: 37.44
+      end_s: 38.4
+      confidence: 0.2524
     - instrument: inst_woodwind
       start_s: 37.44
       end_s: 38.4
@@ -7396,6 +10724,10 @@ songs:
       end_s: 44.16
       confidence: 0.5762
     - instrument: inst_woodwind
+      start_s: 54.24
+      end_s: 55.2
+      confidence: 0.2769
+    - instrument: inst_woodwind
       start_s: 55.68
       end_s: 56.64
       confidence: 0.4416
@@ -7403,6 +10735,10 @@ songs:
       start_s: 56.64
       end_s: 57.6
       confidence: 0.8055
+    - instrument: inst_brass
+      start_s: 57.12
+      end_s: 58.08
+      confidence: 0.2711
     - instrument: inst_woodwind
       start_s: 57.12
       end_s: 58.08
@@ -7416,6 +10752,10 @@ songs:
       end_s: 59.04
       confidence: 0.8759
     - instrument: inst_woodwind
+      start_s: 58.56
+      end_s: 59.52
+      confidence: 0.261
+    - instrument: inst_woodwind
       start_s: 67.68
       end_s: 68.64
       confidence: 0.3635
@@ -7424,13 +10764,37 @@ songs:
       end_s: 69.12
       confidence: 0.54
     - instrument: inst_woodwind
+      start_s: 68.64
+      end_s: 69.6
+      confidence: 0.3318
+    - instrument: inst_woodwind
+      start_s: 72.48
+      end_s: 73.44
+      confidence: 0.2669
+    - instrument: inst_woodwind
+      start_s: 74.88
+      end_s: 75.84
+      confidence: 0.3336
+    - instrument: inst_woodwind
+      start_s: 75.84
+      end_s: 76.8
+      confidence: 0.3013
+    - instrument: inst_woodwind
       start_s: 76.32
       end_s: 77.28
       confidence: 0.3951
     - instrument: inst_woodwind
+      start_s: 76.8
+      end_s: 77.76
+      confidence: 0.2592
+    - instrument: inst_woodwind
       start_s: 77.28
       end_s: 78.24
       confidence: 0.4103
+    - instrument: inst_woodwind
+      start_s: 78.24
+      end_s: 79.2
+      confidence: 0.3364
     - instrument: inst_woodwind
       start_s: 78.72
       end_s: 79.68
@@ -7451,6 +10815,14 @@ songs:
       start_s: 86.4
       end_s: 87.36
       confidence: 0.4056
+    - instrument: inst_woodwind
+      start_s: 86.4
+      end_s: 87.36
+      confidence: 0.3474
+    - instrument: inst_brass
+      start_s: 86.88
+      end_s: 87.84
+      confidence: 0.2799
     - instrument: inst_woodwind
       start_s: 86.88
       end_s: 87.84
@@ -7479,6 +10851,10 @@ songs:
       start_s: 88.8
       end_s: 89.76
       confidence: 0.913
+    - instrument: inst_brass
+      start_s: 89.28
+      end_s: 90.24
+      confidence: 0.2623
     - instrument: inst_woodwind
       start_s: 89.28
       end_s: 90.24
@@ -7487,6 +10863,10 @@ songs:
       start_s: 90.72
       end_s: 91.68
       confidence: 0.4167
+    - instrument: inst_brass
+      start_s: 92.16
+      end_s: 93.12
+      confidence: 0.2739
     - instrument: inst_woodwind
       start_s: 92.16
       end_s: 93.12
@@ -7495,6 +10875,10 @@ songs:
       start_s: 92.64
       end_s: 93.6
       confidence: 0.6813
+    - instrument: inst_brass
+      start_s: 93.12
+      end_s: 94.08
+      confidence: 0.2952
     - instrument: inst_woodwind
       start_s: 93.12
       end_s: 94.08
@@ -7507,6 +10891,10 @@ songs:
       start_s: 94.08
       end_s: 95.04
       confidence: 0.6667
+    - instrument: inst_brass
+      start_s: 97.44
+      end_s: 98.4
+      confidence: 0.3298
     - instrument: inst_woodwind
       start_s: 97.44
       end_s: 98.4
@@ -7520,6 +10908,14 @@ songs:
       end_s: 99.36
       confidence: 0.5874
     - instrument: inst_woodwind
+      start_s: 98.88
+      end_s: 99.84
+      confidence: 0.2831
+    - instrument: inst_woodwind
+      start_s: 99.36
+      end_s: 100.32
+      confidence: 0.2774
+    - instrument: inst_woodwind
       start_s: 99.84
       end_s: 100.8
       confidence: 0.4355
@@ -7527,6 +10923,10 @@ songs:
       start_s: 105.12
       end_s: 106.08
       confidence: 0.5884
+    - instrument: inst_woodwind
+      start_s: 109.92
+      end_s: 110.88
+      confidence: 0.2702
     - instrument: inst_woodwind
       start_s: 114.24
       end_s: 115.2
@@ -7543,6 +10943,10 @@ songs:
       start_s: 115.68
       end_s: 116.64
       confidence: 0.4022
+    - instrument: inst_strings
+      start_s: 120.0
+      end_s: 120.96
+      confidence: 0.3093
     - instrument: inst_woodwind
       start_s: 120.48
       end_s: 121.44
@@ -7559,6 +10963,10 @@ songs:
       start_s: 123.36
       end_s: 124.32
       confidence: 0.588
+    - instrument: inst_brass
+      start_s: 127.68
+      end_s: 128.64
+      confidence: 0.3039
     - instrument: inst_woodwind
       start_s: 127.68
       end_s: 128.64
@@ -7571,6 +10979,10 @@ songs:
       start_s: 128.16
       end_s: 129.12
       confidence: 0.9124
+    - instrument: inst_brass
+      start_s: 128.64
+      end_s: 129.6
+      confidence: 0.2555
     - instrument: inst_woodwind
       start_s: 128.64
       end_s: 129.6
@@ -7684,9 +11096,17 @@ songs:
       end_s: 231.84
       confidence: 0.4307
     - instrument: inst_woodwind
+      start_s: 232.32
+      end_s: 233.28
+      confidence: 0.2736
+    - instrument: inst_woodwind
       start_s: 235.2
       end_s: 236.16
       confidence: 0.5812
+    - instrument: inst_woodwind
+      start_s: 235.68
+      end_s: 236.64
+      confidence: 0.3137
     - instrument: inst_woodwind
       start_s: 236.16
       end_s: 237.12
@@ -7695,6 +11115,10 @@ songs:
       start_s: 236.64
       end_s: 237.6
       confidence: 0.8429
+    - instrument: inst_brass
+      start_s: 237.12
+      end_s: 238.08
+      confidence: 0.274
     - instrument: inst_woodwind
       start_s: 237.12
       end_s: 238.08
@@ -7711,10 +11135,26 @@ songs:
       start_s: 239.52
       end_s: 240.48
       confidence: 0.5486
+    - instrument: inst_woodwind
+      start_s: 249.12
+      end_s: 250.08
+      confidence: 0.295
+    - instrument: inst_woodwind
+      start_s: 251.52
+      end_s: 252.48
+      confidence: 0.3172
+    - instrument: inst_woodwind
+      start_s: 253.44
+      end_s: 254.4
+      confidence: 0.2541
     - instrument: inst_strings
       start_s: 254.88
       end_s: 255.84
       confidence: 0.458
+    - instrument: inst_woodwind
+      start_s: 262.08
+      end_s: 263.04
+      confidence: 0.3369
     - instrument: inst_woodwind
       start_s: 263.52
       end_s: 264.48
@@ -7739,6 +11179,10 @@ songs:
       start_s: 269.28
       end_s: 270.24
       confidence: 0.6221
+    - instrument: inst_brass
+      start_s: 270.24
+      end_s: 271.2
+      confidence: 0.337
     - instrument: inst_woodwind
       start_s: 270.24
       end_s: 271.2
@@ -7747,6 +11191,18 @@ songs:
       start_s: 270.72
       end_s: 271.68
       confidence: 0.702
+    - instrument: inst_brass
+      start_s: 274.08
+      end_s: 275.04
+      confidence: 0.3309
+    - instrument: inst_woodwind
+      start_s: 276.96
+      end_s: 277.92
+      confidence: 0.2785
+    - instrument: inst_brass
+      start_s: 279.36
+      end_s: 280.32
+      confidence: 0.3407
     - instrument: inst_woodwind
       start_s: 279.36
       end_s: 280.32
@@ -7755,6 +11211,14 @@ songs:
       start_s: 279.84
       end_s: 280.8
       confidence: 0.4487
+    - instrument: inst_woodwind
+      start_s: 280.32
+      end_s: 281.28
+      confidence: 0.3016
+    - instrument: inst_woodwind
+      start_s: 280.8
+      end_s: 281.76
+      confidence: 0.2564
     - instrument: inst_woodwind
       start_s: 281.28
       end_s: 282.24
@@ -7783,6 +11247,10 @@ songs:
       start_s: 284.64
       end_s: 285.6
       confidence: 0.4652
+    - instrument: inst_brass
+      start_s: 285.12
+      end_s: 286.08
+      confidence: 0.3013
     - instrument: inst_woodwind
       start_s: 285.12
       end_s: 286.08
@@ -7791,6 +11259,10 @@ songs:
       start_s: 285.6
       end_s: 286.56
       confidence: 0.46
+    - instrument: inst_brass
+      start_s: 286.08
+      end_s: 287.04
+      confidence: 0.2855
     - instrument: inst_woodwind
       start_s: 286.08
       end_s: 287.04
@@ -7799,6 +11271,14 @@ songs:
       start_s: 286.56
       end_s: 287.52
       confidence: 0.5608
+    - instrument: inst_woodwind
+      start_s: 287.04
+      end_s: 288.0
+      confidence: 0.292
+    - instrument: inst_woodwind
+      start_s: 287.52
+      end_s: 288.48
+      confidence: 0.336
     - instrument: inst_woodwind
       start_s: 288.0
       end_s: 288.96
@@ -7812,15 +11292,35 @@ songs:
       end_s: 293.76
       confidence: 0.3663
     - instrument: inst_woodwind
+      start_s: 294.72
+      end_s: 295.68
+      confidence: 0.2706
+    - instrument: inst_brass
+      start_s: 295.2
+      end_s: 296.16
+      confidence: 0.2931
+    - instrument: inst_woodwind
+      start_s: 295.2
+      end_s: 296.16
+      confidence: 0.3039
+    - instrument: inst_woodwind
       start_s: 295.68
       end_s: 296.64
       confidence: 0.5079
   song_76f9db1307ca4bc7f568:
     segments:
+    - instrument: inst_brass
+      start_s: 0.0
+      end_s: 0.96
+      confidence: 0.3092
     - instrument: inst_woodwind
       start_s: 0.0
       end_s: 0.96
       confidence: 0.8678
+    - instrument: inst_brass
+      start_s: 0.48
+      end_s: 1.44
+      confidence: 0.342
     - instrument: inst_woodwind
       start_s: 0.48
       end_s: 1.44
@@ -7854,9 +11354,17 @@ songs:
       end_s: 16.8
       confidence: 0.4472
     - instrument: inst_woodwind
+      start_s: 16.32
+      end_s: 17.28
+      confidence: 0.2524
+    - instrument: inst_woodwind
       start_s: 16.8
       end_s: 17.76
       confidence: 0.9045
+    - instrument: inst_brass
+      start_s: 17.28
+      end_s: 18.24
+      confidence: 0.3221
     - instrument: inst_woodwind
       start_s: 17.28
       end_s: 18.24
@@ -7874,6 +11382,10 @@ songs:
       end_s: 21.6
       confidence: 0.7306
     - instrument: inst_woodwind
+      start_s: 24.0
+      end_s: 24.96
+      confidence: 0.288
+    - instrument: inst_woodwind
       start_s: 24.48
       end_s: 25.44
       confidence: 0.5953
@@ -7885,6 +11397,10 @@ songs:
       start_s: 25.44
       end_s: 26.4
       confidence: 0.3946
+    - instrument: inst_woodwind
+      start_s: 26.88
+      end_s: 27.84
+      confidence: 0.2514
     - instrument: inst_woodwind
       start_s: 29.76
       end_s: 30.72
@@ -7938,6 +11454,14 @@ songs:
       end_s: 43.68
       confidence: 0.6587
     - instrument: inst_woodwind
+      start_s: 47.04
+      end_s: 48.0
+      confidence: 0.2611
+    - instrument: inst_woodwind
+      start_s: 47.52
+      end_s: 48.48
+      confidence: 0.3483
+    - instrument: inst_woodwind
       start_s: 48.0
       end_s: 48.96
       confidence: 0.4701
@@ -7962,6 +11486,10 @@ songs:
       end_s: 51.36
       confidence: 0.3562
     - instrument: inst_woodwind
+      start_s: 50.88
+      end_s: 51.84
+      confidence: 0.3441
+    - instrument: inst_woodwind
       start_s: 51.36
       end_s: 52.32
       confidence: 0.5037
@@ -7969,6 +11497,14 @@ songs:
       start_s: 56.16
       end_s: 57.12
       confidence: 0.4803
+    - instrument: inst_woodwind
+      start_s: 56.64
+      end_s: 57.6
+      confidence: 0.3397
+    - instrument: inst_woodwind
+      start_s: 57.12
+      end_s: 58.08
+      confidence: 0.3153
     - instrument: inst_woodwind
       start_s: 61.44
       end_s: 62.4
@@ -7989,6 +11525,14 @@ songs:
       start_s: 64.32
       end_s: 65.28
       confidence: 0.6881
+    - instrument: inst_woodwind
+      start_s: 65.28
+      end_s: 66.24
+      confidence: 0.2691
+    - instrument: inst_woodwind
+      start_s: 65.76
+      end_s: 66.72
+      confidence: 0.2587
     - instrument: inst_woodwind
       start_s: 66.24
       end_s: 67.2
@@ -8045,10 +11589,18 @@ songs:
       start_s: 78.72
       end_s: 79.68
       confidence: 0.5764
+    - instrument: inst_brass
+      start_s: 79.2
+      end_s: 80.16
+      confidence: 0.2502
     - instrument: inst_woodwind
       start_s: 79.2
       end_s: 80.16
       confidence: 0.6147
+    - instrument: inst_brass
+      start_s: 79.68
+      end_s: 80.64
+      confidence: 0.2523
     - instrument: inst_woodwind
       start_s: 79.68
       end_s: 80.64
@@ -8073,10 +11625,18 @@ songs:
       start_s: 82.08
       end_s: 83.04
       confidence: 0.5519
+    - instrument: inst_brass
+      start_s: 84.48
+      end_s: 85.44
+      confidence: 0.2919
     - instrument: inst_woodwind
       start_s: 84.48
       end_s: 85.44
       confidence: 0.5278
+    - instrument: inst_brass
+      start_s: 84.96
+      end_s: 85.92
+      confidence: 0.2552
     - instrument: inst_woodwind
       start_s: 84.96
       end_s: 85.92
@@ -8101,14 +11661,30 @@ songs:
       start_s: 88.32
       end_s: 89.28
       confidence: 0.4012
+    - instrument: inst_brass
+      start_s: 91.68
+      end_s: 92.64
+      confidence: 0.2825
     - instrument: inst_woodwind
       start_s: 91.68
       end_s: 92.64
       confidence: 0.4703
     - instrument: inst_woodwind
+      start_s: 92.16
+      end_s: 93.12
+      confidence: 0.3122
+    - instrument: inst_woodwind
       start_s: 92.64
       end_s: 93.6
       confidence: 0.353
+    - instrument: inst_woodwind
+      start_s: 93.12
+      end_s: 94.08
+      confidence: 0.2804
+    - instrument: inst_brass
+      start_s: 95.52
+      end_s: 96.48
+      confidence: 0.3193
     - instrument: inst_woodwind
       start_s: 95.52
       end_s: 96.48
@@ -8117,6 +11693,10 @@ songs:
       start_s: 96.0
       end_s: 96.96
       confidence: 0.6788
+    - instrument: inst_brass
+      start_s: 96.48
+      end_s: 97.44
+      confidence: 0.2764
     - instrument: inst_woodwind
       start_s: 96.48
       end_s: 97.44
@@ -8142,6 +11722,10 @@ songs:
       end_s: 102.24
       confidence: 0.8027
     - instrument: inst_woodwind
+      start_s: 101.76
+      end_s: 102.72
+      confidence: 0.2573
+    - instrument: inst_woodwind
       start_s: 102.24
       end_s: 103.2
       confidence: 0.364
@@ -8154,6 +11738,10 @@ songs:
       end_s: 104.64
       confidence: 0.3552
     - instrument: inst_woodwind
+      start_s: 104.64
+      end_s: 105.6
+      confidence: 0.2961
+    - instrument: inst_woodwind
       start_s: 107.04
       end_s: 108.0
       confidence: 0.5405
@@ -8161,6 +11749,10 @@ songs:
       start_s: 107.52
       end_s: 108.48
       confidence: 0.7969
+    - instrument: inst_woodwind
+      start_s: 108.0
+      end_s: 108.96
+      confidence: 0.265
     - instrument: inst_woodwind
       start_s: 108.48
       end_s: 109.44
@@ -8182,9 +11774,25 @@ songs:
       end_s: 112.32
       confidence: 0.8617
     - instrument: inst_woodwind
+      start_s: 111.84
+      end_s: 112.8
+      confidence: 0.3276
+    - instrument: inst_woodwind
+      start_s: 113.76
+      end_s: 114.72
+      confidence: 0.2854
+    - instrument: inst_woodwind
+      start_s: 115.68
+      end_s: 116.64
+      confidence: 0.2668
+    - instrument: inst_woodwind
       start_s: 116.16
       end_s: 117.12
       confidence: 0.7088
+    - instrument: inst_woodwind
+      start_s: 116.64
+      end_s: 117.6
+      confidence: 0.3004
     - instrument: inst_woodwind
       start_s: 117.12
       end_s: 118.08
@@ -8197,10 +11805,22 @@ songs:
       start_s: 119.52
       end_s: 120.48
       confidence: 0.4143
+    - instrument: inst_piano
+      start_s: 130.08
+      end_s: 131.04
+      confidence: 0.2655
+    - instrument: inst_woodwind
+      start_s: 153.12
+      end_s: 154.08
+      confidence: 0.3229
     - instrument: inst_woodwind
       start_s: 153.6
       end_s: 154.56
       confidence: 0.5192
+    - instrument: inst_woodwind
+      start_s: 156.96
+      end_s: 157.92
+      confidence: 0.3043
     - instrument: inst_woodwind
       start_s: 157.44
       end_s: 158.4
@@ -8209,6 +11829,10 @@ songs:
       start_s: 157.92
       end_s: 158.88
       confidence: 0.7422
+    - instrument: inst_brass
+      start_s: 161.76
+      end_s: 162.72
+      confidence: 0.2835
     - instrument: inst_woodwind
       start_s: 161.76
       end_s: 162.72
@@ -8254,6 +11878,10 @@ songs:
       end_s: 174.72
       confidence: 0.5644
     - instrument: inst_woodwind
+      start_s: 174.24
+      end_s: 175.2
+      confidence: 0.3407
+    - instrument: inst_woodwind
       start_s: 174.72
       end_s: 175.68
       confidence: 0.7525
@@ -8285,16 +11913,44 @@ songs:
       start_s: 182.88
       end_s: 183.84
       confidence: 0.6128
+    - instrument: inst_woodwind
+      start_s: 183.84
+      end_s: 184.8
+      confidence: 0.2964
+    - instrument: inst_woodwind
+      start_s: 184.32
+      end_s: 185.28
+      confidence: 0.2512
   song_ac7654b191aaaeaf6443:
     segments:
+    - instrument: inst_bass
+      start_s: 1.92
+      end_s: 2.88
+      confidence: 0.3016
     - instrument: inst_bass
       start_s: 2.4
       end_s: 3.36
       confidence: 0.412
+    - instrument: inst_bass
+      start_s: 2.88
+      end_s: 3.84
+      confidence: 0.2725
     - instrument: inst_drums
       start_s: 13.92
       end_s: 14.88
       confidence: 0.357
+    - instrument: inst_woodwind
+      start_s: 16.32
+      end_s: 17.28
+      confidence: 0.2553
+    - instrument: inst_woodwind
+      start_s: 16.8
+      end_s: 17.76
+      confidence: 0.3191
+    - instrument: inst_brass
+      start_s: 18.24
+      end_s: 19.2
+      confidence: 0.284
     - instrument: inst_brass
       start_s: 22.56
       end_s: 23.52
@@ -8323,10 +11979,22 @@ songs:
       start_s: 89.76
       end_s: 90.72
       confidence: 0.4169
+    - instrument: inst_brass
+      start_s: 94.56
+      end_s: 95.52
+      confidence: 0.3197
+    - instrument: inst_brass
+      start_s: 98.4
+      end_s: 99.36
+      confidence: 0.2723
     - instrument: inst_drums
       start_s: 105.12
       end_s: 106.08
       confidence: 0.5096
+    - instrument: inst_drums
+      start_s: 105.6
+      end_s: 106.56
+      confidence: 0.2543
     - instrument: inst_drums
       start_s: 106.08
       end_s: 107.04
@@ -8343,6 +12011,10 @@ songs:
       start_s: 116.64
       end_s: 117.6
       confidence: 0.4526
+    - instrument: inst_brass
+      start_s: 129.12
+      end_s: 130.08
+      confidence: 0.2749
     - instrument: inst_brass
       start_s: 130.56
       end_s: 131.52
@@ -8399,3 +12071,11 @@ songs:
       start_s: 211.2
       end_s: 212.16
       confidence: 0.7567
+    - instrument: inst_brass
+      start_s: 212.16
+      end_s: 213.12
+      confidence: 0.3411
+    - instrument: inst_brass
+      start_s: 212.64
+      end_s: 213.6
+      confidence: 0.3378

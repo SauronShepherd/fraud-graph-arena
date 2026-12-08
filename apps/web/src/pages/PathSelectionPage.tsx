@@ -30,7 +30,7 @@ export function PathSelectionPage() {
               const isOpen = path.status === "OPEN";
               const hotspotClass = `selection-hotspot selection-hotspot--${path.id.toLowerCase().replaceAll("_", "-")}`;
               const label = `${path.name}. ${path.ranked ? "Ranked path" : "Training path"}. ${path.description}. ${path.access_message}`;
-              return isOpen ? <button className={hotspotClass} data-status={path.status} key={path.id} type="button" disabled={transitionLocked} aria-label={label} onClick={() => void dispatchAction("SELECT_PATH", { pathId: path.id })} /> : <button className={hotspotClass} data-status={path.status} key={path.id} type="button" disabled aria-label={label} />;
+              return isOpen ? <button className={hotspotClass} data-status={path.status} key={path.id} type="button" disabled={transitionLocked} aria-label={label} onClick={() => void dispatchAction("SELECT_PATH", { pathId: path.id })}><span className="selection-hotspot__mobile-label">{path.name}</span><small className="selection-hotspot__mobile-detail">{path.ranked ? "Ranked path" : "Training path"}</small></button> : <button className={hotspotClass} data-status={path.status} key={path.id} type="button" disabled aria-label={label}><span className="selection-hotspot__mobile-label">{path.name}</span><small className="selection-hotspot__mobile-detail">Unavailable</small></button>;
             })}
           </div>
         </div>

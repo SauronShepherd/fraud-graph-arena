@@ -17,6 +17,7 @@ import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
 import { GenieTypewriter, type ConsoleKind } from "../board/GenieTypewriter";
 import { BoardRadio } from "../board/BoardRadio";
 import { useAudioManager } from "../narrative/AudioControls";
+import { readBoardState, writeBoardState } from "../board/boardPersistence";
 
 const BOARD_ARTWORK =
   "/assets/board/v1/fga-investigation-board-canonical-v1.png";
@@ -66,6 +67,8 @@ export function BoardPage() {
   const [favoriteTargets, setFavoriteTargets] = useState<GraphTarget[]>([]);
   const [boardElement, setBoardElement] = useState<HTMLElement | null>(null);
   const [investigatorOpen, setInvestigatorOpen] = useState(false);
+  const [boardFeedback, setBoardFeedback] = useState("");
+  const restoredRoundRef = useRef<string | null>(null);
   const investigatorOpenButtonRef = useRef<HTMLButtonElement>(null);
   const investigatorCloseButtonRef = useRef<HTMLButtonElement>(null);
   const investigatorPanelRef = useRef<HTMLElement>(null);
@@ -111,21 +114,27 @@ export function BoardPage() {
     else if (roundId) rememberRound(roundId);
   }, [workspace, roundId]);
   useEffect(() => {
+    if (!workspace) return;
+    const restored = readBoardState(workspace.round.id, workspace.graph, workspace.claim_options ?? []);
+    restoredRoundRef.current = workspace.round.id;
     setSelectedNodeId(null);
     setSelectedEdgeId(null);
     setRelationshipFamilies(null);
-    setFraudRecordIds([]);
-    setClaimIds([]);
-    setFavoriteTargets([]);
+    setFraudRecordIds(restored.fraudRecordIds);
+    setClaimIds(restored.claimIds);
+    setFavoriteTargets(restored.favoriteTargets);
     setWorkingEdges([]);
     setInvestigatedIds([]);
   }, [workspace?.round.id]);
+  useEffect(() => {
+    if (!workspace || restoredRoundRef.current !== workspace.round.id) return;
+    writeBoardState(workspace.round.id, { fraudRecordIds, claimIds, favoriteTargets });
+  }, [workspace?.round.id, fraudRecordIds, claimIds, favoriteTargets]);
   useEffect(() => {
     setGraph(workspace?.graph ?? null);
   }, [workspace?.graph]);
   useEffect(() => {
     if (!investigatorOpen) {
-      document.body.style.overflow = "";
       return;
     }
     const previousOverflow = document.body.style.overflow;
@@ -206,7 +215,7 @@ export function BoardPage() {
   const leads = fraudRecordIds.length;
   const fraudSlots = Math.max(3, workspace.suspect_count ?? 0);
   const timeRemaining = localTimeRemaining;
-  const timePressure = timeRemaining <= 60 ? "critical" : timeRemaining <= 180 ? "warning" : "normal";
+  const timePressure = timeRemaining <= localTimeStart * 0.1 ? "critical" : timeRemaining <= localTimeStart * 0.25 ? "warning" : "normal";
   const credits =
     localMoneyRemaining ??
     workspace.round.money_remaining ??
@@ -217,15 +226,18 @@ export function BoardPage() {
       setInvestigatedIds((ids) => (ids.includes(id) ? ids : [...ids, id]));
     setSelectedNodeId(id);
     setSelectedEdgeId(null);
+    if (id) setBoardFeedback(`Selected node ${id}.`);
   };
   const selectEdge = (id: string | null) => {
     setSelectedEdgeId(id);
     setSelectedNodeId(null);
+    if (id) setBoardFeedback(`Selected relationship ${id}.`);
   };
   const addWorkingRelationship = (sourceId: string, targetId: string) => {
     const existingWorking = currentGraph.edges.find((edge) => edge.relationship_id.startsWith("WORK-") && ((edge.source_record_id === sourceId && edge.target_record_id === targetId) || (edge.source_record_id === targetId && edge.target_record_id === sourceId)));
     if (existingWorking) {
       selectEdge(existingWorking.relationship_id);
+      setBoardFeedback(`Working relationship ${existingWorking.relationship_id} is already on the board.`);
       return;
     }
     const [first, second] = [sourceId, targetId].sort();
@@ -246,6 +258,7 @@ export function BoardPage() {
       },
     ]);
     selectEdge(id);
+    setBoardFeedback(`Working relationship ${id} added.`);
   };
   const deleteWorkingRelationship = (id: string) => {
     setWorkingEdges((edges) =>
@@ -258,6 +271,7 @@ export function BoardPage() {
     try {
       const expanded = await expandGraph(roundId, currentGraph, nodeId);
       setGraph(expanded);
+      setBoardFeedback(`Expanded the published neighbourhood for ${nodeId}.`);
     } catch (error) {
       setGraphError(
         error instanceof Error
@@ -283,6 +297,7 @@ export function BoardPage() {
     setFraudRecordIds((current) =>
       current.includes(id) ? current : [...current, id],
     );
+    setBoardFeedback(`Marked ${id} as a fraud candidate.`);
     return true;
   };
   const toggleFraud = (id: string) => {
@@ -291,6 +306,7 @@ export function BoardPage() {
         ? current.filter((value) => value !== id)
         : [...current, id],
     );
+    setBoardFeedback(`Updated fraud candidate ${id}.`);
   };
   const selectClaimByCommand = (id: string) => {
     if (!workspace.claim_options.some((claim) => claim.claim_id === id))
@@ -300,6 +316,7 @@ export function BoardPage() {
         ? current.filter((value) => value !== id)
         : [...current, id],
     );
+    setBoardFeedback(`Updated evidence claim ${id}.`);
     return true;
   };
   const toggleClaim = (id: string) =>
@@ -423,7 +440,7 @@ export function BoardPage() {
               <small>TIME REMAINING</small>
               <strong>
                 {workspace.round.status === "ACTIVE"
-                  ? formatBoardTime(timeRemaining)
+                  ? timeRemaining <= 0 ? "TIME EXPIRED" : formatBoardTime(timeRemaining)
                   : "—"}
               </strong>
               <i aria-hidden="true">
@@ -503,8 +520,9 @@ export function BoardPage() {
         <section
           className="board-typewriter-region"
           data-region="TYPEWRITER_CONTROLS"
-          aria-label="Genie typewriter"
+          aria-labelledby="genie-typewriter-title"
         >
+          <h2 id="genie-typewriter-title" className="sr-only">Genie typewriter</h2>
           <GenieTypewriter
             key={workspace.round.id}
             workspace={workspace}
@@ -529,6 +547,7 @@ export function BoardPage() {
             </p>
           </GenieTypewriter>
         </section>
+        <div className="board-feedback" role="status" aria-live="polite" aria-atomic="true">{boardFeedback}</div>
         <button
           ref={investigatorOpenButtonRef}
           className="board-investigator-trigger"

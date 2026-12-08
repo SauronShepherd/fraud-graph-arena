@@ -88,9 +88,9 @@ songs:
     calm: 0.18
     focused: 0.5
   instrument_memberships:
-    inst_brass: 0.0811
-    inst_drums: 0.0085
-    inst_woodwind: 0.0192
+    inst_brass: 0.1024
+    inst_drums: 0.0107
+    inst_woodwind: 0.0405
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -125,9 +125,9 @@ songs:
   - 0.69
   - 0.18
   - 0.5
-  - 0.0811
-  - 0.0085
-  - 0.0192
+  - 0.1024
+  - 0.0107
+  - 0.0405
   - 0.0
   - 0.0
   - 0.0
@@ -191,9 +191,9 @@ songs:
     calm: 0.03
     focused: 0.71
   instrument_memberships:
-    inst_brass: 0.0434
+    inst_brass: 0.0712
     inst_drums: 0.0062
-    inst_woodwind: 0.2013
+    inst_woodwind: 0.2354
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -228,9 +228,9 @@ songs:
   - 0.92
   - 0.03
   - 0.71
-  - 0.0434
+  - 0.0712
   - 0.0062
-  - 0.2013
+  - 0.2354
   - 0.0
   - 0.0
   - 0.0
@@ -295,13 +295,13 @@ songs:
     focused: 0.03
   instrument_memberships:
     inst_acoustic_guitar: 0.0062
+    inst_bass: 0.0041
+    inst_woodwind: 0.0041
     inst_piano: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
     inst_drums: 0.0
     inst_strings: 0.0
     inst_brass: 0.0
-    inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -332,8 +332,8 @@ songs:
   - 0.27
   - 0.03
   - 0.0062
-  - 0.0
-  - 0.0
+  - 0.0041
+  - 0.0041
   - 0.0
   - 0.0
   - 0.0
@@ -500,14 +500,14 @@ songs:
     calm: 0.35
     focused: 0.09
   instrument_memberships:
-    inst_brass: 0.0503
+    inst_brass: 0.0566
+    inst_strings: 0.0063
+    inst_woodwind: 0.0063
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
-    inst_strings: 0.0
-    inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -537,9 +537,9 @@ songs:
   - 0.48
   - 0.35
   - 0.09
-  - 0.0503
-  - 0.0
-  - 0.0
+  - 0.0566
+  - 0.0063
+  - 0.0063
   - 0.0
   - 0.0
   - 0.0
@@ -912,12 +912,12 @@ songs:
     calm: 0.15
     focused: 0.28
   instrument_memberships:
-    inst_acoustic_guitar: 0.0046
-    inst_bass: 0.0324
-    inst_brass: 0.0162
+    inst_acoustic_guitar: 0.0116
+    inst_bass: 0.0347
+    inst_brass: 0.0301
     inst_drums: 0.0046
-    inst_strings: 0.0232
-    inst_woodwind: 0.0926
+    inst_strings: 0.0278
+    inst_woodwind: 0.132
     inst_piano: 0.0
     inst_electric_guitar: 0.0
     inst_synth: 0.0
@@ -949,12 +949,12 @@ songs:
   - 0.58
   - 0.15
   - 0.28
+  - 0.0116
+  - 0.0347
+  - 0.0301
   - 0.0046
-  - 0.0324
-  - 0.0162
-  - 0.0046
-  - 0.0232
-  - 0.0926
+  - 0.0278
+  - 0.132
   - 0.0
   - 0.0
   - 0.0
@@ -1016,9 +1016,9 @@ songs:
     focused: 0.19
   instrument_memberships:
     inst_acoustic_guitar: 0.0042
-    inst_bass: 0.0255
-    inst_strings: 0.0361
-    inst_woodwind: 0.0382
+    inst_bass: 0.0318
+    inst_strings: 0.0403
+    inst_woodwind: 0.0594
     inst_piano: 0.0
     inst_electric_guitar: 0.0
     inst_drums: 0.0
@@ -1053,9 +1053,9 @@ songs:
   - 0.76
   - 0.19
   - 0.0042
-  - 0.0255
-  - 0.0361
-  - 0.0382
+  - 0.0318
+  - 0.0403
+  - 0.0594
   - 0.0
   - 0.0
   - 0.0
@@ -1118,14 +1118,14 @@ songs:
     calm: 0.86
     focused: 0.51
   instrument_memberships:
-    inst_brass: 0.0377
-    inst_strings: 0.0203
-    inst_woodwind: 0.0203
+    inst_bass: 0.0058
+    inst_brass: 0.0754
+    inst_drums: 0.0145
+    inst_strings: 0.0551
+    inst_woodwind: 0.0406
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -1155,11 +1155,11 @@ songs:
   - 0.12
   - 0.86
   - 0.51
-  - 0.0377
-  - 0.0203
-  - 0.0203
-  - 0.0
-  - 0.0
+  - 0.0058
+  - 0.0754
+  - 0.0145
+  - 0.0551
+  - 0.0406
   - 0.0
   - 0.0
   - 0.0
@@ -1221,10 +1221,10 @@ songs:
     calm: 0.06
     focused: 0.66
   instrument_memberships:
-    inst_drums: 0.0466
+    inst_acoustic_guitar: 0.0067
+    inst_drums: 0.0599
+    inst_electric_guitar: 0.0067
     inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
-    inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_strings: 0.0
     inst_brass: 0.0
@@ -1258,9 +1258,9 @@ songs:
   - 0.76
   - 0.06
   - 0.66
-  - 0.0466
-  - 0.0
-  - 0.0
+  - 0.0067
+  - 0.0599
+  - 0.0067
   - 0.0
   - 0.0
   - 0.0
@@ -1325,7 +1325,7 @@ songs:
     focused: 0.63
   instrument_memberships:
     inst_drums: 0.02
-    inst_piano: 0.0
+    inst_piano: 0.0057
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -1362,7 +1362,7 @@ songs:
   - 0.74
   - 0.63
   - 0.02
-  - 0.0
+  - 0.0057
   - 0.0
   - 0.0
   - 0.0
@@ -1427,12 +1427,12 @@ songs:
     calm: 0.34
     focused: 0.53
   instrument_memberships:
-    inst_acoustic_guitar: 0.0034
-    inst_bass: 0.0034
-    inst_brass: 0.0102
-    inst_piano: 0.0221
-    inst_strings: 0.051
-    inst_woodwind: 0.0493
+    inst_acoustic_guitar: 0.0068
+    inst_bass: 0.0068
+    inst_brass: 0.0153
+    inst_piano: 0.0442
+    inst_strings: 0.085
+    inst_woodwind: 0.0884
     inst_electric_guitar: 0.0
     inst_drums: 0.0
     inst_synth: 0.0
@@ -1464,12 +1464,12 @@ songs:
   - 0.65
   - 0.34
   - 0.53
-  - 0.0034
-  - 0.0034
-  - 0.0102
-  - 0.0221
-  - 0.051
-  - 0.0493
+  - 0.0068
+  - 0.0068
+  - 0.0153
+  - 0.0442
+  - 0.085
+  - 0.0884
   - 0.0
   - 0.0
   - 0.0
@@ -1530,8 +1530,8 @@ songs:
     calm: 0.46
     focused: 0.62
   instrument_memberships:
-    inst_bass: 0.0145
-    inst_drums: 0.0314
+    inst_bass: 0.0169
+    inst_drums: 0.0411
     inst_strings: 0.0145
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
@@ -1567,8 +1567,8 @@ songs:
   - 0.37
   - 0.46
   - 0.62
-  - 0.0145
-  - 0.0314
+  - 0.0169
+  - 0.0411
   - 0.0145
   - 0.0
   - 0.0
@@ -1633,8 +1633,8 @@ songs:
     calm: 0.0
     focused: 0.65
   instrument_memberships:
-    inst_piano: 0.0061
-    inst_strings: 0.0061
+    inst_piano: 0.0154
+    inst_strings: 0.0092
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -1670,8 +1670,8 @@ songs:
   - 0.86
   - 0.0
   - 0.65
-  - 0.0061
-  - 0.0061
+  - 0.0154
+  - 0.0092
   - 0.0
   - 0.0
   - 0.0
@@ -1736,14 +1736,14 @@ songs:
     calm: 0.75
     focused: 0.15
   instrument_memberships:
-    inst_acoustic_guitar: 0.0119
-    inst_piano: 0.0142
-    inst_woodwind: 0.0237
+    inst_acoustic_guitar: 0.0166
+    inst_brass: 0.0047
+    inst_piano: 0.0166
+    inst_strings: 0.0047
+    inst_woodwind: 0.0332
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
-    inst_strings: 0.0
-    inst_brass: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -1773,11 +1773,11 @@ songs:
   - 0.21
   - 0.75
   - 0.15
-  - 0.0119
-  - 0.0142
-  - 0.0237
-  - 0.0
-  - 0.0
+  - 0.0166
+  - 0.0047
+  - 0.0166
+  - 0.0047
+  - 0.0332
   - 0.0
   - 0.0
   - 0.0
@@ -1839,14 +1839,14 @@ songs:
     calm: 0.35
     focused: 0.07
   instrument_memberships:
-    inst_bass: 0.0208
-    inst_strings: 0.0624
-    inst_piano: 0.0
+    inst_bass: 0.0243
+    inst_drums: 0.0069
+    inst_piano: 0.0069
+    inst_strings: 0.0988
+    inst_woodwind: 0.0156
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_drums: 0.0
     inst_brass: 0.0
-    inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -1876,11 +1876,11 @@ songs:
   - 0.52
   - 0.35
   - 0.07
-  - 0.0208
-  - 0.0624
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0243
+  - 0.0069
+  - 0.0069
+  - 0.0988
+  - 0.0156
   - 0.0
   - 0.0
   - 0.0
@@ -1942,9 +1942,9 @@ songs:
     calm: 0.3
     focused: 0.18
   instrument_memberships:
-    inst_bass: 0.0053
-    inst_brass: 0.0397
-    inst_woodwind: 0.0502
+    inst_bass: 0.0159
+    inst_brass: 0.0555
+    inst_woodwind: 0.0688
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -1979,9 +1979,9 @@ songs:
   - 0.34
   - 0.3
   - 0.18
-  - 0.0053
-  - 0.0397
-  - 0.0502
+  - 0.0159
+  - 0.0555
+  - 0.0688
   - 0.0
   - 0.0
   - 0.0
@@ -2046,9 +2046,9 @@ songs:
     focused: 0.09
   instrument_memberships:
     inst_acoustic_guitar: 0.0116
-    inst_strings: 0.2049
-    inst_woodwind: 0.0116
-    inst_piano: 0.0
+    inst_piano: 0.0039
+    inst_strings: 0.2609
+    inst_woodwind: 0.0213
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
@@ -2083,9 +2083,9 @@ songs:
   - 0.11
   - 0.09
   - 0.0116
-  - 0.2049
-  - 0.0116
-  - 0.0
+  - 0.0039
+  - 0.2609
+  - 0.0213
   - 0.0
   - 0.0
   - 0.0
@@ -2148,9 +2148,9 @@ songs:
     calm: 0.56
     focused: 0.13
   instrument_memberships:
-    inst_bass: 0.0118
-    inst_drums: 0.0088
-    inst_woodwind: 0.0088
+    inst_bass: 0.0265
+    inst_drums: 0.0206
+    inst_woodwind: 0.0147
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -2185,9 +2185,9 @@ songs:
   - 0.11
   - 0.56
   - 0.13
-  - 0.0118
-  - 0.0088
-  - 0.0088
+  - 0.0265
+  - 0.0206
+  - 0.0147
   - 0.0
   - 0.0
   - 0.0
@@ -2251,10 +2251,10 @@ songs:
     calm: 0.24
     focused: 0.11
   instrument_memberships:
-    inst_acoustic_guitar: 0.0044
-    inst_piano: 0.0065
-    inst_strings: 0.0305
-    inst_woodwind: 0.0109
+    inst_acoustic_guitar: 0.024
+    inst_piano: 0.0153
+    inst_strings: 0.0371
+    inst_woodwind: 0.0175
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
@@ -2288,10 +2288,10 @@ songs:
   - 0.54
   - 0.24
   - 0.11
-  - 0.0044
-  - 0.0065
-  - 0.0305
-  - 0.0109
+  - 0.024
+  - 0.0153
+  - 0.0371
+  - 0.0175
   - 0.0
   - 0.0
   - 0.0
@@ -2354,8 +2354,8 @@ songs:
     calm: 0.42
     focused: 0.09
   instrument_memberships:
-    inst_brass: 0.0051
-    inst_drums: 0.0102
+    inst_brass: 0.0229
+    inst_drums: 0.0153
     inst_piano: 0.0051
     inst_woodwind: 0.0127
     inst_acoustic_guitar: 0.0
@@ -2391,8 +2391,8 @@ songs:
   - 0.57
   - 0.42
   - 0.09
-  - 0.0051
-  - 0.0102
+  - 0.0229
+  - 0.0153
   - 0.0051
   - 0.0127
   - 0.0
@@ -2457,13 +2457,13 @@ songs:
     calm: 0.0
     focused: 0.17
   instrument_memberships:
-    inst_piano: 0.0119
-    inst_woodwind: 0.0142
-    inst_acoustic_guitar: 0.0
+    inst_acoustic_guitar: 0.0095
+    inst_piano: 0.0142
+    inst_strings: 0.0047
+    inst_woodwind: 0.0309
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
-    inst_strings: 0.0
     inst_brass: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
@@ -2494,10 +2494,10 @@ songs:
   - 0.78
   - 0.0
   - 0.17
-  - 0.0119
+  - 0.0095
   - 0.0142
-  - 0.0
-  - 0.0
+  - 0.0047
+  - 0.0309
   - 0.0
   - 0.0
   - 0.0
@@ -2561,13 +2561,13 @@ songs:
     focused: 0.12
   instrument_memberships:
     inst_bass: 0.0175
-    inst_piano: 0.0
+    inst_piano: 0.0044
+    inst_woodwind: 0.0044
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_drums: 0.0
     inst_strings: 0.0
     inst_brass: 0.0
-    inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -2598,8 +2598,8 @@ songs:
   - 0.35
   - 0.12
   - 0.0175
-  - 0.0
-  - 0.0
+  - 0.0044
+  - 0.0044
   - 0.0
   - 0.0
   - 0.0
@@ -2663,7 +2663,7 @@ songs:
     calm: 0.27
     focused: 0.13
   instrument_memberships:
-    inst_brass: 0.0399
+    inst_brass: 0.0565
     inst_drums: 0.0066
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
@@ -2700,7 +2700,7 @@ songs:
   - 0.4
   - 0.27
   - 0.13
-  - 0.0399
+  - 0.0565
   - 0.0066
   - 0.0
   - 0.0
@@ -2766,8 +2766,8 @@ songs:
     calm: 0.18
     focused: 0.1
   instrument_memberships:
-    inst_woodwind: 0.0056
-    inst_piano: 0.0
+    inst_piano: 0.0167
+    inst_woodwind: 0.0111
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -2803,8 +2803,8 @@ songs:
   - 0.49
   - 0.18
   - 0.1
-  - 0.0056
-  - 0.0
+  - 0.0167
+  - 0.0111
   - 0.0
   - 0.0
   - 0.0
@@ -2869,14 +2869,14 @@ songs:
     calm: 0.13
     focused: 0.01
   instrument_memberships:
-    inst_bass: 0.0225
+    inst_acoustic_guitar: 0.0041
+    inst_bass: 0.0245
     inst_drums: 0.0082
     inst_strings: 0.0082
+    inst_woodwind: 0.0041
     inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_brass: 0.0
-    inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -2906,11 +2906,11 @@ songs:
   - 0.77
   - 0.13
   - 0.01
-  - 0.0225
+  - 0.0041
+  - 0.0245
   - 0.0082
   - 0.0082
-  - 0.0
-  - 0.0
+  - 0.0041
   - 0.0
   - 0.0
   - 0.0
@@ -2972,12 +2972,12 @@ songs:
     calm: 0.66
     focused: 0.7
   instrument_memberships:
-    inst_brass: 0.0285
-    inst_woodwind: 0.0219
+    inst_acoustic_guitar: 0.0044
+    inst_bass: 0.0044
+    inst_brass: 0.0395
+    inst_woodwind: 0.0307
     inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
     inst_drums: 0.0
     inst_strings: 0.0
     inst_synth: 0.0
@@ -3009,10 +3009,10 @@ songs:
   - 0.37
   - 0.66
   - 0.7
-  - 0.0285
-  - 0.0219
-  - 0.0
-  - 0.0
+  - 0.0044
+  - 0.0044
+  - 0.0395
+  - 0.0307
   - 0.0
   - 0.0
   - 0.0
@@ -3075,10 +3075,10 @@ songs:
     calm: 0.15
     focused: 0.19
   instrument_memberships:
-    inst_brass: 0.0485
+    inst_acoustic_guitar: 0.0057
+    inst_brass: 0.0743
     inst_piano: 0.0114
-    inst_woodwind: 0.1
-    inst_acoustic_guitar: 0.0
+    inst_woodwind: 0.1742
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
@@ -3112,10 +3112,10 @@ songs:
   - 0.58
   - 0.15
   - 0.19
-  - 0.0485
+  - 0.0057
+  - 0.0743
   - 0.0114
-  - 0.1
-  - 0.0
+  - 0.1742
   - 0.0
   - 0.0
   - 0.0
@@ -3178,9 +3178,9 @@ songs:
     calm: 0.05
     focused: 0.14
   instrument_memberships:
-    inst_bass: 0.0098
-    inst_brass: 0.0123
-    inst_woodwind: 0.1891
+    inst_bass: 0.0147
+    inst_brass: 0.0442
+    inst_woodwind: 0.2628
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -3215,9 +3215,9 @@ songs:
   - 0.63
   - 0.05
   - 0.14
-  - 0.0098
-  - 0.0123
-  - 0.1891
+  - 0.0147
+  - 0.0442
+  - 0.2628
   - 0.0
   - 0.0
   - 0.0
@@ -3281,7 +3281,7 @@ songs:
     calm: 0.17
     focused: 0.07
   instrument_memberships:
-    inst_woodwind: 0.2721
+    inst_woodwind: 0.3663
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -3318,7 +3318,7 @@ songs:
   - 0.69
   - 0.17
   - 0.07
-  - 0.2721
+  - 0.3663
   - 0.0
   - 0.0
   - 0.0
@@ -3384,11 +3384,11 @@ songs:
     calm: 0.0
     focused: 0.36
   instrument_memberships:
-    inst_woodwind: 0.0165
-    inst_piano: 0.0
+    inst_bass: 0.0055
+    inst_piano: 0.0083
+    inst_woodwind: 0.022
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
     inst_drums: 0.0
     inst_strings: 0.0
     inst_brass: 0.0
@@ -3421,9 +3421,9 @@ songs:
   - 0.91
   - 0.0
   - 0.36
-  - 0.0165
-  - 0.0
-  - 0.0
+  - 0.0055
+  - 0.0083
+  - 0.022
   - 0.0
   - 0.0
   - 0.0
@@ -3487,13 +3487,13 @@ songs:
     calm: 0.54
     focused: 0.19
   instrument_memberships:
-    inst_bass: 0.0074
+    inst_bass: 0.0148
     inst_brass: 0.0074
     inst_drums: 0.0074
+    inst_strings: 0.0074
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_strings: 0.0
     inst_woodwind: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
@@ -3524,10 +3524,10 @@ songs:
   - 0.13
   - 0.54
   - 0.19
+  - 0.0148
   - 0.0074
   - 0.0074
   - 0.0074
-  - 0.0
   - 0.0
   - 0.0
   - 0.0
@@ -3693,12 +3693,12 @@ songs:
     calm: 0.5
     focused: 0.05
   instrument_memberships:
-    inst_brass: 0.0171
+    inst_bass: 0.0069
+    inst_brass: 0.0343
+    inst_drums: 0.0069
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
-    inst_drums: 0.0
     inst_strings: 0.0
     inst_woodwind: 0.0
     inst_synth: 0.0
@@ -3730,9 +3730,9 @@ songs:
   - 0.4
   - 0.5
   - 0.05
-  - 0.0171
-  - 0.0
-  - 0.0
+  - 0.0069
+  - 0.0343
+  - 0.0069
   - 0.0
   - 0.0
   - 0.0
@@ -3796,9 +3796,9 @@ songs:
     calm: 0.52
     focused: 0.09
   instrument_memberships:
-    inst_brass: 0.0128
-    inst_drums: 0.0043
-    inst_woodwind: 0.0043
+    inst_brass: 0.0171
+    inst_drums: 0.0128
+    inst_woodwind: 0.0085
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -3833,9 +3833,9 @@ songs:
   - 0.31
   - 0.52
   - 0.09
+  - 0.0171
   - 0.0128
-  - 0.0043
-  - 0.0043
+  - 0.0085
   - 0.0
   - 0.0
   - 0.0
@@ -4002,7 +4002,7 @@ songs:
     calm: 0.24
     focused: 0.06
   instrument_memberships:
-    inst_drums: 0.0147
+    inst_drums: 0.0293
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -4039,7 +4039,7 @@ songs:
   - 0.81
   - 0.24
   - 0.06
-  - 0.0147
+  - 0.0293
   - 0.0
   - 0.0
   - 0.0
@@ -4105,11 +4105,11 @@ songs:
     calm: 0.56
     focused: 0.83
   instrument_memberships:
-    inst_brass: 0.0674
-    inst_drums: 0.0804
-    inst_strings: 0.0259
-    inst_woodwind: 0.0285
-    inst_piano: 0.0
+    inst_brass: 0.0778
+    inst_drums: 0.0985
+    inst_piano: 0.0052
+    inst_strings: 0.0285
+    inst_woodwind: 0.0544
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -4142,11 +4142,11 @@ songs:
   - 0.31
   - 0.56
   - 0.83
-  - 0.0674
-  - 0.0804
-  - 0.0259
+  - 0.0778
+  - 0.0985
+  - 0.0052
   - 0.0285
-  - 0.0
+  - 0.0544
   - 0.0
   - 0.0
   - 0.0
@@ -4208,9 +4208,9 @@ songs:
     calm: 0.32
     focused: 0.51
   instrument_memberships:
-    inst_brass: 0.0133
-    inst_drums: 0.0265
-    inst_woodwind: 0.0372
+    inst_brass: 0.0212
+    inst_drums: 0.0292
+    inst_woodwind: 0.0531
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -4245,9 +4245,9 @@ songs:
   - 0.45
   - 0.32
   - 0.51
-  - 0.0133
-  - 0.0265
-  - 0.0372
+  - 0.0212
+  - 0.0292
+  - 0.0531
   - 0.0
   - 0.0
   - 0.0
@@ -4311,11 +4311,11 @@ songs:
     calm: 0.02
     focused: 0.12
   instrument_memberships:
-    inst_bass: 0.0101
-    inst_brass: 0.0503
-    inst_piano: 0.0084
-    inst_strings: 0.0168
-    inst_woodwind: 0.4478
+    inst_bass: 0.0151
+    inst_brass: 0.1157
+    inst_piano: 0.0218
+    inst_strings: 0.0184
+    inst_woodwind: 0.5165
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_drums: 0.0
@@ -4348,11 +4348,11 @@ songs:
   - 0.71
   - 0.02
   - 0.12
-  - 0.0101
-  - 0.0503
-  - 0.0084
-  - 0.0168
-  - 0.4478
+  - 0.0151
+  - 0.1157
+  - 0.0218
+  - 0.0184
+  - 0.5165
   - 0.0
   - 0.0
   - 0.0
@@ -4414,10 +4414,10 @@ songs:
     calm: 0.05
     focused: 0.12
   instrument_memberships:
-    inst_brass: 0.0714
-    inst_piano: 0.0174
-    inst_woodwind: 0.3471
-    inst_acoustic_guitar: 0.0
+    inst_acoustic_guitar: 0.0077
+    inst_brass: 0.1446
+    inst_piano: 0.0386
+    inst_woodwind: 0.405
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
@@ -4451,10 +4451,10 @@ songs:
   - 0.76
   - 0.05
   - 0.12
-  - 0.0714
-  - 0.0174
-  - 0.3471
-  - 0.0
+  - 0.0077
+  - 0.1446
+  - 0.0386
+  - 0.405
   - 0.0
   - 0.0
   - 0.0
@@ -4517,12 +4517,12 @@ songs:
     calm: 0.5
     focused: 0.47
   instrument_memberships:
-    inst_bass: 0.0111
-    inst_brass: 0.0599
-    inst_piano: 0.0044
+    inst_acoustic_guitar: 0.0044
+    inst_bass: 0.0155
+    inst_brass: 0.1154
+    inst_piano: 0.0244
     inst_strings: 0.0111
-    inst_woodwind: 0.244
-    inst_acoustic_guitar: 0.0
+    inst_woodwind: 0.2928
     inst_electric_guitar: 0.0
     inst_drums: 0.0
     inst_synth: 0.0
@@ -4554,12 +4554,12 @@ songs:
   - 0.54
   - 0.5
   - 0.47
-  - 0.0111
-  - 0.0599
   - 0.0044
+  - 0.0155
+  - 0.1154
+  - 0.0244
   - 0.0111
-  - 0.244
-  - 0.0
+  - 0.2928
   - 0.0
   - 0.0
   - 0.0
@@ -4620,10 +4620,10 @@ songs:
     calm: 0.02
     focused: 0.46
   instrument_memberships:
-    inst_brass: 0.0236
+    inst_brass: 0.0551
     inst_drums: 0.0157
     inst_piano: 0.0079
-    inst_woodwind: 0.0839
+    inst_woodwind: 0.118
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -4657,10 +4657,10 @@ songs:
   - 0.83
   - 0.02
   - 0.46
-  - 0.0236
+  - 0.0551
   - 0.0157
   - 0.0079
-  - 0.0839
+  - 0.118
   - 0.0
   - 0.0
   - 0.0
@@ -4724,10 +4724,10 @@ songs:
     focused: 0.07
   instrument_memberships:
     inst_bass: 0.0089
-    inst_brass: 0.1307
-    inst_drums: 0.0111
+    inst_brass: 0.1906
+    inst_drums: 0.0155
     inst_strings: 0.0044
-    inst_woodwind: 0.1263
+    inst_woodwind: 0.1773
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -4761,10 +4761,10 @@ songs:
   - 0.17
   - 0.07
   - 0.0089
-  - 0.1307
-  - 0.0111
+  - 0.1906
+  - 0.0155
   - 0.0044
-  - 0.1263
+  - 0.1773
   - 0.0
   - 0.0
   - 0.0
@@ -4826,9 +4826,9 @@ songs:
     calm: 0.0
     focused: 0.61
   instrument_memberships:
-    inst_brass: 0.0183
-    inst_drums: 0.0396
-    inst_woodwind: 0.1645
+    inst_brass: 0.0426
+    inst_drums: 0.0457
+    inst_woodwind: 0.1889
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -4863,9 +4863,9 @@ songs:
   - 0.91
   - 0.0
   - 0.61
-  - 0.0183
-  - 0.0396
-  - 0.1645
+  - 0.0426
+  - 0.0457
+  - 0.1889
   - 0.0
   - 0.0
   - 0.0
@@ -4929,11 +4929,11 @@ songs:
     calm: 0.58
     focused: 0.3
   instrument_memberships:
-    inst_brass: 0.0879
+    inst_acoustic_guitar: 0.0052
+    inst_brass: 0.137
     inst_drums: 0.0052
-    inst_piano: 0.0052
-    inst_woodwind: 0.181
-    inst_acoustic_guitar: 0.0
+    inst_piano: 0.0103
+    inst_woodwind: 0.2405
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_strings: 0.0
@@ -4966,11 +4966,11 @@ songs:
   - 0.4
   - 0.58
   - 0.3
-  - 0.0879
   - 0.0052
+  - 0.137
   - 0.0052
-  - 0.181
-  - 0.0
+  - 0.0103
+  - 0.2405
   - 0.0
   - 0.0
   - 0.0
@@ -5032,13 +5032,13 @@ songs:
     calm: 0.03
     focused: 0.44
   instrument_memberships:
-    inst_brass: 0.0738
+    inst_acoustic_guitar: 0.0065
+    inst_bass: 0.0043
+    inst_brass: 0.1498
     inst_drums: 0.0043
-    inst_woodwind: 0.2778
+    inst_woodwind: 0.3538
     inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
-    inst_bass: 0.0
     inst_strings: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
@@ -5069,11 +5069,11 @@ songs:
   - 0.67
   - 0.03
   - 0.44
-  - 0.0738
+  - 0.0065
   - 0.0043
-  - 0.2778
-  - 0.0
-  - 0.0
+  - 0.1498
+  - 0.0043
+  - 0.3538
   - 0.0
   - 0.0
   - 0.0
@@ -5135,9 +5135,9 @@ songs:
     calm: 0.79
     focused: 0.08
   instrument_memberships:
-    inst_bass: 0.0286
+    inst_bass: 0.0393
     inst_brass: 0.0179
-    inst_drums: 0.0465
+    inst_drums: 0.0536
     inst_woodwind: 0.0179
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
@@ -5172,9 +5172,9 @@ songs:
   - 0.24
   - 0.79
   - 0.08
-  - 0.0286
+  - 0.0393
   - 0.0179
-  - 0.0465
+  - 0.0536
   - 0.0179
   - 0.0
   - 0.0
@@ -5239,8 +5239,8 @@ songs:
     focused: 0.06
   instrument_memberships:
     inst_bass: 0.0194
-    inst_drums: 0.0194
-    inst_woodwind: 0.0226
+    inst_drums: 0.0323
+    inst_woodwind: 0.0355
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -5276,8 +5276,8 @@ songs:
   - 0.49
   - 0.06
   - 0.0194
-  - 0.0194
-  - 0.0226
+  - 0.0323
+  - 0.0355
   - 0.0
   - 0.0
   - 0.0
@@ -5342,13 +5342,13 @@ songs:
     focused: 0.65
   instrument_memberships:
     inst_bass: 0.0059
-    inst_drums: 0.0205
-    inst_woodwind: 0.0059
+    inst_brass: 0.0059
+    inst_drums: 0.0293
+    inst_woodwind: 0.0293
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_strings: 0.0
-    inst_brass: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -5379,9 +5379,9 @@ songs:
   - 0.12
   - 0.65
   - 0.0059
-  - 0.0205
   - 0.0059
-  - 0.0
+  - 0.0293
+  - 0.0293
   - 0.0
   - 0.0
   - 0.0
@@ -5444,10 +5444,10 @@ songs:
     calm: 0.9
     focused: 0.0
   instrument_memberships:
-    inst_bass: 0.0491
+    inst_bass: 0.0614
     inst_drums: 0.0061
-    inst_woodwind: 0.0123
-    inst_piano: 0.0
+    inst_piano: 0.0061
+    inst_woodwind: 0.0307
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_strings: 0.0
@@ -5481,10 +5481,10 @@ songs:
   - 0.17
   - 0.9
   - 0.0
-  - 0.0491
+  - 0.0614
   - 0.0061
-  - 0.0123
-  - 0.0
+  - 0.0061
+  - 0.0307
   - 0.0
   - 0.0
   - 0.0
@@ -5547,14 +5547,14 @@ songs:
     calm: 0.83
     focused: 0.07
   instrument_memberships:
-    inst_bass: 0.0554
-    inst_drums: 0.0117
-    inst_woodwind: 0.0584
-    inst_piano: 0.0
+    inst_bass: 0.0846
+    inst_brass: 0.0117
+    inst_drums: 0.0204
+    inst_piano: 0.0058
+    inst_woodwind: 0.0905
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_strings: 0.0
-    inst_brass: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -5584,11 +5584,11 @@ songs:
   - 0.23
   - 0.83
   - 0.07
-  - 0.0554
+  - 0.0846
   - 0.0117
-  - 0.0584
-  - 0.0
-  - 0.0
+  - 0.0204
+  - 0.0058
+  - 0.0905
   - 0.0
   - 0.0
   - 0.0
@@ -5650,15 +5650,15 @@ songs:
     calm: 0.75
     focused: 0.06
   instrument_memberships:
-    inst_brass: 0.0359
-    inst_drums: 0.0215
-    inst_woodwind: 0.0215
+    inst_brass: 0.0394
+    inst_drums: 0.0359
+    inst_synth: 0.0072
+    inst_woodwind: 0.0287
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_strings: 0.0
-    inst_synth: 0.0
     inst_voice: 0.0
   target:
     tempo: 0.15
@@ -5687,10 +5687,10 @@ songs:
   - 0.32
   - 0.75
   - 0.06
+  - 0.0394
   - 0.0359
-  - 0.0215
-  - 0.0215
-  - 0.0
+  - 0.0072
+  - 0.0287
   - 0.0
   - 0.0
   - 0.0
@@ -5755,14 +5755,14 @@ songs:
     calm: 0.22
     focused: 0.13
   instrument_memberships:
-    inst_bass: 0.0214
-    inst_brass: 0.1092
-    inst_woodwind: 0.0171
-    inst_piano: 0.0
-    inst_acoustic_guitar: 0.0
+    inst_acoustic_guitar: 0.0043
+    inst_bass: 0.03
+    inst_brass: 0.137
+    inst_piano: 0.0064
+    inst_strings: 0.0086
+    inst_woodwind: 0.0343
     inst_electric_guitar: 0.0
     inst_drums: 0.0
-    inst_strings: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
   target:
@@ -5792,12 +5792,12 @@ songs:
   - 0.66
   - 0.22
   - 0.13
-  - 0.0214
-  - 0.1092
-  - 0.0171
-  - 0.0
-  - 0.0
-  - 0.0
+  - 0.0043
+  - 0.03
+  - 0.137
+  - 0.0064
+  - 0.0086
+  - 0.0343
   - 0.0
   - 0.0
   - 0.0
@@ -5860,13 +5860,13 @@ songs:
     calm: 0.0
     focused: 0.16
   instrument_memberships:
-    inst_brass: 0.0645
-    inst_piano: 0.0076
-    inst_woodwind: 0.296
+    inst_brass: 0.1423
+    inst_drums: 0.0038
+    inst_piano: 0.0152
+    inst_woodwind: 0.3225
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
-    inst_drums: 0.0
     inst_strings: 0.0
     inst_synth: 0.0
     inst_voice: 0.0
@@ -5897,10 +5897,10 @@ songs:
   - 0.79
   - 0.0
   - 0.16
-  - 0.0645
-  - 0.0076
-  - 0.296
-  - 0.0
+  - 0.1423
+  - 0.0038
+  - 0.0152
+  - 0.3225
   - 0.0
   - 0.0
   - 0.0
@@ -5965,11 +5965,11 @@ songs:
     calm: 0.24
     focused: 0.19
   instrument_memberships:
-    inst_acoustic_guitar: 0.0032
-    inst_brass: 0.0254
+    inst_acoustic_guitar: 0.0063
+    inst_brass: 0.0729
     inst_piano: 0.0032
-    inst_strings: 0.0032
-    inst_woodwind: 0.2537
+    inst_strings: 0.0063
+    inst_woodwind: 0.3092
     inst_electric_guitar: 0.0
     inst_bass: 0.0
     inst_drums: 0.0
@@ -6002,11 +6002,11 @@ songs:
   - 0.73
   - 0.24
   - 0.19
+  - 0.0063
+  - 0.0729
   - 0.0032
-  - 0.0254
-  - 0.0032
-  - 0.0032
-  - 0.2537
+  - 0.0063
+  - 0.3092
   - 0.0
   - 0.0
   - 0.0
@@ -6070,9 +6070,9 @@ songs:
     calm: 0.07
     focused: 0.2
   instrument_memberships:
-    inst_brass: 0.0048
-    inst_woodwind: 0.3986
-    inst_piano: 0.0
+    inst_brass: 0.0507
+    inst_piano: 0.0048
+    inst_woodwind: 0.4493
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
     inst_bass: 0.0
@@ -6107,9 +6107,9 @@ songs:
   - 0.89
   - 0.07
   - 0.2
+  - 0.0507
   - 0.0048
-  - 0.3986
-  - 0.0
+  - 0.4493
   - 0.0
   - 0.0
   - 0.0
@@ -6175,11 +6175,11 @@ songs:
     calm: 0.14
     focused: 0.12
   instrument_memberships:
-    inst_bass: 0.0045
-    inst_brass: 0.049
+    inst_bass: 0.0089
+    inst_brass: 0.0735
     inst_drums: 0.0357
     inst_strings: 0.0045
-    inst_woodwind: 0.0045
+    inst_woodwind: 0.0111
     inst_piano: 0.0
     inst_acoustic_guitar: 0.0
     inst_electric_guitar: 0.0
@@ -6212,11 +6212,11 @@ songs:
   - 0.55
   - 0.14
   - 0.12
-  - 0.0045
-  - 0.049
+  - 0.0089
+  - 0.0735
   - 0.0357
   - 0.0045
-  - 0.0045
+  - 0.0111
   - 0.0
   - 0.0
   - 0.0

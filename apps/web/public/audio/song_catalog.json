@@ -66,7 +66,7 @@
       "file": "/assets/audio/00-the-alibi-that-blinked.mp3",
       "sha256": "1f25d8f19e4b95541e4d62c8decbc010a46e2c3070598af9568b6a5ea3c0b697",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.05,
         "tension": 0.69
       },
@@ -193,7 +193,7 @@
       "file": "/assets/audio/01-murder-by-small-talk.mp3",
       "sha256": "4b339da715029837461e19ba4592dcc32fc1d7a5ad6d7bbb6885713223863321",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.79,
         "tension": 0.79
       },
@@ -447,7 +447,7 @@
       "file": "/assets/audio/03-a-very-suspicious-umbrella.mp3",
       "sha256": "b9625734ccec345bb4a4baf64fd4ee0f3821cf1c2998513de8fac248ad401b54",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.9,
         "tension": 0.64
       },
@@ -574,7 +574,7 @@
       "file": "/assets/audio/04-dead-men-tell-bad-jokes.mp3",
       "sha256": "20b4946bf84e2a35642b56016abdbd57f226a24e870631d3f462c3a90a60a1e6",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 1.0,
         "tension": 0.57
       },
@@ -701,7 +701,7 @@
       "file": "/assets/audio/05-the-witness-wore-plaid.mp3",
       "sha256": "ac1eb77acea583ac42c0e26cf3a8c68e8ab5e598d888e5c87bba0b78d89562f1",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.9,
         "tension": 0.64
       },
@@ -828,7 +828,7 @@
       "file": "/assets/audio/06-rain-checks-the-crime-scene.mp3",
       "sha256": "21b2c83e0c4bc0e3a6154cbb972703157fd8a0efd0bf2cd023ec10022449ba1d",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 1.0,
         "tension": 0.83
       },
@@ -955,7 +955,7 @@
       "file": "/assets/audio/07-the-knife-takes-notes.mp3",
       "sha256": "431e1e290131e8c8eec5bffc7ab17fdec11b8f930bcfd64568f9e4ecf10ff436",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.32,
         "tension": 0.73
       },
@@ -1082,7 +1082,7 @@
       "file": "/assets/audio/08-no-body-no-problem.mp3",
       "sha256": "15fb1cdab2d9b4f27c7f5df44cdc796e7880ffa9df8aadcc05a801338d37aa1c",
       "target": {
-        "tempo": 0.6,
+        "tempo": 0.54,
         "energy": 0.75,
         "tension": 0.62
       },
@@ -1209,7 +1209,7 @@
       "file": "/assets/audio/09-evidence-with-a-pulse.mp3",
       "sha256": "d5712d7a0a21acd287a8eab9b841ddf3849daa906e2d893d2bf7f121325fb674",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.85,
         "tension": 0.28
       },
@@ -1336,7 +1336,7 @@
       "file": "/assets/audio/10-the-alibi-needs-coffee.mp3",
       "sha256": "f2d0bc36c2515474364c1e8981d083286257e5557b1a9a61eb42ed71bac7d107",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.0,
         "tension": 0.35
       },
@@ -1463,7 +1463,7 @@
       "file": "/assets/audio/11-guilty-until-further-snacks.mp3",
       "sha256": "69ff452795e1f433926adafe9dec2e32ebb6e7c43f79903c67550aa6f7eeda03",
       "target": {
-        "tempo": 0.14,
+        "tempo": 0.24,
         "energy": 0.81,
         "tension": 0.75
       },
@@ -1590,7 +1590,7 @@
       "file": "/assets/audio/12-the-shadow-owes-rent.mp3",
       "sha256": "b939f7b5a3e8eca7d2fe88a1bc9448e958c79745b4e08d173c577ec69c8677a6",
       "target": {
-        "tempo": 0.14,
+        "tempo": 0.24,
         "energy": 0.36,
         "tension": 0.41
       },
@@ -1717,7 +1717,7 @@
       "file": "/assets/audio/13-a-body-in-the-bookkeeping.mp3",
       "sha256": "7e0ef4f7a7867ccf1a552f0f1bdd5223a073dcc13b3bf1640ce4c20671a74a27",
       "target": {
-        "tempo": 0.6,
+        "tempo": 0.54,
         "energy": 0.0,
         "tension": 0.65
       },
@@ -1844,7 +1844,7 @@
       "file": "/assets/audio/14-the-corpse-missed-its-deadline.mp3",
       "sha256": "7ae5dd906ae7253b85561eafa50748c10937fe32f82c19d237d8d24ddbea77fd",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 1.0,
         "tension": 0.48
       },
@@ -1971,7 +1971,7 @@
       "file": "/assets/audio/15-clues-in-a-cheap-suit.mp3",
       "sha256": "6e077f3dbb15d051b3569e073127475b992331c6d9b7116b2e610f6b34826515",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 1.0,
         "tension": 0.8
       },
@@ -2098,7 +2098,7 @@
       "file": "/assets/audio/16-the-detective-s-last-biscuit.mp3",
       "sha256": "d125c990542d0fa557ead60d5c16fd42af137dda4d3950122c4c91c80277a1e4",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.3,
         "tension": 0.37
       },
@@ -2352,7 +2352,7 @@
       "file": "/assets/audio/18-the-suspect-has-left-the-building.mp3",
       "sha256": "54fcf4ba03691cfd84bea28872530c1da49b12e11b0767bd48141e23ab22043d",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.92,
         "tension": 0.47
       },
@@ -2733,7 +2733,7 @@
       "file": "/assets/audio/21-case-closed-wallet-open.mp3",
       "sha256": "671885aac6c687cd13957677bf90117e317f8b890e980e3a3e6ef2589b315e0d",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.38,
         "tension": 0.6
       },
@@ -2860,7 +2860,7 @@
       "file": "/assets/audio/22-the-victim-hated-jazz.mp3",
       "sha256": "386cc2059ee24f34411f0ec01523abf62dd2d0000b21e6cbcc0890d43c40bad1",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.08,
         "tension": 0.64
       },
@@ -2987,7 +2987,7 @@
       "file": "/assets/audio/23-nobody-asked-the-knife.mp3",
       "sha256": "5c3b1a1cd8eb3515181127c7a62d5a5ced4facdd77cc1ac77fccce944a974eee",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.47,
         "tension": 0.76
       },
@@ -3114,7 +3114,7 @@
       "file": "/assets/audio/24-the-rain-knows-too-much.mp3",
       "sha256": "fb5012c08fb229953419990a96f95145a8500a60136d8ca74722e0c8c7d0b09a",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.88,
         "tension": 0.43
       },
@@ -3241,7 +3241,7 @@
       "file": "/assets/audio/25-witness-protection-budget-edition.mp3",
       "sha256": "17a8055858eb26c8abd706edf1532fdb117a6a05b9af17fc384e2ecffb766453",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.7,
         "tension": 0.52
       },
@@ -3495,7 +3495,7 @@
       "file": "/assets/audio/27-an-envelope-full-of-trouble.mp3",
       "sha256": "849bcc699c4eac01d288196798428621b0006123a9f9883211052f1e8369cdde",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 1.0,
         "tension": 0.74
       },
@@ -3622,7 +3622,7 @@
       "file": "/assets/audio/28-the-missing-link-went-missing.mp3",
       "sha256": "9db38e3f2350689512e5e2517fa4e0ddd55ee4d9f053b5bbdf49886ac6afec0d",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.11,
         "energy": 0.44,
         "tension": 0.48
       },
@@ -3749,7 +3749,7 @@
       "file": "/assets/audio/29-the-gumshoe-has-shoe-problems.mp3",
       "sha256": "60f1561e052769bab76e62c93beab4d9b121067144db03d29c013bdfff85d9a2",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.8,
         "tension": 0.62
       },
@@ -3876,7 +3876,7 @@
       "file": "/assets/audio/30-a-briefcase-of-bad-decisions.mp3",
       "sha256": "fe6add842d4d9cf942fc42e72aa5fb4255008c68f78851c82197db9aabcde08a",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.69,
         "tension": 0.66
       },
@@ -4003,7 +4003,7 @@
       "file": "/assets/audio/31-the-bloodstain-needs-editing.mp3",
       "sha256": "d2fec3b6970f44a982c96f96d2ac98bfaa2145d2179a7a837ba8acbd46d6f0e3",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.76,
         "tension": 0.68
       },
@@ -4130,7 +4130,7 @@
       "file": "/assets/audio/32-the-culprit-was-overbooked.mp3",
       "sha256": "ad04da8c9cb9fe177e78b830ff48902d2353f4cb54fd384b70b3af0da1e4bdb8",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 1.0,
         "tension": 0.84
       },
@@ -4257,7 +4257,7 @@
       "file": "/assets/audio/33-dead-end-with-customer-service.mp3",
       "sha256": "c5361efd33a44237d10d13bd9cd879ca627259946f23f8d3b0522acb8243e012",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.71,
         "tension": 0.37
       },
@@ -4384,7 +4384,7 @@
       "file": "/assets/audio/34-the-alibi-came-in-paperback.mp3",
       "sha256": "e6d1d6e50a32134297e9224db0d2d70294a3365f70ebb376ef4512418f13fc13",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.44,
         "tension": 0.86
       },
@@ -4511,7 +4511,7 @@
       "file": "/assets/audio/35-a-motive-in-three-easy-payments.mp3",
       "sha256": "269b910e0d8aaaf572581ec22b45ba0f945df50d2516cee03208559a1d1b768a",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.43,
         "tension": 0.53
       },
@@ -4638,7 +4638,7 @@
       "file": "/assets/audio/36-the-detective-charges-by-clue.mp3",
       "sha256": "96dace29b7f313fa78fee743350f1bd8650b6c5e32f00a4a63919cf786bd2f2f",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.83,
         "tension": 0.48
       },
@@ -4765,7 +4765,7 @@
       "file": "/assets/audio/37-the-body-had-a-backup-plan.mp3",
       "sha256": "b274902a2a370b8720861872e3a798bf3ea9a0e9a74eda314d7b947aa47da1b5",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.24,
         "tension": 0.51
       },
@@ -4892,7 +4892,7 @@
       "file": "/assets/audio/38-a-hunch-in-a-trench-coat.mp3",
       "sha256": "d4f012622a8e9cf9498a08fa801fc96acdc249205f2f3ca23870df38e95b8dae",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.4,
         "tension": 0.79
       },
@@ -5019,7 +5019,7 @@
       "file": "/assets/audio/39-the-case-of-the-nervous-lamp.mp3",
       "sha256": "ccd663526d640d8b331b7a09e53dbee2520a80e0d3f4c1720e8428c0a6d38935",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.44,
         "tension": 0.45
       },
@@ -5146,7 +5146,7 @@
       "file": "/assets/audio/40-a-suspicion-with-benefits.mp3",
       "sha256": "033393de09e84fbb33b1c0d36b34e228aba6ddcf4553ba3b0a6f0dd5cadd3f4b",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.75,
         "tension": 0.55
       },
@@ -5273,7 +5273,7 @@
       "file": "/assets/audio/41-the-crime-scene-needs-mopping.mp3",
       "sha256": "d7ca3a9851fb7eb2ce0c2be4167d3af1c2c882fa5beab7cbfcabc88cb4859ac2",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.24,
         "tension": 0.69
       },
@@ -5400,7 +5400,7 @@
       "file": "/assets/audio/42-the-informant-wants-a-receipt.mp3",
       "sha256": "08f86a135d454eca4c8c80e77bd9fbc5ec88d849b9d11a5cbea20b45b5e90d89",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.0,
         "tension": 0.71
       },
@@ -5527,7 +5527,7 @@
       "file": "/assets/audio/43-the-suspect-is-technically-soup.mp3",
       "sha256": "831137f8889af579e22e2dd8fc760570eaa6c4f43692c65826276e27d14fef63",
       "target": {
-        "tempo": 0.14,
+        "tempo": 0.24,
         "energy": 0.0,
         "tension": 0.6
       },
@@ -5654,7 +5654,7 @@
       "file": "/assets/audio/44-a-clue-with-poor-timing.mp3",
       "sha256": "bfd075962dd8143abf5c3c415ffbdb3d2a01c1436ba3e3290d03345b30a7257b",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.67,
         "tension": 0.77
       },
@@ -5781,7 +5781,7 @@
       "file": "/assets/audio/45-the-night-shift-found-a-body.mp3",
       "sha256": "d87577c90b952d3f948c66a86775153295dbc5ccc75ae5a9973ff492562ab036",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.46,
         "tension": 0.81
       },
@@ -5908,7 +5908,7 @@
       "file": "/assets/audio/46-the-evidence-is-feeling-moody.mp3",
       "sha256": "b81bc0c531eb29ca41b0cf8a599310b77658857c83ce3972a08954175793c6bf",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.97,
         "tension": 0.79
       },
@@ -6035,7 +6035,7 @@
       "file": "/assets/audio/47-the-murder-was-poorly-proofread.mp3",
       "sha256": "0d196331ac3e55f9e7617ad92cc206408b7cf7b5630cc49fff3fb92ccaf1571f",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.0,
         "tension": 0.5
       },
@@ -6162,7 +6162,7 @@
       "file": "/assets/audio/48-the-cold-case-has-a-fever.mp3",
       "sha256": "9b862685fc309554a6fbef971d29588349a324a4cec1a79fd544464f368b1fd7",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.66,
         "tension": 0.69
       },
@@ -6289,7 +6289,7 @@
       "file": "/assets/audio/49-the-last-witness-forgot-why.mp3",
       "sha256": "bc1031a81f1a4e25ca0c6d57c8cdd7afb04b4f0331f126ceadfcd2efc4ba12df",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.39,
         "tension": 0.41
       },
@@ -6416,7 +6416,7 @@
       "file": "/assets/audio/50-the-detective-s-expenses-are-alive.mp3",
       "sha256": "2c9f859af66d80879e0aa8e88e9ebe5e1a565c5cb5ecde2d43573f484750b2ad",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 1.0,
         "tension": 0.5
       },
@@ -6543,7 +6543,7 @@
       "file": "/assets/audio/51-a-corpse-with-excellent-manners.mp3",
       "sha256": "225f25cd399ba40879248045d2a55d64da443d6d9e87ffcf0c69885ce7051763",
       "target": {
-        "tempo": 0.3,
+        "tempo": 0.35,
         "energy": 0.41,
         "tension": 0.72
       },
@@ -6670,7 +6670,7 @@
       "file": "/assets/audio/52-the-motive-fell-downstairs.mp3",
       "sha256": "70c70fa6f1f7bb0f41888d03bf781a0be8ed7c9bb53dd4d5471a4a785665f877",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.51,
         "tension": 0.33
       },
@@ -6797,7 +6797,7 @@
       "file": "/assets/audio/53-the-alibi-is-on-hold.mp3",
       "sha256": "3349fd2ea3927c37de6cd77c6c5be664654d3fea5bd21f2491a9b538b7f3c1c9",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.33,
         "tension": 0.38
       },
@@ -6924,7 +6924,7 @@
       "file": "/assets/audio/54-a-knife-a-note-and-no-refund.mp3",
       "sha256": "a43e15bcad9da7507d27fb556673f9be3e74014e61c820ad5d537669792a9391",
       "target": {
-        "tempo": 0.0,
+        "tempo": 0.15,
         "energy": 0.3,
         "tension": 0.44
       },
@@ -7053,7 +7053,7 @@
       "file": "/assets/audio/55-the-shadow-has-a-union.mp3",
       "sha256": "cd33e580b55542c0da1d28ff2ec5216e50c8cb5f35eecebab781c1191a24901e",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.0,
         "tension": 0.67
       },
@@ -7182,7 +7182,7 @@
       "file": "/assets/audio/56-the-case-refuses-to-behave.mp3",
       "sha256": "64fb3dbf690dc8eaa378d2c0f74b97e54bdcdedf4c96d483ea8f9d22ddc326e5",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.22,
         "tension": 0.75
       },
@@ -7311,7 +7311,7 @@
       "file": "/assets/audio/57-a-dead-quiet-panic.mp3",
       "sha256": "44f059cedba33bfcec955eb1c60034257a5a39b3b0ea5561bd48a460c8ecab1f",
       "target": {
-        "tempo": 0.49,
+        "tempo": 0.47,
         "energy": 0.05,
         "tension": 0.71
       },
@@ -7440,7 +7440,7 @@
       "file": "/assets/audio/58-the-culprit-hired-an-accountant.mp3",
       "sha256": "76f9db1307ca4bc7f5687122f359f16c5444c83bbbaa21cc820830d51152908a",
       "target": {
-        "tempo": 0.72,
+        "tempo": 0.61,
         "energy": 0.14,
         "tension": 0.82
       },
@@ -7569,7 +7569,7 @@
       "file": "/assets/audio/59-the-final-clue-has-parking.mp3",
       "sha256": "ac7654b191aaaeaf64430c1ffdc2a2cc53d54d5f802466974c0e898d15befb27",
       "target": {
-        "tempo": 1.0,
+        "tempo": 0.79,
         "energy": 0.97,
         "tension": 0.6
       },

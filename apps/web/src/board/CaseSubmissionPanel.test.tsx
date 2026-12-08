@@ -27,7 +27,8 @@ describe("CaseSubmissionPanel", () => {
     api.submitCase.mockResolvedValue({ submission_id: "s1" });
     render(<CaseSubmissionPanel workspace={workspace} graph={graph} selectedSuspectIds={["P1"]} selectedClaimIds={["IDENTITY_MERGE"]} />);
     expect(screen.getByText(/3 credits left/i)).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "Submit investigation" }));
+    fireEvent.click(screen.getByRole("button", { name: /Review and file investigation/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Confirm and file investigation/i }));
     await waitFor(() => expect(api.submitCase).toHaveBeenCalledOnce());
     expect(api.submitCase.mock.calls[0][1].suspect_record_ids).toEqual(["P1"]);
     expect(api.submitCase.mock.calls[0][1].evidence_claim_ids).toEqual(["IDENTITY_MERGE"]);
@@ -67,5 +68,12 @@ describe("CaseSubmissionPanel", () => {
     expect(screen.getByText(/has no evidence or submission contract/i)).toBeVisible();
     expect(screen.queryByRole("button", { name: /submit investigation/i })).not.toBeInTheDocument();
     expect(api.submitCase).not.toHaveBeenCalled();
+  });
+
+  it("renders accessible claim checkboxes and blocks incomplete filing", () => {
+    render(<CaseSubmissionPanel workspace={workspace} graph={graph} selectedSuspectIds={[]} selectedClaimIds={[]} />);
+    expect(screen.getByRole("checkbox", { name: /IDENTITY_MERGE/i })).toBeVisible();
+    expect(screen.getByText(/Add at least one fraud candidate/i)).toBeVisible();
+    expect(screen.getByRole("button", { name: /Review and file/i })).toBeDisabled();
   });
 });

@@ -32,10 +32,10 @@ export const DEFAULT_RADIO_POLICY: RadioPolicyConfig = {
   graph_k: 4,
   cooldown_ms: 10 * 60 * 1000,
   recent_limit: 4,
-  temperature: 0.16,
+  temperature: 0.08,
   exploration: 0.08,
   role_weights: { menu: 0.18, case_open: 0.08, case_close: 0.08, radio_gameplay: 1, other: 0 },
-  factor_weights: { target_fit: 0.44, graph_affinity: 0.22, novelty: 0.18, role_weight: 0.06, exploration: 0.04, personal_preference: 0.06 },
+  factor_weights: { target_fit: 0.65, graph_affinity: 0.08, novelty: 0.08, role_weight: 0.06, exploration: 0.04, personal_preference: 0.06 },
   pressure_curve: { tempo: { start: 0.18, end: 0.88 }, energy: { start: 0.16, end: 0.84 }, tension: { start: 0.22, end: 0.88 } },
 };
 

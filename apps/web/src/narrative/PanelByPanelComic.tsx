@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ComicPage, ComicSequence } from "../api/contracts";
 import { AudioManager } from "./audio";
 import { AUDIO_SOURCES } from "./audioSources";
@@ -16,37 +16,18 @@ interface Props {
   onSkip?: () => void;
 }
 
-const COMIC_SHEET_FRAME_COUNT = 6;
-const COMIC_PACING_FACTOR = 1.22;
-
-function staticComicSheetSource(pageId: string, kind: ComicSequence["kind"], index: number): string | null {
-  const match = pageId.match(/^([APTS]\d+)/);
-  if (!match) return null;
-  const sheet = Math.floor(index / COMIC_SHEET_FRAME_COUNT) + 1;
-  const side = kind === "OPENING" ? "OPEN" : "CLOSE";
-  return `/assets/comics/${match[1]}_${side}_${sheet}.png`;
-}
-
 export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError, audioManager, immersive = false, onComplete, onSkip }: Props) {
   const [fallbackAudioManager] = useState(() => new AudioManager());
   const manager = audioManager ?? fallbackAudioManager;
   const [audioPreferences, setAudioPreferences] = useState(() => manager.snapshot());
   const [internalIndex, setInternalIndex] = useState(0);
-  const [playing, setPlaying] = useState(immersive);
-  const [elapsed, setElapsed] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
-  const [imageShape, setImageShape] = useState<"unknown" | "wide" | "portrait">("unknown");
-  const [sheetFrame, setSheetFrame] = useState(0);
   const audioRef = useRef<HTMLAudioElement>(null);
   const index = currentIndex ?? internalIndex;
   const page = pages[Math.min(Math.max(index, 0), pages.length - 1)];
   const timeline = page?.timeline;
-  const sheetSource = page ? staticComicSheetSource(page.id, sequence.kind, index) : null;
-  const imageSource = sheetSource ?? timeline?.image_url ?? page?.image_url ?? "";
-  const isComicSheet = Boolean(sheetSource) || imageShape === "portrait";
-  const sheetColumn = sheetFrame % 2;
-  const sheetRow = Math.floor(sheetFrame / 2);
-  const sheetRowHeight = 100 / 3;
+  const imageSource = timeline?.image_url ?? page?.image_url ?? "";
   const music = sequence.comic ? {
     ...sequence.comic.music,
     url: AUDIO_SOURCES[sequence.kind === "OPENING" ? "radio-case-open" : "radio-case-close"],
@@ -60,20 +41,13 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     const bounded = Math.min(Math.max(next, 0), pages.length - 1);
     onIndexChange?.(bounded);
     if (currentIndex === undefined) setInternalIndex(bounded);
-    setElapsed(0);
     setImageFailed(false);
-    setImageShape("unknown");
-    setSheetFrame(immersive ? bounded % COMIC_SHEET_FRAME_COUNT : 0);
-    setPlaying(immersive);
+    setPlaying(true);
   };
 
   useEffect(() => {
-    setElapsed(0);
     setImageFailed(false);
-    setImageShape("unknown");
-    setSheetFrame(immersive ? index % COMIC_SHEET_FRAME_COUNT : 0);
-    setPlaying(immersive);
-  }, [immersive, index]);
+  }, [index]);
 
   useEffect(() => {
     if (!sequence.preload_next || typeof window === "undefined") return;
@@ -81,33 +55,8 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     if (!nextPage) return;
     const nextImage = new window.Image();
     nextImage.decoding = "async";
-    nextImage.src = staticComicSheetSource(nextPage.id, sequence.kind, index + 1) ?? nextPage.timeline?.image_url ?? nextPage.image_url;
+    nextImage.src = nextPage.timeline?.image_url ?? nextPage.image_url;
   }, [index, pages, sequence.preload_next]);
-
-  useEffect(() => {
-    // The immersive game presentation is gesture-driven: one input advances
-    // one complete vignette. Its background music may continue, but the
-    // vignette itself must never advance on a timer.
-    if (!playing || immersive) return;
-    const started = performance.now();
-    const timer = window.setInterval(() => {
-      const next = performance.now() - started + elapsed;
-      const duration = Math.round((timeline?.duration_ms ?? 4000) * COMIC_PACING_FACTOR);
-      if (next >= duration) {
-        setElapsed(duration);
-        if (index < pages.length - 1) setIndex(index + 1);
-        else setPlaying(false);
-        return;
-      }
-      if (isComicSheet) {
-        setSheetFrame(Math.min(COMIC_SHEET_FRAME_COUNT - 1, Math.floor((next / duration) * COMIC_SHEET_FRAME_COUNT)));
-      }
-      setElapsed(next);
-    }, 40);
-    return () => window.clearInterval(timer);
-    // The timer is intentionally scoped to the current panel. Updating elapsed must not restart it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [immersive, isComicSheet, playing, index, pages.length, timeline?.duration_ms]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -122,7 +71,6 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   useEffect(() => () => { audioRef.current?.pause(); }, []);
 
   const advanceOrReveal = useCallback(() => {
-    if (!immersive) return;
     if (index < pages.length - 1) {
       setIndex(index + 1);
       return;
@@ -131,7 +79,6 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   }, [immersive, index, onComplete, pages.length]);
 
   useEffect(() => {
-    if (!immersive) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (!onSkip) return;
@@ -147,42 +94,14 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [advanceOrReveal, immersive, onSkip]);
-
-  const movePanel = (direction: -1 | 1) => {
-    if (isComicSheet) {
-      const nextFrame = sheetFrame + direction;
-      if (nextFrame >= 0 && nextFrame < COMIC_SHEET_FRAME_COUNT) {
-        setSheetFrame(nextFrame);
-        setElapsed(Math.round((timeline?.duration_ms ?? 4000) * COMIC_PACING_FACTOR) * (nextFrame / COMIC_SHEET_FRAME_COUNT));
-        setPlaying(false);
-        return;
-      }
-    }
-    setIndex(index + direction);
-  };
+  }, [advanceOrReveal, onSkip]);
 
   if (!page) return null;
-  return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" onClick={immersive ? advanceOrReveal : undefined}>
-    <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} style={{ "--sheet-offset-x": `${sheetColumn * -50}%`, "--sheet-offset-y": `${sheetRow * -sheetRowHeight}%` } as CSSProperties} key={page.id}>
-      {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
+  return <div className="panel-by-panel panel-by-panel--immersive" aria-label="Panel by panel comic player" onClick={advanceOrReveal}>
+    <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} key={page.id}>
+      {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable.</p></div> : <img src={imageSource} alt={page.alt_text} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
     </div>
-    {immersive ? <p className="sr-only" role="status" aria-live="polite">Vignette {index + 1} of {pages.length}. Press any key or click to continue. Press Escape to skip the comic.</p> : <>
-      <div className="panel-by-panel__toolbar">
-        <span className="comic-progress">Panel {index + 1} of {pages.length}{isComicSheet ? ` · Vignette ${sheetFrame + 1} of ${COMIC_SHEET_FRAME_COUNT}` : ""}</span>
-        <button className="button secondary" type="button" onClick={() => setPlaying((value) => !value)}>{playing ? "Pause comic" : "Play comic"}</button>
-        <button className="button secondary" type="button" onClick={() => { setElapsed(0); setSheetFrame(0); setPlaying(true); }}>Replay panel</button>
-        {showNavigation ? <>
-          <button className="button secondary" type="button" disabled={index === 0 && (!isComicSheet || sheetFrame === 0)} onClick={() => movePanel(-1)}>{isComicSheet ? "Previous vignette" : "Previous panel"}</button>
-          <button className="button secondary" type="button" disabled={index === pages.length - 1 && (!isComicSheet || sheetFrame === COMIC_SHEET_FRAME_COUNT - 1)} onClick={() => movePanel(1)}>{isComicSheet ? "Next vignette" : "Next panel"}</button>
-        </> : null}
-      </div>
-      <p className="panel-by-panel__caption">{timeline?.caption ?? page.caption ?? page.narration}</p>
-      <details>
-        <summary>Open transcript</summary>
-        <p className="comic-transcript">{page.transcript || page.narration}{timeline?.bubbles?.length ? ` ${timeline.bubbles.map((bubble) => `${bubble.speaker}: ${bubble.text}`).join(" ")}` : ""}</p>
-      </details>
-    </>}
+    <p className="sr-only" role="status" aria-live="polite">Vignette {index + 1} of {pages.length}. Press any key or click to continue. Press Escape to skip the comic.</p>
     {music?.enabled ? <audio ref={audioRef} src={music.url} preload="metadata" aria-label="Comic background music" /> : null}
   </div>;
 }
