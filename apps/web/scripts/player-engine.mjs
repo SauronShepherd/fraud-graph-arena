@@ -227,6 +227,14 @@ class PlayerEngine {
     this.events = [];
     this.listeners = new Set();
     this.random = createRandom(options.seed);
+    const captureCandidates = this.steps
+      .map((step, index) => ({ step, index }))
+      .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""}`));
+    for (let i = captureCandidates.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(this.random() * (i + 1));
+      [captureCandidates[i], captureCandidates[j]] = [captureCandidates[j], captureCandidates[i]];
+    }
+    this.captureStepIndexes = new Set(captureCandidates.slice(0, 10).map(({ index }) => index));
     this.profile = PROFILES[options.profile];
     this.logDir = resolve(REPO_DIR, ".fga", "player-engine", "runs");
     mkdirSync(this.logDir, { recursive: true });
@@ -579,7 +587,9 @@ class PlayerEngine {
       await this.humanDelay("before");
       const outcome = await this.executeAction(step);
       await this.humanDelay("after");
-      const screenshot = this.options.screenshots ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0")) : null;
+      const screenshot = this.options.screenshots && this.captureStepIndexes.has(this.index)
+        ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0"))
+        : null;
       this.publish({
         phase: "step",
         status: "passed",
