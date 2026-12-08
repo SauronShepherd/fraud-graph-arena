@@ -120,7 +120,7 @@ describe("PanelByPanelComic", () => {
   it("turns portrait comic sheets into navigable vignettes", () => {
     render(<PanelByPanelComic pages={[page("T1_OPENING_01", "/sheet.png")]} sequence={sequence(false)} showNavigation />);
 
-    const image = screen.getByAltText("Alt for one");
+    const image = screen.getByAltText("Alt for T1_OPENING_01");
     Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
     Object.defineProperty(image, "naturalHeight", { configurable: true, value: 1400 });
     fireEvent.load(image);
@@ -148,11 +148,11 @@ describe("PanelByPanelComic", () => {
     const onIndexChange = vi.fn();
     render(<PanelByPanelComic pages={[page("T1_OPENING_01", "/sheet.png"), page("T1_OPENING_02", "/sheet.png")] } sequence={sequence(false)} immersive onIndexChange={onIndexChange} />);
 
-    const image = screen.getByRole("img", { name: "Alt for one" });
+    const image = screen.getByRole("img", { name: "Alt for T1_OPENING_01" });
     Object.defineProperty(image, "naturalWidth", { configurable: true, value: 800 });
     Object.defineProperty(image, "naturalHeight", { configurable: true, value: 1400 });
     fireEvent.load(image);
-    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    fireEvent.click(screen.getByRole("img", { name: "Alt for T1_OPENING_01" }).parentElement!);
 
     await waitFor(() => expect(onIndexChange).toHaveBeenCalledWith(1));
     expect(document.querySelector(".panel-by-panel__stage")).toHaveStyle({ "--sheet-offset-x": "-50%" });

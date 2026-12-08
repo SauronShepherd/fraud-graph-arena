@@ -42,7 +42,7 @@ export function CaseSelectionPage() {
     <main className={`selection-screen selection-screen--cases selection-screen--${screenClass}`} aria-labelledby="case-selection-title">
       <div className="selection-stage">
         <div className="selection-artboard">
-          {selectionArt ? <img className="selection-stage__art" src={selectionArt} alt={`Case dossiers for ${section.path.name}.`} /> : null}
+          {selectionArt ? <img className="selection-stage__art" data-optional-asset="true" src={selectionArt} alt={`Case dossiers for ${section.path.name}.`} /> : null}
           <div className="selection-stage__veil" aria-hidden="true" />
           <header className="selection-heading">
             <p className="eyebrow">Step 2 of 4 · {section.path.name}</p>

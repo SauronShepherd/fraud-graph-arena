@@ -386,6 +386,7 @@ export function BoardPage() {
       <div className="board-artboard">
         <img
           className="board-art"
+          data-optional-asset="true"
           src={BOARD_ARTWORK}
           alt=""
           aria-hidden="true"

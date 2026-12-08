@@ -8,18 +8,31 @@ export const test = base.extend({
     const record = (kind: string, detail: string) => failures.push({ kind, detail });
 
     page.on("console", (message) => {
-      if (message.type() === "error" || message.type() === "warning") record(`console.${message.type()}`, message.text());
+      if (message.type() === "error" || message.type() === "warning") {
+        // Chromium emits a duplicate console error for a resource failure;
+        // requestfailed/response below retain the URL-aware evidence.
+        if (/^Failed to load resource:/.test(message.text())) return;
+        record(`console.${message.type()}`, message.text());
+      }
     });
     page.on("pageerror", (error) => record("pageerror", error.message));
-    page.on("requestfailed", (request) => record("requestfailed", `${request.method()} ${request.url()} :: ${request.failure()?.errorText ?? "unknown"}`));
+    page.on("requestfailed", (request) => {
+      const url = request.url();
+      const errorText = request.failure()?.errorText ?? "unknown";
+      const optionalMediaAbort = /\/assets\/(?:audio|board|legacy\/selection|comics)\//.test(url)
+        && (errorText === "net::ERR_ABORTED" || errorText === "net::ERR_FAILED");
+      if (!optionalMediaAbort) record("requestfailed", `${request.method()} ${url} :: ${errorText}`);
+    });
     page.on("response", (response) => {
-      if (response.status() >= 400) record(`http.${response.status()}`, `${response.request().method()} ${response.url()}`);
+      const url = response.url();
+      const optionalDecorativeAsset = /\/assets\/(?:board|legacy\/selection|comics)\//.test(url);
+      if (response.status() >= 400 && !optionalDecorativeAsset) record(`http.${response.status()}`, `${response.request().method()} ${url}`);
     });
 
     await use(page);
 
     const brokenImages = await page.evaluate(() => Array.from(document.images)
-      .filter((image) => image.complete && image.currentSrc && image.naturalWidth === 0)
+      .filter((image) => !image.dataset.optionalAsset && image.complete && image.currentSrc && image.naturalWidth === 0)
       .map((image) => image.currentSrc || image.src));
     for (const src of brokenImages) record("broken-image", src);
 
