@@ -34,12 +34,13 @@ def _predicate(intent: GenieIntent) -> tuple[str, dict[str, Any]]:
     return (" AND ".join(values) if values else "TRUE"), parameters
 
 
-def render_canonical_sql(intent: GenieIntent) -> SqlStatement:
+def render_canonical_sql(intent: GenieIntent, *, schema: str = "") -> SqlStatement:
     if intent.rule_version != FAST_PATH_RULE_VERSION:
         raise ValueError("intent was created by an incompatible fast-path grammar")
-    records = _LOGICAL_VIEWS["records"]
-    relationships = _LOGICAL_VIEWS["relationships"]
-    publications = _LOGICAL_VIEWS["publications"]
+    namespace = f"{schema.strip()}." if schema.strip() else ""
+    records = f"{namespace}{_LOGICAL_VIEWS['records']}"
+    relationships = f"{namespace}{_LOGICAL_VIEWS['relationships']}"
+    publications = f"{namespace}{_LOGICAL_VIEWS['publications']}"
     join_records = (
         f"JOIN {publications} AS active "
         "ON source._publication_id = active.active_publication_id "
@@ -117,11 +118,11 @@ def render_sql(
     configured by the driver/session adapter and never interpolated into the
     public statement.
     """
-    del catalog, schema
+    del catalog
     try:
         target = dialect if isinstance(dialect, ExecutionTarget) else ExecutionTarget(str(dialect).upper())
     except ValueError as error:
         raise ValueError(f"unsupported SQL target: {dialect}") from error
     if target not in _SUPPORTED_TARGETS:
         raise ValueError(f"intent cannot be rendered for {target}")
-    return render_canonical_sql(intent)
+    return render_canonical_sql(intent, schema=schema if target == ExecutionTarget.LAKEBASE else "")

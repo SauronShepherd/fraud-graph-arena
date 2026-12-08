@@ -8,13 +8,15 @@ normalized result that can be compared with the local emulator.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import time
 from typing import Any, Mapping
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 
 class DatabricksGenieClientError(RuntimeError):
@@ -32,6 +34,12 @@ class DatabricksGenieClient:
     conversation_timeout_seconds: float = 600.0
     initial_poll_seconds: float = 1.0
     max_poll_seconds: float = 20.0
+    host: str = ""
+    access_token: str = field(default="", repr=False)
+    client_id: str = ""
+    client_secret: str = field(default="", repr=False)
+    _cached_token: str = field(default="", init=False, repr=False)
+    _token_expires_at: float = field(default=0.0, init=False, repr=False)
 
     def ask(self, command: str, *, request_id: str) -> Mapping[str, Any]:
         started = time.monotonic()
@@ -168,6 +176,8 @@ class DatabricksGenieClient:
             delay = min(self.max_poll_seconds, delay * 2)
 
     def _api(self, method: str, endpoint: str, payload: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        if self.host and (self.access_token or (self.client_id and self.client_secret)):
+            return self._http_api(method, endpoint, payload)
         args = [self.cli, "api", method, endpoint, "--profile", self.profile]
         temp_path: Path | None = None
         try:
@@ -204,6 +214,55 @@ class DatabricksGenieClient:
         if not isinstance(parsed, dict):
             raise DatabricksGenieClientError("Databricks returned a non-object JSON response")
         return parsed
+
+    def _http_api(self, method: str, endpoint: str, payload: Mapping[str, Any] | None = None) -> dict[str, Any]:
+        token = self._bearer_token()
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
+        request = Request(
+            f"{self.host.rstrip('/')}{endpoint}",
+            data=body,
+            method=method.upper(),
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/json", **({"Content-Type": "application/json"} if body else {})},
+        )
+        try:
+            with urlopen(request, timeout=self.request_timeout_seconds) as response:
+                raw = response.read().decode("utf-8")
+        except Exception as error:
+            raise DatabricksGenieClientError(f"Databricks HTTP API call failed: {method} {endpoint}: {error}") from error
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError as error:
+            raise DatabricksGenieClientError("Databricks returned invalid JSON") from error
+        if not isinstance(parsed, dict):
+            raise DatabricksGenieClientError("Databricks returned a non-object JSON response")
+        return parsed
+
+    def _bearer_token(self) -> str:
+        if self.access_token:
+            return self.access_token
+        now = time.monotonic()
+        if self._cached_token and now < self._token_expires_at:
+            return self._cached_token
+        body = urlencode({"grant_type": "client_credentials", "scope": "all-apis"}).encode("ascii")
+        import base64
+        basic = base64.b64encode(f"{self.client_id}:{self.client_secret}".encode("utf-8")).decode("ascii")
+        request = Request(
+            f"{self.host.rstrip('/')}/oidc/v1/token",
+            data=body,
+            method="POST",
+            headers={"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"},
+        )
+        try:
+            with urlopen(request, timeout=self.request_timeout_seconds) as response:
+                parsed = json.loads(response.read().decode("utf-8"))
+        except Exception as error:
+            raise DatabricksGenieClientError(f"Databricks OAuth token request failed: {error}") from error
+        token = parsed.get("access_token") if isinstance(parsed, dict) else None
+        if not isinstance(token, str) or not token:
+            raise DatabricksGenieClientError("Databricks OAuth response did not contain access_token")
+        self._cached_token = token
+        self._token_expires_at = now + max(30.0, float(parsed.get("expires_in", 3600)) - 60.0)
+        return token
 
     @staticmethod
     def _answer_text(attachments: list[Mapping[str, Any]]) -> str | None:

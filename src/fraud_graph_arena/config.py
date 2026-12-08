@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     round_repository: Literal["memory", "sqlite", "lakebase"] = "sqlite"
     sqlite_path: Path = Path(".fga/fga.sqlite3")
     lakebase_url: str = ""
+    lakebase_genie_schema: str = "fga_genie"
     frontend_dist: Path = Path("apps/web/dist")
     observability_enabled: bool = True
     instrumentation_config: Path = Path("contracts/observability/fga18-instrumentation.json")
@@ -50,6 +51,13 @@ class Settings(BaseSettings):
     databricks_genie_profile: str = ""
     databricks_genie_space_id: str = ""
     databricks_genie_cli: str = "databricks"
+    databricks_genie_host: str = ""
+    databricks_genie_access_token: str = ""
+    databricks_genie_client_id: str = ""
+    databricks_genie_client_secret: str = ""
+    databricks_genie_allowed_tables: list[str] = Field(default_factory=lambda: ["fraud_case_records", "fraud_relationships", "fraud_record_attributes", "fga_genie.fraud_case_records", "fga_genie.fraud_relationships", "fga_genie.fraud_record_attributes", "genie_records", "genie_relationships", "genie_publications", "fga.genie_records", "fga.genie_relationships", "fga.genie_publications"])
+    databricks_genie_request_timeout_seconds: float = 30.0
+    databricks_genie_conversation_timeout_seconds: float = 120.0
 
     allowed_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 

@@ -129,10 +129,12 @@ export function runGenieQuery(
   input: { question: string; target?: GenieExecutionTarget; mode?: GenieQueryMode; max_operations?: number },
   signal?: AbortSignal,
 ): Promise<GenieQueryResponse> {
+  const idempotencyKey = crypto.randomUUID();
   return request<GenieQueryResponse>(`/rounds/${encodeURIComponent(roundId)}/investigations/genie`, {
     method: "POST",
     signal,
-    body: JSON.stringify({ target: "AUTO", mode: "NORMAL", max_operations: 8, ...input }),
+    headers: { "Idempotency-Key": idempotencyKey },
+    body: JSON.stringify({ target: "AUTO", mode: "NORMAL", max_operations: 8, idempotency_key: idempotencyKey, ...input }),
   });
 }
 

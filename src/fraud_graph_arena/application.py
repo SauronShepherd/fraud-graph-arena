@@ -183,13 +183,19 @@ def build_web_container(settings: Settings) -> Container:
     else:
         submission_repository = SqliteSubmissionRepository(settings.sqlite_path)
     live_genie_backend = None
-    if settings.databricks_genie_profile and settings.databricks_genie_space_id:
+    if settings.databricks_genie_space_id and (settings.databricks_genie_profile or (settings.databricks_genie_host and (settings.databricks_genie_access_token or (settings.databricks_genie_client_id and settings.databricks_genie_client_secret)))):
         live_genie_backend = DatabricksGenieBackend(DatabricksGenieClient(
             profile=settings.databricks_genie_profile,
             space_id=settings.databricks_genie_space_id,
             cli=settings.databricks_genie_cli,
-        ))
-    lakebase_genie_backend = LakebaseSqlBackend(LakebaseSqlExecutor(database)) if database is not None else None
+            host=settings.databricks_genie_host,
+            access_token=settings.databricks_genie_access_token,
+            client_id=settings.databricks_genie_client_id,
+            client_secret=settings.databricks_genie_client_secret,
+            request_timeout_seconds=settings.databricks_genie_request_timeout_seconds,
+            conversation_timeout_seconds=settings.databricks_genie_conversation_timeout_seconds,
+        ), allowed_sql_tables=tuple(settings.databricks_genie_allowed_tables))
+    lakebase_genie_backend = LakebaseSqlBackend(LakebaseSqlExecutor(database), schema=settings.lakebase_genie_schema) if database is not None else None
     return Container(
         settings=settings,
         academy=academy_registry,
@@ -251,7 +257,7 @@ def create_app(
         allow_origins=resolved_settings.allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type", "X-Correlation-ID", "X-Trace-ID", "X-Player-ID"],
+        allow_headers=["Content-Type", "Idempotency-Key", "X-Correlation-ID", "X-Trace-ID", "X-Player-ID"],
         expose_headers=["X-Correlation-ID", "X-Trace-ID"],
     )
 

@@ -94,7 +94,7 @@ def genie_query(round_id: str, payload: GenieQueryRequest, request: Request) -> 
         request_id=correlation_id or round_id,
     )
     cost, minutes = {"NORMAL": (1, 1), "GRAPHFRAMES": (1, 1), "ZINGG": (2, 2), "GENIE": (3, 3)}[payload.mode]
-    idempotency_key = getattr(request.state, "correlation_id", None) or str(uuid4())
+    idempotency_key = payload.idempotency_key or getattr(request.state, "correlation_id", None) or str(uuid4())
     request_hash = request.app.state.container.economy.request_hash({"action": "GENIE_QUERY", "question": payload.question, "target": payload.target, "mode": payload.mode})
     reservation = request.app.state.container.economy.reserve(round_id, "GENIE_QUERY", idempotency_key, request_hash, cost=cost, minutes=minutes)
     if not reservation.created and reservation.replay_json:

@@ -104,6 +104,7 @@ class RoundResponse(ApiModel):
 
 class GenieQueryRequest(ApiModel):
     question: str = Field(min_length=1, max_length=4000)
+    idempotency_key: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._:-]{1,128}$")
     target: Literal["AUTO", "LOCAL", "LAKEBASE", "DATABRICKS_SQL", "GENIE"] = "AUTO"
     mode: Literal["NORMAL", "GRAPHFRAMES", "ZINGG", "GENIE"] = "NORMAL"
     max_operations: int = Field(default=8, ge=1, le=16)
