@@ -552,7 +552,11 @@ class PlayerEngine {
     }
     if (action === "assert_visible") {
       const locator = targetLocator(this.page, step.target);
-      const activeLocator = step.first ? locator.first() : locator;
+      // Text assertions can intentionally match both the visible transcript
+      // and its aria-live mirror.  Check one concrete match so Playwright's
+      // strict locator mode does not turn a valid duplicated accessibility
+      // representation into a false engine failure.
+      const activeLocator = locator.first();
       if (!(await activeLocator.isVisible())) throw new Error("Expected target to be visible: " + step.target);
       return;
     }
