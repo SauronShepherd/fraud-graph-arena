@@ -229,7 +229,7 @@ class PlayerEngine {
     this.random = createRandom(options.seed);
     const captureCandidates = this.steps
       .map((step, index) => ({ step, index }))
-      .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""}`));
+      .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""} ${step.why || ""}`));
     for (let i = captureCandidates.length - 1; i > 0; i -= 1) {
       const j = Math.floor(this.random() * (i + 1));
       [captureCandidates[i], captureCandidates[j]] = [captureCandidates[j], captureCandidates[i]];
