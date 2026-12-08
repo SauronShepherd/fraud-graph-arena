@@ -518,6 +518,7 @@ export function BoardPage() {
             onCommandCost={applyCommandCost}
             creditsRemaining={credits}
             timeRemainingSeconds={timeRemaining}
+            queryTarget="LAKEBASE"
           >
             <p className="typewriter-command-help">
               LOCAL BOARD COMMANDS · INSPECT NODE &lt;id&gt; · INSPECT EDGE
