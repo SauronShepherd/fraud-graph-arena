@@ -1,0 +1,49 @@
+resources:
+  postgres_projects:
+    lakebase:
+      project_id: fga-genie-lakebase
+      display_name: FGA Genie Lakebase
+      pg_version: 16
+
+  postgres_branches:
+    main:
+      branch_id: main
+      parent: ${resources.postgres_projects.lakebase.name}
+      no_expiry: true
+      is_protected: true
+
+  postgres_roles:
+    reader:
+      role_id: fga-genie-reader
+      parent: ${resources.postgres_branches.main.name}
+      postgres_role: fga_genie_reader
+
+  postgres_databases:
+    read_model:
+      database_id: fga-genie
+      parent: ${resources.postgres_branches.main.name}
+      postgres_database: fga_genie
+      role: ${resources.postgres_roles.reader.name}
+
+  postgres_endpoints:
+    read_write:
+      endpoint_id: primary
+      parent: ${resources.postgres_branches.main.name}
+      endpoint_type: ENDPOINT_TYPE_READ_WRITE
+      replace_existing: true
+
+  postgres_catalogs:
+    read_model_catalog:
+      catalog_id: fga_genie_lakebase
+      branch: ${resources.postgres_branches.main.name}
+      postgres_database: fga_genie
+      create_database_if_missing: true
+
+  genie_spaces:
+    read_model_space:
+      title: FGA Fraud Graph Genie
+      description: Read-only natural-language investigation over the governed Lakebase FGA read model.
+      parent_path: /Workspace/Users/${workspace.current_user.userName}
+      warehouse_id: ${var.genie_warehouse_id}
+      file_path: ../resources/fga_genie.geniespace.json
+

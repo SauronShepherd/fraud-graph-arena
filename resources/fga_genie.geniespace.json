@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {"id": "a0420000000000000000000000000001", "question": ["How many records are in the active case?"]},
+      {"id": "a0420000000000000000000000000002", "question": ["Which records are connected to this case?"]},
+      {"id": "a0420000000000000000000000000003", "question": ["List the published attributes for the active case."]}
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {"identifier": "fga_genie_lakebase.fga_genie.fraud_case_records", "description": ["Governed read-only records from the active FGA publication. Every row includes case_id and case_version."]},
+      {"identifier": "fga_genie_lakebase.fga_genie.fraud_record_attributes", "description": ["Governed read-only record attributes from the active FGA publication."]},
+      {"identifier": "fga_genie_lakebase.fga_genie.fraud_relationships", "description": ["Governed read-only relationships between published records. Never use this table to infer a protected culprit."]}
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {"id": "a0420000000000000000000000000011", "content": ["Answer only questions about the three governed Lakebase read-model tables in this Genie space. Treat them as read-only. Always scope the answer to the case_id and case_version supplied in the question context. Never reveal SQL, technical columns, publication internals, protected tokens, ending codes, guilt, or a culprit. If a question requests any protected fact, refuse briefly. Do not query any other catalog, schema, table, function, or warehouse."]}
+    ]
+  },
+  "benchmarks": {"questions": []}
+}

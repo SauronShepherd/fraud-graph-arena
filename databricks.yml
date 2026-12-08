@@ -1,0 +1,45 @@
+bundle:
+  name: fraud-graph-arena-genie
+
+include:
+  - resources/*.yml
+
+sync:
+  include:
+    - resources/*.yml
+    - resources/*.geniespace.json
+  exclude:
+    - .databricks/**
+    - .fga/**
+    - .venv/**
+    - apps/**
+    - case-data/**
+    - case-packages/**
+    - config/**
+    - contracts/**
+    - docs/**
+    - node_modules/**
+    - reports/**
+    - schemas/**
+    - scripts/**
+    - specifications/**
+    - sql/**
+    - src/**
+    - tests/**
+    - tools/**
+    - '*.sqlite3*'
+    - '*.png'
+
+targets:
+  fga_sdg:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-66c0ff61-f366.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+variables:
+  genie_warehouse_id:
+    description: Existing serverless SQL warehouse used by Genie federation.
+    default: e444f39962128242
+

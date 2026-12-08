@@ -180,8 +180,8 @@ function caseSteps(caseDefinition) {
     { action: "type", text: "How many records are there?", caseId: caseDefinition.id, why: "Issue a bounded Genie query from the typewriter." },
     { action: "press", key: "Enter", caseId: caseDefinition.id, why: "Send the Genie query without leaving the board." },
     { action: "wait_for", target: "css:.typewriter-line", timeout: 30000, caseId: caseDefinition.id, why: "Read Genie's response in the typewriter feed." },
-    { action: "wait_for", target: "text:record_count=", timeout: 30000, caseId: caseDefinition.id, why: "Wait for the concrete Genie result rather than the command echo." },
-    { action: "assert_visible", target: "text:record_count=", caseId: caseDefinition.id, why: "Confirm the typewriter prints the concrete Genie result, not only a completion status." },
+    { action: "wait_for", target: "text:record_count=", first: true, timeout: 30000, caseId: caseDefinition.id, why: "Wait for the concrete Genie result rather than the command echo." },
+    { action: "assert_visible", target: "text:record_count=", first: true, caseId: caseDefinition.id, why: "Confirm the typewriter prints the concrete Genie result, not only a completion status." },
     ...graphFraudSteps,
     { action: "assert_visible", target: "css:.graph-fraud-action.is-marked", caseId: caseDefinition.id, why: "Confirm the fraud mark is reflected in the graph dossier." },
     { action: "use_first_claim", caseId: caseDefinition.id, why: "Attach the first visible evidence declaration through the typewriter command." },
@@ -550,7 +550,8 @@ class PlayerEngine {
     }
     if (action === "assert_visible") {
       const locator = targetLocator(this.page, step.target);
-      if (!(await locator.isVisible())) throw new Error("Expected target to be visible: " + step.target);
+      const activeLocator = step.first ? locator.first() : locator;
+      if (!(await activeLocator.isVisible())) throw new Error("Expected target to be visible: " + step.target);
       return;
     }
     throw new Error("Unsupported player action: " + action);

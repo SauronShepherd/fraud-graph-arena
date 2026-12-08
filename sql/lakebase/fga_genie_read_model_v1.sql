@@ -157,9 +157,11 @@ SELECT case_id, case_version, profile_code, relationship_id,
 FROM fga_genie.genie_relationships;
 
 CREATE OR REPLACE VIEW fga_genie.fraud_record_attributes AS
-SELECT case_id, case_version, record_id, attribute_name, attribute_type,
-       string_value, integer_value, decimal_value, boolean_value, date_value,
-       timestamp_value, json_value, ordinal, snapshot_version
+SELECT source.case_id, source.case_version, source.record_id,
+       source.attribute_name, source.attribute_type, source.string_value,
+       source.integer_value, source.decimal_value, source.boolean_value,
+       source.date_value, source.timestamp_value, source.json_value,
+       source.ordinal, source.snapshot_version
 FROM fga_genie.record_attributes AS source
 JOIN fga_genie.genie_publications AS active
   ON source.case_id = active.case_id
