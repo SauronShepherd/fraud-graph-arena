@@ -1107,6 +1107,18 @@
       "GenieQueryRequest": {
         "additionalProperties": false,
         "properties": {
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
           "max_operations": {
             "default": 8,
             "maximum": 16.0,
@@ -1157,6 +1169,18 @@
             "title": "Contract Version",
             "type": "string"
           },
+          "credits_remaining": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits Remaining"
+          },
           "explanation": {
             "anyOf": [
               {
@@ -1196,6 +1220,18 @@
           "status": {
             "title": "Status",
             "type": "string"
+          },
+          "time_remaining_seconds": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Remaining Seconds"
           }
         },
         "required": [

@@ -125,9 +125,8 @@ def render_sql(
         raise ValueError(f"unsupported SQL target: {dialect}") from error
     if target not in _SUPPORTED_TARGETS:
         raise ValueError(f"intent cannot be rendered for {target}")
-    # The public fast-path contract is canonical and schema-neutral.  The
-    # adapter/session owns physical qualification; leaking the default
-    # migration schema here makes the Lakebase rendering diverge from every
-    # other target and from the declared corpus SQL.
-    del schema
-    return render_canonical_sql(intent, schema="")
+    # The public fast-path contract remains schema-neutral for the default
+    # migration schema, while an explicitly selected dedicated Lakebase
+    # schema must qualify its read model.
+    effective_schema = schema.strip() if target == ExecutionTarget.LAKEBASE and schema.strip() not in {"", "sandbox"} else ""
+    return render_canonical_sql(intent, schema=effective_schema)
