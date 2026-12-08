@@ -45,7 +45,7 @@ sequences:
       transcript: 'The Panama Pawpers opens with a company, a nominee and a map too
         large for one conclusion. DETECTIVE: Offshore presence is a lead, not a verdict.
         PARTNER: Then we build the ownership chain carefully.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -107,7 +107,7 @@ sequences:
       transcript: 'Repeated addresses make the records look closer than the people
         may be. DETECTIVE: Association is visible. Control needs more. PARTNER: The
         archive has plenty of false certainty.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -169,7 +169,7 @@ sequences:
       transcript: 'A professional intermediary appears beside a structure that may
         be legitimate or abusive. DETECTIVE: The role is not the crime. PARTNER: Good.
         The case needs the missing economic link.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -230,7 +230,7 @@ sequences:
       transcript: 'The case accepts a review of nominee ownership, chronology and
         benefit. DETECTIVE: We will keep the map larger than the accusation. PARTNER:
         That is how the Pawpers avoid becoming a witch hunt.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -300,7 +300,7 @@ sequences:
             the records cannot establish. DETECTIVE: The chain is legible without
             making offshore a synonym for crime. PARTNER: A careful map is still a
             map.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -361,7 +361,7 @@ sequences:
           transcript: 'Repeated addresses become leads, not verdicts. DETECTIVE: The
             evidence supports control only where the records meet. PARTNER: That is
             smaller than the island of suspicion.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -422,7 +422,7 @@ sequences:
           transcript: 'The Panama file closes with its conclusion deliberately bounded.
             DETECTIVE: Case closed. The map stays larger than the claim. PARTNER:
             No paw prints on the innocent.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -489,7 +489,7 @@ sequences:
           transcript: 'The ownership chain is plausible, but chronology leaves one
             open link. DETECTIVE: The records show association and a useful next question.
             PARTNER: Do not fill the missing year with a hunch.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -550,7 +550,7 @@ sequences:
           transcript: 'The professional intermediary remains a legitimate comparator.
             DETECTIVE: Being in the structure is not the same as controlling it. PARTNER:
             The archive keeps both possibilities visible.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -611,7 +611,7 @@ sequences:
           transcript: 'The case pauses with the offshore evidence intact. DETECTIVE:
             Partial, and safer than a larger story. PARTNER: The map will still be
             there.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -677,7 +677,7 @@ sequences:
           transcript: 'The first conclusion turns jurisdiction into culpability. DETECTIVE:
             A place cannot carry a verdict by itself. PARTNER: The records deserve
             a more exact accusation.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -738,7 +738,7 @@ sequences:
           transcript: 'The graph convicts the professional nearest to the shell company.
             DETECTIVE: Proximity is not control. PARTNER: That shortcut has already
             harmed enough files.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -799,7 +799,7 @@ sequences:
           transcript: 'The Pawpers file goes cold without shrinking the evidence.
             DETECTIVE: Start again with ownership, chronology and benefit. PARTNER:
             The map stays open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true

@@ -34,7 +34,7 @@ sequences:
     panels:
     - id: A1_OPENING_BONE_LEDGER_01
       position: 1
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_01.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -45,7 +45,7 @@ sequences:
       transcript: 'Bone Ledger Capital looks polished from the sidewalk, but the complaint
         says the books are polished too. DETECTIVE: Bone Ledger Capital looked polished
         from the sidewalk. The complaint said the books were polished too.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -75,7 +75,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_02
       position: 2
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_02.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -88,7 +88,7 @@ sequences:
         steady strength, but lenders keep asking about obligations that never seem
         to stay on the page. DETECTIVE: Hidden liabilities? That''s what it feels
         like.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -140,7 +140,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_03
       position: 3
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_03.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -150,7 +150,7 @@ sequences:
         CURTIS COLLIE: Some assets listed in their reports do not fully match what
         custody records actually hold. DETECTIVE: So the statements may be claiming
         more than custody can verify.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -202,7 +202,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_04
       position: 4
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_04.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -215,7 +215,7 @@ sequences:
         Kennel Leasing has a real asset and a real purpose. APRIL AIREDALE: But Hollow
         Bone Funding keeps absorbing debt, guarantees, and journals that don''t make
         clean economic sense.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -268,7 +268,7 @@ sequences:
           pitch: 1.08
     - id: A1_OPENING_BONE_LEDGER_05
       position: 5
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_05.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -279,7 +279,7 @@ sequences:
       transcript: 'The boardroom suggests false journals and shell-like entities are
         hiding the published picture. NARRATOR: Someone may be using false journals
         and shell-like entities to keep the published picture clean.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -309,7 +309,7 @@ sequences:
           pitch: 1.08
     - id: A1_OPENING_BONE_LEDGER_06
       position: 6
-      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_06.png
+      image_url: /assets/comics/A1_OPEN_1.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -320,7 +320,7 @@ sequences:
         used as camouflage. DETECTIVE: This one isn''t about a missing cash drawer.
         It''s about hidden debt, polished numbers, and who turned accounting into
         camouflage.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: generated-textless-sheet
       art_variant: GENERATED_TEXTLESS_SHEET
       art_fallback: false
@@ -357,7 +357,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_01
           position: 1
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -369,7 +369,7 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Excellent
             outcome: The ledger''s supported mechanism survives the independent records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -399,7 +399,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_02
           position: 2
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -411,7 +411,7 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Excellent outcome:
             The ledger''s supported mechanism survives the independent records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -441,7 +441,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_03
           position: 3
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -452,7 +452,7 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Excellent outcome: The ledger''s supported mechanism
             survives the independent records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -481,7 +481,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_04
           position: 4
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -494,7 +494,7 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Excellent outcome: The ledger''s supported mechanism survives the independent
             records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -524,7 +524,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_05
           position: 5
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -536,7 +536,7 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Excellent outcome:
             The ledger''s supported mechanism survives the independent records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -565,7 +565,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_06
           position: 6
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -579,7 +579,7 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Excellent outcome: The ledger''s supported
             mechanism survives the independent records.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -615,7 +615,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_01
           position: 1
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -627,7 +627,7 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -657,7 +657,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_02
           position: 2
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -669,7 +669,7 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -699,7 +699,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_03
           position: 3
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -710,7 +710,7 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Partial outcome: The structure is visible, but one
             beneficial-control edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -739,7 +739,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_04
           position: 4
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -752,7 +752,7 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Partial outcome: The structure is visible, but one beneficial-control
             edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -782,7 +782,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_05
           position: 5
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -794,7 +794,7 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -823,7 +823,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_06
           position: 6
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -837,7 +837,7 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Partial outcome: The structure is visible,
             but one beneficial-control edge remains open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -873,7 +873,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_FAILED_01
           position: 1
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -885,7 +885,7 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Failed outcome:
             The first account of the ledger treated paperwork as proof of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -915,7 +915,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_02
           position: 2
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -927,7 +927,7 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Failed outcome:
             The first account of the ledger treated paperwork as proof of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -957,7 +957,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_03
           position: 3
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -968,7 +968,7 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Failed outcome: The first account of the ledger treated
             paperwork as proof of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -997,7 +997,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_04
           position: 4
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -1010,7 +1010,7 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Failed outcome: The first account of the ledger treated paperwork as proof
             of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -1040,7 +1040,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_05
           position: 5
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -1052,7 +1052,7 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Failed outcome: The
             first account of the ledger treated paperwork as proof of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false
@@ -1081,7 +1081,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_06
           position: 6
-          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
+          image_url: /assets/comics/A1_CLOSE_1.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -1095,7 +1095,7 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Failed outcome: The first account of the ledger
             treated paperwork as proof of independence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: generated-textless-sheet
           art_variant: GENERATED_TEXTLESS_SHEET
           art_fallback: false

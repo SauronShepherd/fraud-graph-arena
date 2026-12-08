@@ -44,7 +44,7 @@ sequences:
       transcript: 'The Academy door opens on The Empty Evidence Board. DETECTIVE:
         A clean board is not an empty lesson. PARTNER: Then we begin with what is
         visible.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -105,7 +105,7 @@ sequences:
       transcript: 'The first room has no culprit, only a clock and a few honest questions.
         DETECTIVE: The case starts before the suspicion. PARTNER: Good. That keeps
         the first leap on a short leash.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -166,7 +166,7 @@ sequences:
       transcript: 'A map can invite a story before the records have earned one. DETECTIVE:
         Connections are evidence, not guilt. PARTNER: And a dog with a magnifying
         glass is still not a judge.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -227,7 +227,7 @@ sequences:
       transcript: 'The empty board waits for its first careful investigator. DETECTIVE:
         Assignment accepted. We learn the rules before we chase the shadow. PARTNER:
         The Academy is open. Try not to accuse the furniture.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -295,7 +295,7 @@ sequences:
           transcript: 'The first lesson closes with a bounded conclusion. DETECTIVE:
             The board stayed honest because the claim stayed inside the evidence.
             PARTNER: That is a clean start, detective.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -356,7 +356,7 @@ sequences:
           transcript: 'The map remains a map, not a verdict. DETECTIVE: We separated
             a useful lead from a convenient villain. PARTNER: The innocent actors
             keep their names.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -416,7 +416,7 @@ sequences:
             the first receipt.'
           transcript: 'The Academy stamps the first receipt. DETECTIVE: Case closed.
             The next question is ready. PARTNER: File it under: progress without fireworks.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -482,7 +482,7 @@ sequences:
           transcript: 'The lesson found a direction and left one edge unresolved.
             DETECTIVE: A useful lead is not the same as a finished claim. PARTNER:
             At least the uncertainty is still visible.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -542,7 +542,7 @@ sequences:
             the unanswered question in the light.'
           transcript: 'The board keeps the unanswered question in the light. DETECTIVE:
             We stop where the records stop. PARTNER: That is restraint, not failure.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -602,7 +602,7 @@ sequences:
             for a second pass.'
           transcript: 'The file waits for a second pass. DETECTIVE: The Academy is
             patient. PARTNER: The chair is less patient, but it has no vote.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -668,7 +668,7 @@ sequences:
           transcript: 'The first conclusion was too large for the evidence. DETECTIVE:
             A neat story is not a connected trail. PARTNER: Then we return to the
             first record.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -729,7 +729,7 @@ sequences:
           transcript: 'The board rejects the shortcut and preserves the clues. DETECTIVE:
             No innocent actor gets promoted to culprit by impatience. PARTNER: The
             rules were written for exactly this moment.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -790,7 +790,7 @@ sequences:
           transcript: 'The Academy leaves the case open. DETECTIVE: Start again. Keep
             the evidence. Change the question. PARTNER: No rewrite. One more careful
             pass.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true

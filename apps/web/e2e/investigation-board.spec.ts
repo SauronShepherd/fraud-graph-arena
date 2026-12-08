@@ -29,7 +29,10 @@ test.describe("integrated investigation board", () => {
     });
   }
 
-  test("remains usable when decorative board art fails", async ({ page }) => {
+  test("remains usable when decorative board art fails", async ({ page, guard }) => {
+    guard.allowResponse(/\/assets\/board\//, 404);
+    guard.allowBrokenImage(/\/assets\/board\//);
+    guard.allowConsole(/Failed to load resource/);
     await page.route("**/assets/board/**", (route) => route.fulfill({ status: 404, body: "missing" }));
     await openCase(page, 0, 1);
     await expect(page.locator("section.board-graph-region")).toBeVisible();

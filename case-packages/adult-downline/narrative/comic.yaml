@@ -44,7 +44,7 @@ sequences:
       transcript: 'The Downline arrives wearing the smile of a legitimate product
         network. DETECTIVE: A busy network is not yet a pyramid. PARTNER: Then we
         find out what the rewards actually follow.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: case-specific
       art_variant: OPEN
       art_fallback: false
@@ -105,7 +105,7 @@ sequences:
       transcript: 'The product is visible. The recruitment ladder is louder. DETECTIVE:
         Sales, referrals and bonuses need separate columns. PARTNER: Every dog in
         the downline gets a role, not a verdict.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: case-specific
       art_variant: OPEN
       art_fallback: false
@@ -166,7 +166,7 @@ sequences:
       transcript: 'A participant can lose money and still recruit somebody else. DETECTIVE:
         Mixed roles are not a contradiction. PARTNER: They are the part the easy story
         leaves out.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: case-specific
       art_variant: OPEN
       art_fallback: false
@@ -227,7 +227,7 @@ sequences:
       transcript: 'The case accepts an investigation into who benefits from the ladder.
         DETECTIVE: We follow the incentives before we call the structure a crime.
         PARTNER: Good. The bark should come after the evidence.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: case-specific
       art_variant: OPEN
       art_fallback: false
@@ -296,7 +296,7 @@ sequences:
           transcript: 'The supported recruitment pattern separates from ordinary retail
             activity. DETECTIVE: The downline is mapped by incentive, not by noise.
             PARTNER: That is a useful kind of restraint.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: CLEAN
           art_fallback: false
@@ -358,7 +358,7 @@ sequences:
           transcript: 'The receipt keeps exploited participants distinct from the
             operators who benefit. DETECTIVE: Participation and control are different
             claims. PARTNER: The file remembers both.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: CLEAN
           art_fallback: false
@@ -420,7 +420,7 @@ sequences:
           transcript: 'The case closes with a mechanism that can stand without accusing
             everyone below it. DETECTIVE: The downline is understood. PARTNER: And
             nobody gets convicted for having a referral code.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: CLEAN
           art_fallback: false
@@ -487,7 +487,7 @@ sequences:
           transcript: 'Recruitment is visible, but the product-side comparison remains
             incomplete. DETECTIVE: The pattern is credible and still needs a clean
             baseline. PARTNER: No baseline, no final claim.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: PARTIAL
           art_fallback: false
@@ -549,7 +549,7 @@ sequences:
           transcript: 'The board keeps participants, beneficiaries and bystanders
             in separate roles. DETECTIVE: A crowded network needs careful nouns. PARTNER:
             The right noun can save a victim from the wrong ending.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: PARTIAL
           art_fallback: false
@@ -610,7 +610,7 @@ sequences:
           transcript: 'The downline closes with one question left on the board. DETECTIVE:
             Partial, documented and ready for review. PARTNER: That is better than
             a dramatic shortcut.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: PARTIAL
           art_fallback: false
@@ -676,7 +676,7 @@ sequences:
           transcript: 'The first reading treated every recruiter as the same actor.
             DETECTIVE: Activity is not control. PARTNER: And loss does not turn a
             victim into the principal.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: COLD
           art_fallback: false
@@ -737,7 +737,7 @@ sequences:
           transcript: 'The network becomes a verdict because it is visually persuasive.
             DETECTIVE: The graph is doing too much moral work. PARTNER: Take that
             job away from the graph.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: COLD
           art_fallback: false
@@ -798,7 +798,7 @@ sequences:
           transcript: 'The case goes cold without deleting the recruitment evidence.
             DETECTIVE: Start again with roles, incentives and benefit. PARTNER: The
             downline can wait.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: case-specific
           art_variant: COLD
           art_fallback: false

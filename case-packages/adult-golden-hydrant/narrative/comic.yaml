@@ -44,7 +44,7 @@ sequences:
       transcript: 'The Golden Hydrant contract arrives with a bid that shines too
         brightly. DETECTIVE: Competition is visible. Independence is not yet proven.
         PARTNER: Then we compare the bids, amendments and payments.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -106,7 +106,7 @@ sequences:
       transcript: 'The procurement office has three vendors and one unusually comfortable
         winner. DETECTIVE: A preferred vendor is a lead, not a conviction. PARTNER:
         Good. The invoices still have to talk.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -167,7 +167,7 @@ sequences:
       transcript: 'Subcontractors and gifts move beyond the award itself. DETECTIVE:
         The contract is the centre of the map, not the whole map. PARTNER: Follow
         the benefit without punishing the plumbing.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -228,7 +228,7 @@ sequences:
       transcript: 'The case accepts a review of steering, competition and kickbacks.
         DETECTIVE: We will say who did what only when the evidence can carry it. PARTNER:
         The hydrant can wait for a proper inspection.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -297,7 +297,7 @@ sequences:
           transcript: 'The supported procurement mechanism separates from ordinary
             vendor proximity. DETECTIVE: The award was steered through evidence, not
             colour. PARTNER: That is a contract worth filing.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -358,7 +358,7 @@ sequences:
           transcript: 'The money trail explains benefit without accusing every subcontractor.
             DETECTIVE: Control, custody and performance remain separate. PARTNER:
             The network keeps its legitimate edges.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -419,7 +419,7 @@ sequences:
           transcript: 'The golden contract closes with a bounded receipt. DETECTIVE:
             The shine came from the mechanism. PARTNER: Not from the dog who happened
             to be nearby.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -486,7 +486,7 @@ sequences:
           transcript: 'The bid pattern is credible, but the benefit route has one
             open link. DETECTIVE: We can support steering. We cannot fill the missing
             invoice. PARTNER: Leave it open and keep digging.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -547,7 +547,7 @@ sequences:
           transcript: 'The board preserves legitimate vendors as comparators. DETECTIVE:
             Competition requires a baseline, not a hunch. PARTNER: A clean comparator
             is a stubborn witness.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -608,7 +608,7 @@ sequences:
           transcript: 'The contract closes with a precise next question. DETECTIVE:
             Partial, but no larger than the evidence. PARTNER: The hydrant remains
             golden and unresolved.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -674,7 +674,7 @@ sequences:
           transcript: 'The first conclusion treated every vendor in the award as a
             conspirator. DETECTIVE: Procurement proximity is not steering. PARTNER:
             The contract deserves better nouns.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -735,7 +735,7 @@ sequences:
           transcript: 'The graph''s density overwhelms the bid evidence. DETECTIVE:
             A busy network is not a guilty network. PARTNER: Then we return to the
             bids themselves.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -796,7 +796,7 @@ sequences:
           transcript: 'The case goes cold without deleting the tender history. DETECTIVE:
             Start with competition, authorisation and benefit. PARTNER: No golden
             shortcuts.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true

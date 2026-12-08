@@ -44,7 +44,7 @@ sequences:
       transcript: 'The Crypto Kennel Long Con begins with a balance that smiles back.
         DETECTIVE: The screen shows profit. The wallet shows a question. PARTNER:
         Then we test whether the investment exists outside the pixels.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -105,7 +105,7 @@ sequences:
       transcript: 'A friendly voice moves the victim from conversation to platform.
         DETECTIVE: Grooming is part of the transaction. PARTNER: The first transfer
         is rarely the whole story.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -166,7 +166,7 @@ sequences:
       transcript: 'Withdrawal becomes a fee, then a tax, then another promise. DETECTIVE:
         A fabricated balance can keep asking for real money. PARTNER: Follow the route
         without blaming the person who was groomed.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -227,7 +227,7 @@ sequences:
       transcript: 'The case accepts a review of platform, wallet, persona and beneficiary.
         DETECTIVE: We investigate the long con one promise at a time. PARTNER: The
         pixels can wait for a ledger.'
-      embedded_dialogue: false
+      embedded_dialogue: true
       art_source: shared-environment
       art_variant: ENVIRONMENT
       art_fallback: true
@@ -295,7 +295,7 @@ sequences:
           transcript: 'The false platform and staged withdrawal route are supported.
             DETECTIVE: The balance was a promise, not a balance in the world. PARTNER:
             That is the whole trick in one sentence.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -358,7 +358,7 @@ sequences:
             moving the proceeds. DETECTIVE: Trust explains the route. It does not
             assign control to the victim. PARTNER: A careful ending keeps that distinction
             alive.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -419,7 +419,7 @@ sequences:
           transcript: 'The long con closes without treating crypto as the culprit.
             DETECTIVE: Case closed. The mechanism was confidence wearing a dashboard.
             PARTNER: The dashboard gets archived.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -485,7 +485,7 @@ sequences:
           transcript: 'The fake balance is supported, but one wallet handoff remains
             unresolved. DETECTIVE: The platform is a strong lead. The beneficiary
             needs another record. PARTNER: Leave the wallet edge open.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -546,7 +546,7 @@ sequences:
           transcript: 'The board preserves the victim''s role as harm and exposure.
             DETECTIVE: A person can move money under pressure without controlling
             the network. PARTNER: That is not a footnote.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -607,7 +607,7 @@ sequences:
           transcript: 'The case pauses with the withdrawal story bounded. DETECTIVE:
             Partial, precise and still useful. PARTNER: The pixels can keep lying.
             We will not.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -673,7 +673,7 @@ sequences:
           transcript: 'The screen''s promise becomes the conclusion. DETECTIVE: A
             displayed gain is not evidence of a real asset. PARTNER: The dashboard
             is a witness with a vested interest.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -735,7 +735,7 @@ sequences:
           transcript: 'The victim is treated as the operator because the money passed
             through them. DETECTIVE: Movement is not control. PARTNER: That is the
             first role error to remove.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true
@@ -796,7 +796,7 @@ sequences:
           transcript: 'The long con goes cold while the platform evidence remains.
             DETECTIVE: Start again with grooming, platform and wallet custody. PARTNER:
             No one gets blamed for being promised a miracle.'
-          embedded_dialogue: false
+          embedded_dialogue: true
           art_source: shared-environment
           art_variant: ENVIRONMENT
           art_fallback: true

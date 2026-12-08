@@ -19,7 +19,10 @@ test("the opening comic advances one complete vignette per input", async ({ page
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
 });
 
-test("the opening narrative keeps fallback and quiet controls usable", async ({ page }) => {
+test("the opening narrative keeps fallback and quiet controls usable", async ({ page, guard }) => {
+  guard.allowRequestFailure(/\/assets\//);
+  guard.allowConsole(/net::ERR_FAILED|Failed to load resource/);
+  guard.allowBrokenImage(/\/assets\//);
   await page.route("**/assets/**", async (route) => {
     if (/\.(?:png|jpe?g|webp|svg)(?:\?|$)/i.test(route.request().url())) return route.abort();
     return route.continue();
