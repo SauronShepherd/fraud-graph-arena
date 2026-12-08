@@ -222,6 +222,10 @@ export function GraphViewport({
       }));
       const result = stepGraphPhysics(nodes, edges, velocitiesRef.current, {
         dt: Math.min(0.032, Math.max(0.008, (now - last) / 1000)),
+        anchorStrength: visibleNodes.length > 80 ? 0.28 : 1.35,
+        repulsionRadius: visibleNodes.length > 80 ? 72 : 128,
+        repulsionStrength: visibleNodes.length > 80 ? 2.4 : 0.38,
+        springStrength: visibleNodes.length > 80 ? 0.08 : 0.42,
         bounds: { minX: 38, maxX: 1082, minY: 38, maxY: 582 },
       });
       last = now;
