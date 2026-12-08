@@ -226,7 +226,12 @@ export function GraphViewport({
         repulsionRadius: visibleNodes.length > 80 ? 72 : 128,
         repulsionStrength: visibleNodes.length > 80 ? 2.4 : 0.38,
         springStrength: visibleNodes.length > 80 ? 0.08 : 0.42,
-        bounds: { minX: 38, maxX: 1082, minY: 38, maxY: 582 },
+        bounds: {
+          minX: 38,
+          maxX: Math.max(1082, Math.ceil(Math.sqrt(snapshot.nodes.length)) * 64 + 60),
+          minY: 38,
+          maxY: Math.max(582, Math.ceil(snapshot.nodes.length / Math.max(1, Math.ceil(Math.sqrt(snapshot.nodes.length)))) * 64 + 60),
+        },
       });
       last = now;
       positionsRef.current = new Map(result.positions);
