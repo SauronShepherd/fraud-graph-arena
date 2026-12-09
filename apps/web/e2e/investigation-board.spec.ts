@@ -27,6 +27,20 @@ test.describe("integrated investigation board", () => {
       await expect(page.locator(".typewriter-engine")).toHaveCount(3);
       await expect(page.locator("section.board-graph-region")).toBeVisible();
       await expect(page.locator(".graph-canvas")).toBeVisible();
+      const radioBox = await page.locator(".board-radio").boundingBox();
+      const dossierBox = await page.locator(".board-graph-dossier").boundingBox();
+      const controlsBox = await page.locator(".board-graph-surface .graph-controls").boundingBox();
+      expect(radioBox).not.toBeNull();
+      expect(dossierBox).not.toBeNull();
+      expect(controlsBox).not.toBeNull();
+      if (radioBox && dossierBox && controlsBox) {
+        const separated = radioBox.x + radioBox.width <= dossierBox.x || dossierBox.x + dossierBox.width <= radioBox.x || radioBox.y + radioBox.height <= dossierBox.y || dossierBox.y + dossierBox.height <= radioBox.y;
+        expect(separated).toBe(true);
+        expect(controlsBox.width).toBeGreaterThan(0);
+        expect(controlsBox.height).toBeGreaterThan(0);
+        expect(controlsBox.x + controlsBox.width).toBeLessThanOrEqual(viewport.width + 1);
+        expect(controlsBox.y + controlsBox.height).toBeLessThanOrEqual(viewport.height + 1);
+      }
       await assertNoScroll(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await page.reload();
