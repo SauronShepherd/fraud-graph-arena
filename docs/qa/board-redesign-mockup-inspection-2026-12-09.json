@@ -4,6 +4,7 @@
   "production_changed": false,
   "official_logo_assets_found": false,
   "logo_policy": "No substitute logos added; production implementation must document official SVG sources and use neutral fallback slots until supplied.",
+  "temporary_screenshot_cleanup": "PASS: six screenshots opened individually, hashed, inventoried, then deleted",
   "screenshots": [
     {"file": ".fga/board-mockup-2026-12-09/1920-empty.png", "viewport": "1920x1080", "state": "empty", "sha256": "69CD952F6C098A98EBC9D902D389BED82BDEC258B49B6E5C3B26E855EACFD571", "opened": true, "verdict": "PASS"},
     {"file": ".fga/board-mockup-2026-12-09/1920-relations.png", "viewport": "1920x1080", "state": "relations", "sha256": "F36922F3301032AF2AF8CD11A42AFB20C44133E60126A67F456DE0694A417CA1", "opened": true, "verdict": "PASS"},
