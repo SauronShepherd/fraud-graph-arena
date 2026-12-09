@@ -25,4 +25,22 @@ describe("graph physics stepper", () => {
     expect(position?.x).toBeLessThanOrEqual(100);
     expect(Math.hypot(velocity?.x ?? 0, velocity?.y ?? 0)).toBeLessThanOrEqual(10);
   });
+
+  it("separates current movement from a stable offset to the original anchor", () => {
+    const result = stepGraphPhysics(
+      [node("A", 50, 50, 0, 0)],
+      [],
+      new Map(),
+      {
+        dt: 1 / 60,
+        anchorStrength: 0,
+        repulsionStrength: 0,
+        springStrength: 0,
+        bounds: { minX: 0, maxX: 100, minY: 0, maxY: 100 },
+      },
+    );
+    expect(result.maxOffset).toBeGreaterThan(0.5);
+    expect(result.maxDisplacement).toBe(0);
+    expect(result.movingIds.size).toBe(0);
+  });
 });

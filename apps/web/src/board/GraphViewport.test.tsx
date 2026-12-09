@@ -101,6 +101,7 @@ describe("GraphViewport", () => {
   it("renders directed relationships with an arrow marker", () => {
     const { container } = render(<GraphViewport graph={graph} />);
     expect(container.querySelector('line[marker-end="url(#graph-arrow)"]')).toBeTruthy();
+    expect(container.querySelector(".graph-edge-hit-target")).toBeTruthy();
   });
 
   it("keeps unknown node and relationship types visible through default tokens", () => {

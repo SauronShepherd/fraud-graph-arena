@@ -54,6 +54,25 @@ const familyColors: Record<string, string> = {
 const shortLabel = (label: string) =>
   label.length > 23 ? `${label.slice(0, 21)}…` : label;
 
+function trimEdgeToNodes(
+  source: { x: number; y: number },
+  target: { x: number; y: number },
+  sourceRadius: number,
+  targetRadius: number,
+) {
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const distance = Math.max(1, Math.hypot(dx, dy));
+  const ux = dx / distance;
+  const uy = dy / distance;
+  const startInset = Math.min(sourceRadius, Math.max(0, distance / 2 - 1));
+  const endInset = Math.min(targetRadius, Math.max(0, distance - startInset - 1));
+  return {
+    source: { x: source.x + ux * startInset, y: source.y + uy * startInset },
+    target: { x: target.x - ux * endInset, y: target.y - uy * endInset },
+  };
+}
+
 export function GraphViewport({
   graph,
   heading = "Investigation graph",
@@ -106,6 +125,7 @@ export function GraphViewport({
     x: number;
     y: number;
     original: { x: number; y: number };
+    moved: boolean;
   } | null>(null);
   const frame = useRef<number | null>(null);
   const canvasRef = useRef<SVGSVGElement | null>(null);
@@ -239,7 +259,10 @@ export function GraphViewport({
       setPositions(positionsRef.current);
       setVelocities(velocitiesRef.current);
       setMoving(new Set(result.movingIds));
-      if (result.maxSpeed > 0.45 || result.maxOffset > 0.5)
+      // A settled graph may legitimately remain away from its original anchor
+      // after collision separation. Only continue while it is still moving;
+      // using maxOffset here kept requestAnimationFrame alive forever.
+      if (result.maxSpeed > 0.45 || result.maxDisplacement > 0.05)
         frame.current = requestAnimationFrame(tick);
       else {
         frame.current = null;
@@ -382,7 +405,7 @@ export function GraphViewport({
     e.stopPropagation();
     if (e.button !== 0 || relateMode) return;
     const p = positions.get(id) ?? C;
-    drag.current = { id, x: e.clientX, y: e.clientY, original: p };
+    drag.current = { id, x: e.clientX, y: e.clientY, original: p, moved: false };
     e.currentTarget.setPointerCapture?.(e.pointerId);
     setDragId(id);
     selectNode(id);
@@ -391,6 +414,7 @@ export function GraphViewport({
   const onDragMove = (e: ReactPointerEvent<SVGSVGElement>) => {
     const d = drag.current;
     if (!d) return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 2) d.moved = true;
     const rect = e.currentTarget.getBoundingClientRect();
     const next = {
       x: Math.max(
@@ -418,7 +442,7 @@ export function GraphViewport({
       setAnchors((a) =>
         new Map(a).set(d.id, positions.get(d.id) ?? d.original),
       );
-    const moved = drag.current !== null;
+    const moved = d?.moved ?? false;
     drag.current = null;
     setDragId(null);
     if (moved) wake();
@@ -657,6 +681,11 @@ export function GraphViewport({
             const b =
               positions.get(edge.target_record_id) ??
               byId.get(edge.target_record_id)!.position;
+            const sourceNode = byId.get(edge.source_record_id);
+            const targetNode = byId.get(edge.target_record_id);
+            const sourceRadius = sourceNode && isHub(sourceNode) ? 35 : 22;
+            const targetRadius = targetNode && isHub(targetNode) ? 35 : 22;
+            const trimmed = trimEdgeToNodes(a, b, sourceRadius, targetRadius);
             const active =
               selected === edge.relationship_id ||
               hover === edge.relationship_id;
@@ -665,59 +694,69 @@ export function GraphViewport({
               (edge.source_record_id === selected ||
                 edge.target_record_id === selected);
             return (
-              <g
-                key={edge.relationship_id}
-                data-edge-id={edge.relationship_id}
-                className={`graph-edge graph-edge--confidence-${snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence ?? "medium"}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`${edge.relationship_type}, ${edge.relationship_id}`}
-                aria-pressed={active}
-                onMouseEnter={() => setHover(edge.relationship_id)}
-                onMouseLeave={() => setHover(null)}
-                onClick={() => selectEdge(edge.relationship_id)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    selectEdge(edge.relationship_id);
-                  }
-                }}
-              >
-                <line
-                  className="graph-edge-hit"
-                  x1={a.x}
-                  y1={a.y}
-                  x2={b.x}
-                  y2={b.y}
-                />
-                <line
-                  x1={a.x}
-                  y1={a.y}
-                  x2={b.x}
-                  y2={b.y}
-                  stroke={
-                    familyColors[edge.relationship_family] ??
-                    GRAPH_RELATIONSHIP_TOKENS.DEFAULT.stroke
-                  }
-                  strokeWidth={active ? 5 : 3}
-                  markerEnd={edge.directed ? "url(#graph-arrow)" : undefined}
-                  strokeDasharray={
-                    userAddedEdgeIds?.has(edge.relationship_id)
-                      ? "10 8"
-                      : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "low"
-                        ? "3 6"
-                        : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "medium"
-                          ? "8 5"
-                      : edge.relationship_family === "SHARED_ATTRIBUTE"
-                        ? "8 5"
-                        : undefined
-                  }
-                />
+              <g key={edge.relationship_id}>
+                <g
+                  data-edge-id={edge.relationship_id}
+                  className={`graph-edge graph-edge--confidence-${snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence ?? "medium"}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${edge.relationship_type}, ${edge.relationship_id}`}
+                  aria-pressed={active}
+                  onMouseEnter={() => setHover(edge.relationship_id)}
+                  onMouseLeave={() => setHover(null)}
+                  onClick={() => selectEdge(edge.relationship_id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      selectEdge(edge.relationship_id);
+                    }
+                  }}
+                >
+                  <circle
+                    className="graph-edge-hit-target"
+                    cx={(trimmed.source.x + trimmed.target.x) / 2}
+                    cy={(trimmed.source.y + trimmed.target.y) / 2}
+                    r="8"
+                    fill="transparent"
+                    style={{ pointerEvents: "all" }}
+                  />
+                  <line
+                    className="graph-edge-hit"
+                    x1={trimmed.source.x}
+                    y1={trimmed.source.y}
+                    x2={trimmed.target.x}
+                    y2={trimmed.target.y}
+                  />
+                  <line
+                    x1={trimmed.source.x}
+                    y1={trimmed.source.y}
+                    x2={trimmed.target.x}
+                    y2={trimmed.target.y}
+                    stroke={
+                      familyColors[edge.relationship_family] ??
+                      GRAPH_RELATIONSHIP_TOKENS.DEFAULT.stroke
+                    }
+                    strokeWidth={active ? 5 : 3}
+                    markerEnd={edge.directed ? "url(#graph-arrow)" : undefined}
+                    strokeDasharray={
+                      userAddedEdgeIds?.has(edge.relationship_id)
+                        ? "10 8"
+                        : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "low"
+                          ? "3 6"
+                          : snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence === "medium"
+                            ? "8 5"
+                            : edge.relationship_family === "SHARED_ATTRIBUTE"
+                              ? "8 5"
+                              : undefined
+                    }
+                  />
+                </g>
                 {active ? (
                   <text
                     className="graph-edge-label"
-                    x={(a.x + b.x) / 2}
-                    y={(a.y + b.y) / 2 - 10}
+                    pointerEvents="none"
+                    x={(trimmed.source.x + trimmed.target.x) / 2}
+                    y={(trimmed.source.y + trimmed.target.y) / 2 - 10}
                   >
                     {edge.relationship_type}
                   </text>

@@ -45,6 +45,9 @@ export type GraphPhysicsStep = {
   readonly velocities: ReadonlyMap<string, GraphPhysicsVelocity>;
   readonly movingIds: ReadonlySet<string>;
   readonly maxSpeed: number;
+  /** Largest position delta produced by this step. */
+  readonly maxDisplacement: number;
+  /** Largest distance from the node's original anchor, useful for diagnostics. */
   readonly maxOffset: number;
 };
 
@@ -113,6 +116,7 @@ export function stepGraphPhysics(
   const movingIds = new Set<string>();
   const frameDamping = Math.pow(damping, dt * 60);
   let maxSpeed = 0;
+  let maxDisplacement = 0;
   let maxOffset = 0;
   for (const node of nodes) {
     const previousVelocity = velocities.get(node.id) ?? { x: 0, y: 0 };
@@ -130,11 +134,15 @@ export function stepGraphPhysics(
     };
     const speed = Math.hypot(velocity.x, velocity.y);
     maxSpeed = Math.max(maxSpeed, speed);
+    maxDisplacement = Math.max(
+      maxDisplacement,
+      Math.hypot(position.x - node.position.x, position.y - node.position.y),
+    );
     maxOffset = Math.max(maxOffset, Math.hypot(position.x - node.anchor.x, position.y - node.anchor.y));
     if (speed > .5 || Math.hypot(position.x - node.position.x, position.y - node.position.y) > .05) movingIds.add(node.id);
     nextPositions.set(node.id, position);
     nextVelocities.set(node.id, velocity);
   }
 
-  return { positions: nextPositions, velocities: nextVelocities, movingIds, maxSpeed, maxOffset };
+  return { positions: nextPositions, velocities: nextVelocities, movingIds, maxSpeed, maxDisplacement, maxOffset };
 }
