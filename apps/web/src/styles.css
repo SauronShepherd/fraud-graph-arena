@@ -506,7 +506,7 @@ h2 { margin-top: .2rem; }
 .launch-gate__button:focus-visible { outline: 3px solid #e6bd6b; outline-offset: 8px; }
 .launch-gate__icon { display: block; width: min(70vw, 25rem); height: auto; filter: drop-shadow(0 0 1.8rem rgba(226, 173, 74, .22)); animation: launch-detective-breathe 3.8s ease-in-out infinite; }
 .launch-gate__title { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(226, 173, 74, .3); }
-.launch-gate__hint { color: #d9b46c; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; animation: launch-hint-pulse 2.2s ease-in-out infinite; }
+.launch-gate__hint { color: #e6bd6b; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; animation: launch-hint-pulse 2.2s ease-in-out infinite; }
 @keyframes launch-detective-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-.45rem) scale(1.015); } }
 @keyframes launch-hint-pulse { 0%, 100% { opacity: .58; } 50% { opacity: 1; } }
 .screen-transition-overlay { position: fixed; inset: 0; z-index: 1000; background: #050505; pointer-events: none; animation: screen-fade-in 500ms ease-out; }
