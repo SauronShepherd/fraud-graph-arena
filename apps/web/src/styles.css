@@ -363,23 +363,8 @@ h2 { margin-top: .2rem; }
 .typewriter-engine-strip { position: absolute; top: 11%; right: -15%; display: grid; gap: .38rem; width: 13%; color: #f0d7a2; font: 700 .52rem/1.05 ui-monospace, monospace; text-transform: uppercase; }
 .typewriter-engine { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .24rem; width: 100%; padding: .3rem .28rem; border: 1px solid rgba(240,215,162,.3); color: #f0d7a2; background: rgba(15,10,7,.76); cursor: pointer; font: inherit; text-align: left; white-space: nowrap; }
 .typewriter-engine__mark { position: relative; display: block; width: 1.65rem; height: 1.65rem; flex: 0 0 1.65rem; border: 1px solid currentColor; border-radius: .18rem; background: rgba(0,0,0,.24); box-shadow: inset 0 0 0 2px rgba(0,0,0,.18), 0 0 6px rgba(0,0,0,.25); }
-.typewriter-engine__mark i, .typewriter-engine__mark b, .typewriter-engine__mark em { position: absolute; display: block; font-style: normal; }
-.typewriter-engine__mark--graphframes i { top: .28rem; left: .28rem; width: .28rem; height: .28rem; border-radius: 50%; background: currentColor; box-shadow: .56rem .34rem 0 currentColor, .88rem -.12rem 0 currentColor, .74rem .8rem 0 currentColor; }
-.typewriter-engine__mark--graphframes b, .typewriter-engine__mark--graphframes b::before, .typewriter-engine__mark--graphframes b::after { width: .62rem; height: 1px; background: currentColor; transform-origin: left center; }
-.typewriter-engine__mark--graphframes b { top: .55rem; left: .5rem; transform: rotate(30deg); }
-.typewriter-engine__mark--graphframes b::before, .typewriter-engine__mark--graphframes b::after { content: ""; position: absolute; left: .1rem; top: .22rem; }
-.typewriter-engine__mark--graphframes b::before { transform: rotate(-48deg); }
-.typewriter-engine__mark--graphframes b::after { transform: rotate(80deg); }
-.typewriter-engine__mark--graphframes em { inset: .28rem; border: 1px solid currentColor; border-radius: 50%; opacity: .35; }
 .typewriter-engine__mark--zingg { border-radius: 50%; }
-.typewriter-engine__mark--zingg i { top: .31rem; left: .31rem; width: .8rem; height: .8rem; border: 2px solid currentColor; border-radius: 50%; }
-.typewriter-engine__mark--zingg b { top: .52rem; left: .52rem; width: .38rem; height: .38rem; border-radius: 50%; background: currentColor; box-shadow: .48rem .18rem 0 -.08rem currentColor; }
-.typewriter-engine__mark--zingg em { right: .2rem; bottom: .28rem; width: .42rem; height: 1px; background: currentColor; transform: rotate(-42deg); }
 .typewriter-engine__mark--genie { border-color: #b9302e; color: #d64239; background: linear-gradient(160deg, rgba(125,20,20,.36), rgba(20,5,4,.78)); }
-.typewriter-engine__mark--genie i { top: .25rem; left: .54rem; width: .5rem; height: .7rem; border: 1px solid currentColor; border-radius: 55% 45% 45% 55%; transform: rotate(18deg); }
-.typewriter-engine__mark--genie b { top: .93rem; left: .27rem; width: 1rem; height: .18rem; border-radius: 50%; background: currentColor; transform: rotate(-8deg); box-shadow: 0 0 6px currentColor; }
-.typewriter-engine__mark--genie em { top: .18rem; left: .92rem; width: .25rem; height: .25rem; border: 1px solid currentColor; border-radius: 50%; box-shadow: .16rem -.12rem 0 -.05rem currentColor; }
-.typewriter-engine__mark--genie::after { position: absolute; top: .08rem; left: .42rem; width: .8rem; height: .42rem; border-top: 1px solid currentColor; border-radius: 50%; content: ""; transform: rotate(16deg); }
 .typewriter-engine > span:not(.typewriter-engine__mark) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .typewriter-engine small { font-size: .72em; opacity: .8; }
 .typewriter-engine:hover, .typewriter-engine:focus-visible, .typewriter-engine.is-active { border-color: currentColor; box-shadow: 0 0 12px currentColor; outline: none; }
@@ -810,6 +795,7 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine-strip { top:14px; right:14px; width:230px; gap:7px; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine { min-height:48px; padding:8px; font-size:12px; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine__mark { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; font:800 12px ui-monospace,monospace; }
+.app-shell--investigation_board .board-typewriter-region .typewriter-engine__mark[data-brand-fallback="official-logo-missing"] { border:1px solid #d8bf8c; border-radius:50%; color:#d8bf8c; background:rgba(35,25,15,.24); box-shadow:none; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine strong { display:block; color:inherit; font-size:13px; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine small { display:block; font-size:12px; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-command-help { color:#4c3824; font-size:12px; }
