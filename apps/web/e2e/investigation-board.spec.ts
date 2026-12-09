@@ -5,9 +5,14 @@ import { assertNoScroll, openCase } from "./current-game";
 
 test.describe("integrated investigation board", () => {
   for (const viewport of [
+    { name: "desktop-wide", width: 1920, height: 1080 },
     { name: "wide", width: 1440, height: 900 },
+    { name: "desktop", width: 1366, height: 768 },
+    { name: "hd", width: 1280, height: 720 },
     { name: "laptop", width: 1024, height: 768 },
-    { name: "portrait", width: 420, height: 900 },
+    { name: "tablet-portrait", width: 768, height: 1024 },
+    { name: "phone", width: 390, height: 844 },
+    { name: "phone-small", width: 375, height: 812 },
   ]) {
     test(`${viewport.name} preserves the board contract`, async ({ page }) => {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
