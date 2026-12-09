@@ -52,7 +52,7 @@ const familyColors: Record<string, string> = {
   DIRECT_SOURCE: "#938c79",
 };
 const shortLabel = (label: string) =>
-  label.length > 23 ? `${label.slice(0, 21)}…` : label;
+  label.length > 15 ? `${label.slice(0, 13)}…` : label;
 
 function trimEdgeToNodes(
   source: { x: number; y: number },
@@ -629,6 +629,7 @@ export function GraphViewport({
         role="application"
         aria-label={`${visibleNodes.length} nodes in current graph view`}
         viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="none"
         onPointerDown={onPanDown}
         onPointerMove={(e) => {
           onPanMove(e);
@@ -779,7 +780,7 @@ export function GraphViewport({
             const hub = isHub(node);
             const r = hub ? 35 : active ? 31 : 22;
             const show =
-              visibleNodes.length <= 8 || active || hover === node.id || hub;
+              visibleNodes.length <= 20 || active || hover === node.id || hub;
             return (
               <g
                 key={node.id}
@@ -876,6 +877,12 @@ export function GraphViewport({
           })}
         </g>
       </svg>
+      {visibleEdges.length === 0 ? (
+        <div className="graph-empty-hint" role="status">
+          <strong>Aún no hay relaciones visibles.</strong>
+          <span>Pregunta al intérprete para revelar conexiones y construir el hilo del caso.</span>
+        </div>
+      ) : null}
       <div className="graph-inspector" aria-live="polite">
         <strong>
           {hoveredEdge?.relationship_type ??

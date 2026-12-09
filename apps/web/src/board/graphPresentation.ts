@@ -89,11 +89,14 @@ function initialPositions(graph: Graph): Map<string, { x: number; y: number }> {
   // ellipse, causing hundreds of nodes to overlap. Zoom and pan are the
   // intended way to inspect dense graphs; the initial projection must remain
   // legible and collision-free instead of pretending everything fits.
-  const columns = Math.max(1, Math.ceil(Math.sqrt(graph.nodes.length)));
-  const horizontalGap = 64;
-  const verticalGap = 64;
-  const originX = 28;
-  const originY = 28;
+  const count = graph.nodes.length;
+  const columns = Math.max(1, Math.ceil(Math.sqrt(count)));
+  const rows = Math.max(1, Math.ceil(count / columns));
+  const compact = count <= 20;
+  const horizontalGap = compact ? 150 : 96;
+  const verticalGap = compact ? 132 : 96;
+  const originX = compact ? 560 - ((columns - 1) * horizontalGap) / 2 : 80;
+  const originY = compact ? 310 - ((rows - 1) * verticalGap) / 2 : 80;
   graph.nodes.forEach((node, index) => {
     positions.set(node.record_id, {
       x: originX + (index % columns) * horizontalGap,

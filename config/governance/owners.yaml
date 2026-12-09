@@ -23,6 +23,7 @@ assignments:
   - {path: docs/governance/**, owner: architecture-governance, reviewer: security-assurance}
   - {path: docs/delivery/**, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/testing/**, owner: quality-engineering, reviewer: security-assurance}
+  - {path: docs/qa/**, owner: quality-engineering, reviewer: release-management}
   - {path: docs/*.md, owner: quality-engineering, reviewer: security-assurance}
   - {path: docs/audio/**, owner: delivery-governance, reviewer: architecture-governance}
   - {path: docs/iteration-01/**, owner: delivery-governance, reviewer: architecture-governance}
