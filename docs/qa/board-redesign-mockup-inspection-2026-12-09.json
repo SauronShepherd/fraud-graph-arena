@@ -1,0 +1,26 @@
+{
+  "mockup": "board-redesign-mockup-2026-12-09.html",
+  "status": "AWAITING_APPROVAL",
+  "production_changed": false,
+  "official_logo_assets_found": false,
+  "logo_policy": "No substitute logos added; production implementation must document official SVG sources and use neutral fallback slots until supplied.",
+  "screenshots": [
+    {"file": ".fga/board-mockup-2026-12-09/1920-empty.png", "viewport": "1920x1080", "state": "empty", "sha256": "69CD952F6C098A98EBC9D902D389BED82BDEC258B49B6E5C3B26E855EACFD571", "opened": true, "verdict": "PASS"},
+    {"file": ".fga/board-mockup-2026-12-09/1920-relations.png", "viewport": "1920x1080", "state": "relations", "sha256": "F36922F3301032AF2AF8CD11A42AFB20C44133E60126A67F456DE0694A417CA1", "opened": true, "verdict": "PASS"},
+    {"file": ".fga/board-mockup-2026-12-09/1920-selected.png", "viewport": "1920x1080", "state": "selected", "sha256": "CCC8B97BD20D63ED2D66B269CD157021A1200E50A6183BDA6337509D0A252D37", "opened": true, "verdict": "PASS"},
+    {"file": ".fga/board-mockup-2026-12-09/1366-empty.png", "viewport": "1366x768", "state": "empty", "sha256": "F680060C49D6F006AC1C0931E7E0EF83999CA50C5D084C624A4E04155E149A16", "opened": true, "verdict": "PASS"},
+    {"file": ".fga/board-mockup-2026-12-09/1366-relations.png", "viewport": "1366x768", "state": "relations", "sha256": "DCE3000B71C0151C8C611B8C3321EEAE33EE6855AB97AB7B1F63442F9C09A34E", "opened": true, "verdict": "PASS"},
+    {"file": ".fga/board-mockup-2026-12-09/1366-selected.png", "viewport": "1366x768", "state": "selected", "sha256": "BD6BE2E883989F7818C6CEA21E1613F934175F4032924BD1EDDF44803030B86D", "opened": true, "verdict": "PASS"}
+  ],
+  "observations": [
+    "Graph is the dominant surface with readable empty, populated and selected-node states.",
+    "Dossier is a readable briefing/action surface rather than a tiny third-column text block.",
+    "Typewriter remains a paper-and-ink surface and the three engine controls sit beside it.",
+    "The state-switcher is mockup-only test chrome and is not part of the production design."
+  ],
+  "approval_required_before": [
+    "Replacing the production board layout and styles",
+    "Adding official brand SVG assets or documented neutral fallbacks",
+    "Updating component and E2E contracts for the new board composition"
+  ]
+}
