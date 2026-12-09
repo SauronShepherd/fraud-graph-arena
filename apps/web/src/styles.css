@@ -806,6 +806,9 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-hud,
 .app-shell--investigation_board .board-graph-region,
 .app-shell--investigation_board .board-typewriter-region { box-sizing:border-box; }
+.app-shell--investigation_board .board-hud,
+.app-shell--investigation_board .board-graph-region,
+.app-shell--investigation_board .board-typewriter-region { min-width:0; }
 @media (max-width:1100px) {
   .app-shell--investigation_board .board-artboard { grid-template-rows:auto minmax(0,1fr) minmax(240px,32dvh) auto; padding:10px; gap:10px; }
   .app-shell--investigation_board .board-hud { grid-template-columns:18% 34% minmax(0,1fr); padding-right:184px; }
@@ -814,7 +817,7 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-graph-surface .graph-toolbar > span { display:none; }
 }
 @media (max-width:700px) {
-  .app-shell--investigation_board .board-artboard { grid-template-rows:290px 320px 220px 48px; overflow:auto; }
+  .app-shell--investigation_board .board-artboard { grid-template-columns:minmax(0,1fr); grid-template-rows:290px 320px 220px 48px; overflow:auto; }
   .app-shell--investigation_board .board-hud { grid-template-columns:1fr 1fr; padding:70px 8px 8px; }
   .app-shell--investigation_board .board-hud__path,.app-shell--investigation_board .board-hud__case { border-right:0; }
   .app-shell--investigation_board .board-hud__stats { grid-column:1 / -1; }
