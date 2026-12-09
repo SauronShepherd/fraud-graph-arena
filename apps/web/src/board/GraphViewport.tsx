@@ -877,7 +877,7 @@ export function GraphViewport({
           })}
         </g>
       </svg>
-      {visibleEdges.length === 0 ? (
+      {visibleEdges.length === 0 && visibleNodes.length === 0 ? (
         <div className="graph-empty-hint" role="status">
           <strong>Aún no hay relaciones visibles.</strong>
           <span>Pregunta al intérprete para revelar conexiones y construir el hilo del caso.</span>
