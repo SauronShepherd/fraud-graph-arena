@@ -884,3 +884,13 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .typewriter-size-controls button { font-size:12px; }
 .app-shell--investigation_board .typewriter-prompt button { font-size:13px; }
 .app-shell--investigation_board .board-typewriter-region .typewriter-engine strong { font-size:13px; }
+@media (min-width:701px) and (max-width:1100px) {
+  .app-shell--investigation_board .board-artboard { grid-template-rows:auto 500px minmax(240px,32dvh) auto; overflow:auto; }
+  .app-shell--investigation_board .board-graph-surface .graph-controls { top:110px; right:16px; width:min(48%,360px); max-width:none; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:230px 12px 90px; height:calc(100% - 320px); }
+  .app-shell--investigation_board .board-typewriter-region .typewriter-engine-strip { top:14px; right:14px; width:230px; grid-template-columns:1fr; gap:7px; }
+  .app-shell--investigation_board .board-typewriter-region .typewriter-engine { width:100%; min-width:0; grid-template-columns:auto 1fr auto; justify-items:initial; text-align:left; white-space:nowrap; }
+}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait) {
+  .app-shell--investigation_board .board-graph-surface .graph-controls { width:calc(100% - 32px); max-width:none; }
+}
