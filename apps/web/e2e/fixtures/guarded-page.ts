@@ -31,9 +31,23 @@ export const test = base.extend({
 
     await use(page);
 
-    const brokenImages = await page.evaluate(() => Array.from(document.images)
-      .filter((image) => !image.dataset.optionalAsset && image.complete && image.currentSrc && image.naturalWidth === 0)
-      .map((image) => image.currentSrc || image.src));
+    // A test may finish immediately after an awaited reload. Let that navigation
+    // settle before the guard reads the DOM; otherwise teardown races the page
+    // context and reports a false failure instead of the browser evidence.
+    await page.waitForLoadState("domcontentloaded").catch(() => undefined);
+    if (page.isClosed()) return;
+    let brokenImages: string[] = [];
+    try {
+      brokenImages = await page.evaluate(() => Array.from(document.images)
+        .filter((image) => !image.dataset.optionalAsset && image.complete && image.currentSrc && image.naturalWidth === 0)
+        .map((image) => image.currentSrc || image.src));
+    } catch (error) {
+      if (!/Execution context was destroyed|navigation/i.test(String(error)) || page.isClosed()) throw error;
+      await page.waitForLoadState("domcontentloaded").catch(() => undefined);
+      brokenImages = await page.evaluate(() => Array.from(document.images)
+        .filter((image) => !image.dataset.optionalAsset && image.complete && image.currentSrc && image.naturalWidth === 0)
+        .map((image) => image.currentSrc || image.src));
+    }
     for (const src of brokenImages) record("broken-image", src);
 
     if (failures.length > 0) {

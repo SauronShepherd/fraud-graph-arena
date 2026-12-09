@@ -10,6 +10,7 @@ import type { AudioManager } from "../narrative/audio";
 import { recordTranscriptOpen } from "../narrative/transcript";
 import { OptionalAudioCue } from "../narrative/OptionalAudioCue";
 import { PanelByPanelComic } from "../narrative/PanelByPanelComic";
+import { closureVariantForEnding } from "./closureVariant";
 
 interface ClosingNarrativeProps {
   pages: ComicPage[];
@@ -36,7 +37,7 @@ export function CaseResolutionPage() {
   if (problem) return <ProblemPanel problem={problem} onRetry={retry} />;
   if (!model) return <Loading message="Reading the final case receipt…" />;
   const sequence = model.closing?.sequence;
-  const closureVariant = model.submission.ending_code === "CLEAN_COLLAR" ? "EXCELLENT" : model.submission.ending_code === "THE_SCENT_WENT_COLD" || model.submission.ending_code === "CASE_CLOSED_KENNEL_WRECKED" ? "PARTIAL" : "FAILED";
+  const closureVariant = closureVariantForEnding(model.submission.ending_code);
   const closing = sequence ? sequence.variants?.[closureVariant] ?? sequence.pages : [];
   const catalogueName = model.closing?.case.path_id === "DETECTIVE_ACADEMY" ? "Academy catalogue" : "case catalogue";
   return <main className="resolution-shell" data-resolution-screen="public" data-reduced-sensory={audioPreferences.reducedSensory ? "true" : "false"} data-reduced-motion={sequence?.reduced_motion_behavior ?? "static"} aria-labelledby="resolution-title">
