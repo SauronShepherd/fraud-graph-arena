@@ -817,12 +817,12 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-graph-surface .graph-toolbar > span { display:none; }
 }
 @media (max-width:700px) {
-  .app-shell--investigation_board .board-artboard { grid-template-columns:minmax(0,1fr); grid-template-rows:290px 320px 220px 48px; overflow:auto; }
+  .app-shell--investigation_board .board-artboard { grid-template-columns:minmax(0,1fr); grid-template-rows:290px 470px 220px 48px; overflow:auto; }
   .app-shell--investigation_board .board-hud { grid-template-columns:1fr 1fr; padding:70px 8px 8px; }
   .app-shell--investigation_board .board-hud__path,.app-shell--investigation_board .board-hud__case { border-right:0; }
   .app-shell--investigation_board .board-hud__stats { grid-column:1 / -1; }
   .app-shell--investigation_board .board-radio { top:8px; right:8px; width:190px; }
-  .app-shell--investigation_board .board-graph-region { grid-template-columns:1fr; grid-template-rows:minmax(210px,1fr) minmax(100px,auto); overflow:visible; }
+  .app-shell--investigation_board .board-graph-region { grid-template-columns:1fr; grid-template-rows:minmax(360px,1fr) minmax(100px,auto); overflow:visible; }
   .app-shell--investigation_board .board-graph-surface .graph-controls { max-width:70%; }
   .app-shell--investigation_board .board-graph-dossier { min-height:100px; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-roll { right:0; bottom:94px; }
@@ -848,11 +848,12 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-graph-surface .graph-toolbar > div { grid-column:1 / -1; }
   .app-shell--investigation_board .board-graph-surface .graph-toolbar h2 { position:static; margin:0; color:#ffe0a0; font-size:18px; }
   .app-shell--investigation_board .board-graph-surface .graph-toolbar > button { margin:0; }
-  .app-shell--investigation_board .board-graph-surface .graph-controls { top:92px; right:auto; left:8px; width:calc(100vw - 32px); max-width:calc(100vw - 32px); }
+  .app-shell--investigation_board .board-graph-surface .graph-controls { top:110px; right:auto; left:8px; width:calc(100vw - 32px); max-width:calc(100vw - 32px); }
   .app-shell--investigation_board .board-graph-surface .graph-controls { gap:3px; padding:4px; }
   .app-shell--investigation_board .board-graph-surface .graph-controls button { padding:4px 6px; }
   .app-shell--investigation_board .board-graph-surface .graph-controls fieldset { gap:3px; padding:2px 4px; }
   .app-shell--investigation_board .board-graph-surface .graph-inspector { bottom:46px; min-height:26px; max-height:34px; padding:4px 6px; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:180px 12px 72px; height:calc(100% - 252px); }
   .app-shell--investigation_board .board-graph-surface .graph-legend { right:92px; bottom:4px; max-width:calc(100% - 104px); gap:4px 8px; padding:4px 6px; }
   .app-shell--investigation_board .board-graph-surface .graph-empty-hint { display:none; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-command-help { display:none; }
