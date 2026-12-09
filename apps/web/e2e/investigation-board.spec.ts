@@ -118,4 +118,21 @@ test.describe("integrated investigation board", () => {
     await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("19:00");
     await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("8");
   });
+
+  test("supports keyboard node selection and Escape-closing the investigation drawer on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openCase(page, 1, 1);
+    const node = page.locator(".graph-node").first();
+    await node.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".graph-context-panel")).toContainText("selected node");
+
+    const openButton = page.getByRole("button", { name: "File investigation" });
+    await openButton.click();
+    const drawer = page.getByRole("dialog", { name: "File the investigation" });
+    await expect(drawer).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(openButton).toBeFocused();
+  });
 });
