@@ -187,7 +187,7 @@ def test_tag_creation_refuses_unqualified_iteration(tmp_path: Path) -> None:
 def copy_repository(destination: Path) -> None:
     ignored = shutil.ignore_patterns(
         ".git", ".pytest_cache", "__pycache__", "*.pyc", "*.egg-info", ".venv",
-        "node_modules", "case-data", ".fga", "apps/web/public/assets", "dist",
+        "node_modules", "case-data", ".fga", "*.sqlite3", "*.sqlite3-*", "apps/web/public/assets", "dist",
         ".vite", "test-results", "playwright-report", "coverage",
     )
     shutil.copytree(ROOT, destination, ignore=ignored)
