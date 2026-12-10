@@ -664,7 +664,9 @@ class PlayerEngine {
       why: "Continue the run with human profile and timing.",
       message: "Playback started.",
     });
-    void this.pump().catch(() => {});
+    void this.pump().catch((error) => {
+      this.options.onFailure?.(error);
+    });
   }
 
   pause() {
@@ -887,17 +889,18 @@ async function main() {
     if (options.openPanel) openPanel(panelUrl);
   });
 
-  const shutdown = async () => {
+  const shutdown = async (exitCode = 0) => {
     if (shutdown.running) return;
     shutdown.running = true;
     server.close();
     for (const client of clients) client.end();
     await engine.close();
-    process.exit(0);
+    process.exit(exitCode);
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
   options.onComplete = options.exitOnComplete ? shutdown : null;
+  options.onFailure = options.exitOnComplete ? () => shutdown(1) : null;
   if (options.autoplay) engine.play();
 }
 
