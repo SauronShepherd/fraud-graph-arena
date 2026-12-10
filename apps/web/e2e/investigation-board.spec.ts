@@ -30,12 +30,16 @@ test.describe("integrated investigation board", () => {
       const radioBox = await page.locator(".board-radio").boundingBox();
       const dossierBox = await page.locator(".board-graph-dossier").boundingBox();
       const controlsBox = await page.locator(".board-graph-surface .graph-controls").boundingBox();
+      const dossierToggleBox = await page.getByRole("button", { name: "Hide dossier" }).boundingBox();
       expect(radioBox).not.toBeNull();
       expect(dossierBox).not.toBeNull();
       expect(controlsBox).not.toBeNull();
-      if (radioBox && dossierBox && controlsBox) {
+      expect(dossierToggleBox).not.toBeNull();
+      if (radioBox && dossierBox && controlsBox && dossierToggleBox) {
         const separated = radioBox.x + radioBox.width <= dossierBox.x || dossierBox.x + dossierBox.width <= radioBox.x || radioBox.y + radioBox.height <= dossierBox.y || dossierBox.y + dossierBox.height <= radioBox.y;
         expect(separated).toBe(true);
+        const toggleOverlapsControls = !(dossierToggleBox.x + dossierToggleBox.width <= controlsBox.x || controlsBox.x + controlsBox.width <= dossierToggleBox.x || dossierToggleBox.y + dossierToggleBox.height <= controlsBox.y || controlsBox.y + controlsBox.height <= dossierToggleBox.y);
+        expect(toggleOverlapsControls).toBe(false);
         expect(controlsBox.width).toBeGreaterThan(0);
         expect(controlsBox.height).toBeGreaterThan(0);
         expect(controlsBox.x + controlsBox.width).toBeLessThanOrEqual(viewport.width + 1);
