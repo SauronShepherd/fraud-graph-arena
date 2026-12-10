@@ -19,6 +19,9 @@ The migration and projection commands are deterministic:
 
 ```powershell
 python scripts/audio/migrate_audio_layout.py --dry-run
+
+# Apply the reviewed plan explicitly:
+python scripts/audio/migrate_audio_layout.py --apply
 python scripts/audio/build_song_catalog.py
 python -m tools.audio_tagger generate
 python scripts/audio/build_profile_projection.py
