@@ -252,13 +252,13 @@ h2 { margin-top: .2rem; }
 .panel-by-panel__stage { position: relative; min-height: 360px; overflow: hidden; background: #100d0a; }
 .panel-by-panel__stage img { display: block; width: 100%; height: 100%; max-height: 680px; object-fit: cover; }
 .panel-by-panel__bubbles { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.panel-by-panel__bubble { position: absolute; display: grid; gap: .15rem; align-content: center; padding: clamp(.45rem, 1.2vw, .9rem) clamp(.6rem, 1.5vw, 1.1rem); border: 2px solid #17110b; border-radius: 1.1rem; background: #fff8df; color: #17110b; box-shadow: .2rem .25rem 0 rgba(23,17,11,.75); font-family: "Trebuchet MS", sans-serif; font-size: clamp(.72rem, 1.25vw, 1.05rem); font-weight: 700; line-height: 1.18; text-align: left; transform: translate(-50%, -50%); }
+.panel-by-panel__bubble { position: absolute; display: grid; gap: .15rem; align-content: center; box-sizing: border-box; max-width: 78%; overflow-wrap: anywhere; padding: clamp(.45rem, 1.2vw, .9rem) clamp(.6rem, 1.5vw, 1.1rem); border: 2px solid #17110b; border-radius: 1.1rem; background: #fff8df; color: #17110b; box-shadow: .2rem .25rem 0 rgba(23,17,11,.75); font-family: "Trebuchet MS", sans-serif; font-size: clamp(.72rem, 1.25vw, 1.05rem); font-weight: 700; line-height: 1.18; text-align: left; }
 .panel-by-panel__bubble::after { position: absolute; left: var(--bubble-origin-x); top: var(--bubble-origin-y); width: .8rem; height: .8rem; content: ""; background: inherit; border-right: 2px solid #17110b; border-bottom: 2px solid #17110b; transform: translate(-50%, -50%) rotate(45deg); }
 .panel-by-panel__bubble-speaker { color: #7a3d25; font-size: .62em; letter-spacing: .08em; text-transform: uppercase; }
 .panel-by-panel__bubble--thought { border-radius: 50%; font-style: italic; }
 .panel-by-panel__bubble--thought::after { border-radius: 50%; transform: translate(-50%, -50%); }
 .panel-by-panel__bubble--caption { border-radius: .2rem; background: #f0d58b; font-family: Georgia, serif; text-transform: none; }
-.panel-by-panel__bubble--shout { border-color: #7a251c; background: #ffe2a8; border-radius: .25rem; transform: translate(-50%, -50%) rotate(-1deg); }
+.panel-by-panel__bubble--shout { border-color: #7a251c; background: #ffe2a8; border-radius: .25rem; transform: rotate(-1deg); }
 .panel-by-panel__stage[data-comic-sheet="true"] { aspect-ratio: 16 / 9; }
 .panel-by-panel__stage[data-comic-sheet="true"] img { position: absolute; inset: 0 auto auto 0; width: 200%; height: 300%; max-width: none; max-height: none; object-fit: fill; transform: translate(var(--sheet-offset-x), var(--sheet-offset-y)); transform-origin: top left; }
 .panel-by-panel__stage.effect-rain::after, .panel-by-panel__stage.effect-lamp-flicker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 0 42%, rgba(245,221,167,.11) 47%, transparent 52%); mix-blend-mode: screen; animation: panel-noir-shimmer 3.2s ease-in-out infinite; }
@@ -532,7 +532,7 @@ h2 { margin-top: .2rem; }
 }
 
 .graph-panel--ready { display: grid; grid-template-rows: auto auto 1fr auto; place-items: stretch; gap: .55rem; padding: .8rem; }
-.graph-toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; position: relative; z-index: 1; color: #d9b46c; }.graph-toolbar h2 { margin: 0; }.graph-toolbar span { font-size: .8rem; }
+.graph-toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; position: relative; z-index: 1; color: #d9b46c; }.graph-toolbar h2 { margin: 0; }.graph-toolbar span { font-size: .8rem; }.graph-toolbar__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; min-width: 0; }.graph-toolbar__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
 .graph-canvas { position: relative; z-index: 1; width: 100%; min-height: 230px; background: rgba(10,8,6,.45); touch-action: none; cursor: grab; }.graph-canvas:active { cursor: grabbing; }.graph-canvas g, .graph-canvas line { cursor: pointer; }.graph-inspector { position: relative; z-index: 1; padding: .65rem; border: 1px solid #77644b; background: rgba(25,20,15,.92); font-size: .85rem; }.graph-inspector span { display: block; color: #d9b46c; font: .72rem ui-monospace, monospace; }.graph-inspector p { margin: .2rem 0 0; }.graph-semantic { position: relative; z-index: 1; max-height: 110px; overflow: auto; margin: 0; padding-left: 1.2rem; font-size: .82rem; }.graph-semantic button { border: 0; color: #f1e7d0; background: none; cursor: pointer; text-align: left; }
 .graph-toolbar button { border: 1px solid #d9b46c; color: #f1e7d0; background: transparent; cursor: pointer; font-size: .75rem; padding: .25rem .45rem; }.graph-legend { display: flex; flex-wrap: wrap; gap: .45rem .8rem; position: relative; z-index: 1; font-size: .72rem; }.graph-legend span { display: inline-flex; align-items: center; gap: .25rem; }.legend-swatch, .legend-line { display: inline-block; width: .75rem; height: .75rem; border: 1px solid #d9b46c; }.legend-swatch--person { background: #8c5a45; border-radius: 50%; }.legend-swatch--organization { background: #496b68; border-radius: 50%; }.legend-line { width: 1.1rem; height: .15rem; background: #d9b46c; }
 .graph-controls, .graph-node-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; position: relative; z-index: 1; font-size: .72rem; }.graph-controls button, .graph-node-actions button { border: 1px solid #77644b; color: #f1e7d0; background: #211a14; cursor: pointer; padding: .25rem .4rem; }.graph-controls button[aria-pressed="true"] { border-color: #d9b46c; color: #fff1bd; }.graph-controls fieldset { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: .2rem .35rem; border: 1px solid #77644b; }.graph-controls legend { padding: 0 .2rem; color: #b6a384; }.graph-node-actions { max-height: 84px; overflow: auto; }.graph-node-actions span { display: inline-flex; gap: .2rem; align-items: center; }
@@ -582,7 +582,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-relate-status { flex: 1 1 100%; color: #f0cf83; font: 700 .5rem ui-monospace, monospace; }
 .board-graph-surface .graph-toolbar .graph-partial-status { display: none; }
 .board-graph-surface .graph-toolbar button { display: inline-block; margin-left: .25rem; padding: .2rem .3rem; border: 1px solid rgba(187,139,70,.5); color: #eacb8d; background: rgba(36,24,13,.85); cursor: pointer; font: 700 .48rem ui-monospace, monospace; }
-.board-graph-surface .graph-canvas { position: absolute; inset: 7% 0 15% 0; width: 100%; height: 78%; min-height: 0; border: 0; background: transparent; overflow: visible; }
+.board-graph-surface .graph-canvas { position: absolute; inset: 7% 0 15% 0; width: 100%; height: 78%; min-height: 0; border: 0; background: transparent; overflow: hidden; }
 .board-graph-surface .graph-background { cursor: grab; }
 .board-graph-surface .graph-rings circle { fill: none; stroke: rgba(165,112,45,.22); stroke-width: 1; stroke-dasharray: 2 7; }
 .board-graph-surface .graph-rings circle:last-child { stroke: none; }
@@ -635,6 +635,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-semantic, .board-graph-surface .graph-node-actions { display: none; }
 .board-graph-surface .graph-minimap { position: absolute; right: 1.8%; bottom: 1.5%; z-index: 4; width: 12%; height: 9%; border: 1px solid rgba(187,139,70,.4); background: rgba(5,7,6,.8); }
 .board-graph-surface .graph-minimap rect { fill: transparent; stroke: rgba(187,139,70,.5); }
+.board-graph-surface .graph-minimap__viewport { fill: rgba(240,189,83,.12); stroke: #f0bd53; stroke-width: 1.5; }
 .board-graph-surface .graph-minimap circle { fill: #6d8fa8; }
 .board-graph-surface .graph-minimap circle.is-selected { fill: #f0bd53; }
 .board-graph-dossier { position: absolute; top: 20%; right: .9%; bottom: 1.5%; z-index: 20; display: block; width: 28.5%; min-width: 0; overflow: hidden; border: 1px solid rgba(187,139,70,.5); color: #e7d5ad; background: rgba(6,8,7,.96); box-shadow: 0 0 20px rgba(0,0,0,.4); pointer-events: auto; }
@@ -773,7 +774,11 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-graph-region--dossier-collapsed { grid-template-columns:minmax(0,1fr); }
 .app-shell--investigation_board .board-graph-surface { position:relative; inset:auto; min-width:0; min-height:0; overflow:hidden; border:1px solid #8e6837; background:linear-gradient(145deg,#17110eec,#2b2119e8); }
 .app-shell--investigation_board .board-graph-surface > .graph-panel { position:absolute; inset:0; }
-.app-shell--investigation_board .board-graph-surface .graph-toolbar { top:16px; right:16px; left:16px; display:flex; align-items:flex-start; gap:12px; }
+.app-shell--investigation_board .board-graph-surface .graph-toolbar { top:16px; right:16px; left:16px; display:grid; grid-template-columns:minmax(190px,1.05fr) minmax(190px,1fr) minmax(220px,1.25fr); align-items:start; gap:12px; }
+.app-shell--investigation_board .board-graph-surface .graph-toolbar__title { min-width:0; }
+.app-shell--investigation_board .board-graph-surface .graph-toolbar__meta { align-content:start; gap:4px 10px; min-width:0; margin-top:7px; }
+.app-shell--investigation_board .board-graph-surface .graph-toolbar__meta > span { position:static; min-width:0; margin:0; font-size:13px; line-height:1.25; }
+.app-shell--investigation_board .board-graph-surface .graph-toolbar__actions { align-content:start; }
 .app-shell--investigation_board .board-graph-surface .graph-toolbar h2 { display:block; color:#ffe0a0; font:700 clamp(21px,2vw,32px)/1.1 Georgia,serif; letter-spacing:.02em; text-transform:none; }
 .app-shell--investigation_board .board-graph-surface .graph-toolbar .graph-eyebrow { display:block; font-size:12px; }
 .app-shell--investigation_board .board-graph-surface .graph-toolbar > span { position:static; margin:7px 0 0 auto; font-size:13px; }
@@ -781,14 +786,15 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-graph-surface .graph-controls { top:62px; right:16px; display:flex; flex-wrap:wrap; width:auto; max-width:48%; gap:6px; padding:8px; border-color:#8e6837; background:#120d0bec; }
 .app-shell--investigation_board .board-graph-surface .graph-controls button { min-width:34px; padding:7px 9px; font-size:12px; line-height:1.1; }
 .app-shell--investigation_board .board-graph-surface .graph-family-filters { display:none; }
-.app-shell--investigation_board .board-graph-surface .graph-canvas { inset:98px 12px 72px; width:calc(100% - 24px); height:calc(100% - 170px); min-height:0; }
+.app-shell--investigation_board .board-graph-surface .graph-canvas { inset:142px 12px 132px; width:calc(100% - 24px); height:calc(100% - 274px); min-height:0; }
 .app-shell--investigation_board .board-graph-surface .graph-node-label { fill:#fff0c1; font-size:12px; }
 .app-shell--investigation_board .board-graph-surface .graph-node-id { fill:#d7bd91; font-size:10px; }
-.app-shell--investigation_board .board-graph-surface .graph-inspector { right:16px; bottom:42px; left:16px; min-height:32px; max-height:52px; padding:8px 10px; font-size:13px; }
+.app-shell--investigation_board .board-graph-surface .graph-inspector { right:16px; bottom:84px; left:16px; min-height:32px; max-height:52px; padding:8px 10px; font-size:13px; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector span { font-size:12px; }
 .app-shell--investigation_board .board-graph-surface .graph-legend { right:auto; bottom:12px; left:16px; max-width:90%; gap:10px 18px; padding:7px 10px; border:1px solid #76562f; background:#17110ddd; font-size:12px; display:grid; }
 .app-shell--investigation_board .board-graph-surface .graph-legend__toggle { justify-self:start; padding:3px 7px; border:1px solid #8e6837; color:#ffe0a0; background:transparent; cursor:pointer; font:700 12px ui-monospace,monospace; }
 .app-shell--investigation_board .board-graph-surface .graph-legend__items { display:flex; flex-wrap:wrap; gap:10px 18px; }
+.app-shell--investigation_board .board-graph-surface .graph-legend__items:focus-visible { outline:2px solid #8dc8ff; outline-offset:3px; }
 .app-shell--investigation_board .board-graph-surface .graph-minimap { right:16px; bottom:12px; width:120px; height:62px; }
 .app-shell--investigation_board .graph-empty-hint { position:absolute; top:65%; left:50%; z-index:4; display:grid; gap:6px; width:min(520px,70%); transform:translate(-50%,-50%); color:#ffe2a2; text-align:center; font-size:16px; }
 .app-shell--investigation_board .graph-empty-hint span { color:#dfc79e; font-size:14px; }
@@ -869,9 +875,11 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-graph-surface .graph-controls { gap:3px; padding:4px; }
   .app-shell--investigation_board .board-graph-surface .graph-controls button { padding:4px 6px; }
   .app-shell--investigation_board .board-graph-surface .graph-controls fieldset { gap:3px; padding:2px 4px; }
-  .app-shell--investigation_board .board-graph-surface .graph-inspector { bottom:46px; min-height:26px; max-height:34px; padding:4px 6px; }
-  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:180px 12px 72px; height:calc(100% - 252px); }
-  .app-shell--investigation_board .board-graph-surface .graph-legend { right:92px; bottom:4px; max-width:calc(100% - 104px); gap:4px 8px; padding:4px 6px; }
+  .app-shell--investigation_board .board-graph-surface .graph-inspector { right:16px; bottom:60px; left:16px; min-height:26px; max-height:34px; padding:4px 6px; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:180px 12px 106px; height:calc(100% - 286px); }
+  .app-shell--investigation_board .board-graph-surface .graph-legend { right:144px; bottom:4px; left:16px; max-width:none; gap:4px 8px; padding:4px 6px; }
+  .app-shell--investigation_board .board-graph-surface .graph-legend__items { flex-wrap:nowrap; min-width:0; overflow-x:auto; gap:4px 12px; scrollbar-width:thin; }
+  .app-shell--investigation_board .board-graph-surface .graph-legend__items span { flex:0 0 auto; }
   .app-shell--investigation_board .board-graph-surface .graph-empty-hint { display:none; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-command-help { display:none; }
   .app-shell--investigation_board .board-hud__tools { justify-content:flex-start; padding-right:184px; }
@@ -904,7 +912,11 @@ h2 { margin-top: .2rem; }
 @media (min-width:701px) and (max-width:1100px) {
   .app-shell--investigation_board .board-artboard { grid-template-rows:auto 500px minmax(240px,32dvh) auto; overflow:auto; }
   .app-shell--investigation_board .board-graph-surface .graph-controls { top:110px; right:16px; width:min(48%,360px); max-width:none; }
-  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:170px 12px 90px; height:calc(100% - 260px); }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:170px 12px 132px; height:calc(100% - 302px); }
+  .app-shell--investigation_board .board-graph-surface .graph-inspector { bottom:84px; }
+  .app-shell--investigation_board .board-graph-surface .graph-legend { right:152px; max-width:none; }
+  .app-shell--investigation_board .board-graph-surface .graph-legend__items { flex-wrap:nowrap; min-width:0; overflow-x:auto; gap:4px 14px; scrollbar-width:thin; }
+  .app-shell--investigation_board .board-graph-surface .graph-legend__items span { flex:0 0 auto; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-engine-strip { top:14px; right:14px; width:230px; grid-template-columns:1fr; gap:7px; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-engine { width:100%; min-width:0; grid-template-columns:auto 1fr auto; justify-items:initial; text-align:left; white-space:nowrap; }
 }
@@ -914,7 +926,8 @@ h2 { margin-top: .2rem; }
 @media (min-width:1101px) and (max-width:1400px) {
   .app-shell--investigation_board .board-artboard { grid-template-rows:auto 480px minmax(200px,24dvh) auto; overflow:auto; }
   .app-shell--investigation_board .board-graph-surface .graph-controls { top:64px; right:16px; width:min(48%,360px); max-width:none; }
-  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:160px 12px 90px; height:calc(100% - 250px); }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:160px 12px 132px; height:calc(100% - 292px); }
+  .app-shell--investigation_board .board-graph-surface .graph-inspector { bottom:84px; }
 }
 @media (min-width:701px) and (max-width:1400px) {
   .app-shell--investigation_board .board-graph-region:not(.board-graph-region--dossier-collapsed) .board-dossier-toggle,

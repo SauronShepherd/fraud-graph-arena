@@ -12,6 +12,13 @@ export type GraphPresentationContext = {
   investigatedRecordIds?: readonly string[];
 };
 
+export type GraphPoint = { x: number; y: number };
+
+/** The SVG viewport is intentionally smaller than the deterministic graph world. */
+export const GRAPH_VIEWPORT = { width: 1120, height: 620 } as const;
+export const GRAPH_LAYOUT_GAP = 118;
+const GRAPH_LAYOUT_PADDING = 80;
+
 const hubTypes = new Set([
   "ORGANIZATION_RECORD",
   "ORG_RECORD",
@@ -82,28 +89,89 @@ function connectedComponents(graph: Graph): Map<string, string> {
   return clusters;
 }
 
-function initialPositions(graph: Graph): Map<string, { x: number; y: number }> {
-  const positions = new Map<string, { x: number; y: number }>();
-  // Keep a deterministic minimum spacing for every node. The previous
-  // component-orbit layout collapsed large components into the same small
-  // ellipse, causing hundreds of nodes to overlap. Zoom and pan are the
-  // intended way to inspect dense graphs; the initial projection must remain
-  // legible and collision-free instead of pretending everything fits.
-  const count = graph.nodes.length;
-  const columns = Math.max(1, Math.ceil(Math.sqrt(count)));
-  const rows = Math.max(1, Math.ceil(count / columns));
+function denseGridShape(count: number) {
+  const columns = Math.max(1, Math.ceil(Math.sqrt(Math.max(count, 1))));
+  return { columns, rows: Math.max(1, Math.ceil(Math.max(count, 1) / columns)) };
+}
+
+function radialMaxRadius(count: number): number {
+  if (count <= 1) return 0;
+  let remaining = count - 1;
+  let ring = 0;
+  let radius = 0;
+  while (remaining > 0) {
+    radius = 120 + ring * GRAPH_LAYOUT_GAP;
+    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / GRAPH_LAYOUT_GAP));
+    remaining -= capacity;
+    ring += 1;
+  }
+  return radius;
+}
+
+export function graphWorldBounds(count: number) {
+  const { columns, rows } = denseGridShape(count);
+  const gridWidth = (columns - 1) * GRAPH_LAYOUT_GAP + GRAPH_LAYOUT_PADDING * 2;
+  const gridHeight = (rows - 1) * GRAPH_LAYOUT_GAP + GRAPH_LAYOUT_PADDING * 2;
+  const radialDiameter = radialMaxRadius(count) * 2 + GRAPH_LAYOUT_PADDING * 2;
+  const width = Math.max(GRAPH_VIEWPORT.width, gridWidth, radialDiameter);
+  const height = Math.max(GRAPH_VIEWPORT.height, gridHeight, radialDiameter);
+  return {
+    minX: GRAPH_LAYOUT_PADDING / 2,
+    maxX: width - GRAPH_LAYOUT_PADDING / 2,
+    minY: GRAPH_LAYOUT_PADDING / 2,
+    maxY: height - GRAPH_LAYOUT_PADDING / 2,
+  };
+}
+
+export function graphGridPositions(ids: readonly string[]): Map<string, GraphPoint> {
+  const count = ids.length;
+  const { columns, rows } = denseGridShape(count);
   const compact = count <= 20;
-  const horizontalGap = compact ? 150 : 96;
-  const verticalGap = compact ? 132 : 96;
-  const originX = compact ? 560 - ((columns - 1) * horizontalGap) / 2 : 80;
-  const originY = compact ? 310 - ((rows - 1) * verticalGap) / 2 : 80;
-  graph.nodes.forEach((node, index) => {
-    positions.set(node.record_id, {
-      x: originX + (index % columns) * horizontalGap,
-      y: originY + Math.floor(index / columns) * verticalGap,
-    });
-  });
-  return positions;
+  const gap = compact ? 150 : GRAPH_LAYOUT_GAP;
+  const world = graphWorldBounds(count);
+  const contentWidth = (columns - 1) * gap;
+  const contentHeight = (rows - 1) * (compact ? 132 : GRAPH_LAYOUT_GAP);
+  const originX = compact
+    ? GRAPH_VIEWPORT.width / 2 - contentWidth / 2
+    : (world.minX + world.maxX - contentWidth) / 2;
+  const originY = compact
+    ? GRAPH_VIEWPORT.height / 2 - contentHeight / 2
+    : (world.minY + world.maxY - contentHeight) / 2;
+  return new Map(ids.map((id, index) => [id, {
+    x: originX + (index % columns) * gap,
+    y: originY + Math.floor(index / columns) * (compact ? 132 : GRAPH_LAYOUT_GAP),
+  }]));
+}
+
+export function graphRadialPositions(ids: readonly string[]): Map<string, GraphPoint> {
+  const world = graphWorldBounds(ids.length);
+  const center = { x: (world.minX + world.maxX) / 2, y: (world.minY + world.maxY) / 2 };
+  const positions: [string, GraphPoint][] = [];
+  if (ids.length > 0) positions.push([ids[0], center]);
+  let cursor = 1;
+  let ring = 0;
+  while (cursor < ids.length) {
+    const radius = 120 + ring * GRAPH_LAYOUT_GAP;
+    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / GRAPH_LAYOUT_GAP));
+    const count = Math.min(capacity, ids.length - cursor);
+    for (let index = 0; index < count; index += 1) {
+      const angle = ((index / count) * Math.PI * 2) - Math.PI / 2;
+      positions.push([ids[cursor], {
+        x: center.x + Math.cos(angle) * radius,
+        y: center.y + Math.sin(angle) * radius,
+      }]);
+      cursor += 1;
+    }
+    ring += 1;
+  }
+  return new Map(positions);
+}
+
+function initialPositions(graph: Graph): Map<string, GraphPoint> {
+  // Dense graphs live in a deterministic virtual world. They are never
+  // compressed into the viewport; pan and zoom are the intended inspection
+  // tools, while the semantic list remains the accessible fallback.
+  return graphGridPositions(graph.nodes.map((node) => node.record_id));
 }
 
 export function toGraphEngineSnapshot(

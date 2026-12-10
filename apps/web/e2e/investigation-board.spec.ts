@@ -31,10 +31,20 @@ test.describe("integrated investigation board", () => {
       const dossierBox = await page.locator(".board-graph-dossier").boundingBox();
       const controlsBox = await page.locator(".board-graph-surface .graph-controls").boundingBox();
       const dossierToggleBox = await page.getByRole("button", { name: "Hide dossier" }).boundingBox();
+      const canvasBox = await page.locator(".board-graph-surface .graph-canvas").boundingBox();
+      const inspectorBox = await page.locator(".board-graph-surface .graph-inspector").boundingBox();
+      const legendBox = await page.locator(".board-graph-surface .graph-legend").boundingBox();
+      const minimapBox = await page.locator(".board-graph-surface .graph-minimap").boundingBox();
       expect(radioBox).not.toBeNull();
       expect(dossierBox).not.toBeNull();
       expect(controlsBox).not.toBeNull();
       expect(dossierToggleBox).not.toBeNull();
+      expect(canvasBox).not.toBeNull();
+      expect(inspectorBox).not.toBeNull();
+      expect(legendBox).not.toBeNull();
+      expect(minimapBox).not.toBeNull();
+      const overlaps = (a: NonNullable<typeof canvasBox>, b: NonNullable<typeof canvasBox>) =>
+        a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
       if (radioBox && dossierBox && controlsBox && dossierToggleBox) {
         const separated = radioBox.x + radioBox.width <= dossierBox.x || dossierBox.x + dossierBox.width <= radioBox.x || radioBox.y + radioBox.height <= dossierBox.y || dossierBox.y + dossierBox.height <= radioBox.y;
         expect(separated).toBe(true);
@@ -44,6 +54,11 @@ test.describe("integrated investigation board", () => {
         expect(controlsBox.height).toBeGreaterThan(0);
         expect(controlsBox.x + controlsBox.width).toBeLessThanOrEqual(viewport.width + 1);
         expect(controlsBox.y + controlsBox.height).toBeLessThanOrEqual(viewport.height + 1);
+      }
+      if (canvasBox && inspectorBox && legendBox && minimapBox) {
+        expect(overlaps(canvasBox, inspectorBox)).toBe(false);
+        expect(overlaps(inspectorBox, legendBox)).toBe(false);
+        expect(overlaps(legendBox, minimapBox)).toBe(false);
       }
       await assertNoScroll(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -101,7 +116,7 @@ test.describe("integrated investigation board", () => {
     const graphCanvas = page.locator(".graph-canvas");
     await expect(graphCanvas).toBeVisible();
     await expect(page.locator(".graph-edge")).toHaveCount(0);
-    await expect(page.locator(".graph-toolbar")).toContainText("20 visible nodes · 0 visible relationships");
+    await expect(page.locator(".graph-toolbar")).toContainText("20 nodes · 0 rels");
     await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("20:00");
     await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("9");
 
@@ -112,7 +127,7 @@ test.describe("integrated investigation board", () => {
     // Playwright reports SVG <g> bounding boxes as hidden in this scaled canvas;
     // assert the rendered graph contract through the edge count and toolbar state.
     await expect(page.locator(".graph-edge")).not.toHaveCount(0, { timeout: 30_000 });
-    await expect(page.locator(".graph-toolbar")).not.toContainText("0 visible relationships");
+    await expect(page.locator(".graph-toolbar__meta")).not.toContainText("0 rels");
     await expect(page.locator(".board-hud__metric").filter({ hasText: "TIME REMAINING" })).toContainText("19:00");
     await expect(page.locator(".board-hud__metric").filter({ hasText: "FIELD FUNDS" })).toContainText("8");
 

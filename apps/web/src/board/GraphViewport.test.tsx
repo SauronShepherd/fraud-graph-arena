@@ -19,7 +19,7 @@ describe("GraphViewport", () => {
     const nodes = Array.from({ length: 100 }, (_, index) => ({ record_id: `N${index.toString().padStart(3, "0")}`, record_type: "PERSON_RECORD" as const, record_subtype: "", label: `Node ${index}`, source_system_id: "benchmark", provenance_ref: `r${index}`, safe_summary: "Published benchmark record." }));
     const edges = nodes.slice(1).map((node, index) => ({ relationship_id: `E${index.toString().padStart(3, "0")}`, source_record_id: nodes[index].record_id, target_record_id: node.record_id, relationship_family: "DIRECT_SOURCE", relationship_type: "LINKED", directed: true, provenance: `e${index}`, event_time: "", player_safe_summary: "Published benchmark relationship." }));
     render(<GraphViewport graph={{ projection_version: "1", nodes, edges, node_count: nodes.length, edge_count: edges.length }} />);
-    expect(screen.getByText("100 visible nodes · 99 visible relationships")).toBeVisible();
+    expect(screen.getByText("100 nodes · 99 rels")).toBeVisible();
     expect(screen.getByRole("application", { name: "100 nodes in current graph view" })).toBeVisible();
   });
 
@@ -30,23 +30,26 @@ describe("GraphViewport", () => {
     expect(container.querySelector(".graph-canvas--very-dense")).not.toBeNull();
     expect(container.querySelectorAll(".graph-node")).toHaveLength(300);
     expect(container.querySelectorAll(".graph-node-label[opacity=\"0\"]")).toHaveLength(300);
+    expect(screen.getByText("Virtual world · pan / zoom")).toBeVisible();
+    expect(container.querySelector("[data-testid=\"graph-minimap-viewport\"]")).not.toBeNull();
   });
 
   it("announces omitted graph content when the projection is partial", () => {
     render(<GraphViewport graph={{ ...graph, partial: true, omitted_node_count: 4, omitted_edge_count: 7 }} />);
-    expect(screen.getByRole("status")).toHaveTextContent("Partial view · 4 nodes and 7 relationships omitted");
+    expect(screen.getByRole("status")).toHaveTextContent("Partial · 4n · 7r omitted");
+    expect(screen.getByRole("status")).toHaveAttribute("aria-label", "Partial projection: 4 nodes and 7 relationships omitted");
   });
 
   it("supports zoom, layout, family filtering, and semantic selection", () => {
     const onNodeSelect = vi.fn();
     render(<GraphViewport graph={graph} onNodeSelect={onNodeSelect} />);
-    expect(screen.getByText("2 visible nodes · 1 visible relationships")).toBeVisible();
+    expect(screen.getByText("2 nodes · 1 rels")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
     fireEvent.click(screen.getByRole("button", { name: "Circle layout" }));
     fireEvent.click(screen.getByRole("button", { name: "DIRECT SOURCE" }));
-    expect(screen.getByText("2 visible nodes · 1 visible relationships")).toBeVisible();
+    expect(screen.getByText("2 nodes · 1 rels")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "DIRECT SOURCE" }));
-    expect(screen.getByText("2 visible nodes · 0 visible relationships")).toBeVisible();
+    expect(screen.getByText("2 nodes · 0 rels")).toBeVisible();
     fireEvent.click(screen.getByText("Semantic evidence list"));
     fireEvent.click(screen.getByRole("button", { name: /Puppy One \(P1\)/ }));
     expect(onNodeSelect).toHaveBeenCalledWith("P1");
@@ -79,7 +82,7 @@ describe("GraphViewport", () => {
   it("collapses and restores a node without changing the source graph", () => {
     const { container } = render(<GraphViewport graph={graph} />);
     fireEvent.click(screen.getByRole("button", { name: "Collapse Puppy One" }));
-    expect(screen.getByText("1 visible nodes · 0 visible relationships")).toBeVisible();
+    expect(screen.getByText("1 nodes · 0 rels")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Puppy One, P1" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Restore Puppy One" })).toBeVisible();
     expect(container.querySelectorAll(".graph-minimap circle")).toHaveLength(1);

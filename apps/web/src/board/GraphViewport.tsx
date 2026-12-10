@@ -8,7 +8,11 @@ import {
 import type { Graph } from "../api/contracts";
 import { stepGraphPhysics, type GraphPhysicsVelocity } from "../graph-engine";
 import {
+  GRAPH_VIEWPORT,
   graphEdgeIdealLength,
+  graphGridPositions,
+  graphRadialPositions,
+  graphWorldBounds,
   isHub,
   toGraphEngineSnapshot,
 } from "./graphPresentation";
@@ -34,9 +38,10 @@ export interface GraphViewProps {
   userAddedEdgeIds?: ReadonlySet<string>;
   onAddRelationship?(sourceId: string, targetId: string): void;
 }
-const W = 1120;
-const H = 620;
+const W = GRAPH_VIEWPORT.width;
+const H = GRAPH_VIEWPORT.height;
 const C = { x: W / 2, y: H / 2 };
+const MIN_ZOOM = 0.36;
 const EMPTY_IDS: readonly string[] = [];
 const meta = {
   UNINVESTIGATED: { color: "#255a82", stroke: "#72c5ff" },
@@ -53,6 +58,16 @@ const familyColors: Record<string, string> = {
 };
 const shortLabel = (label: string) =>
   label.length > 15 ? `${label.slice(0, 13)}…` : label;
+
+const centerPanForWorld = (count: number) => {
+  const bounds = graphWorldBounds(count);
+  return {
+    x: C.x - (bounds.minX + bounds.maxX) / 2,
+    y: C.y - (bounds.minY + bounds.maxY) / 2,
+  };
+};
+
+const defaultPanForGraph = () => ({ x: 0, y: 0 });
 
 function trimEdgeToNodes(
   source: { x: number; y: number },
@@ -113,7 +128,7 @@ export function GraphViewport({
   const [hover, setHover] = useState<string | null>(null);
   const [families, setFamilies] = useState<string[] | null>(null);
   const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [pan, setPan] = useState(() => defaultPanForGraph());
   const [collapsed, setCollapsed] = useState<string[]>([]);
   const [legendOpen, setLegendOpen] = useState(true);
   const [focus, setFocus] = useState(false);
@@ -193,6 +208,7 @@ export function GraphViewport({
   const titleId =
     instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
   const byId = new Map(snapshot.nodes.map((n) => [n.id, n]));
+  const worldBounds = useMemo(() => graphWorldBounds(snapshot.nodes.length), [snapshot.nodes.length]);
 
   const structureKey = `${snapshot.nodes.map((n) => n.id).join("|")}#${snapshot.edges.length}`;
   const snapshotRef = useRef(snapshot);
@@ -210,6 +226,8 @@ export function GraphViewport({
     setAnchors(anchorsRef.current);
     setVelocities(velocitiesRef.current);
     setPhysics(false);
+    setPan(defaultPanForGraph());
+    setZoom(1);
   }, [structureKey]);
   useEffect(() => {
     positionsRef.current = positions;
@@ -241,18 +259,14 @@ export function GraphViewport({
           snapshot.edges.find((x) => x.id === e.relationship_id)!,
         ),
       }));
+      const world = graphWorldBounds(snapshot.nodes.length);
       const result = stepGraphPhysics(nodes, edges, velocitiesRef.current, {
         dt: Math.min(0.032, Math.max(0.008, (now - last) / 1000)),
         anchorStrength: visibleNodes.length > 80 ? 0.28 : 1.35,
         repulsionRadius: visibleNodes.length > 80 ? 72 : 128,
         repulsionStrength: visibleNodes.length > 80 ? 2.4 : 0.38,
         springStrength: visibleNodes.length > 80 ? 0.08 : 0.42,
-        bounds: {
-          minX: 38,
-          maxX: Math.max(1082, Math.ceil(Math.sqrt(snapshot.nodes.length)) * 64 + 60),
-          minY: 38,
-          maxY: Math.max(582, Math.ceil(snapshot.nodes.length / Math.max(1, Math.ceil(Math.sqrt(snapshot.nodes.length)))) * 64 + 60),
-        },
+        bounds: { minX: world.minX, maxX: world.maxX, minY: world.minY, maxY: world.maxY },
       });
       last = now;
       positionsRef.current = new Map(result.positions);
@@ -338,7 +352,7 @@ export function GraphViewport({
     setLocal(null);
     onNodeSelect?.(null);
     onEdgeSelect?.(null);
-    setPan({ x: 0, y: 0 });
+    setPan(defaultPanForGraph());
     setZoom(1);
   };
   const fitToNodes = (ids: readonly string[]) => {
@@ -350,43 +364,27 @@ export function GraphViewport({
     const maxY = Math.max(...points.map((point) => point.y));
     const width = Math.max(120, maxX - minX + 100);
     const height = Math.max(100, maxY - minY + 100);
-    const nextZoom = Math.min(2.5, Math.max(0.6, Math.min((W - 80) / width, (H - 80) / height)));
+    const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, Math.min((W - 80) / width, (H - 80) / height)));
     setZoom(nextZoom);
     setPan({ x: (C.x - (minX + maxX) / 2) * nextZoom, y: (C.y - (minY + maxY) / 2) * nextZoom });
   };
   const applyRadialLayout = () => {
-    const next = new Map(
-      snapshot.nodes.map((node, index) => {
-        if (index === 0) return [node.id, { x: C.x, y: C.y }] as const;
-        const count = Math.max(snapshot.nodes.length - 1, 1);
-        const angle = ((index - 1) / count) * Math.PI * 2 - Math.PI / 2;
-        return [
-          node.id,
-          { x: C.x + Math.cos(angle) * 230, y: C.y + Math.sin(angle) * 170 },
-        ] as const;
-      }),
-    );
+    const next = graphRadialPositions(snapshot.nodes.map((node) => node.id));
     setPositions(next);
     setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
     setVelocities(new Map());
+    setPan(centerPanForWorld(snapshot.nodes.length));
+    setZoom(1);
     setLayout("RADIAL");
     wake();
   };
   const applyGridLayout = () => {
-    const columns = Math.max(1, Math.ceil(Math.sqrt(snapshot.nodes.length)));
-    const rows = Math.max(1, Math.ceil(snapshot.nodes.length / columns));
-    const cellWidth = 980 / columns;
-    const cellHeight = 500 / rows;
-    const next = new Map(
-      snapshot.nodes.map((node, index) => {
-        const column = index % columns;
-        const row = Math.floor(index / columns);
-        return [node.id, { x: 70 + cellWidth * (column + 0.5), y: 60 + cellHeight * (row + 0.5) }] as const;
-      }),
-    );
+    const next = graphGridPositions(snapshot.nodes.map((node) => node.id));
     setPositions(next);
     setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
     setVelocities(new Map());
+    setPan(defaultPanForGraph());
+    setZoom(1);
     setLayout("GRID");
     wake();
   };
@@ -419,17 +417,17 @@ export function GraphViewport({
     const rect = e.currentTarget.getBoundingClientRect();
     const next = {
       x: Math.max(
-        38,
+        worldBounds.minX,
         Math.min(
-          1082,
+          worldBounds.maxX,
           d.original.x +
             ((e.clientX - d.x) * W) / Math.max(rect.width, 1) / zoom,
         ),
       ),
       y: Math.max(
-        38,
+        worldBounds.minY,
         Math.min(
-          582,
+          worldBounds.maxY,
           d.original.y +
             ((e.clientY - d.y) * H) / Math.max(rect.height, 1) / zoom,
         ),
@@ -458,7 +456,7 @@ export function GraphViewport({
         x: ((event.clientX - rect.left) / Math.max(rect.width, 1)) * W,
         y: ((event.clientY - rect.top) / Math.max(rect.height, 1)) * H,
       };
-      const nextZoom = Math.min(2.5, Math.max(0.6, zoom + (event.deltaY < 0 ? 0.12 : -0.12)));
+      const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, zoom + (event.deltaY < 0 ? 0.12 : -0.12)));
       const world = {
         x: (cursor.x - pan.x - C.x * (1 - zoom)) / zoom,
         y: (cursor.y - pan.y - C.y * (1 - zoom)) / zoom,
@@ -482,48 +480,73 @@ export function GraphViewport({
   const hoveredEdge = hover
     ? graph.edges.find((edge) => edge.relationship_id === hover)
     : null;
+  const worldWidth = Math.max(1, worldBounds.maxX - worldBounds.minX);
+  const worldHeight = Math.max(1, worldBounds.maxY - worldBounds.minY);
+  const transformX = pan.x + C.x - C.x * zoom;
+  const transformY = pan.y + C.y - C.y * zoom;
+  const viewportMinX = -transformX / zoom;
+  const viewportMinY = -transformY / zoom;
+  const viewportWidth = W / zoom;
+  const viewportHeight = H / zoom;
+  const minimapX = (value: number) => 2 + ((value - worldBounds.minX) / worldWidth) * 166;
+  const minimapY = (value: number) => 3 + ((value - worldBounds.minY) / worldHeight) * 94;
+  const clampMinimapX = (value: number) => Math.max(2, Math.min(168, value));
+  const clampMinimapY = (value: number) => Math.max(3, Math.min(97, value));
+  const minimapViewportX = clampMinimapX(minimapX(viewportMinX));
+  const minimapViewportY = clampMinimapY(minimapY(viewportMinY));
+  const minimapViewportWidth = Math.max(1, Math.min(166, (viewportWidth / worldWidth) * 166));
+  const minimapViewportHeight = Math.max(1, Math.min(94, (viewportHeight / worldHeight) * 94));
   return (
     <section
       className="graph-panel graph-panel--ready"
       aria-labelledby={titleId}
     >
       <div className="graph-toolbar">
-        <div>
+        <div className="graph-toolbar__title">
           <span className="graph-eyebrow">FGA06 / PUBLISHED EVIDENCE</span>
           <h2 id={titleId}>{heading}</h2>
         </div>
-        <span aria-live="polite">
-          {visibleNodes.length} visible nodes · {visibleEdges.length} visible
-          relationships
-        </span>
-        {graph.partial ? (
-          <span role="status">
-            Partial view · {graph.omitted_node_count ?? 0} nodes and{" "}
-            {graph.omitted_edge_count ?? 0} relationships omitted
+        <div className="graph-toolbar__meta">
+          <span aria-live="polite">
+            {visibleNodes.length} nodes · {visibleEdges.length} rels
           </span>
-        ) : null}
-        {graphRelateStatus ? <span className="graph-relate-status" role="status">{graphRelateStatus}</span> : null}
-        <button
-          type="button"
-          onClick={() => fitToNodes(visibleNodes.map((node) => node.id))}
-        >
-          Fit graph
-        </button>
-        <button
-          type="button"
-          disabled={!selected}
-          onClick={() => {
-            if (selected) {
-              const ids = snapshot.edges.filter((edge) => edge.sourceId === selected || edge.targetId === selected).flatMap((edge) => [edge.sourceId, edge.targetId]);
-              fitToNodes([...new Set([selected, ...ids])]);
-            }
-          }}
-        >
-          Fit selection
-        </button>
-        <button type="button" onClick={reset}>
-          Reset view
-        </button>
+          {visibleNodes.length > 30 ? (
+            <span className="graph-world-status">Virtual world · pan / zoom</span>
+          ) : null}
+          {graph.partial ? (
+            <span
+              role="status"
+              aria-label={`Partial projection: ${graph.omitted_node_count ?? 0} nodes and ${graph.omitted_edge_count ?? 0} relationships omitted`}
+              title={`Partial projection: ${graph.omitted_node_count ?? 0} nodes and ${graph.omitted_edge_count ?? 0} relationships omitted`}
+            >
+              Partial · {graph.omitted_node_count ?? 0}n · {graph.omitted_edge_count ?? 0}r omitted
+            </span>
+          ) : null}
+          {graphRelateStatus ? <span className="graph-relate-status" role="status">{graphRelateStatus}</span> : null}
+        </div>
+        <div className="graph-toolbar__actions">
+          <button
+            type="button"
+            onClick={() => fitToNodes(visibleNodes.map((node) => node.id))}
+          >
+            Fit graph
+          </button>
+          <button
+            type="button"
+            disabled={!selected}
+            onClick={() => {
+              if (selected) {
+                const ids = snapshot.edges.filter((edge) => edge.sourceId === selected || edge.targetId === selected).flatMap((edge) => [edge.sourceId, edge.targetId]);
+                fitToNodes([...new Set([selected, ...ids])]);
+              }
+            }}
+          >
+            Fit selection
+          </button>
+          <button type="button" onClick={reset}>
+            Reset view
+          </button>
+        </div>
       </div>
       <div className="graph-controls" aria-label="Graph controls">
         <button
@@ -535,7 +558,7 @@ export function GraphViewport({
         </button>
         <button
           type="button"
-          onClick={() => setZoom((z) => Math.max(0.6, z - 0.12))}
+          onClick={() => setZoom((z) => Math.max(MIN_ZOOM, z - 0.12))}
           aria-label="Zoom out"
         >
           −
@@ -781,7 +804,8 @@ export function GraphViewport({
             const hub = isHub(node);
             const r = hub ? 35 : active ? 31 : 22;
             const show =
-              visibleNodes.length <= 20 || active || hover === node.id || hub;
+              visibleNodes.length <= 30 || active || hover === node.id;
+            const showId = visibleNodes.length <= 30 || active || hover === node.id;
             return (
               <g
                 key={node.id}
@@ -823,8 +847,8 @@ export function GraphViewport({
                             ? { x: -10, y: 0 }
                             : { x: 10, y: 0 };
                     const next = {
-                      x: Math.max(38, Math.min(1082, p.x + d.x)),
-                      y: Math.max(38, Math.min(582, p.y + d.y)),
+                      x: Math.max(worldBounds.minX, Math.min(worldBounds.maxX, p.x + d.x)),
+                      y: Math.max(worldBounds.minY, Math.min(worldBounds.maxY, p.y + d.y)),
                     };
                     setPositions((current) =>
                       new Map(current).set(node.id, next),
@@ -869,7 +893,7 @@ export function GraphViewport({
                 <text
                   className="graph-node-id"
                   y={r + 34}
-                  opacity={active ? 1 : 0.45}
+                  opacity={showId ? (active ? 1 : 0.7) : 0}
                 >
                   {node.id}
                 </text>
@@ -904,7 +928,11 @@ export function GraphViewport({
           Legend
         </button>
         {legendOpen ? (
-          <div className="graph-legend__items" aria-label="Graph visual legend">
+          <div
+            className="graph-legend__items"
+            aria-label="Graph visual legend"
+            tabIndex={0}
+          >
             <span>
               <i className="legend-swatch legend-swatch--fraud" />
               Fraud candidate
@@ -985,13 +1013,22 @@ export function GraphViewport({
         aria-label="Graph minimap"
       >
         <rect x="1" y="1" width="168" height="98" rx="4" />
+        <rect
+          className="graph-minimap__viewport"
+          data-testid="graph-minimap-viewport"
+          x={minimapViewportX}
+          y={minimapViewportY}
+          width={minimapViewportWidth}
+          height={minimapViewportHeight}
+          rx="2"
+        />
         {visibleNodes.map((node) => {
           const p = positions.get(node.id) ?? node.position;
           return (
             <circle
               key={node.id}
-              cx={(p.x / W) * 166 + 2}
-              cy={(p.y / H) * 94 + 3}
+              cx={clampMinimapX(minimapX(p.x))}
+              cy={clampMinimapY(minimapY(p.y))}
               r="2.5"
               className={selected === node.id ? "is-selected" : ""}
             />
