@@ -59,15 +59,24 @@ const familyColors: Record<string, string> = {
 const shortLabel = (label: string) =>
   label.length > 15 ? `${label.slice(0, 13)}…` : label;
 
-const centerPanForWorld = (count: number) => {
+const centerPanForWorld = (count: number, centerY = C.y) => {
   const bounds = graphWorldBounds(count);
   return {
     x: C.x - (bounds.minX + bounds.maxX) / 2,
-    y: C.y - (bounds.minY + bounds.maxY) / 2,
+    y: centerY - (bounds.minY + bounds.maxY) / 2,
   };
 };
 
-const defaultPanForGraph = () => ({ x: 0, y: 0 });
+const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
+  if (!points.length) return { x: 0, y: 0 };
+  const minX = Math.min(...points.map((point) => point.x));
+  const minY = Math.min(...points.map((point) => point.y));
+  const margin = 40;
+  return {
+    x: Math.min(0, margin - minX),
+    y: Math.min(0, margin - minY),
+  };
+};
 
 function trimEdgeToNodes(
   source: { x: number; y: number },
@@ -128,7 +137,7 @@ export function GraphViewport({
   const [hover, setHover] = useState<string | null>(null);
   const [families, setFamilies] = useState<string[] | null>(null);
   const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState(() => defaultPanForGraph());
+  const [pan, setPan] = useState(() => defaultPanForGraph([]));
   const [collapsed, setCollapsed] = useState<string[]>([]);
   const [legendOpen, setLegendOpen] = useState(true);
   const [focus, setFocus] = useState(false);
@@ -145,6 +154,7 @@ export function GraphViewport({
   } | null>(null);
   const frame = useRef<number | null>(null);
   const canvasRef = useRef<SVGSVGElement | null>(null);
+  const [canvasScaleY, setCanvasScaleY] = useState(1);
   const panStart = useRef<{
     x: number;
     y: number;
@@ -209,6 +219,27 @@ export function GraphViewport({
     instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
   const byId = new Map(snapshot.nodes.map((n) => [n.id, n]));
   const worldBounds = useMemo(() => graphWorldBounds(snapshot.nodes.length), [snapshot.nodes.length]);
+  const stretchY = canvasScaleY > 1.0001;
+  const renderScaleY = stretchY ? canvasScaleY : 1;
+  const logicalHeight = H / renderScaleY;
+  const viewportCenterY = logicalHeight / 2;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const updateScale = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const horizontalScale = rect.width / W;
+      const verticalScale = rect.height / H;
+      setCanvasScaleY(horizontalScale / Math.max(verticalScale, 0.0001));
+    };
+    updateScale();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
 
   const structureKey = `${snapshot.nodes.map((n) => n.id).join("|")}#${snapshot.edges.length}`;
   const snapshotRef = useRef(snapshot);
@@ -226,7 +257,7 @@ export function GraphViewport({
     setAnchors(anchorsRef.current);
     setVelocities(velocitiesRef.current);
     setPhysics(false);
-    setPan(defaultPanForGraph());
+    setPan(defaultPanForGraph(snapshotRef.current.nodes.map((node) => node.position)));
     setZoom(1);
   }, [structureKey]);
   useEffect(() => {
@@ -352,7 +383,7 @@ export function GraphViewport({
     setLocal(null);
     onNodeSelect?.(null);
     onEdgeSelect?.(null);
-    setPan(defaultPanForGraph());
+    setPan(defaultPanForGraph(snapshot.nodes.map((node) => node.position)));
     setZoom(1);
   };
   const fitToNodes = (ids: readonly string[]) => {
@@ -364,16 +395,17 @@ export function GraphViewport({
     const maxY = Math.max(...points.map((point) => point.y));
     const width = Math.max(120, maxX - minX + 100);
     const height = Math.max(100, maxY - minY + 100);
-    const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, Math.min((W - 80) / width, (H - 80) / height)));
+    const visibleHeight = logicalHeight;
+    const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, Math.min((W - 80) / width, Math.max(120, visibleHeight - 80) / height)));
     setZoom(nextZoom);
-    setPan({ x: (C.x - (minX + maxX) / 2) * nextZoom, y: (C.y - (minY + maxY) / 2) * nextZoom });
+    setPan({ x: (C.x - (minX + maxX) / 2) * nextZoom, y: (viewportCenterY - (minY + maxY) / 2) * nextZoom });
   };
   const applyRadialLayout = () => {
     const next = graphRadialPositions(snapshot.nodes.map((node) => node.id));
     setPositions(next);
     setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
     setVelocities(new Map());
-    setPan(centerPanForWorld(snapshot.nodes.length));
+    setPan(centerPanForWorld(snapshot.nodes.length, viewportCenterY));
     setZoom(1);
     setLayout("RADIAL");
     wake();
@@ -383,7 +415,7 @@ export function GraphViewport({
     setPositions(next);
     setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
     setVelocities(new Map());
-    setPan(defaultPanForGraph());
+    setPan(defaultPanForGraph(Array.from(next.values())));
     setZoom(1);
     setLayout("GRID");
     wake();
@@ -395,7 +427,13 @@ export function GraphViewport({
   };
   const onPanMove = (e: ReactPointerEvent<SVGSVGElement>) => {
     const p = panStart.current;
-    if (p) setPan({ x: p.x + e.clientX - p.sx, y: p.y + e.clientY - p.sy });
+    if (!p) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const screenScale = rect.width / W;
+    setPan({
+      x: p.x + (e.clientX - p.sx) / Math.max(screenScale, 0.0001),
+      y: p.y + (e.clientY - p.sy) / Math.max(screenScale, 0.0001),
+    });
   };
   const onPanUp = () => {
     panStart.current = null;
@@ -415,13 +453,14 @@ export function GraphViewport({
     if (!d) return;
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 2) d.moved = true;
     const rect = e.currentTarget.getBoundingClientRect();
+    const screenScale = rect.width / W;
     const next = {
       x: Math.max(
         worldBounds.minX,
         Math.min(
           worldBounds.maxX,
           d.original.x +
-            ((e.clientX - d.x) * W) / Math.max(rect.width, 1) / zoom,
+            (e.clientX - d.x) / Math.max(screenScale, 0.0001) / zoom,
         ),
       ),
       y: Math.max(
@@ -429,7 +468,7 @@ export function GraphViewport({
         Math.min(
           worldBounds.maxY,
           d.original.y +
-            ((e.clientY - d.y) * H) / Math.max(rect.height, 1) / zoom,
+            (e.clientY - d.y) / Math.max(screenScale, 0.0001) / zoom,
         ),
       ),
     };
@@ -452,24 +491,28 @@ export function GraphViewport({
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
       const rect = canvas.getBoundingClientRect();
-      const cursor = {
+      const rawCursor = {
         x: ((event.clientX - rect.left) / Math.max(rect.width, 1)) * W,
         y: ((event.clientY - rect.top) / Math.max(rect.height, 1)) * H,
+      };
+      const cursor = {
+        x: rawCursor.x,
+        y: rawCursor.y / renderScaleY,
       };
       const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, zoom + (event.deltaY < 0 ? 0.12 : -0.12)));
       const world = {
         x: (cursor.x - pan.x - C.x * (1 - zoom)) / zoom,
-        y: (cursor.y - pan.y - C.y * (1 - zoom)) / zoom,
+        y: (cursor.y - pan.y - viewportCenterY * (1 - zoom)) / zoom,
       };
       setPan({
         x: cursor.x - C.x * (1 - nextZoom) - world.x * nextZoom,
-        y: cursor.y - C.y * (1 - nextZoom) - world.y * nextZoom,
+        y: cursor.y - viewportCenterY * (1 - nextZoom) - world.y * nextZoom,
       });
       setZoom(nextZoom);
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
     return () => canvas.removeEventListener("wheel", onWheel);
-  }, [pan, zoom]);
+  }, [pan, renderScaleY, viewportCenterY, zoom]);
   if (!graph.nodes.length)
     return (
       <section className="graph-panel" aria-labelledby={titleId}>
@@ -483,11 +526,11 @@ export function GraphViewport({
   const worldWidth = Math.max(1, worldBounds.maxX - worldBounds.minX);
   const worldHeight = Math.max(1, worldBounds.maxY - worldBounds.minY);
   const transformX = pan.x + C.x - C.x * zoom;
-  const transformY = pan.y + C.y - C.y * zoom;
+  const transformY = pan.y + viewportCenterY - viewportCenterY * zoom;
   const viewportMinX = -transformX / zoom;
   const viewportMinY = -transformY / zoom;
   const viewportWidth = W / zoom;
-  const viewportHeight = H / zoom;
+  const viewportHeight = logicalHeight / zoom;
   const minimapX = (value: number) => 2 + ((value - worldBounds.minX) / worldWidth) * 166;
   const minimapY = (value: number) => 3 + ((value - worldBounds.minY) / worldHeight) * 94;
   const clampMinimapX = (value: number) => Math.max(2, Math.min(168, value));
@@ -653,7 +696,7 @@ export function GraphViewport({
         role="application"
         aria-label={`${visibleNodes.length} nodes in current graph view`}
         viewBox={`0 0 ${W} ${H}`}
-        preserveAspectRatio="none"
+        preserveAspectRatio={stretchY ? "none" : "xMidYMid meet"}
         onPointerDown={onPanDown}
         onPointerMove={(e) => {
           onPanMove(e);
@@ -689,16 +732,17 @@ export function GraphViewport({
           fill="#050706"
           opacity=".98"
         />
-        <g className="graph-rings" aria-hidden="true">
-          <circle cx={C.x} cy={C.y} r="95" />
-          <circle cx={C.x} cy={C.y} r="190" />
-          <circle cx={C.x} cy={C.y} r="285" />
-          <circle cx={C.x} cy={C.y} r="380" />
-        </g>
-        <g
-          data-testid="graph-transform"
-          transform={`translate(${pan.x + C.x - C.x * zoom} ${pan.y + C.y - C.y * zoom}) scale(${zoom})`}
-        >
+        <g transform={`scale(1 ${renderScaleY})`}>
+          <g className="graph-rings" aria-hidden="true">
+            <circle cx={C.x} cy={viewportCenterY} r="95" />
+            <circle cx={C.x} cy={viewportCenterY} r="190" />
+            <circle cx={C.x} cy={viewportCenterY} r="285" />
+            <circle cx={C.x} cy={viewportCenterY} r="380" />
+          </g>
+          <g
+            data-testid="graph-transform"
+            transform={`translate(${pan.x + C.x - C.x * zoom} ${pan.y + viewportCenterY - viewportCenterY * zoom}) scale(${zoom})`}
+          >
           {visibleEdges.map((edge) => {
             const a =
               positions.get(edge.source_record_id) ??
@@ -900,6 +944,7 @@ export function GraphViewport({
               </g>
             );
           })}
+          </g>
         </g>
       </svg>
       {visibleEdges.length === 0 && visibleNodes.length === 0 ? (

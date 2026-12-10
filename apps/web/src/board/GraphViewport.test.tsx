@@ -32,6 +32,7 @@ describe("GraphViewport", () => {
     expect(container.querySelectorAll(".graph-node-label[opacity=\"0\"]")).toHaveLength(300);
     expect(screen.getByText("Virtual world · pan / zoom")).toBeVisible();
     expect(container.querySelector("[data-testid=\"graph-minimap-viewport\"]")).not.toBeNull();
+    expect(container.querySelector(".graph-canvas")).toHaveAttribute("preserveAspectRatio", "xMidYMid meet");
   });
 
   it("announces omitted graph content when the projection is partial", () => {
