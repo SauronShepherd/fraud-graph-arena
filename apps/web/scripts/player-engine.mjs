@@ -26,6 +26,7 @@ const SPEEDS = {
   normal: 1,
   fast: 0.65,
 };
+const MAX_SCREENSHOTS = 10;
 
 const PATH_TARGETS = {
   academy: "button.selection-hotspot--detective-academy",
@@ -190,7 +191,7 @@ function caseSteps(caseDefinition) {
     { action: "click", target: "case_" + caseDefinition.caseIndex, caseId: caseDefinition.id, why: "Open the selected case file through the UI." },
     { action: "wait_for", target: "text:Press Escape to skip the comic.", caseId: caseDefinition.id, why: "Wait for the opening comic to be ready." },
     { action: "observe", ms: 900, caseId: caseDefinition.id, why: "Read the first panel before advancing its transcript." },
-    { action: "play_comic", caseId: caseDefinition.id, why: "Inspect each embedded comic vignette as artwork and advance panel by panel until the board opens; no dialogue overlay should appear." },
+    { action: "play_comic", caseId: caseDefinition.id, why: "Inspect each comic vignette and confirm its authored speech bubbles remain visible while advancing panel by panel until the board opens." },
     { action: "wait_for", target: "board", timeout: 30000, caseId: caseDefinition.id, why: "Confirm that the board appears after the comic." },
     { action: "assert_visible", target: "graph", caseId: caseDefinition.id, why: "Check that the central graph is available." },
     { action: "assert_visible", target: "css:.board-graph-dossier", caseId: caseDefinition.id, why: "Check that the graph dossier is persistent on the same board." },
@@ -254,6 +255,7 @@ class PlayerEngine {
     this.random = createRandom(options.seed);
     const captureCandidates = this.steps
       .map((step, index) => ({ step, index }))
+      .filter(({ step }) => step.action !== "mark" && step.action !== "open")
       .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""} ${step.why || ""}`));
     for (let i = captureCandidates.length - 1; i > 0; i -= 1) {
       const j = Math.floor(this.random() * (i + 1));
@@ -294,6 +296,11 @@ class PlayerEngine {
         lastScreenshot: this.lastScreenshot,
         videoPath: this.videoPath,
         videoFinalized: Boolean(this.videoPath),
+      },
+      capturePlan: {
+        seed: this.options.seed,
+        maxScreenshots: MAX_SCREENSHOTS,
+        selectedStepIndexes: [...this.captureStepIndexes].sort((left, right) => left - right),
       },
       events: this.events.slice(-500),
     };
@@ -355,9 +362,19 @@ class PlayerEngine {
       phase: "engine",
       status: "ready",
       action: "launch_chrome",
+      scenario: this.scenario.name || "unnamed",
+      profile: this.options.profile,
+      speed: this.options.speed,
+      seed: this.options.seed,
+      caseIds: this.selectedCaseIds,
       target: this.options.baseUrl,
       why: "Open visible Chrome with an isolated profile so the run is reproducible.",
       message: "Chrome is ready; the engine is paused until Play or Step is pressed.",
+      capturePlan: {
+        seed: this.options.seed,
+        maxScreenshots: MAX_SCREENSHOTS,
+        selectedStepIndexes: [...this.captureStepIndexes].sort((left, right) => left - right),
+      },
     });
   }
 
@@ -498,15 +515,27 @@ class PlayerEngine {
       return;
     }
     if (action === "play_comic") {
+      let checkedBubbleCount = 0;
       for (let attempt = 0; attempt < 80; attempt += 1) {
         const state = await this.page.evaluate(() => {
-          if (document.querySelector("main.board-shell")) return "board";
+          if (document.querySelector("main.board-shell")) return { state: "board", bubbleCount: 0 };
           const stage = document.querySelector(".panel-by-panel__stage");
-          if (!stage) return "done";
+          if (!stage) return { state: "done", bubbleCount: 0 };
+          const bubbleCount = [...document.querySelectorAll(".panel-by-panel__bubble")].filter((bubble) => {
+            const rect = bubble.getBoundingClientRect();
+            const style = window.getComputedStyle(bubble);
+            return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden";
+          }).length;
+          if (!bubbleCount) return { state: "missing-bubbles", bubbleCount: 0 };
           stage.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-          return "clicked";
+          return { state: "clicked", bubbleCount };
         });
-        if (state !== "clicked") break;
+        if (state.state === "missing-bubbles") throw new Error("Comic vignette has no visible authored speech bubble.");
+        checkedBubbleCount += state.bubbleCount;
+        if (state.state !== "clicked") {
+          if (state.state === "board" && checkedBubbleCount === 0) throw new Error("Opening comic reached the board without exposing a visible authored speech bubble.");
+          break;
+        }
         await this.page.waitForTimeout(Math.max(220, Math.round(420 * SPEEDS[this.options.speed])));
       }
       return;
@@ -613,7 +642,7 @@ class PlayerEngine {
       await this.humanDelay("before");
       const outcome = await this.executeAction(step);
       await this.humanDelay("after");
-      const screenshot = this.options.screenshots && this.screenshotCount < 10 && this.captureStepIndexes.has(this.index)
+      const screenshot = this.options.screenshots && this.screenshotCount < MAX_SCREENSHOTS && this.captureStepIndexes.has(this.index)
         ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0"))
         : null;
       this.publish({
