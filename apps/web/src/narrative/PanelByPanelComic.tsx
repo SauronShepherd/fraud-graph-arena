@@ -52,6 +52,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     url: AUDIO_SOURCES[sequence.kind === "OPENING" ? "radio-case-open" : "radio-case-close"],
   } : undefined;
   const audioEnabled = !audioPreferences.muted && !audioPreferences.reducedSensory && audioPreferences.master > 0;
+  const visibleBubbles = (timeline?.bubbles ?? []).filter((bubble) => immersive || (elapsed >= bubble.appear_ms && elapsed <= bubble.appear_ms + bubble.visible_ms));
   useEffect(() => manager.subscribe((event) => {
     if (event.type === "PREFERENCES_CHANGED" || event.type === "MUTE_CHANGED") setAudioPreferences(manager.snapshot());
   }), [manager]);
@@ -166,6 +167,18 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" onClick={immersive ? advanceOrReveal : undefined}>
     <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} style={{ "--sheet-offset-x": `${sheetColumn * -50}%`, "--sheet-offset-y": `${sheetRow * -sheetRowHeight}%` } as CSSProperties} key={page.id}>
       {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img data-optional-asset="true" src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
+      {visibleBubbles.length > 0 ? <div className="panel-by-panel__bubbles" aria-label="Comic dialogue">
+        {visibleBubbles.map((bubble) => <div
+          className={`panel-by-panel__bubble panel-by-panel__bubble--${bubble.style}`}
+          key={bubble.id}
+          role="note"
+          aria-label={`${bubble.speaker}: ${bubble.text}`}
+          style={{ left: `${bubble.position.x}%`, top: `${bubble.position.y}%`, width: `${bubble.position.w}%`, minHeight: `${bubble.position.h}%`, "--bubble-origin-x": `${bubble.origin.x}%`, "--bubble-origin-y": `${bubble.origin.y}%` } as CSSProperties}
+        >
+          <span className="panel-by-panel__bubble-speaker">{bubble.speaker}</span>
+          <span>{bubble.text}</span>
+        </div>)}
+      </div> : null}
     </div>
     {immersive ? <p className="sr-only" role="status" aria-live="polite">Vignette {index + 1} of {pages.length}. Press any key or click to continue. Press Escape to skip the comic.</p> : <>
       <div className="panel-by-panel__toolbar">

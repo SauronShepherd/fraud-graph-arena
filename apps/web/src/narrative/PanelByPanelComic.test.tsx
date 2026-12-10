@@ -93,28 +93,28 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText(/Transcript for one/)).toBeInTheDocument();
   });
 
-  it("renders the comic artwork without dialogue overlays", () => {
+  it("renders comic dialogue bubbles over the artwork", () => {
     render(<PanelByPanelComic pages={[page("one", "/one.png")]} sequence={sequence(false)} />);
 
-    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
-    expect(screen.queryByText("Then read the links.")).not.toBeInTheDocument();
-    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
+    expect(screen.getByText("A bounded question.")).toBeInTheDocument();
+    expect(screen.getByText("Then read the links.")).toBeInTheDocument();
+    expect(document.querySelectorAll(".panel-by-panel__bubble")).toHaveLength(2);
   });
 
-  it("never adds an HTML dialogue layer over the artwork", () => {
+  it("preserves bubble semantics for embedded dialogue metadata", () => {
     const embedded = page("embedded", "/embedded.png");
     render(<PanelByPanelComic pages={[embedded]} sequence={sequence(false)} />);
 
-    expect(screen.queryByText("A bounded question.")).not.toBeInTheDocument();
-    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
+    expect(screen.getByRole("note", { name: /DETECTIVE: A bounded question/i })).toBeInTheDocument();
+    expect(screen.getByRole("note", { name: /PARTNER: Then read the links/i })).toBeInTheDocument();
   });
 
-  it("keeps the artwork as the only visual dialogue source", () => {
+  it("keeps bubbles visible when artwork is textless", () => {
     const textless = page("textless", "/textless.png");
     render(<PanelByPanelComic pages={[textless]} sequence={sequence(false)} />);
 
     expect(screen.getByRole("img", { name: "Alt for textless" })).toBeInTheDocument();
-    expect(document.querySelector(".panel-by-panel__bubbles")).not.toBeInTheDocument();
+    expect(screen.getByText("A bounded question.")).toBeInTheDocument();
   });
 
   it("turns portrait comic sheets into navigable vignettes", () => {

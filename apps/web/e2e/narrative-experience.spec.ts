@@ -11,6 +11,8 @@ test("the opening comic advances one complete vignette per input", async ({ page
   const status = comic.locator("p[role=\"status\"]");
   await expect(comic).toBeVisible();
   await expect(status).toContainText("Vignette 1 of");
+  await expect(comic.locator(".panel-by-panel__bubbles")).toBeVisible();
+  await expect(comic.locator(".panel-by-panel__bubble").first()).toBeVisible();
 
   await comic.click();
   await expect(status).toContainText("Vignette 2 of");
