@@ -43,7 +43,7 @@ Lista todos los archivos relevantes de cada carpeta (ignora `node_modules`, `.gi
 3. **Especificaciones vs. implementación**: contrasta `specifications/`, `docs/`, `README.md` y `qualification/` con el código real. Marca requisitos no implementados, implementados sin especificar y contradicciones.
 4. **Tests**: ejecuta la suite (según README/pyproject, con salida fuera del repo si escribe artefactos). Reporta fallos, tests omitidos/frágiles/duplicados, huecos de cobertura en lógica crítica, e2e que no reflejan el comportamiento actual.
 5. **Frontend/web (`apps/`)**: flujo de lanzamiento, navegación, audio, accesibilidad (teclado, contraste, `alt`, ARIA, foco), responsive, estados de carga/error, textos en pantalla (ortografía, tono, idioma mezclado), rutas/recursos rotos.
-6. **Seguridad e higiene**: secretos/tokens/rutas personales hardcodeadas, dependencias obsoletas o vulnerables, inyección SQL, validación de entradas, configuración de `docker/`.
+6. **Seguridad e higiene**: secretos/tokens/rutas personales hardcodeadas, dependencias obsoletas o vulnerables, inyección SQL, validación de entradas, configuración de `runtime-histórico/`.
 7. **Calidad de código**: duplicación, código muerto, TODO/FIXME/HACK, nombres inconsistentes, funciones excesivas, acoplamiento, falta de tipado/docstrings, scripts en `scripts/` y `tools/` obsoletos o no documentados.
 8. **Reproducibilidad**: ¿se puede instalar y ejecutar desde cero siguiendo el README? Comandos que fallan, versiones no fijadas, pasos omitidos.
 9. **Higiene del repo**: archivos generados o grandes versionados, `.gitignore`, ramas/commits con mensajes incoherentes, `reports/` y `build/` que no deberían estar.

@@ -74,7 +74,7 @@ The live run completed with:
 - read-only `SELECT` checks only;
 - `truth_source_queried: false`;
 - `actual_engine_run: false`;
-- `docker_execution_on_databricks: false`;
+- `unsupported_runtime_on_remote: false`;
 - local observability contract schema `1.0.0`, 19 entries, safe redaction policy.
 
 The report stores public projection counts, snapshots and allowlisted columns. It deliberately does not store account metadata, email addresses, hidden answers or player-runtime trace events. The local recorder remains local; Databricks is a public-boundary qualification, not a claim that the local trace ran in the warehouse.
@@ -96,5 +96,5 @@ The report stores public projection counts, snapshots and allowlisted columns. I
 
 - The recorder is an in-process bounded sink, not a distributed tracing backend, retention policy or production dashboard.
 - The browser error buffer is a safe local diagnostic surface; it is not game-event history.
-- The qualification checks Databricks’ active player-safe publication boundary. It does not run Docker, GraphFrames or a hidden-truth query in the SQL Warehouse.
+- The qualification checks Databricks’ active player-safe publication boundary. It does not run runtime no soportado, GraphFrames or a hidden-truth query in the SQL Warehouse.
 - Cancellation, background-task propagation and a production overhead baseline are not claimed by this iteration; the implemented proof covers sync/async success and failure, correlation, redaction, duration, status, resource cost and bounded metrics.

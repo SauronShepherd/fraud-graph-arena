@@ -51,7 +51,7 @@ El proyecto está muy trabajado y es, en general, coherente: los 100 enlaces int
 | 9 | G-W-001 | `ResizeObserver` del tablero nunca se engancha: modo compacto y geometría 1600×900 son código muerto | Alta |
 | 10 | G-W-002 | Mute / reduced-sensory no afectan a música ni voz del comic; TTS no se cancela al salir | Alta |
 | 11 | A-03-002 / I-03-001 | Art. 03: 23 líneas con `\*` rompen el formato; PNG de 3.1 y 3.3 MB con WebP huérfanos | Alta |
-| 12 | G-B-006 | README afirma imagen de producción y CI; no hay Dockerfile ni `.github/` | Alta |
+| 12 | G-B-006 | README afirma imagen de producción y CI; no hay receta de imagen histórica ni `.github/` | Alta |
 
 Además, fuera del top: email personal en `docs/iteration-05/TRACEABILITY.md`, IDs de warehouse/space propios hardcodeados en README y scripts, y 1.4 GB de assets binarios versionados.
 
@@ -67,7 +67,7 @@ Además, fuera del top: email personal en `docs/iteration-05/TRACEABILITY.md`, I
 ### Lo que NO se pudo verificar
 - **Suite pytest completa:** no terminó (muy lenta; el corpus Genie son 2995 de 3387 tests). Se ejecutaron ~100 sin fallos visibles; no hay resumen pass/fail global.
 - **Playwright, build de Vite/Astro, `npm audit`** (requiere red/escribe en repo) y comportamiento real en navegador (autoplay, fullscreen, axe, responsive): solo análisis por lectura.
-- Lakebase/Postgres, cliente Databricks real, concurrencia real de SQLite, imagen Docker (no existe Dockerfile).
+- Lakebase/Postgres, cliente Databricks real, concurrencia real de SQLite, imagen runtime no soportado (no existe receta de imagen histórica).
 - Varias fuentes externas del casebook (páginas vacías o PDF ilegible) y algunas afirmaciones sobre Databricks Genie / Lakebase (marcadas "No verificado").
 - **Efectos colaterales:** un revisor ejecutó `vitest run` y `pytest --collect-only` dentro del repo del juego (pueden haber tocado cachés ignorados). Ver sección 11.3.
 
@@ -189,12 +189,12 @@ Además, fuera del top: email personal en `docs/iteration-05/TRACEABILITY.md`, I
 - **Evidencia / problema:** con la bandera, `evaluate` toma `expected_score`/`expected_ending` de `truth/test_scenarios.csv`. El comportamiento difiere por entorno y la suite verde no cubre la lógica real; es la razón de que G-B-001 pase inadvertido.
 - **Corrección:** quitar la rama QA del servicio; test que compare `evaluate()` real con las filas golden. **Esfuerzo:** M
 
-#### G-B-006 · No hay Dockerfile ni CI, pero el README afirma imagen de producción
-- **Archivos:** `docker/` (vacía), raíz, README L28, `contracts/release/fga19-ci-pipeline.json`
+#### G-B-006 · No hay receta de imagen histórica ni CI, pero el README afirma imagen de producción
+- **Archivos:** `runtime-histórico/` (vacía), raíz, README L28, `contracts/release/fga19-ci-pipeline.json`
 - **Severidad:** Alta · **Verificado** · **Categoría:** reproducibilidad/spec
-- **Evidencia:** `git ls-files | grep -iE 'dockerfile|compose|dockerignore'` solo devuelve `reports/iteration-06/docker-local-smoke-*`; no existe `.github/`.
-- **Problema:** afirmación no reproducible; sin Dockerfile no se puede comprobar que `truth/` (junto a `published/` en cada paquete) no se empaqueta.
-- **Corrección:** versionar Dockerfile multi-stage con `.dockerignore` que excluya `truth/`, `reports/`, `build/`, y un workflow de CI; o retirar la afirmación. **Esfuerzo:** M
+- **Evidencia:** `git ls-files | grep -iE 'receta de imagen histórica|orquestación histórica|runtime no soportadoignore'` solo devuelve `reports/iteration-06/runtime no soportado-local-smoke-*`; no existe `.github/`.
+- **Problema:** afirmación no reproducible; sin receta de imagen histórica no se puede comprobar que `truth/` (junto a `published/` en cada paquete) no se empaqueta.
+- **Corrección:** versionar receta de imagen histórica multi-stage con `archivo de exclusión histórico` que excluya `truth/`, `reports/`, `build/`, y un workflow de CI; o retirar la afirmación. **Esfuerzo:** M
 
 #### Hallazgos de severidad Media
 
@@ -295,7 +295,7 @@ Además, fuera del top: email personal en `docs/iteration-05/TRACEABILITY.md`, I
 | ID | Archivo(s) | Problema (evidencia) | Corrección | Esf. |
 |---|---|---|---|---|
 | G-D-002 | `evaluator.py` L129-152, 242-250; `*/truth/ending_rules.csv`; `P1_MADDOG…/truth/{ending_rules,scoring_rules}.csv`; `case-packages/puppy-maddog/manifest.json` | `condition_expression` no vacío: 0/6 en A1–A4, P2, P3, S1–S3 (T1–T3 sí 6/6); MADDOG tiene 0 filas de ending_rules y 0 de scoring_rules (usa defaults 350/250/150/150/100). `_ending_from_rules` hace `continue` y `evaluate` cae a `BARKING_UP_THE_WRONG_TREE`; `required_gates_json` no se interpreta; la spec M17 pide "exactly one ending by versioned precedence". | Rellenar condiciones o implementar gates; reglas para MADDOG; test parametrizado de los 6 finales por caso | M |
-| G-D-004 | `README.md:44`; `contracts/release/fga19-ci-pipeline.json:10`; `reports/iteration-20/fga20-mvp-acceptance-audit-2026-12-06.json`; `docs/architecture/FGA_DOCUMENTATION_AUDIT.md:29,74`; `…EXECUTION_STATUS.md:38` | El commit `e5a8761` (feat fga21) **eliminó** `Dockerfile`, `compose*.yaml`, `.dockerignore`, `docker/runtime.env`, `scripts/fga17_compose_contract.py` y `tests/iteration_17/test_compose_contract.py` (comprobado: `git log --diff-filter=D -- Dockerfile` → `e5a8761`); la etapa CI `container-build` ejecuta `docker compose … build web`; el receipt de aceptación declara "container startup" como probado; se cita `tests/integration/test_postgres_persistence.py`, inexistente. | Restaurar desde `e5a8761^` o retirar la afirmación del README, pipeline y receipts; marcar docs históricos como obsoletos | S |
+| G-D-004 | `README.md:44`; `contracts/release/fga19-ci-pipeline.json:10`; `reports/iteration-20/fga20-mvp-acceptance-audit-2026-12-06.json`; `docs/architecture/FGA_DOCUMENTATION_AUDIT.md:29,74`; `…EXECUTION_STATUS.md:38` | El commit `e5a8761` (feat fga21) **eliminó** `receta de imagen histórica`, `orquestación histórica*.yaml`, `archivo de exclusión histórico`, `runtime-histórico/runtime.env`, `scripts/fga17_orquestación histórica_contract.py` y `tests/iteration_17/test_orquestación histórica_contract.py` (comprobado: `git log --diff-filter=D -- receta de imagen histórica` → `e5a8761`); la etapa CI `container-build` ejecuta `orquestación histórica … build web`; el receipt de aceptación declara "container startup" como probado; se cita `tests/integration/test_postgres_persistence.py`, inexistente. | Restaurar desde `e5a8761^` o retirar la afirmación del README, pipeline y receipts; marcar docs históricos como obsoletos | S |
 | G-D-005 | `case-packages/academy-t0{1,2,3}/narrative/comic.yaml`; `case-data/canonical/v1/T{1,2,3}_*/content/{opening_dialogue,closing_dialogue,tutorial_steps}.json` | El comic de T1 dice "reconciled without inventing a culprit" (título "The Empty Bowl") pero la verdad de T1 tiene a Buster como `PRIMARY_CULPRIT` que "admits taking 120 BSC"; los diálogos autorales (Nell, Buster) no los consume nada (`grep` = 0 en `src`, `apps/web/src`, `scripts`); T2 ignora la fusión Cipher/Cypher; T3 "Two Collars, One Dog" ≠ "The Ghost Invoice". | Regenerar los comic desde `content/*.json` o cablear `opening_dialogue`/`tutorial_steps`; alinear títulos | M |
 
 #### Media
@@ -322,7 +322,7 @@ Además, fuera del top: email personal en `docs/iteration-05/TRACEABILITY.md`, I
 | G-D-018 | Baja | `case-packages/*/manifest.json` (`narrative.*.panels[].caption`) | Plantilla idéntica en los 13: "…entered the office. Hercule could inspect the evidence, or merely admire the folder." / "…without inventing a culprit." (el comic usa "The Detective"; "without inventing a culprit" aparece en MADDOG y T1 con culpable claro). | Fijar protagonista e individualizar | S |
 | G-D-019 | Baja | `puppy-maddog/narrative/comic.yaml`; `specifications/**`; `senior-*/narrative/comic.yaml`; `manifest.json`; `*/config/cases.csv` | "Maddogg" vs "Maddog"; códigos Senior cruzados (comic usa `S1_…CRYPTO_KENNEL`, `S2_…LOVE_LEASHES`; el dato canónico es `S1_LOVE_LEASHES`, `S2_CRYPTO_KENNEL`); títulos distintos entre capas ("The Downline"/"Every Dog Gets a Downline"…); ortografía UK/US mezclada. | Diccionario canónico título/código; norma ortográfica | S |
 | G-D-020 | Mejora | `*/truth/entities.csv` | Reutilización de nombres con roles opuestos: `Vera Vizsla` culpable en T3, "knowing" en S1/S2, inocente en A3/S3; `Greta Greyhound` knowing en A1, inocente en A4/S1/S3; `Rex Rottweiler` principal en A2, `none` en S1; 88 de 184 nombres de pila aparecen en >1 caso. | Separar elenco de relleno del de protagonistas, o documentar universo recurrente | S |
-| G-D-021 | Baja | `docs/architecture/FGA_DOCUMENTATION_AUDIT.md:29,57,103,185`; `FGA_SENIOR_ARCHITECTURE_REVIEW.md:269,623`; `reports/iteration-17/FGA17_ARTICLE_IMPLEMENTATION_MATRIX.md:7-12`; `docs/iteration-03/COMPLIANCE_MATRIX.md:14`; `reports/FGA_LOCAL_REVIEW_REPORT_2026-12-05.md:35-37` | 22 rutas en backticks inexistentes en 8 ficheros (`docker/runtime.env`, `docs/README.md`, `docs/ops/`, `tests/iteration_17/test_compose_contract.py`, `src/lib/publication.ts`…); los enlaces Markdown formales están bien. | Marcar como "snapshot" con commit de referencia y corregir rutas vivas | S |
+| G-D-021 | Baja | `docs/architecture/FGA_DOCUMENTATION_AUDIT.md:29,57,103,185`; `FGA_SENIOR_ARCHITECTURE_REVIEW.md:269,623`; `reports/iteration-17/FGA17_ARTICLE_IMPLEMENTATION_MATRIX.md:7-12`; `docs/iteration-03/COMPLIANCE_MATRIX.md:14`; `reports/FGA_LOCAL_REVIEW_REPORT_2026-12-05.md:35-37` | 22 rutas en backticks inexistentes en 8 ficheros (`runtime-histórico/runtime.env`, `docs/README.md`, `docs/ops/`, `tests/iteration_17/test_orquestación histórica_contract.py`, `src/lib/publication.ts`…); los enlaces Markdown formales están bien. | Marcar como "snapshot" con commit de referencia y corregir rutas vivas | S |
 | G-D-022 | Baja | `README.md:3,57-58`; rama `fga-18-genie-databricks`; `origin/FGA-23` | Tres numeraciones para lo mismo (ver G-D-007/X-01) y rama cuyo nombre contradice el README. | Renombrar rama o documentar el mapeo | XS |
 | G-D-023 | Baja | `reports/iteration-20/databricks-fga20-public-boundary-{current,daily-20261204}.json`; `validator-debug-progress.txt` | `…fga20…-current.json` declara `iteration: "FGA19"`, `run_at_utc 2026-11-27`; `-daily-20261204.json` tiene `status:"fail"`, `cases: []` y convive sin marca con la versión `-authenticated` que pasa. | Renombrar/actualizar "current", `superseded_by`, borrar el log | XS |
 | G-D-024 | Baja | `A2_…/genie/records.csv`; `S3_…/genie/records.csv`; `P1_…/genie/records.csv` | A2 97 y S3 824 registros genie con `record_id` tipo `ROW-ENTITIES-0B25D5F08CD5086D` sin traza en authoring/published; MADDOG 135 registros genie en authoring pero no en published. | Mapear `ROW-*` a IDs de authoring o documentar genie como dataset aparte | S |
@@ -531,7 +531,7 @@ Convención: **Sev.** C/A/M/B/J = Crítica/Alta/Media/Baja/Mejora; **Conf.** V =
 1. **Evaluador:** mapeo record→entity, reglas de final rellenas o gates implementados, MADDOG con reglas, y test de "jugada perfecta" por paquete sin QA scenarios (G-B-001, G-D-001, G-D-002, G-B-002, G-B-003/004/005).
 2. **Fuga de verdad en `published/`/`genie/`:** neutralizar `record_subtype`/`account_type` y ampliar el validador a valores (G-D-003).
 3. **Frontend:** `ResizeObserver` del tablero, audio unificado (mute/reduced-sensory/TTS), foco y anuncio por pantalla, catch central de `dispatchAction` (G-W-001/002/003/005/006).
-4. **Dockerfile/CI:** restaurar o retirar la afirmación del README, pipeline y receipts (G-B-006, G-D-004).
+4. **receta de imagen histórica/CI:** restaurar o retirar la afirmación del README, pipeline y receipts (G-B-006, G-D-004).
 5. Concurrencia/consistencia: control optimista en `RoundRepository.save`, cierre de conexiones SQLite, transacción de reembolso, `IntegrityError` en submit (G-B-007/008/017/018).
 
 ### 9.3 Corto plazo — artículos
@@ -558,7 +558,7 @@ Accesibilidad del grafo y reduced-motion (G-W-014/021), eslint y política de pi
 2. ¿El artículo 20 debe publicarse (`draft: false`) o 19 y 22 deben dejar de enlazarlo? ¿El casebook va en `public` o `unlisted`?
 3. ¿Cuál es la numeración canónica: la del README (FGA-18…22) o la de los artículos (18…24)? ¿Se renombra la rama `fga-18-genie-databricks`?
 4. ¿`snapshot_version` es una fecha de corte o una etiqueta? (G-D-025)
-5. ¿Se quiere restaurar el Dockerfile/compose borrados en `e5a8761` o se retira la afirmación de imagen de producción?
+5. ¿Se quiere restaurar el receta de imagen histórica/orquestación histórica borrados en `e5a8761` o se retira la afirmación de imagen de producción?
 6. ¿Los comparadores legítimos de la verdad (`O-MMS`, `O-GOLDEN-SUP`…) deben ser nodos visibles del juego? ¿Los `reveal_steps` y el coste de Genie son parte del diseño actual?
 7. ¿Se aceptan las portadas con fechas "2025" como estilo de época, o se regeneran sin fecha?
 8. ¿Qué hacer con el historial de git que contiene el email, hosts y warehouse IDs? (G-D-015)

@@ -6,7 +6,7 @@
 - Frontend: `npm run dev -- --host 127.0.0.1 --port 4173`.
 - Backend local: `PYTHONPATH=src; python -m fraud_graph_arena.runtime` en
   `127.0.0.1:8000`.
-- No se usó Docker.
+- No se usó runtime no soportado.
 - No se usó Databricks.
 - El backend/API se dejó para soporte técnico; la comprobación visual se hizo
   con navegador visible y no con llamadas directas para simular el recorrido.

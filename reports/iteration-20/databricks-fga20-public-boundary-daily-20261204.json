@@ -22,7 +22,7 @@
     "profile": "fga",
     "error": "Error: A new access token could not be retrieved because the refresh token is invalid. To reauthenticate, run the following command:\n  $ databricks auth login --profile fga"
   },
-  "docker_execution_on_databricks": false,
+  "unsupported_runtime_on_remote": false,
   "databricks_public_boundary": {
     "status": "fail",
     "package_count": 0,

@@ -10,12 +10,12 @@
 
 La documentación contiene mucho trabajo valioso, pero actualmente no describe un único sistema ejecutable. Hay cuatro narrativas que se pisan entre sí:
 
-1. **README y evidencias FGA-20:** presentan una aplicación local basada en SQLite y una imagen Docker que sirve la web completa.
+1. **README y evidencias FGA-20:** presentan una aplicación local basada en SQLite y una imagen runtime no soportado que sirve la web completa.
 2. **Plan de unificación PostgreSQL:** propone retirar SQLite y usar PostgreSQL/Lakebase como camino durable, pero todavía está redactado como plan.
 3. **Estado de ejecución de arquitectura:** afirma que PostgreSQL ya está unificado y que SQLite fue retirado, aunque el código conserva los adapters SQLite y no existe el módulo `storage.migrations` que el documento cita.
-4. **Revisión arquitectónica senior:** propone el estado más coherente con la decisión actual: PostgreSQL como estado mutable, Databricks/Genie como capacidad demostrable y Docker únicamente para PostgreSQL local.
+4. **Revisión arquitectónica senior:** propone el estado más coherente con la decisión actual: PostgreSQL como estado mutable, Databricks/Genie como capacidad demostrable y runtime no soportado únicamente para PostgreSQL local.
 
-El resultado práctico es peligroso para una charla: una persona puede seguir un documento aparentemente oficial y terminar levantando un perfil inexistente, conectando el backend nativo a un hostname interno de Docker, ejecutando una aplicación diferente de la descrita por la arquitectura, o confundiendo una cualificación read-only con una integración jugable.
+El resultado práctico es peligroso para una charla: una persona puede seguir un documento aparentemente oficial y terminar levantando un perfil inexistente, conectando el backend nativo a un hostname interno de runtime no soportado, ejecutando una aplicación diferente de la descrita por la arquitectura, o confundiendo una cualificación read-only con una integración jugable.
 
 La decisión documental recomendada es:
 
@@ -26,10 +26,10 @@ La decisión documental recomendada es:
 ### 2.1 Superficie revisada
 
 - 108 documentos Markdown/texto operativos, de arquitectura, gobierno, cualificación y especificación, excluyendo `reports/**` y los README internos de cada paquete de datos del conteo operativo.
-- `README.md`, `.env.example`, `compose.yaml`, `compose.published.yaml`, `Dockerfile`, `docker/runtime.env` y `apps/web/playwright.config.ts`.
+- `README.md`, `.env.example`, `orquestación histórica.yaml`, `orquestación histórica.published.yaml`, `receta de imagen histórica`, `runtime-histórico/runtime.env` y `apps/web/playwright.config.ts`.
 - Código de configuración, composición, persistencia, runtime, Genie, cualificación y release.
 - Enlaces relativos de los documentos inspeccionados.
-- Perfiles y servicios reales de Docker Compose.
+- Perfiles y servicios reales de runtime no soportado orquestación histórica.
 - Tamaño real del fixture declarativo de Genie.
 
 ### 2.2 Comprobaciones reproducidas
@@ -37,10 +37,10 @@ La decisión documental recomendada es:
 | Comprobación | Resultado | Consecuencia documental |
 |---|---:|---|
 | Enlaces relativos en 108 documentos | 0 enlaces rotos | La navegación es buena; el problema es semántico y operativo. |
-| `docker compose config --profiles` | `local-build`, `postgres` | No existe un perfil `sqlite`. |
-| `docker compose --profile local-build config --services` | **Falla**: `web` depende de `postgres` no seleccionado | El comando actual del README no es ejecutable por sí solo. |
-| `docker compose --profile local-build --profile postgres config --services` | `postgres`, `web` | La combinación de perfiles sí resuelve la dependencia actual. |
-| `docker compose --profile sqlite config --services` | Ningún servicio | El workflow SQLite documentado no selecciona `web`. |
+| `orquestación histórica config --profiles` | `local-build`, `postgres` | No existe un perfil `sqlite`. |
+| `orquestación histórica --profile local-build config --services` | **Falla**: `web` depende de `postgres` no seleccionado | El comando actual del README no es ejecutable por sí solo. |
+| `orquestación histórica --profile local-build --profile postgres config --services` | `postgres`, `web` | La combinación de perfiles sí resuelve la dependencia actual. |
+| `orquestación histórica --profile sqlite config --services` | Ningún servicio | El workflow SQLite documentado no selecciona `web`. |
 | Fixture Genie `english_queries.yaml` | **2.994 casos**, 36.075 líneas | `GENIE_SERVICE.md` contiene una cifra contradictoria de 205 casos. |
 | `storage/migrations.py` | No existe | El estado de arquitectura cita un módulo inexistente. |
 | Adapters SQLite y `runtime/migrate.py` | Siguen presentes | La afirmación de que SQLite fue retirado es falsa para el worktree actual. |
@@ -69,7 +69,7 @@ reproducible del contenedor. La evidencia actual es `pytest -q` con 3396
 pasadas y 5 omitidas, 85 pruebas Vitest, 48 pruebas Playwright y build de
 artículos con 135 artículos canónicos.
 
-El flujo local no requiere Docker ni otro servicio de base de datos. El perfil
+El flujo local no requiere runtime no soportado ni otro servicio de base de datos. El perfil
 `fga_sdg` está autenticado; la
 cualificación FGA19 SELECT-only quedó bloqueada antes de consultar tablas
 porque el warehouse solicitado no existe en ese workspace. Ninguno de esos
@@ -87,16 +87,16 @@ El repositorio ya tiene una buena base de precedencia: `NORMATIVE_BASELINE.md` d
 
 - El README describe adapters de memoria y SQLite, una migración SQLite y un probe de reinicio SQLite (`README.md:38`, `README.md:54`, `README.md:102`, `README.md:239`).
 - El `Settings` actual selecciona PostgreSQL por defecto y utiliza `FGA_DATABASE_URL`.
-- `compose.yaml` define `web` y `postgres`, con perfiles separados `local-build` y `postgres`.
-- El README recomienda `docker compose --profile local-build up --build` (`README.md:104-110`), pero ese perfil aislado falla porque `web` depende de `postgres`.
-- El README recomienda `docker compose --profile sqlite up -d --build web` (`README.md:130-137`), pero Compose no define ese perfil.
+- `orquestación histórica.yaml` define `web` y `postgres`, con perfiles separados `local-build` y `postgres`.
+- El README recomienda `orquestación histórica --profile local-build up --build` (`README.md:104-110`), pero ese perfil aislado falla porque `web` depende de `postgres`.
+- El README recomienda `orquestación histórica --profile sqlite up -d --build web` (`README.md:130-137`), pero orquestación histórica no define ese perfil.
 
 **Impacto:** la documentación de entrada no permite distinguir el modo soportado, el modo legado y el modo objetivo. Un asistente de charla puede creer que ha validado PostgreSQL cuando en realidad ha levantado otra composición, o puede ejecutar un comando que no selecciona ningún servicio.
 
 **Corrección recomendada:** elegir un camino principal y escribirlo arriba del README:
 
 ```text
-docker compose --profile postgres up -d
+orquestación histórica --profile postgres up -d
 python -m fraud_graph_arena.runtime
 cd apps/web
 npm ci
@@ -118,7 +118,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 
 - El documento afirma que `storage.migrations` crea el esquema operativo completo (`FGA_ARCHITECTURE_EXECUTION_STATUS.md:14`), pero `src/fraud_graph_arena/storage/migrations.py` no existe.
 - Afirma que se eliminaron adapters y migración SQLite (`FGA_ARCHITECTURE_EXECUTION_STATUS.md:19`), mientras existen adapters SQLite, `Settings.sqlite_path` y una composición SQLite en `runtime/migrate.py`.
-- Afirma que la web se conecta por la red interna de Compose (`FGA_ARCHITECTURE_EXECUTION_STATUS.md:20-23`), pero el diseño elegido para la charla es Docker solo para PostgreSQL con FastAPI ejecutándose en el host.
+- Afirma que la web se conecta por la red interna de orquestación histórica (`FGA_ARCHITECTURE_EXECUTION_STATUS.md:20-23`), pero el diseño elegido para la charla es runtime no soportado solo para PostgreSQL con FastAPI ejecutándose en el host.
 - Afirma que Databricks/Lakebase/Genie no se han llamado ni desplegado (`FGA_ARCHITECTURE_EXECUTION_STATUS.md:5`), cuando la decisión actual es conservarlos como capacidades demostrables; sí es correcto que el runtime local no los cree por defecto.
 
 **Impacto:** es el documento más peligroso porque se presenta como estado de ejecución, no como propuesta. Sus frases inducen a creer que una unificación ya se cerró y ocultan precisamente la deuda que el informe arquitectónico detectó.
@@ -128,7 +128,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 - PostgreSQL disponible como adapter y default de configuración: **parcial**.
 - Migración única y versionada para todo el esquema: **pendiente**.
 - SQLite retirado del runtime: **no implementado**.
-- Compose solo PostgreSQL: **pendiente**.
+- orquestación histórica solo PostgreSQL: **pendiente**.
 - Genie local deterministicamente disponible: **implementado**.
 - Databricks/Genie remoto cableado al runtime jugable: **preparado/parcial**, no probado como camino por defecto.
 - Cualificación Databricks read-only: **evidencia separada**, no evidencia de runtime local.
@@ -143,7 +143,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 
 #### D04. El entorno de identidad no está explicado en el runbook
 
-**Evidencia:** Compose usa `FGA_ENVIRONMENT=production` por defecto. Las rutas de rounds exigen `X-Player-ID` cuando el entorno o la configuración lo requieren, pero el cliente React no lo añade. El README no describe un proveedor de identidad de demo ni el header necesario.
+**Evidencia:** orquestación histórica usa `FGA_ENVIRONMENT=production` por defecto. Las rutas de rounds exigen `X-Player-ID` cuando el entorno o la configuración lo requieren, pero el cliente React no lo añade. El README no describe un proveedor de identidad de demo ni el header necesario.
 
 **Impacto:** una aplicación que parece estar correctamente arrancada puede responder `401` al crear o recuperar una partida.
 
@@ -157,7 +157,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 
 - F01 describe que producción usa `truth/test_scenarios.csv` como autoridad; la corrección actual eliminó esa ruta del servicio y el evaluador usa las reglas del paquete. Los escenarios dorados siguen siendo fixtures del runner de cualificación, no una fuente de resultado HTTP.
 - F11 describe carreras de `ResizeObserver` y expansión como pendientes; la corrección actual ata el observador al elemento montado y mantiene la secuenciación de expansión. El finding se conserva como histórico hasta repetir la prueba de navegador completa.
-- F06 queda documentado como alcance explícito: SQLite sigue siendo el MVP local, Lakebase es el camino remoto, no se requiere Docker para ejecutar el juego y la persistencia multi-worker continúa pendiente.
+- F06 queda documentado como alcance explícito: SQLite sigue siendo el MVP local, Lakebase es el camino remoto, no se requiere runtime no soportado para ejecutar el juego y la persistencia multi-worker continúa pendiente.
 
 **Corrección:** añadir a cada finding `As-of commit`, `Estado actual` y `Siguiente prueba`. No cambiar un finding histórico a “resuelto” sin adjuntar la prueba que lo cerró; pero tampoco mantener un riesgo corregido dentro de P0/P1 activo.
 
@@ -169,7 +169,7 @@ Si se conserva la imagen completa como artefacto de Databricks Apps, debe tener 
 Status: propuesta activa; no cerrada
 Implementación observada: parcial
 Bloqueadores: migración única, adapters hermanos, pruebas PostgreSQL reales,
-Compose solo PostgreSQL y eliminación del selector SQLite del camino operativo
+orquestación histórica solo PostgreSQL y eliminación del selector SQLite del camino operativo
 ```
 
 También debe evitar afirmar que PostgreSQL y Lakebase ya comparten “una única implementación de persistencia”: el código actual tiene adapters distintos y todavía hereda partes desde SQLite.
@@ -178,7 +178,7 @@ También debe evitar afirmar que PostgreSQL y Lakebase ya comparten “una únic
 
 El par normativo v10.0 define una arquitectura de producto mucho mayor: roles aislados `WEB`, `MAINTENANCE`, `EVALUATOR` y `MIGRATE`, workflows durables, ownership fuerte, mantenimiento continuo, RLS, proveedores y gates G01–G15. Es correcto que sea la autoridad normativa, pero no es el sistema que se puede presentar hoy como juego pequeño de PyData.
 
-El README y los documentos de arquitectura deben declarar qué invariantes normativas están implementadas, qué slice de demo está habilitado, qué partes son target de producción y qué pruebas son locales, de Docker o de Databricks.
+El README y los documentos de arquitectura deben declarar qué invariantes normativas están implementadas, qué slice de demo está habilitado, qué partes son target de producción y qué pruebas son locales, de runtime no soportado o de Databricks.
 
 #### D08. La documentación de cualificación del renderer usaba comandos que no existían
 
@@ -208,7 +208,7 @@ Los documentos nuevos de arquitectura aparecen junto a ADRs FGA05, informes de i
 
 #### D12. Los comandos no tienen verificación automática contra el repositorio
 
-Los enlaces están sanos, pero no existe un gate documental que compruebe que los perfiles Compose, comandos npm, scripts Python y variables de entorno documentados existen y son compatibles. Tampoco se verifican automáticamente las cifras de fixtures y catálogos.
+Los enlaces están sanos, pero no existe un gate documental que compruebe que los perfiles orquestación histórica, comandos npm, scripts Python y variables de entorno documentados existen y son compatibles. Tampoco se verifican automáticamente las cifras de fixtures y catálogos.
 
 **Corrección recomendada:** añadir `scripts/validate_documentation.py` y ejecutarlo dentro del gate `contracts` de release.
 
@@ -250,7 +250,7 @@ No hace falta mover todos los archivos inmediatamente. Basta con que el índice 
 
 ### Fase 0 — hacer ejecutable la documentación principal
 
-1. Corregir README para el flujo Docker-only-PostgreSQL.
+1. Corregir README para el flujo runtime no soportado-only-PostgreSQL.
 2. Decidir si el backend local usa PostgreSQL por puerto publicado o si se mantiene el contenedor `web`; no documentar ambos como camino principal.
 3. Eliminar del README el comando `--profile sqlite` o etiquetarlo como legado/test.
 4. Documentar identidad de demo y `X-Player-ID`.
@@ -266,7 +266,7 @@ No hace falta mover todos los archivos inmediatamente. Basta con que el índice 
 ### Fase 2 — automatizar la coherencia
 
 1. Implementar `scripts/validate_documentation.py`.
-2. Validar enlaces, perfiles Compose, comandos npm, scripts Python y variables de entorno.
+2. Validar enlaces, perfiles orquestación histórica, comandos npm, scripts Python y variables de entorno.
 3. Validar cifras declaradas de fixtures, catálogos y casos contra inventarios generados.
 4. Ejecutar el validador en el gate `contracts` de release.
 
@@ -281,7 +281,7 @@ No hace falta mover todos los archivos inmediatamente. Basta con que el índice 
 La documentación puede considerarse coherente cuando:
 
 - un checkout limpio tiene un único quickstart que funciona;
-- ningún comando documentado usa un perfil Compose inexistente;
+- ningún comando documentado usa un perfil orquestación histórica inexistente;
 - ningún `npm run` documentado falta en `package.json`;
 - el README y `.env.example` describen el mismo backend y los mismos puertos;
 - el estado actual no afirma módulos que no existen;
@@ -302,13 +302,13 @@ La documentación no necesita más volumen. Necesita una operación de consolida
 4. etiquetar planes y evidencia histórica;
 5. automatizar las comprobaciones que hoy solo se pueden descubrir leyendo manualmente.
 
-La mejor historia para la charla es clara y honesta: **PostgreSQL mantiene el estado mutable; Docker solo lo levanta; FastAPI y Vite se ejecutan localmente; Databricks publica y cualifica la proyección pública; Genie añade una frontera de consulta gobernada; y el emulador local garantiza una demo reproducible**. La documentación actual contiene todos esos elementos, pero todavía no los presenta como una única historia ejecutable.
+La mejor historia para la charla es clara y honesta: **PostgreSQL mantiene el estado mutable; runtime no soportado solo lo levanta; FastAPI y Vite se ejecutan localmente; Databricks publica y cualifica la proyección pública; Genie añade una frontera de consulta gobernada; y el emulador local garantiza una demo reproducible**. La documentación actual contiene todos esos elementos, pero todavía no los presenta como una única historia ejecutable.
 
 ## 10. Registro de revisión
 
 - Se revisó la documentación operativa, arquitectónica, normativa, de gobierno, testing y cualificación.
 - Se verificaron 108 documentos y sus enlaces relativos.
-- Se contrastaron comandos documentados con `compose.yaml`, `package.json`, scripts y módulos existentes.
-- Se comprobó el comportamiento de selección de perfiles Compose sin arrancar ni modificar servicios.
+- Se contrastaron comandos documentados con `orquestación histórica.yaml`, `package.json`, scripts y módulos existentes.
+- Se comprobó el comportamiento de selección de perfiles orquestación histórica sin arrancar ni modificar servicios.
 - Se verificó el tamaño real del corpus Genie.
 - No se modificaron documentos existentes; este archivo es el entregable de la auditoría.

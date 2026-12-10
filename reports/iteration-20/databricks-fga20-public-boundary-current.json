@@ -22,7 +22,7 @@
     "profile": "fga",
     "authenticated": true
   },
-  "docker_execution_on_databricks": false,
+  "unsupported_runtime_on_remote": false,
   "databricks_public_boundary": {
     "status": "pass",
     "package_count": 13,

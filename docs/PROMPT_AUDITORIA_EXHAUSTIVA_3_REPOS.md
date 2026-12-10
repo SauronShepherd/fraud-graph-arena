@@ -51,9 +51,9 @@ El orden numérico de los artículos debe ser continuo desde FGA-00 hasta FGA-23
 verificar cuál es la explicación canónica actual y señalar cualquier explicación
 contradictoria entre artículos, README, tests y nombres de ramas.
 
-Restricción explícita: el juego no necesita Docker, Compose, Dockerfile ni ningún
-servicio Docker. No ejecutes comandos Docker ni reintroduzcas una ruta Docker. Si
-encuentras referencias Docker en código operativo, release gates, README o
+Restricción explícita: el juego no necesita runtime no soportado, orquestación histórica, receta de imagen histórica ni ningún
+servicio runtime no soportado. No ejecutes comandos runtime no soportado ni reintroduzcas una ruta runtime no soportado. Si
+encuentras referencias runtime no soportado en código operativo, release gates, README o
 artículos actuales, trátalas como posible deriva documental o dependencia
 obsoleta. Las menciones dentro de informes históricos deben marcarse como
 HISTORICAL, no como instrucciones actuales.
@@ -151,7 +151,7 @@ Ejecuta Axe u otra comprobación equivalente de accesibilidad si está disponibl
 
 ### Tests y quality gates
 
-Descubre primero los comandos reales del repo y ejecútalos sin Docker. Como
+Descubre primero los comandos reales del repo y ejecútalos sin runtime no soportado. Como
 mínimo, intenta:
 
 ~~~powershell

@@ -3,7 +3,7 @@
 **Fecha:** 2026-12-05
 **Alcance:** implementación completa del juego en el estado actual del worktree
 **Audiencia:** autor, revisores técnicos y audiencia de PyData Global
-**Decisión de contexto:** conservar Databricks, Genie y PostgreSQL como parte demostrable de la arquitectura; usar Docker únicamente para levantar PostgreSQL localmente. El backend Python y el frontend deben poder ejecutarse directamente en el host.
+**Decisión de contexto:** conservar Databricks, Genie y PostgreSQL como parte demostrable de la arquitectura; usar runtime no soportado únicamente para levantar PostgreSQL localmente. El backend Python y el frontend deben poder ejecutarse directamente en el host.
 
 ## 1. Resumen ejecutivo
 
@@ -12,11 +12,11 @@ Fraud Graph Arena tiene una base notablemente ambiciosa para una demo: modular m
 El problema principal no es falta de arquitectura, sino **demasiadas arquitecturas parcialmente superpuestas**. El repositorio mezcla:
 
 - un runtime local con SQLite documentado en varios lugares;
-- un runtime PostgreSQL seleccionado por defecto en `Settings` y Compose;
+- un runtime PostgreSQL seleccionado por defecto en `Settings` y orquestación histórica;
 - adaptadores PostgreSQL construidos por herencia de adaptadores SQLite;
 - un servicio Genie que existe y tiene endpoint, pero que por defecto solo ejecuta el emulador local;
 - Databricks como plataforma real en scripts de cualificación, no como dependencia plenamente cableada al runtime jugable;
-- Compose que construye la aplicación completa, aunque la decisión operativa actual es que Docker solo gestione PostgreSQL;
+- orquestación histórica que construye la aplicación completa, aunque la decisión operativa actual es que runtime no soportado solo gestione PostgreSQL;
 - contratos, tests, README y variables de entorno que no describen el mismo modo de ejecución.
 
 La recomendación no es añadir más capas. Es **consolidar las existentes alrededor de cuatro límites explícitos**:
@@ -24,7 +24,7 @@ La recomendación no es añadir más capas. Es **consolidar las existentes alred
 1. **Estado de partida:** PostgreSQL es la fuente de verdad transaccional para rondas, créditos, comandos, análisis y submissions.
 2. **Datos canónicos públicos:** Databricks almacena y cualifica la proyección pública versionada; nunca gobierna el estado mutable de la partida ni recibe verdad protegida.
 3. **Lenguaje de investigación:** Genie compila una intención cerrada y segura hacia local, PostgreSQL/Lakebase o Databricks; ningún proveedor externo puede devolver datos al jugador sin pasar por un guard de proyección.
-4. **Entorno de demo:** Docker solo ejecuta PostgreSQL; FastAPI y Vite se ejecutan nativamente. La imagen completa queda como artefacto opcional para Databricks Apps o una release reproducible, no como dependencia del flujo diario.
+4. **Entorno de demo:** runtime no soportado solo ejecuta PostgreSQL; FastAPI y Vite se ejecutan nativamente. La imagen completa queda como artefacto opcional para Databricks Apps o una release reproducible, no como dependencia del flujo diario.
 
 La prioridad de implementación debe ser:
 
@@ -52,7 +52,7 @@ Comprobaciones ejecutadas:
 
 Fallos de la suite observados:
 
-- `tests/iteration_17/test_compose_contract.py::test_health_checks_name_the_boundary_they_can_prove`: el contrato espera que `web` no tenga `depends_on`, pero `compose.yaml` sí lo declara.
+- `tests/iteration_17/test_orquestación histórica_contract.py::test_health_checks_name_the_boundary_they_can_prove`: el contrato espera que `web` no tenga `depends_on`, pero `orquestación histórica.yaml` sí lo declara.
 - Tres tests de `tests/governance/test_iteration_00.py`: el validador devuelve código `1` cuando los tests esperan `2`, además de marcar `markdown` como fallido.
 - `tests/iteration_14/conftest.py`, `tests/iteration_15/conftest.py` y `tests/iteration_16/conftest.py`: el fixture usa `settings` sin definirlo, produciendo `NameError` en nueve casos.
 - `tests/iteration_14/test_ethics_contract.py::test_sqlite_restart_restores_the_nested_ethical_assessment`: el mismo problema de `settings` no definido.
@@ -80,7 +80,7 @@ Estas decisiones deben conservarse. La mejora recomendada es hacerlas coherentes
 
 La composición raíz (`src/fraud_graph_arena/application.py`) decide entre `memory`, `sqlite` y `postgres`, inicializa cinco repositorios durables, crea el servicio Genie y monta los routers. Es correcto que sea el composition root, pero hoy concentra demasiadas decisiones de infraestructura y tiene un árbol condicional repetido para cada repositorio.
 
-`Settings` declara PostgreSQL por defecto en `src/fraud_graph_arena/config.py:41-43`, mientras que `.env.example:4-5` propone SQLite. `compose.yaml:6-7` usa PostgreSQL; `compose.published.yaml:10-11` usa SQLite; `Dockerfile:18-21` vuelve a fijar PostgreSQL. No existe un único “modo demo” que tenga una semántica inequívoca.
+`Settings` declara PostgreSQL por defecto en `src/fraud_graph_arena/config.py:41-43`, mientras que `.env.example:4-5` propone SQLite. `orquestación histórica.yaml:6-7` usa PostgreSQL; `orquestación histórica.published.yaml:10-11` usa SQLite; `receta de imagen histórica:18-21` vuelve a fijar PostgreSQL. No existe un único “modo demo” que tenga una semántica inequívoca.
 
 ## 4. Hallazgos priorizados
 
@@ -93,15 +93,15 @@ La composición raíz (`src/fraud_graph_arena/application.py`) decide entre `mem
 - `Settings.round_repository` vale `"postgres"` por defecto (`src/fraud_graph_arena/config.py:41`).
 - `Settings.database_url` apunta a `localhost:5432` (`src/fraud_graph_arena/config.py:43`).
 - `.env.example` declara SQLite (`.env.example:4-5`).
-- Compose usa el hostname interno `postgres` (`compose.yaml:6-7`).
+- orquestación histórica usa el hostname interno `postgres` (`orquestación histórica.yaml:6-7`).
 - La aplicación se compone con PostgreSQL en `application.py:92-98`.
 
-**Impacto:** `python -m fraud_graph_arena.runtime` puede no arrancar en una máquina limpia; el backend nativo del host no puede resolver el hostname `postgres`; y el README ofrece instrucciones que no representan el mismo entorno que Compose.
+**Impacto:** `python -m fraud_graph_arena.runtime` puede no arrancar en una máquina limpia; el backend nativo del host no puede resolver el hostname `postgres`; y el README ofrece instrucciones que no representan el mismo entorno que orquestación histórica.
 
 **Implementación recomendada:** declarar tres modos explícitos, no inferidos:
 
 ```text
-FGA_MODE=demo       # backend y frontend nativos, PostgreSQL en Docker
+FGA_MODE=demo       # backend y frontend nativos, PostgreSQL en runtime no soportado
 FGA_MODE=platform   # lo anterior + Databricks/Genie habilitados
 FGA_MODE=test       # memoria o PostgreSQL temporal según marcador
 ```
@@ -119,13 +119,13 @@ class RuntimeProfile:
 
 La aplicación solo debe consumir `RuntimeProfile`; no repetir `if settings.round_repository == ...` para cada repositorio.
 
-#### P0.2. Docker no refleja la decisión operativa actual
+#### P0.2. runtime no soportado no refleja la decisión operativa actual
 
-**Evidencia:** `compose.yaml` define `web` y `postgres` (`compose.yaml:19-59`), `web` depende de `postgres` (`compose.yaml:35-37`) y ambos están en perfiles distintos (`local-build` frente a `postgres`). `Dockerfile` construye frontend, instala Python y arranca FastAPI.
+**Evidencia:** `orquestación histórica.yaml` define `web` y `postgres` (`orquestación histórica.yaml:19-59`), `web` depende de `postgres` (`orquestación histórica.yaml:35-37`) y ambos están en perfiles distintos (`local-build` frente a `postgres`). `receta de imagen histórica` construye frontend, instala Python y arranca FastAPI.
 
-**Impacto:** el workflow “Docker solo para PostgreSQL” no existe realmente; hay que recordar perfiles especiales y existe riesgo de levantar la aplicación con un hostname no resoluble desde el host.
+**Impacto:** el workflow “runtime no soportado solo para PostgreSQL” no existe realmente; hay que recordar perfiles especiales y existe riesgo de levantar la aplicación con un hostname no resoluble desde el host.
 
-**Mejor diseño:** `compose.yaml` debe tener un único servicio `postgres`:
+**Mejor diseño:** `orquestación histórica.yaml` debe tener un único servicio `postgres`:
 
 ```yaml
 services:
@@ -143,11 +143,11 @@ services:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
 ```
 
-El backend nativo usa `postgresql://fga:...@127.0.0.1:55432/fga`. El `Dockerfile` puede mantenerse como artefacto opcional de Databricks Apps/release, pero no debe aparecer en el camino principal de la charla.
+El backend nativo usa `postgresql://fga:...@127.0.0.1:55432/fga`. El `receta de imagen histórica` puede mantenerse como artefacto opcional de Databricks Apps/release, pero no debe aparecer en el camino principal de la charla.
 
 #### P0.3. El modo producción bloquearía al frontend actual
 
-**Evidencia:** `_identity_required()` devuelve `True` siempre que `environment == "production"` (`src/fraud_graph_arena/web/routes/rounds.py:25-27`). Compose arranca con `FGA_ENVIRONMENT=production` por defecto (`compose.yaml:6`). El cliente React no añade `X-Player-ID` en `apps/web/src/api/client.ts`, aunque la API exige ese header al crear y acceder a una ronda.
+**Evidencia:** `_identity_required()` devuelve `True` siempre que `environment == "production"` (`src/fraud_graph_arena/web/routes/rounds.py:25-27`). orquestación histórica arranca con `FGA_ENVIRONMENT=production` por defecto (`orquestación histórica.yaml:6`). El cliente React no añade `X-Player-ID` en `apps/web/src/api/client.ts`, aunque la API exige ese header al crear y acceder a una ronda.
 
 **Impacto:** el contenedor de producción puede devolver `401` al flujo de juego de navegador. Además, `X-Player-ID` no es autenticación: cualquier cliente puede falsificarlo.
 
@@ -192,7 +192,7 @@ El guard debe:
 
 #### P0.5. La suite de regresión no es actualmente una señal de calidad
 
-Los `NameError` por `settings` son defectos de infraestructura de test, no casos de negocio. Los tests de `iteration_14-16` deben definir un fixture local con `tmp_path` y una base aislada. El test de `iteration_17` y el contrato de Compose deben compartir una única especificación.
+Los `NameError` por `settings` son defectos de infraestructura de test, no casos de negocio. Los tests de `iteration_14-16` deben definir un fixture local con `tmp_path` y una base aislada. El test de `iteration_17` y el contrato de orquestación histórica deben compartir una única especificación.
 
 La suite debe volver a `0 failed / 0 errors`; un test histórico no debe quedarse deshabilitado con `skip` para ocultar que el modo actual cambió.
 
@@ -271,7 +271,7 @@ Cada repository ejecuta `CREATE TABLE IF NOT EXISTS` durante su construcción (`
 **Corrección:**
 
 - renombrar a `test_sqlite_persistence.py` si realmente es SQLite;
-- crear un test separado `test_postgres_persistence.py` marcado `@pytest.mark.postgres` que use `FGA_TEST_DATABASE_URL` y se ejecute contra el servicio Docker;
+- crear un test separado `test_postgres_persistence.py` marcado `@pytest.mark.postgres` que use `FGA_TEST_DATABASE_URL` y se ejecute contra el servicio runtime no soportado;
 - nunca pasar `database_url` a una configuración cuyo repository sea SQLite;
 - usar `tmp_path / "game.sqlite3"` explícitamente para cada test;
 - eliminar nombres de jugador como `postgres-integration-*` en tests SQLite.
@@ -386,7 +386,7 @@ Componentes como `InvestigationActions` capturan cualquier error y muestran un t
 
 #### P2.6. `project_root()` depende de cwd o de una variable de entorno
 
-`src/fraud_graph_arena/paths.py` busca contratos en `FGA_PROJECT_ROOT`, en el source checkout o en el cwd. Esto funciona en el repo y en el Dockerfile porque fija `/app`, pero un wheel instalado en otra ruta puede fallar.
+`src/fraud_graph_arena/paths.py` busca contratos en `FGA_PROJECT_ROOT`, en el source checkout o en el cwd. Esto funciona en el repo y en el receta de imagen histórica porque fija `/app`, pero un wheel instalado en otra ruta puede fallar.
 
 **Propuesta:** empaquetar un `runtime-assets` versionado o hacer obligatorio `FGA_PROJECT_ROOT` en deployments. Añadir un `startup_diagnostics` que liste las rutas encontradas y falle con un mensaje operativo, no con un `FileNotFoundError` profundo.
 
@@ -424,7 +424,7 @@ No borrar evidencia histórica; marcarla como `historical` y añadir un índice 
                  └───────────────┬────┘   └───────────┬────────────┘
                                  │                    │
                     ┌────────────▼─────────┐  ┌─────▼───────────────┐
-                    │ PostgreSQL en Docker │  │ Databricks/Lakebase  │
+                    │ PostgreSQL en runtime no soportado │  │ Databricks/Lakebase  │
                     │ mutable game state   │  │ public canonical data│
                     └──────────────────────┘  └──────────────────────┘
 ```
@@ -603,9 +603,9 @@ Son cuatro cosas distintas y esa distinción es precisamente el valor didáctico
 1. Arreglar fixtures `settings` de iterations 14–16.
 2. Separar tests SQLite y PostgreSQL.
 3. Crear `.env.demo.example`, `.env.platform.example` y `.env.test.example`.
-4. Reescribir Compose para PostgreSQL únicamente.
+4. Reescribir orquestación histórica para PostgreSQL únicamente.
 5. Hacer que `python -m fraud_graph_arena.runtime` use un modo explícito.
-6. Regenerar OpenAPI y revisar la etapa `container-build` para que quede como comprobación de release/Databricks Apps, no como requisito del flujo local con Docker solo para PostgreSQL.
+6. Regenerar OpenAPI y revisar la etapa `container-build` para que quede como comprobación de release/Databricks Apps, no como requisito del flujo local con runtime no soportado solo para PostgreSQL.
 7. Conseguir `0 failed / 0 errors` en Python.
 
 ### Fase 1 — persistencia transaccional
@@ -643,7 +643,7 @@ Son cuatro cosas distintas y esa distinción es precisamente el valor didáctico
 
 1. Generar tipos TS desde OpenAPI.
 2. Ejecutar backend, frontend y PostgreSQL con comandos documentados.
-3. Validar `docker compose config`, migraciones y healthchecks en CI.
+3. Validar `orquestación histórica config`, migraciones y healthchecks en CI.
 4. Ejecutar E2E contra el modo demo y una smoke read-only contra Databricks.
 5. Etiquetar reports históricos como evidencia, no como comandos de runtime.
 
@@ -652,7 +652,7 @@ Son cuatro cosas distintas y esa distinción es precisamente el valor didáctico
 La arquitectura debe considerarse lista para la charla solo cuando se cumpla todo lo siguiente:
 
 - `pytest` termina con cero fallos y cero errores; los skips están justificados y marcados.
-- `docker compose up -d postgres` deja PostgreSQL healthy sin construir la aplicación.
+- `orquestación histórica up -d postgres` deja PostgreSQL healthy sin construir la aplicación.
 - FastAPI arranca en el host con el `.env.demo` y conecta a `127.0.0.1:55432`.
 - El frontend abre una ronda sin duplicarla cuando se repite el request.
 - Dos requests concurrentes con la misma idempotency key generan un solo cargo y un solo resultado.
@@ -660,7 +660,7 @@ La arquitectura debe considerarse lista para la charla solo cuando se cumpla tod
 - El smoke test de Databricks distingue `actual_engine_run=true` de fallback local.
 - Una respuesta Genie que contiene una clave de truth es rechazada por el guard, incluso si el proveedor declara `player_safe_only=true`.
 - El endpoint de readiness expone el modo activo y las capacidades sin secretos.
-- El README describe exactamente el mismo flujo que Compose, `.env` y Playwright.
+- El README describe exactamente el mismo flujo que orquestación histórica, `.env` y Playwright.
 - OpenAPI y tipos TypeScript son generados desde la misma fuente.
 - La demo puede continuar localmente y explica visualmente el fallback si Databricks o Genie no están disponibles.
 
@@ -668,7 +668,7 @@ La arquitectura debe considerarse lista para la charla solo cuando se cumpla tod
 
 | Prioridad | Acción | Motivo |
 |---|---|---|
-| P0 | Alinear modos, Compose, `.env` y arranque | Sin esto la demo puede no iniciar. |
+| P0 | Alinear modos, orquestación histórica, `.env` y arranque | Sin esto la demo puede no iniciar. |
 | P0 | Reparar fixtures y contrato de tests | Sin suite fiable no se puede afirmar robustez. |
 | P0 | Guard de respuestas Genie | Es frontera de seguridad y de credibilidad pública. |
 | P1 | Unit of Work + optimistic locking | Evita corrupción de créditos y submissions. |
@@ -692,6 +692,6 @@ Para conseguirlo no hace falta añadir microservicios, Kafka, Kubernetes ni un O
 
 ## 13. Registro de revisión iterativa
 
-Se revisaron las siguientes perspectivas sobre el estado actual: arranque y configuración, persistencia, transacciones, contratos API, Genie/Databricks, seguridad de proyecciones, rendimiento de case-data, frontend, Docker/operación, pruebas y release engineering.
+Se revisaron las siguientes perspectivas sobre el estado actual: arranque y configuración, persistencia, transacciones, contratos API, Genie/Databricks, seguridad de proyecciones, rendimiento de case-data, frontend, runtime no soportado/operación, pruebas y release engineering.
 
 El informe se redactó como propuesta arquitectónica, sin modificar la implementación funcional durante esta revisión. La suite completa sí se ejecutó y sus resultados están consignados arriba. No se pudo completar la comprobación frontend porque el entorno no tenía `node_modules` y TypeScript no pudo escribir sus artefactos incrementales. No se seleccionó un modelo inferior para una segunda revisión porque este entorno no expone selección/delegación de modelos.

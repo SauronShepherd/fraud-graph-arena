@@ -10,7 +10,7 @@
   "read_only": true,
   "truth_source_queried": false,
   "actual_engine_run": false,
-  "compose_contract": {
+  "orquestación histórica_contract": {
     "status": "pass",
     "errors": []
   },
@@ -19,7 +19,7 @@
     "profile": "fga",
     "authenticated": true
   },
-  "docker_execution_on_databricks": false,
+  "unsupported_runtime_on_remote": false,
   "databricks_public_boundary": {
     "status": "pass",
     "package_count": 13,
@@ -112,7 +112,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "academy-t01",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -200,7 +200,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "academy-t02",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -288,7 +288,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "academy-t03",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -376,7 +376,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "adult-bone-ledger",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -464,7 +464,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "adult-downline",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -552,7 +552,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "adult-golden-hydrant",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -640,7 +640,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "adult-phantom-vet",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -728,7 +728,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "puppy-biscuit-relief",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -816,7 +816,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "puppy-ceo-barked-twice",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -904,7 +904,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "puppy-maddog",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -992,7 +992,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "senior-crypto-kennel-long-con",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -1080,7 +1080,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "senior-love-leashes-offshore",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     },
     {
       "status": "pass",
@@ -1168,7 +1168,7 @@
         "only_allowlisted_read_queries": true
       },
       "package_id": "senior-panama-pawpers",
-      "qualification_scope": "SELECT-only public publication boundary; Docker remains local"
+      "qualification_scope": "SELECT-only public publication boundary; runtime no soportado remains local"
     }
   ]
 }

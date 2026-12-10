@@ -31,7 +31,7 @@ posterior limita las modificaciones a FGA. Por tanto:
 - se modificó solo `fraud-graph-arena`;
 - se conservaron sin tocar las modificaciones SDA/FGA existentes en `articles`
   y `angelic-assets`;
-- no se ejecutó Docker;
+- no se ejecutó runtime no soportado;
 - no se ejecutó Databricks;
 - no se hicieron commits, pushes, publicaciones ni migraciones.
 

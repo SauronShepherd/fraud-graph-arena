@@ -14,8 +14,6 @@ assignments:
   - {path: pyproject.toml, owner: developer-experience, reviewer: quality-engineering}
   - {path: .env.example, owner: developer-experience, reviewer: security-assurance}
   - {path: APPLY_ITERATION_01.md, owner: delivery-governance, reviewer: architecture-governance}
-  - {path: Dockerfile, owner: developer-experience, reviewer: quality-engineering}
-  - {path: compose.yaml, owner: developer-experience, reviewer: quality-engineering}
   - {path: contracts/**, owner: architecture-governance, reviewer: quality-engineering}
   - {path: case-data/**, owner: quality-engineering, reviewer: security-assurance}
   - {path: apps/**, owner: developer-experience, reviewer: quality-engineering}

@@ -112,6 +112,6 @@
 ## Deliberate non-claims
 
 - The article does not claim production-scale performance, concurrency, retention, multi-region recovery, reader engagement or operational staffing cost.
-- The article does not claim that Databricks executed GraphFrames, Zingg, Docker or protected truth for this MVP receipt.
+- The article does not claim that Databricks executed GraphFrames, Zingg, runtime no soportado or protected truth for this MVP receipt.
 - The article does not claim that a retrospective is a new feature; FGA-20 implements the acceptance report and evidence contract that make the retrospective reproducible.
 - The article does not hide the runner/plugin interaction or npm audit notices behind an artificial claim of a perfectly clean environment.

@@ -413,14 +413,14 @@ The public deployment exposes only the `web` role. The same signed image digest 
 Two supported local modes exist:
 
 1. **Fast feedback:** Vite development server proxies `/api` to local FastAPI; local PostgreSQL is used for transactional state; provider fakes or immutable local snapshots are preferred.
-2. **Production-equivalent integration:** the exact multi-stage Docker image serves React and FastAPI together and connects to an external local PostgreSQL container plus optional Databricks services.
+2. **Production-equivalent integration:** the exact multi-stage runtime no soportado image serves React and FastAPI together and connects to an external local PostgreSQL container plus optional Databricks services.
 
 ```mermaid
 flowchart LR
     DevBrowser[Local browser]
     Vite[Vite dev server]
     FastAPI[Local FastAPI]
-    ProdImage[Production-like Docker image]
+    ProdImage[Production-like runtime no soportado image]
     LocalDB[(Local PostgreSQL)]
     ProviderFakes[Deterministic provider fakes]
     ExternalDBX[Optional development-only Databricks environment\nsynthetic non-player data]
@@ -486,7 +486,7 @@ The web role may opportunistically accelerate reconciliation, but public-ranked 
 
 ### 5.5 Packaging and hosting
 
-- Multi-stage Docker build.
+- Multi-stage runtime no soportado build.
 - One public web ingress service plus qualified nonpublic maintenance and evaluator executions from the same signed image, and a release-only migration job, or an equivalent isolated topology.
 - Source-controlled configuration templates and release manifests.
 - Dependency locks and an SBOM for the frozen release candidate.
@@ -2189,7 +2189,7 @@ Each lane has unique:
 - virtual environment and `node_modules`;
 - `.env` and instance ID;
 - ports;
-- Compose project, network, database, and volumes;
+- orquestación histórica project, network, database, and volumes;
 - caches, test users, report roots;
 - allowed case registry filter;
 - Databricks schema or object prefix.
@@ -2204,7 +2204,7 @@ A release pipeline performs:
 2. unit, contract, database, frontend, accessibility, and security tests;
 3. case/data and leakage validation;
 4. production frontend build;
-5. multi-stage Docker build;
+5. multi-stage runtime no soportado build;
 6. image-content inspection and vulnerability/SBOM generation;
 7. production-container E2E;
 8. migration, restart, backup/restore, and rollback rehearsal;
@@ -3502,7 +3502,7 @@ The FS Register API is Beta and intended for lookup rather than unrestricted bul
 
 Release is blocked by any of the following:
 
-1. A production diagram, Compose/hosting file, or runbook still treats web, maintenance, evaluator, and migration as one runtime identity.
+1. A production diagram, orquestación histórica/hosting file, or runbook still treats web, maintenance, evaluator, and migration as one runtime identity.
 2. Noninteractive workflow liveness depends on player traffic, browser polling, startup luck, or an optional scheduler.
 3. Admission accepts work while executor/evaluator/key/publication/provider-cost readiness is outside policy.
 4. Capability metadata conflates Conversation API GA, Agent mode product GA, and Beta Agent mode/result APIs.
@@ -4123,7 +4123,7 @@ The version 9.0 pair is complete only when release evidence contains:
 
 ### 96.1 Separation of interpretation and execution
 
-The natural-language port is decomposed into:
+The natural-language port is deorquestación históricad into:
 
 1. `QUESTION_NORMALIZER` — validates text, locale, length, and prohibited intent.
 2. `INTENT_PLANNER` — produces a canonical safe plan from the player question and visible schema vocabulary.
@@ -4403,7 +4403,7 @@ Each `web`, `maintenance`, `evaluator`, and `migrate` role has a signed profile 
 - explicit writable tmp/cache paths with size and lifetime limits;
 - dropped Linux capabilities and `no-new-privileges`;
 - no host PID/network/filesystem namespace access;
-- no Docker socket or cloud metadata access unless explicitly qualified;
+- no runtime no soportado socket or cloud metadata access unless explicitly qualified;
 - minimal package set and no compilers/package managers in runtime image;
 - shell/debug tooling absent or inaccessible in production;
 - core dumps disabled;
@@ -4414,7 +4414,7 @@ Each `web`, `maintenance`, `evaluator`, and `migrate` role has a signed profile 
 - egress allowlist by role;
 - runtime SBOM and image configuration digest.
 
-The OWASP Docker Security Cheat Sheet is an implementation reference, not a substitute for platform-specific verification [S169].
+The OWASP runtime no soportado Security Cheat Sheet is an implementation reference, not a substitute for platform-specific verification [S169].
 
 ### 101.2 Temporary and crash data
 
@@ -5562,7 +5562,7 @@ The following sources were reviewed for this iteration. Platform/version facts a
 - **[S166]** *TSAI-MetaFraud: A Benchmark Dataset for Financial Fraud Transaction and Behavioral Risk Detection in Metaverse Ecosystems*, 10 July 2026: <https://arxiv.org/abs/2607.09528>
 - **[S167]** *LakeQuest: A Three-Domain Benchmark for Grounded Data Discovery and Reasoning over Noisy Data Lakes*, July 2026: <https://arxiv.org/abs/2607.12310>
 - **[S168]** OWASP, *Dependency-Track 5.0 Is Now Generally Available*, June 2026: <https://owasp.org/blog/2026/06/09/dependency-track-v5>
-- **[S169]** OWASP Cheat Sheet Series, *Docker Security Cheat Sheet*: <https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html>
+- **[S169]** OWASP Cheat Sheet Series, *runtime no soportado Security Cheat Sheet*: <https://cheatsheetseries.owasp.org/cheatsheets/runtime no soportado_Security_Cheat_Sheet.html>
 - **[S170]** *SAGA: Synthetic Agentic Graph Architecture for Temporal Graph Generation*, July 2026: <https://arxiv.org/abs/2607.17288>
 - **[S171]** *PREF-Gate: Provenance-Constrained Relational Evidence and Validation-Gated Decision Framework for Graph Fraud Detection*, July 2026: <https://arxiv.org/abs/2607.11212>
 - **[S172]** CycloneDX, *Specification Overview — current version 1.7*: <https://cyclonedx.org/specification/overview/>

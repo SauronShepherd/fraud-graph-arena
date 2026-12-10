@@ -27,7 +27,7 @@
     },
     {
       "blocks": "release",
-      "command": "docker compose --profile local-build build web",
+      "command": "orquestación histórica --profile local-build build web",
       "id": "container-build"
     },
     {

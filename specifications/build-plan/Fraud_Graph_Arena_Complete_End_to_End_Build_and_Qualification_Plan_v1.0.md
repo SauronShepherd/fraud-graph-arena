@@ -14,7 +14,7 @@
 
 ## 1. Purpose
 
-This plan turns the normative product and modular architecture specifications into a step-by-step implementation sequence. It builds Fraud Graph Arena as a **multi-module modular monolith** composed into four isolated runtime roles: `WEB`, `MAINTENANCE`, `EVALUATOR`, and `MIGRATE`.
+This plan turns the normative product and modular architecture specifications into a step-by-step implementation sequence. It builds Fraud Graph Arena as a **multi-module modular monolith** orquestación históricad into four isolated runtime roles: `WEB`, `MAINTENANCE`, `EVALUATOR`, and `MIGRATE`.
 
 The plan is deliberately test-gated. **An iteration is not complete merely because its code exists. It is complete only after every required task and stage is complete, the complete cumulative solution implemented to that point passes all applicable gates, and a reproducible evidence bundle is generated from a clean checkout.**
 
@@ -751,7 +751,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 **Tasks:**
 
 - [ ] **`I03-S01-T01`**
-  - **File:** `infra/local/postgres/compose.yaml`
+  - **File:** `infra/local/postgres/orquestación histórica.yaml`
   - **Change:** Define isolated local PostgreSQL with health check and disposable test database.
   - **File-level acceptance:** Fresh start, stop, wipe, and health tests pass.
 - [ ] **`I03-S01-T02`**
@@ -1501,7 +1501,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 ## I08 — Application shell, client synchronization, and authenticated dashboard
 
-**Objective:** Compose M01 and M06 with M07 to create the first complete browser-to-database authenticated vertical slice.
+**Objective:** orquestación histórica M01 and M06 with M07 to create the first complete browser-to-database authenticated vertical slice.
 
 **Principal modules:** M01, M06, M07
 
@@ -1563,7 +1563,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
   - **File-level acceptance:** Deep-link guard tests pass.
 - [ ] **`I08-S02-T03`**
   - **File:** `modules/m01-application-shell-navigation/frontend/src/AppShell.tsx`
-  - **Change:** Compose M02–M06 through public ports and keep radio above route boundaries.
+  - **Change:** orquestación histórica M02–M06 through public ports and keep radio above route boundaries.
   - **File-level acceptance:** Route transitions do not remount radio.
 - [ ] **`I08-S02-T04`**
   - **File:** `modules/m01-application-shell-navigation/frontend/src/GlobalRecovery.tsx`
@@ -1646,7 +1646,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 - The first authenticated vertical slice works from browser through durable state.
 - Client timeouts, conflicts, stale versions, and logout cannot corrupt or retain private state.
-- The shell composes modules without owning domain rules.
+- The shell orquestación históricas modules without owning domain rules.
 - Access cluster passes from a clean production-like build.
 - The evidence bundle validates against `schemas/testing/iteration-evidence.schema.json` and records a passing status.
 - The iteration branch is not marked complete and the next iteration does not begin until every criterion is true.
@@ -2304,7 +2304,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
   - **File-level acceptance:** Active content and external URL fields are absent.
 - [ ] **`I13-S01-T04`**
   - **File:** `modules/m12-workspace-projection/backend/src/fga_workspace/query.py`
-  - **Change:** Compose projections solely through M11/M10 public queries.
+  - **Change:** orquestación histórica projections solely through M11/M10 public queries.
   - **File-level acceptance:** Architecture test blocks direct table access.
 - [ ] **`I13-S01-T05`**
   - **File:** `modules/m12-workspace-projection/testkit/src/fga_workspace_testkit/builders.py`
@@ -2350,7 +2350,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 - [ ] **`I13-S03-T01`**
   - **File:** `modules/m12-workspace-projection/frontend/src/InvestigationWorkspace.tsx`
-  - **Change:** Compose header, credits placeholder, list, document, action placeholders, case-file placeholder, legend, and status.
+  - **Change:** orquestación histórica header, credits placeholder, list, document, action placeholders, case-file placeholder, legend, and status.
   - **File-level acceptance:** Layout reflows at 320 CSS px.
 - [ ] **`I13-S03-T02`**
   - **File:** `modules/m01-application-shell-navigation/frontend/src/router.tsx`
@@ -3266,7 +3266,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 - [ ] **`I19-S03-T01`**
   - **File:** `modules/m12-workspace-projection/frontend/src/ActionPanel.tsx`
-  - **Change:** Compose exactly four action entries with selection-aware availability.
+  - **Change:** orquestación histórica exactly four action entries with selection-aware availability.
   - **File-level acceptance:** Actions have textual names and keyboard access.
 - [ ] **`I19-S03-T02`**
   - **File:** `modules/m12-workspace-projection/frontend/src/ZinggAction.tsx`
@@ -3582,7 +3582,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 - [ ] **`I21-S03-T01`**
   - **File:** `modules/m16-case-file-submission/frontend/src/CaseFileEditor.tsx`
-  - **Change:** Compose structured sections, validation summary, save status, and revision controls.
+  - **Change:** orquestación histórica structured sections, validation summary, save status, and revision controls.
   - **File-level acceptance:** Keyboard order and reflow pass.
 - [ ] **`I21-S03-T02`**
   - **File:** `modules/m16-case-file-submission/frontend/src/ActorClassifications.tsx`
@@ -4969,7 +4969,7 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 
 ## I30 — Runtime role isolation, deployment epochs, migrations, and container hardening
 
-**Objective:** Compose the exact modular monolith into isolated WEB, MAINTENANCE, EVALUATOR, and MIGRATE roles with reproducible deployment behavior.
+**Objective:** orquestación histórica the exact modular monolith into isolated WEB, MAINTENANCE, EVALUATOR, and MIGRATE roles with reproducible deployment behavior.
 
 **Principal modules:** All modules, Four runtime roles
 
@@ -4998,15 +4998,15 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
   - **File-level acceptance:** Dependency/grant tests prove no truth/migrate privileges.
 - [ ] **`I30-S01-T02`**
   - **File:** `apps/maintenance/src/fga_maintenance/main.py`
-  - **Change:** Compose durable workflow handlers, provider calls, exports/deletion, safe finalizer, retention, and reindex.
+  - **Change:** orquestación histórica durable workflow handlers, provider calls, exports/deletion, safe finalizer, retention, and reindex.
   - **File-level acceptance:** No generic protected-truth repository is available.
 - [ ] **`I30-S01-T03`**
   - **File:** `apps/evaluator/src/fga_evaluator/main.py`
-  - **Change:** Compose private evaluation claim, Truth Broker, evaluator, signing, and safe verdict output.
+  - **Change:** orquestación histórica private evaluation claim, Truth Broker, evaluator, signing, and safe verdict output.
   - **File-level acceptance:** No public HTTP ingress is registered.
 - [ ] **`I30-S01-T04`**
   - **File:** `apps/migrate/src/fga_migrate/main.py`
-  - **Change:** Compose module migrations, publication compiler/activation, verifier policy, and rollback commands.
+  - **Change:** orquestación histórica module migrations, publication compiler/activation, verifier policy, and rollback commands.
   - **File-level acceptance:** No player/session functionality is present.
 - [ ] **`I30-S01-T05`**
   - **File:** `config/runtime/role-capabilities.yaml`
@@ -5051,11 +5051,11 @@ Run the complete universal gate `G01–G15` for every implemented capability, in
 **Tasks:**
 
 - [ ] **`I30-S03-T01`**
-  - **File:** `Dockerfile`
+  - **File:** `receta de imagen histórica`
   - **Change:** Build frontend and Python runtime hermetically, copy approved artifacts only, run rootless/read-only, and expose role entrypoints.
   - **File-level acceptance:** Image rebuild digest is reproducible within declared constraints.
 - [ ] **`I30-S03-T02`**
-  - **File:** `.dockerignore`
+  - **File:** `archivo de exclusión histórico`
   - **Change:** Exclude source secrets, raw authoring truth, reports not intended for runtime, node_modules, caches, and raw media projects.
   - **File-level acceptance:** Image-content scan passes.
 - [ ] **`I30-S03-T03`**
@@ -6817,7 +6817,7 @@ Each module must satisfy its module-pair specification in addition to the iterat
 ### 11.5 Whole-solution tests
 
 - Use a real browser against the exact production image.
-- Compose the actual WEB, MAINTENANCE, EVALUATOR, and MIGRATE roles with their real grants and network boundaries.
+- orquestación histórica the actual WEB, MAINTENANCE, EVALUATOR, and MIGRATE roles with their real grants and network boundaries.
 - Use deterministic provider simulators for ordinary CI and separate live-provider qualification evidence.
 - Exercise Academy T1–T12, Kennel Lab T13–T15, all production golden strategies, restart, two tabs, provider/evaluator/key outage, database restore, stale client, publication rollback, privacy lifecycle, accessibility, and security scans.
 

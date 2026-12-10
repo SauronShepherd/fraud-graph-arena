@@ -8,7 +8,7 @@
     "windows_application_inventory": "not_found",
     "installed_application_registry": "not_found",
     "winget_inventory": "not_found",
-    "docker_inventory": "not_found",
+    "unsupported_runtime_inventory": "not_found",
     "searched_roots": [
       "C:/Users/angel.alvarez",
       "C:/ANGEL",

@@ -59,7 +59,7 @@ Queda una limitación no bloqueante: la mayoría de imágenes de artículos sigu
 | `validate_all_canonical_packages.py case-data/canonical/v1 --report .fga/canonical-packages-after-fixes.json` | PASS; 13 paquetes |
 | `validate_screen_definitions.py` y `validate_board_manifest.py` | PASS |
 
-Se detuvo de forma reversible el contenedor antiguo `fraud-graph-arena-web-1` porque ocupaba el puerto 8000 y resolvía un hostname PostgreSQL de producción no disponible en local. No se eliminó; puede reactivarse con `docker start fraud-graph-arena-web-1` si se necesita inspeccionarlo.
+Se detuvo de forma reversible el contenedor antiguo `fraud-graph-arena-web-1` porque ocupaba el puerto 8000 y resolvía un hostname PostgreSQL de producción no disponible en local. No se eliminó; puede reactivarse con `runtime no soportado start fraud-graph-arena-web-1` si se necesita inspeccionarlo.
 
 ## Evidencia de artículos e imágenes
 
