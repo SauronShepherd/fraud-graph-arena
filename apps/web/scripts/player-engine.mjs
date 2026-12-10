@@ -50,6 +50,7 @@ function parseArgs(argv) {
     openPanel: true,
     recordVideo: false,
     screenshots: false,
+    exitOnComplete: false,
     seed: 20261207,
   };
   for (let index = 0; index < argv.length; index += 1) {
@@ -68,6 +69,7 @@ function parseArgs(argv) {
     if (value === "--autoplay") args.autoplay = true;
     if (value === "--record-video") args.recordVideo = true;
     if (value === "--screenshots") args.screenshots = true;
+    if (value === "--exit-on-complete") args.exitOnComplete = true;
     if (value === "--headless") args.headed = false;
     if (value === "--no-open-panel") args.openPanel = false;
     index += value.startsWith("--") && next && !next.startsWith("--") ? 1 : 0;
@@ -334,7 +336,6 @@ class PlayerEngine {
       why: "Open visible Chrome with an isolated profile so the run is reproducible.",
       message: "Chrome is ready; the engine is paused until Play or Step is pressed.",
     });
-    if (this.options.autoplay) this.play();
   }
 
   async close() {
@@ -639,6 +640,7 @@ class PlayerEngine {
         why: "Check that the complete scenario finishes without failures.",
         message: "Scenario completed.",
       });
+      this.options.onComplete?.();
     } else if (this.status !== "failed") {
       this.status = "paused";
       this.publish({
@@ -886,6 +888,8 @@ async function main() {
   });
 
   const shutdown = async () => {
+    if (shutdown.running) return;
+    shutdown.running = true;
     server.close();
     for (const client of clients) client.end();
     await engine.close();
@@ -893,6 +897,8 @@ async function main() {
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+  options.onComplete = options.exitOnComplete ? shutdown : null;
+  if (options.autoplay) engine.play();
 }
 
 main().catch((error) => {
