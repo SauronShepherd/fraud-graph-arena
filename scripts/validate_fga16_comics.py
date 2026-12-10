@@ -59,6 +59,13 @@ SOURCE_SHEET_ASSETS = {
     "P1_OPEN_1.png", "P1_OPEN_2.png", "P1_CLOSE_1.png", "P1_CLOSE_2.png",
     "P2_OPEN_1.png", "P2_CLOSE_1.png",
 }
+COMIC_SHEET_IDS = (
+    "A1_OPEN_1", "A1_CLOSE_1", "A2_OPEN_1", "A2_CLOSE_1", "A3_OPEN_1", "A3_CLOSE_1", "A4_OPEN_1", "A4_CLOSE_1",
+    "P1_OPEN_1", "P1_CLOSE_1", "P1_OPEN_2", "P1_CLOSE_2", "P2_OPEN_1", "P2_CLOSE_1", "P3_OPEN_1", "P3_CLOSE_1",
+    "S1_OPEN_1", "S1_CLOSE_1", "S2_OPEN_1", "S2_CLOSE_1", "S3_OPEN_1", "S3_CLOSE_1",
+    "T0_OPEN_1", "T0_CLOSE_1", "T1_OPEN_1", "T1_CLOSE_1", "T2_OPEN_1", "T2_CLOSE_1", "T3_OPEN_1", "T3_CLOSE_1",
+)
+DYNAMIC_COMIC_SHEET_ASSETS = {f"{sheet_id}_comic.png" for sheet_id in COMIC_SHEET_IDS}
 GENERIC_LEGACY_TEXT = "The frame establishes the place and the actors."
 
 
@@ -146,7 +153,13 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
 
     asset_root = root / "apps" / "web" / "public" / "assets" / "comics"
     shipped_assets = set(asset_root.glob("*.png")) if asset_root.is_dir() else set()
-    stale_assets = {path for path in shipped_assets - referenced_assets if path.name not in SOURCE_SHEET_ASSETS}
+    dynamic_assets = {asset_root / name for name in DYNAMIC_COMIC_SHEET_ASSETS}
+    missing_dynamic_assets = dynamic_assets - shipped_assets
+    errors.extend(f"dynamic comic sheet not shipped: {path.name}" for path in sorted(missing_dynamic_assets))
+    stale_assets = {
+        path for path in shipped_assets - referenced_assets
+        if path.name not in SOURCE_SHEET_ASSETS and path not in dynamic_assets
+    }
     missing_assets = referenced_assets - shipped_assets
     if missing_assets:
         errors.extend(f"asset not shipped: {path.name}" for path in sorted(missing_assets))
@@ -171,6 +184,8 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         "unique_panel_ids": len(panel_ids),
         "referenced_assets": len(referenced_assets),
         "shipped_assets": len(shipped_assets),
+        "dynamic_comic_sheet_assets": len(DYNAMIC_COMIC_SHEET_ASSETS),
+        "missing_dynamic_comic_sheet_assets": sorted(path.name for path in missing_dynamic_assets),
         "orphan_assets": len(stale_assets),
         "unique_binary_assets": len(asset_hashes),
         "art_source_counts": art_source_counts,

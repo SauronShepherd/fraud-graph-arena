@@ -46,7 +46,9 @@ def test_fga16_inventory_has_complete_authored_page_sequences() -> None:
     assert report["panel_occurrences"] == 272
     assert report["unique_panel_ids"] == 272
     assert report["referenced_assets"] == 100
-    assert report["shipped_assets"] == 114
+    assert report["shipped_assets"] == 144
+    assert report["dynamic_comic_sheet_assets"] == 30
+    assert report["missing_dynamic_comic_sheet_assets"] == []
     assert report["orphan_assets"] == 0
     assert report["unique_binary_assets"] == 100
     assert report["art_source_counts"] == {"shared-environment": 66, "generated-textless-sheet": 168, "case-specific": 38}

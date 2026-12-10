@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import type { ComicPage, ComicSequence } from "../api/contracts";
+import type { ComicBubble, ComicPage, ComicSequence } from "../api/contracts";
 import { AudioManager } from "./audio";
 import { AUDIO_SOURCES } from "./audioSources";
 
@@ -18,13 +18,35 @@ interface Props {
 
 const COMIC_SHEET_FRAME_COUNT = 6;
 const COMIC_PACING_FACTOR = 1.22;
+export const COMIC_ART_SHEET_IDS = [
+  "A1_OPEN_1", "A1_CLOSE_1", "A2_OPEN_1", "A2_CLOSE_1", "A3_OPEN_1", "A3_CLOSE_1", "A4_OPEN_1", "A4_CLOSE_1",
+  "P1_OPEN_1", "P1_CLOSE_1", "P1_OPEN_2", "P1_CLOSE_2", "P2_OPEN_1", "P2_CLOSE_1", "P3_OPEN_1", "P3_CLOSE_1",
+  "S1_OPEN_1", "S1_CLOSE_1", "S2_OPEN_1", "S2_CLOSE_1", "S3_OPEN_1", "S3_CLOSE_1",
+  "T0_OPEN_1", "T0_CLOSE_1", "T1_OPEN_1", "T1_CLOSE_1", "T2_OPEN_1", "T2_CLOSE_1", "T3_OPEN_1", "T3_CLOSE_1",
+] as const;
+const COMIC_ART_SHEETS = new Set<string>(COMIC_ART_SHEET_IDS);
 
 function staticComicSheetSource(pageId: string, kind: ComicSequence["kind"], index: number): string | null {
   const match = pageId.match(/^([APTS]\d+)/);
   if (!match) return null;
   const sheet = Math.floor(index / COMIC_SHEET_FRAME_COUNT) + 1;
   const side = kind === "OPENING" ? "OPEN" : "CLOSE";
-  return `/assets/comics/${match[1]}_${side}_${sheet}.png`;
+  const sheetId = `${match[1]}_${side}_${sheet}`;
+  return `/assets/comics/${sheetId}${COMIC_ART_SHEETS.has(sheetId) ? "_comic" : ""}.png`;
+}
+
+function safeBubblePosition(position: ComicBubble["position"]): ComicBubble["position"] {
+  // Comic YAML positions are top-left percentages. Keep a small safe margin
+  // so a future case cannot place dialogue outside the vignette.
+  const w = Math.min(78, Math.max(18, position.w));
+  const h = Math.min(44, Math.max(10, position.h));
+  return {
+    ...position,
+    w,
+    h,
+    x: Math.min(98 - w, Math.max(2, position.x)),
+    y: Math.min(98 - h, Math.max(2, position.y)),
+  };
 }
 
 export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError, audioManager, immersive = false, onComplete, onSkip }: Props) {
@@ -168,16 +190,19 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} style={{ "--sheet-offset-x": `${sheetColumn * -50}%`, "--sheet-offset-y": `${sheetRow * -sheetRowHeight}%` } as CSSProperties} key={page.id}>
       {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img data-optional-asset="true" src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
       {visibleBubbles.length > 0 ? <div className="panel-by-panel__bubbles" aria-label="Comic dialogue">
-        {visibleBubbles.map((bubble) => <div
-          className={`panel-by-panel__bubble panel-by-panel__bubble--${bubble.style}`}
-          key={bubble.id}
-          role="note"
-          aria-label={`${bubble.speaker}: ${bubble.text}`}
-          style={{ left: `${bubble.position.x}%`, top: `${bubble.position.y}%`, width: `${bubble.position.w}%`, minHeight: `${bubble.position.h}%`, "--bubble-origin-x": `${bubble.origin.x}%`, "--bubble-origin-y": `${bubble.origin.y}%` } as CSSProperties}
-        >
-          <span className="panel-by-panel__bubble-speaker">{bubble.speaker}</span>
-          <span>{bubble.text}</span>
-        </div>)}
+        {visibleBubbles.map((bubble) => {
+          const position = safeBubblePosition(bubble.position);
+          return <div
+            className={`panel-by-panel__bubble panel-by-panel__bubble--${bubble.style}`}
+            key={bubble.id}
+            role="note"
+            aria-label={`${bubble.speaker}: ${bubble.text}`}
+            style={{ left: `${position.x}%`, top: `${position.y}%`, width: `${position.w}%`, minHeight: `${position.h}%`, "--bubble-origin-x": `${bubble.origin.x}%`, "--bubble-origin-y": `${bubble.origin.y}%` } as CSSProperties}
+          >
+            <span className="panel-by-panel__bubble-speaker">{bubble.speaker}</span>
+            <span>{bubble.text}</span>
+          </div>;
+        })}
       </div> : null}
     </div>
     {immersive ? <p className="sr-only" role="status" aria-live="polite">Vignette {index + 1} of {pages.length}. Press any key or click to continue. Press Escape to skip the comic.</p> : <>

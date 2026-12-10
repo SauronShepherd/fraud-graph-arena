@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { PanelByPanelComic } from "./PanelByPanelComic";
+import { COMIC_ART_SHEET_IDS, PanelByPanelComic } from "./PanelByPanelComic";
 import type { ComicPage, ComicSequence } from "../api/contracts";
 
 function page(id: string, imageUrl: string, timelineImageUrl?: string): ComicPage {
@@ -83,6 +83,31 @@ describe("PanelByPanelComic", () => {
     }
   });
 
+  it("uses the approved drawn comic sheet for the migrated case art", () => {
+    render(<PanelByPanelComic pages={[page("P2_OPENING_01", "/legacy.png")]} sequence={sequence(false)} />);
+
+    expect(screen.getByRole("img", { name: "Alt for P2_OPENING_01" })).toHaveAttribute(
+      "src",
+      "/assets/comics/P2_OPEN_1_comic.png",
+    );
+  });
+
+  it("routes every dynamic narrative sheet through the drawn art inventory", () => {
+    for (const sheetId of COMIC_ART_SHEET_IDS) {
+      const [pathId, side, sheet] = sheetId.split("_");
+      const kind = side === "OPEN" ? "OPENING" : "CLOSING";
+      const { unmount } = render(
+        <PanelByPanelComic
+          pages={[page(`${pathId}_${kind}_01`, "/legacy.png")]}
+          sequence={{ ...sequence(false), kind }}
+          currentIndex={sheet === "2" ? 6 : 0}
+        />,
+      );
+      expect(screen.getByRole("img", { name: /Alt for/ })).toHaveAttribute("src", `/assets/comics/${sheetId}_comic.png`);
+      unmount();
+    }
+  });
+
   it("keeps the transcript available when a panel image fails", () => {
     render(<PanelByPanelComic pages={[page("one", "/missing.png")]} sequence={sequence(false)} />);
 
@@ -99,6 +124,7 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText("A bounded question.")).toBeInTheDocument();
     expect(screen.getByText("Then read the links.")).toBeInTheDocument();
     expect(document.querySelectorAll(".panel-by-panel__bubble")).toHaveLength(2);
+    expect(document.querySelector(".panel-by-panel__bubble")).toHaveStyle({ left: "10%", top: "10%" });
   });
 
   it("preserves bubble semantics for embedded dialogue metadata", () => {
