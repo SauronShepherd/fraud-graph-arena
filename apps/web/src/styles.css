@@ -629,7 +629,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-minimap rect { fill: transparent; stroke: rgba(187,139,70,.5); }
 .board-graph-surface .graph-minimap circle { fill: #6d8fa8; }
 .board-graph-surface .graph-minimap circle.is-selected { fill: #f0bd53; }
-.board-graph-dossier { position: absolute; top: 20%; right: .9%; bottom: 1.5%; z-index: 20; display: block !important; width: 28.5%; min-width: 0; overflow: hidden; border: 1px solid rgba(187,139,70,.5); color: #e7d5ad; background: rgba(6,8,7,.96); box-shadow: 0 0 20px rgba(0,0,0,.4); pointer-events: auto; }
+.board-graph-dossier { position: absolute; top: 20%; right: .9%; bottom: 1.5%; z-index: 20; display: block; width: 28.5%; min-width: 0; overflow: hidden; border: 1px solid rgba(187,139,70,.5); color: #e7d5ad; background: rgba(6,8,7,.96); box-shadow: 0 0 20px rgba(0,0,0,.4); pointer-events: auto; }
 .board-graph-dossier > .graph-context-panel { position: relative; z-index: 2; width: 100%; height: 100%; min-height: 0; overflow: auto; padding: .7rem; }
 .graph-context-panel { color: #d5c49f; font-size: .58rem; }
 .graph-context-kicker { display: block; color: #bc7c22; font: 700 .45rem ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
@@ -762,6 +762,7 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-radio__controls { grid-column:3; }
 .app-shell--investigation_board .board-radio__control { min-width:28px; height:26px; font-size:12px; }
 .app-shell--investigation_board .board-graph-region { position:relative; inset:auto; grid-area:graph; display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,30%); gap:12px; min-height:0; overflow:hidden; }
+.app-shell--investigation_board .board-graph-region--dossier-collapsed { grid-template-columns:minmax(0,1fr); }
 .app-shell--investigation_board .board-graph-surface { position:relative; inset:auto; min-width:0; min-height:0; overflow:hidden; border:1px solid #8e6837; background:linear-gradient(145deg,#17110eec,#2b2119e8); }
 .app-shell--investigation_board .board-graph-surface > .graph-panel { position:absolute; inset:0; }
 .app-shell--investigation_board .board-graph-surface .graph-toolbar { top:16px; right:16px; left:16px; display:flex; align-items:flex-start; gap:12px; }
@@ -777,12 +778,18 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-graph-surface .graph-node-id { fill:#d7bd91; font-size:10px; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector { right:16px; bottom:42px; left:16px; min-height:32px; max-height:52px; padding:8px 10px; font-size:13px; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector span { font-size:12px; }
-.app-shell--investigation_board .board-graph-surface .graph-legend { right:auto; bottom:12px; left:16px; max-width:90%; gap:10px 18px; padding:7px 10px; border:1px solid #76562f; background:#17110ddd; font-size:12px; }
+.app-shell--investigation_board .board-graph-surface .graph-legend { right:auto; bottom:12px; left:16px; max-width:90%; gap:10px 18px; padding:7px 10px; border:1px solid #76562f; background:#17110ddd; font-size:12px; display:grid; }
+.app-shell--investigation_board .board-graph-surface .graph-legend__toggle { justify-self:start; padding:3px 7px; border:1px solid #8e6837; color:#ffe0a0; background:transparent; cursor:pointer; font:700 12px ui-monospace,monospace; }
+.app-shell--investigation_board .board-graph-surface .graph-legend__items { display:flex; flex-wrap:wrap; gap:10px 18px; }
 .app-shell--investigation_board .board-graph-surface .graph-minimap { right:16px; bottom:12px; width:120px; height:62px; }
 .app-shell--investigation_board .graph-empty-hint { position:absolute; top:65%; left:50%; z-index:4; display:grid; gap:6px; width:min(520px,70%); transform:translate(-50%,-50%); color:#ffe2a2; text-align:center; font-size:16px; }
 .app-shell--investigation_board .graph-empty-hint span { color:#dfc79e; font-size:14px; }
 .app-shell--investigation_board .graph-empty-hint { pointer-events:none; }
 .app-shell--investigation_board .board-graph-dossier { position:relative; inset:auto; width:auto; min-width:0; min-height:0; overflow:auto; border:1px solid #8e6837; background:linear-gradient(180deg,#30231bef,#17100dee); }
+.app-shell--investigation_board .board-graph-dossier.is-collapsed { display:none; }
+.app-shell--investigation_board .board-dossier-toggle { position:absolute; top:16px; right:16px; z-index:8; padding:8px 10px; border:1px solid #8e6837; color:#ffe0a0; background:#120d0bec; cursor:pointer; font:700 12px ui-monospace,monospace; }
+.app-shell--investigation_board .board-dossier-toggle:hover,.app-shell--investigation_board .board-dossier-toggle:focus-visible { border-color:#f0c46d; outline:3px solid rgba(230,189,107,.35); outline-offset:2px; }
+.app-shell--investigation_board .board-graph-region:not(.board-graph-region--dossier-collapsed) .board-dossier-toggle { right:calc(30% + 28px); }
 .app-shell--investigation_board .board-graph-dossier > .graph-context-panel { padding:18px; font-size:14px; }
 .app-shell--investigation_board .graph-context-kicker,.app-shell--investigation_board .graph-context-subtitle,.app-shell--investigation_board .graph-context-muted { font-size:12px; }
 .app-shell--investigation_board .graph-entity-hero h2,.app-shell--investigation_board .graph-edge-title,.app-shell--investigation_board .graph-context-empty h2 { font-size:22px; }
@@ -823,8 +830,10 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-hud__stats { grid-column:1 / -1; }
   .app-shell--investigation_board .board-radio { top:8px; right:8px; width:190px; }
   .app-shell--investigation_board .board-graph-region { grid-template-columns:1fr; grid-template-rows:minmax(450px,1fr) minmax(100px,auto); overflow:visible; }
+  .app-shell--investigation_board .board-graph-region--dossier-collapsed { grid-template-rows:minmax(450px,1fr); }
   .app-shell--investigation_board .board-graph-surface .graph-controls { max-width:70%; }
   .app-shell--investigation_board .board-graph-dossier { min-height:100px; }
+  .app-shell--investigation_board .board-graph-region:not(.board-graph-region--dossier-collapsed) .board-dossier-toggle,.app-shell--investigation_board .board-graph-region--dossier-collapsed .board-dossier-toggle { top:110px; right:8px; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-roll { right:0; bottom:94px; }
   .app-shell--investigation_board .board-typewriter-region .typewriter-engine-strip { top:auto; right:10px; bottom:10px; left:10px; width:auto; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .app-shell--investigation_board .board-typewriter-region .typewriter-engine { grid-template-columns:1fr; justify-items:center; text-align:center; white-space:normal; }

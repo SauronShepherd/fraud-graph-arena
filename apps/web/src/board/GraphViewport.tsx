@@ -115,6 +115,7 @@ export function GraphViewport({
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [collapsed, setCollapsed] = useState<string[]>([]);
+  const [legendOpen, setLegendOpen] = useState(true);
   const [focus, setFocus] = useState(false);
   const [layout, setLayout] = useState("NATIVE");
   const [relateMode, setRelateMode] = useState(false);
@@ -892,23 +893,40 @@ export function GraphViewport({
         </strong>
         <span>FGA06 contextual inspection</span>
       </div>
-      <div className="graph-legend" aria-label="Graph visual legend">
-        <span>
-          <i className="legend-swatch legend-swatch--fraud" />
-          Fraud candidate
-        </span>
-        <span>
-          <i className="legend-swatch legend-swatch--investigated" />
-          Investigated
-        </span>
-        <span>
-          <i className="legend-swatch legend-swatch--new" />
-          Uninvestigated
-        </span>
-        <span>
-          <i className="legend-line legend-line--direct" />
-          Published relationship
-        </span>
+      <div className={`graph-legend${legendOpen ? " is-open" : " is-collapsed"}`}>
+        <button
+          type="button"
+          className="graph-legend__toggle"
+          aria-label={legendOpen ? "Collapse graph legend" : "Expand graph legend"}
+          aria-expanded={legendOpen}
+          onClick={() => setLegendOpen((open) => !open)}
+        >
+          Legend
+        </button>
+        {legendOpen ? (
+          <div className="graph-legend__items" aria-label="Graph visual legend">
+            <span>
+              <i className="legend-swatch legend-swatch--fraud" />
+              Fraud candidate
+            </span>
+            <span>
+              <i className="legend-swatch legend-swatch--investigated" />
+              Investigated
+            </span>
+            <span>
+              <i className="legend-swatch legend-swatch--new" />
+              Uninvestigated
+            </span>
+            <span>
+              <i className="legend-line legend-line--direct" />
+              Published relationship
+            </span>
+            <span>
+              <i className="legend-line legend-line--working" />
+              Working relationship
+            </span>
+          </div>
+        ) : null}
       </div>
       <section
         className="graph-semantic"

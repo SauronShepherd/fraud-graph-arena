@@ -135,4 +135,20 @@ test.describe("integrated investigation board", () => {
     await expect(drawer).toBeHidden();
     await expect(openButton).toBeFocused();
   });
+
+  test("can retract the dossier and collapse the complete graph legend", async ({ page }) => {
+    await openCase(page, 0, 2);
+    const dossier = page.locator("#graph-context-dossier");
+    const dossierToggle = page.getByRole("button", { name: "Hide dossier" });
+    await expect(dossier).toBeVisible();
+    await dossierToggle.click();
+    await expect(page.getByRole("button", { name: "Show dossier" })).toBeVisible();
+    await expect(dossier).toBeHidden();
+    await expect(page.locator(".board-graph-region")).toHaveClass(/dossier-collapsed/);
+
+    const legendToggle = page.getByRole("button", { name: "Collapse graph legend" });
+    await legendToggle.click();
+    await expect(page.getByRole("button", { name: "Expand graph legend" })).toBeVisible();
+    await expect(page.locator(".graph-legend__items")).toBeHidden();
+  });
 });

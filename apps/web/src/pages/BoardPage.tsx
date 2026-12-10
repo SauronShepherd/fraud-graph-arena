@@ -66,6 +66,7 @@ export function BoardPage() {
   const [favoriteTargets, setFavoriteTargets] = useState<GraphTarget[]>([]);
   const [boardElement, setBoardElement] = useState<HTMLElement | null>(null);
   const [investigatorOpen, setInvestigatorOpen] = useState(false);
+  const [dossierCollapsed, setDossierCollapsed] = useState(false);
   const investigatorOpenButtonRef = useRef<HTMLButtonElement>(null);
   const investigatorCloseButtonRef = useRef<HTMLButtonElement>(null);
   const investigatorPanelRef = useRef<HTMLElement>(null);
@@ -452,7 +453,7 @@ export function BoardPage() {
           />
         </header>
         <section
-          className="board-graph-region"
+          className={`board-graph-region${dossierCollapsed ? " board-graph-region--dossier-collapsed" : ""}`}
           data-region="GRAPH_VIEWPORT"
           data-graph-density={
             currentGraph.nodes.length > 30 ? "dense" : "normal"
@@ -481,8 +482,18 @@ export function BoardPage() {
               onAddRelationship={addWorkingRelationship}
             />
           </div>
+          <button
+            type="button"
+            className="board-dossier-toggle"
+            aria-controls="graph-context-dossier"
+            aria-expanded={!dossierCollapsed}
+            onClick={() => setDossierCollapsed((collapsed) => !collapsed)}
+          >
+            {dossierCollapsed ? "Show dossier" : "Hide dossier"}
+          </button>
           <aside
-            className="board-graph-dossier"
+            id="graph-context-dossier"
+            className={`board-graph-dossier${dossierCollapsed ? " is-collapsed" : ""}`}
             aria-label="Persistent graph dossier"
           >
             <GraphContextPanel
