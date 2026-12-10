@@ -79,6 +79,29 @@ function parseArgs(argv) {
   return args;
 }
 
+function printHelp() {
+  console.log(`FGA Player Engine
+
+Usage: node apps/web/scripts/player-engine.mjs [options]
+
+Options:
+  --case <id>                 Run one catalog case (default: ACADEMY_T01)
+  --cases <id,id,...>         Run selected catalog cases
+  --all                       Run all complete catalog cases
+  --profile <name>            novice_slow, novice_normal, novice_impulsive, methodical
+  --speed <name>              slow, normal, fast
+  --seed <number>             Reproducible movement and screenshot selection seed
+  --autoplay                  Start the scenario automatically
+  --exit-on-complete          Exit 0 on success and 1 on scenario failure
+  --headless                  Run Chrome headlessly
+  --no-open-panel             Do not open the visual control panel
+  --screenshots               Enable bounded gameplay screenshots
+  --record-video              Record the gameplay session
+  --base-url <url>            Local game URL (default: http://127.0.0.1:8000)
+  --help                      Show this help without starting Chrome
+`);
+}
+
 function randomBetween(random, range) {
   return Math.round(range[0] + (range[1] - range[0]) * random());
 }
@@ -830,6 +853,10 @@ function openPanel(url) {
 }
 
 async function main() {
+  if (process.argv.slice(2).includes("--help")) {
+    printHelp();
+    return;
+  }
   const options = parseArgs(process.argv.slice(2));
   const scenario = scenarioFor(options);
   const engine = new PlayerEngine(options, scenario);
