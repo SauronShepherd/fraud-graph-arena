@@ -118,6 +118,29 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByText(/Transcript for one/)).toBeInTheDocument();
   });
 
+  it("keeps the transcript readable when an immersive panel image fails", () => {
+    render(<PanelByPanelComic pages={[page("one", "/missing.png")]} sequence={sequence(false)} immersive />);
+
+    fireEvent.error(screen.getByAltText("Alt for one"));
+
+    expect(screen.getByRole("region", { name: "Fallback for Alt for one" })).toBeVisible();
+    expect(screen.getByText(/Transcript for one/)).toBeVisible();
+    expect(screen.getByText(/DETECTIVE: A bounded question/)).toBeVisible();
+  });
+
+  it("exposes deterministic comic identity and progress to the player", () => {
+    render(<PanelByPanelComic pages={[page("one", "/one.png"), page("two", "/two.png")]} sequence={sequence(false)} immersive />);
+
+    const comic = screen.getByLabelText("Panel by panel comic player");
+    expect(comic).toHaveAttribute("data-comic-index", "0");
+    expect(comic).toHaveAttribute("data-comic-page-id", "one");
+    expect(comic).toHaveAttribute("data-comic-page-count", "2");
+
+    fireEvent.click(screen.getByRole("img", { name: "Alt for one" }).parentElement!);
+    expect(comic).toHaveAttribute("data-comic-index", "1");
+    expect(comic).toHaveAttribute("data-comic-page-id", "two");
+  });
+
   it("renders comic dialogue bubbles over the artwork", () => {
     render(<PanelByPanelComic pages={[page("one", "/one.png")]} sequence={sequence(false)} />);
 

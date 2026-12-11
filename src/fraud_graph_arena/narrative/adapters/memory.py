@@ -1,10 +1,26 @@
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from fraud_graph_arena.case_packages import CasePackage, CasePackageRegistry
 from fraud_graph_arena.narrative.comic import load_comic_script, sequence_comic_metadata
 from fraud_graph_arena.narrative.domain import ComicKind, ComicPage, ComicSequence
+
+
+_COMIC_SHEET_FRAME_COUNT = 6
+_COMIC_SHEET_PREFIX = re.compile(r"^([APTS][0-9]+)")
+
+
+def _canonical_comic_asset(panel_id: str, kind: ComicKind, index: int, fallback: str) -> str:
+    """Return the drawn FGA06 sheet for every published playable vignette."""
+
+    match = _COMIC_SHEET_PREFIX.match(panel_id)
+    if not match:
+        return fallback
+    side = "OPEN" if kind == ComicKind.OPENING else "CLOSE"
+    sheet = index // _COMIC_SHEET_FRAME_COUNT + 1
+    return f"/assets/comics/{match.group(1)}_{side}_{sheet}_comic.png"
 
 
 def _page(package: CasePackage, raw: dict[str, Any]) -> ComicPage:
@@ -45,20 +61,21 @@ def _scripted_pages(
         if kind == ComicKind.CLOSING:
             sequence = sequence["variants"][str(variant or "EXCELLENT").upper()]
         scripted_pages: list[ComicPage] = []
-        for panel in sequence["panels"]:
+        for index, panel in enumerate(sequence["panels"]):
             caption = str(panel["caption"])
+            canonical_asset = _canonical_comic_asset(str(panel["id"]), kind, index, str(panel["image_url"]))
             scripted_pages.append(
                 ComicPage(
                     id=str(panel["id"]),
                     position=int(panel["position"]),
                     title=f"Panel {int(panel['position']):02d}",
                     narration=caption,
-                    image_url=str(panel["image_url"]),
+                    image_url=canonical_asset,
                     alt_text=str(panel.get("alt_text") or f"Comic panel {panel['position']} for {package.title}"),
                     caption=caption,
                     transcript=str(panel.get("transcript") or " ".join(f"{bubble['speaker']}: {bubble['text']}" for bubble in panel["bubbles"])),
                     audio_asset_id=None,
-                    timeline=panel,
+                    timeline={**panel, "image_url": canonical_asset},
                 )
             )
         return tuple(scripted_pages)

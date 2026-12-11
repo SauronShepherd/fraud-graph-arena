@@ -33,6 +33,8 @@ def test_canonical_comics_are_the_only_playable_narrative_visual_route() -> None
             assert pages
             for page in pages:
                 assert page.image_url.startswith("/assets/comics/")
+                assert page.image_url.endswith("_comic.png"), page.image_url
+                assert page.timeline is None or str(page.timeline.get("image_url", "")).endswith("_comic.png")
                 assert (assets_root / page.image_url.removeprefix("/assets/")).is_file()
 
 

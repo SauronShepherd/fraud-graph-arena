@@ -516,11 +516,21 @@ class PlayerEngine {
     }
     if (action === "play_comic") {
       let checkedBubbleCount = 0;
+      let lastComicIndex = -1;
+      const visitedComicPages = new Set();
+      let expectedComicPageCount = null;
       for (let attempt = 0; attempt < 80; attempt += 1) {
         const state = await this.page.evaluate(() => {
           if (document.querySelector("main.board-shell")) return { state: "board", bubbleCount: 0 };
           const stage = document.querySelector(".panel-by-panel__stage");
           if (!stage) return { state: "done", bubbleCount: 0 };
+          const comic = document.querySelector(".panel-by-panel--immersive");
+          const comicIndex = Number(comic?.getAttribute("data-comic-index"));
+          const comicPageId = comic?.getAttribute("data-comic-page-id") ?? "";
+          const comicPageCount = Number(comic?.getAttribute("data-comic-page-count"));
+          if (!Number.isInteger(comicIndex) || comicIndex < 0 || !comicPageId || !Number.isInteger(comicPageCount) || comicPageCount < 1) {
+            return { state: "invalid-progress", bubbleCount: 0, comicIndex, comicPageId, comicPageCount };
+          }
           const bubbleCount = [...document.querySelectorAll(".panel-by-panel__bubble")].filter((bubble) => {
             const rect = bubble.getBoundingClientRect();
             const style = window.getComputedStyle(bubble);
@@ -528,15 +538,28 @@ class PlayerEngine {
           }).length;
           if (!bubbleCount) return { state: "missing-bubbles", bubbleCount: 0 };
           stage.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-          return { state: "clicked", bubbleCount };
+          return { state: "clicked", bubbleCount, comicIndex, comicPageId, comicPageCount };
         });
+        if (state.state === "invalid-progress") throw new Error(`Comic progress metadata is invalid: ${JSON.stringify(state)}`);
         if (state.state === "missing-bubbles") throw new Error("Comic vignette has no visible authored speech bubble.");
+        if (state.state === "clicked") {
+          if (state.comicIndex !== lastComicIndex + 1) throw new Error(`Comic vignette sequence jumped from ${lastComicIndex} to ${state.comicIndex}.`);
+          if (visitedComicPages.has(state.comicPageId)) throw new Error(`Comic vignette repeated page ${state.comicPageId}.`);
+          if (expectedComicPageCount === null) expectedComicPageCount = state.comicPageCount;
+          if (state.comicPageCount !== expectedComicPageCount) throw new Error("Comic page count changed while playing.");
+          visitedComicPages.add(state.comicPageId);
+          lastComicIndex = state.comicIndex;
+        }
         checkedBubbleCount += state.bubbleCount;
         if (state.state !== "clicked") {
           if (state.state === "board" && checkedBubbleCount === 0) throw new Error("Opening comic reached the board without exposing a visible authored speech bubble.");
           break;
         }
         await this.page.waitForTimeout(Math.max(220, Math.round(420 * SPEEDS[this.options.speed])));
+      }
+      if (visitedComicPages.size === 0) throw new Error("Opening comic did not expose a playable vignette.");
+      if (expectedComicPageCount !== null && visitedComicPages.size !== expectedComicPageCount) {
+        throw new Error(`Opening comic stopped after ${visitedComicPages.size} of ${expectedComicPageCount} vignettes.`);
       }
       return;
     }

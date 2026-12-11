@@ -75,6 +75,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   } : undefined;
   const audioEnabled = !audioPreferences.muted && !audioPreferences.reducedSensory && audioPreferences.master > 0;
   const visibleBubbles = (timeline?.bubbles ?? []).filter((bubble) => immersive || (elapsed >= bubble.appear_ms && elapsed <= bubble.appear_ms + bubble.visible_ms));
+  const transcriptText = `${page?.transcript || page?.narration || ""}${timeline?.bubbles?.length ? ` ${timeline.bubbles.map((bubble) => `${bubble.speaker}: ${bubble.text}`).join(" ")}` : ""}`.trim();
   useEffect(() => manager.subscribe((event) => {
     if (event.type === "PREFERENCES_CHANGED" || event.type === "MUTE_CHANGED") setAudioPreferences(manager.snapshot());
   }), [manager]);
@@ -186,9 +187,9 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   };
 
   if (!page) return null;
-  return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" onClick={immersive ? advanceOrReveal : undefined}>
+  return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" data-comic-index={index} data-comic-page-id={page.id} data-comic-page-count={pages.length} onClick={immersive ? advanceOrReveal : undefined}>
     <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} style={{ "--sheet-offset-x": `${sheetColumn * -50}%`, "--sheet-offset-y": `${sheetRow * -sheetRowHeight}%` } as CSSProperties} key={page.id}>
-      {imageFailed ? <div className="comic-fallback" role="img" aria-label={page.alt_text}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p></div> : <img data-optional-asset="true" src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
+      {imageFailed ? <div className="comic-fallback" role="region" aria-label={`Fallback for ${page.alt_text}`}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p>{immersive ? <p className="comic-transcript comic-fallback__transcript">{transcriptText}</p> : null}</div> : <img data-optional-asset="true" src={imageSource} alt={page.alt_text} onLoad={(event) => { const { naturalWidth, naturalHeight } = event.currentTarget; setImageShape(naturalHeight > naturalWidth * 1.05 ? "portrait" : "wide"); }} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
       {visibleBubbles.length > 0 ? <div className="panel-by-panel__bubbles" aria-label="Comic dialogue">
         {visibleBubbles.map((bubble) => {
           const position = safeBubblePosition(bubble.position);
@@ -218,7 +219,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
       <p className="panel-by-panel__caption">{timeline?.caption ?? page.caption ?? page.narration}</p>
       <details>
         <summary>Open transcript</summary>
-        <p className="comic-transcript">{page.transcript || page.narration}{timeline?.bubbles?.length ? ` ${timeline.bubbles.map((bubble) => `${bubble.speaker}: ${bubble.text}`).join(" ")}` : ""}</p>
+      <p className="comic-transcript">{transcriptText}</p>
       </details>
     </>}
     {music?.enabled ? <audio ref={audioRef} src={music.url} preload="metadata" aria-label="Comic background music" /> : null}

@@ -36,3 +36,19 @@ test("the opening narrative keeps fallback and quiet controls usable", async ({ 
   await expect(radio.getByRole("button", { name: "Turn radio off" })).toBeVisible();
   await radio.getByRole("button", { name: "Change radio station" }).click();
 });
+
+test("the immersive fallback exposes the current comic transcript", async ({ page }) => {
+  await page.route("**/assets/**", async (route) => {
+    if (/\/assets\/comics\//.test(route.request().url()) && /\.(?:png|jpe?g|webp|svg)(?:\?|$)/i.test(route.request().url())) return route.abort();
+    return route.continue();
+  });
+  await enterPathsFromRoot(page);
+  await page.locator("button.selection-hotspot--detective-academy").click();
+  await page.locator("button.selection-hotspot--case-1").click();
+
+  const comic = page.locator(".panel-by-panel--immersive");
+  await expect(comic.locator(".comic-fallback__transcript")).toBeVisible();
+  await expect(comic.locator(".comic-fallback__transcript")).toHaveText(/\b[A-Z][A-Z ]+:\s+\S+/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+});
