@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { GraphViewport } from "./GraphViewport";
+import { routeGraphEdge } from "./graphEdgeRouting";
 import type { Graph } from "../api/contracts";
 
 const graph = {
@@ -133,8 +134,27 @@ describe("GraphViewport", () => {
 
   it("renders directed relationships with an arrow marker", () => {
     const { container } = render(<GraphViewport graph={graph} />);
-    expect(container.querySelector('line[marker-end="url(#graph-arrow)"]')).toBeTruthy();
+    expect(container.querySelector('path[marker-end="url(#graph-arrow)"]')).toBeTruthy();
     expect(container.querySelector(".graph-edge-hit-target")).toBeTruthy();
+  });
+
+  it("routes an edge around a third node without changing its deterministic endpoints", () => {
+    const options = {
+      edgeId: "E-COLLINEAR",
+      source: { x: 0, y: 0 },
+      target: { x: 300, y: 0 },
+      sourceId: "SOURCE",
+      targetId: "TARGET",
+      sourceRadius: 22,
+      targetRadius: 22,
+      obstacles: [{ id: "MIDDLE", point: { x: 150, y: 0 }, radius: 22 }],
+    } as const;
+    const first = routeGraphEdge(options);
+    const second = routeGraphEdge(options);
+    expect(first.routed).toBe(true);
+    expect(first.path).toContain(" Q ");
+    expect(first.midpoint.y).not.toBe(0);
+    expect(second).toEqual(first);
   });
 
   it("keeps unknown node and relationship types visible through default tokens", () => {
@@ -149,7 +169,7 @@ describe("GraphViewport", () => {
     const { container } = render(<GraphViewport graph={unknownGraph} />);
     expect(screen.getByRole("button", { name: "Puppy One, P1" })).toBeVisible();
     expect(container.querySelector('[data-edge-id="E1"]')).toBeTruthy();
-    expect(container.querySelector('line[marker-end="url(#graph-arrow)"]')).toBeTruthy();
+    expect(container.querySelector('path[marker-end="url(#graph-arrow)"]')).toBeTruthy();
   });
 
   it("renders explicit statuses, local fraud candidates, and favorite relationships", () => {
@@ -227,7 +247,7 @@ describe("GraphViewport", () => {
     fireEvent.click(container.querySelector("[data-node-id='P1']")!);
     fireEvent.click(container.querySelector("[data-node-id='O1']")!);
     expect(onAdd).toHaveBeenCalledWith("P1", "O1");
-    expect(container.querySelector("[data-edge-id='E1'] line:not(.graph-edge-hit)")!.getAttribute("stroke-dasharray")).toBe("10 8");
+    expect(container.querySelector("[data-edge-id='E1'] path.graph-edge-visible")!.getAttribute("stroke-dasharray")).toBe("10 8");
     const node = container.querySelector("[data-node-id='P1']")!;
     const before = node.getAttribute("transform");
     const svg = screen.getByTestId("graph-canvas");

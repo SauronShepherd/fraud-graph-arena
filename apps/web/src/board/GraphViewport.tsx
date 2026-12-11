@@ -17,6 +17,7 @@ import {
   toGraphEngineSnapshot,
 } from "./graphPresentation";
 import { GRAPH_RELATIONSHIP_TOKENS } from "./graphTokens";
+import { routeGraphEdge } from "./graphEdgeRouting";
 
 export interface GraphViewProps {
   graph: Graph;
@@ -87,25 +88,6 @@ const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
     y: Math.min(0, verticalMargin - minY),
   };
 };
-
-function trimEdgeToNodes(
-  source: { x: number; y: number },
-  target: { x: number; y: number },
-  sourceRadius: number,
-  targetRadius: number,
-) {
-  const dx = target.x - source.x;
-  const dy = target.y - source.y;
-  const distance = Math.max(1, Math.hypot(dx, dy));
-  const ux = dx / distance;
-  const uy = dy / distance;
-  const startInset = Math.min(sourceRadius, Math.max(0, distance / 2 - 1));
-  const endInset = Math.min(targetRadius, Math.max(0, distance - startInset - 1));
-  return {
-    source: { x: source.x + ux * startInset, y: source.y + uy * startInset },
-    target: { x: target.x - ux * endInset, y: target.y - uy * endInset },
-  };
-}
 
 export function GraphViewport({
   graph,
@@ -227,7 +209,38 @@ export function GraphViewport({
         : "normal";
   const titleId =
     instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
-  const byId = new Map(snapshot.nodes.map((n) => [n.id, n]));
+  const byId = useMemo(
+    () => new Map(snapshot.nodes.map((n) => [n.id, n])),
+    [snapshot.nodes],
+  );
+  const edgeRoutes = useMemo(() => {
+    const obstacles = visibleNodes.map((node) => ({
+      id: node.id,
+      point: positions.get(node.id) ?? node.position,
+      radius: isHub(node) ? 35 : 22,
+    }));
+    return new Map(
+      visibleEdges.map((edge) => {
+        const sourceNode = byId.get(edge.source_record_id);
+        const targetNode = byId.get(edge.target_record_id);
+        const source = positions.get(edge.source_record_id) ?? sourceNode!.position;
+        const target = positions.get(edge.target_record_id) ?? targetNode!.position;
+        return [
+          edge.relationship_id,
+          routeGraphEdge({
+            edgeId: edge.relationship_id,
+            source,
+            target,
+            sourceId: edge.source_record_id,
+            targetId: edge.target_record_id,
+            sourceRadius: sourceNode && isHub(sourceNode) ? 35 : 22,
+            targetRadius: targetNode && isHub(targetNode) ? 35 : 22,
+            obstacles,
+          }),
+        ] as const;
+      }),
+    );
+  }, [byId, positions, visibleEdges, visibleNodes]);
   const worldBounds = useMemo(() => graphWorldBounds(snapshot.nodes.length), [snapshot.nodes.length]);
   const selectedEdge = selected
     ? snapshot.edges.find((edge) => edge.id === selected)
@@ -772,17 +785,8 @@ export function GraphViewport({
             transform={`translate(${pan.x + C.x - C.x * zoom} ${pan.y + viewportCenterY - viewportCenterY * zoom}) scale(${zoom})`}
           >
           {visibleEdges.map((edge) => {
-            const a =
-              positions.get(edge.source_record_id) ??
-              byId.get(edge.source_record_id)!.position;
-            const b =
-              positions.get(edge.target_record_id) ??
-              byId.get(edge.target_record_id)!.position;
-            const sourceNode = byId.get(edge.source_record_id);
-            const targetNode = byId.get(edge.target_record_id);
-            const sourceRadius = sourceNode && isHub(sourceNode) ? 35 : 22;
-            const targetRadius = targetNode && isHub(targetNode) ? 35 : 22;
-            const trimmed = trimEdgeToNodes(a, b, sourceRadius, targetRadius);
+            const route = edgeRoutes.get(edge.relationship_id);
+            if (!route) return null;
             const active =
               selected === edge.relationship_id ||
               hover === edge.relationship_id;
@@ -794,7 +798,7 @@ export function GraphViewport({
               <g key={edge.relationship_id}>
                 <g
                   data-edge-id={edge.relationship_id}
-                  className={`graph-edge graph-edge--confidence-${snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence ?? "medium"}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
+                  className={`graph-edge graph-edge--confidence-${snapshot.edges.find((item) => item.id === edge.relationship_id)?.confidence ?? "medium"}${route.routed ? " graph-edge--routed" : ""}${active ? " graph-edge--active" : ""}${selected && !connected && !active ? " dimmed" : ""}${favoriteEdgeIds.includes(edge.relationship_id) ? " graph-edge--favorite" : ""}`}
                   role="button"
                   tabIndex={0}
                   aria-label={`${edge.relationship_type}, ${edge.relationship_id}`}
@@ -811,24 +815,19 @@ export function GraphViewport({
                 >
                   <circle
                     className="graph-edge-hit-target"
-                    cx={(trimmed.source.x + trimmed.target.x) / 2}
-                    cy={(trimmed.source.y + trimmed.target.y) / 2}
+                    cx={route.midpoint.x}
+                    cy={route.midpoint.y}
                     r="8"
                     fill="transparent"
                     style={{ pointerEvents: "all" }}
                   />
-                  <line
+                  <path
                     className="graph-edge-hit"
-                    x1={trimmed.source.x}
-                    y1={trimmed.source.y}
-                    x2={trimmed.target.x}
-                    y2={trimmed.target.y}
+                    d={route.path}
                   />
-                  <line
-                    x1={trimmed.source.x}
-                    y1={trimmed.source.y}
-                    x2={trimmed.target.x}
-                    y2={trimmed.target.y}
+                  <path
+                    className="graph-edge-visible"
+                    d={route.path}
                     stroke={
                       familyColors[edge.relationship_family] ??
                       GRAPH_RELATIONSHIP_TOKENS.DEFAULT.stroke
@@ -852,8 +851,8 @@ export function GraphViewport({
                   <text
                     className="graph-edge-label"
                     pointerEvents="none"
-                    x={(trimmed.source.x + trimmed.target.x) / 2}
-                    y={(trimmed.source.y + trimmed.target.y) / 2 - 10}
+                    x={route.midpoint.x}
+                    y={route.midpoint.y - 10}
                   >
                     {edge.relationship_type}
                   </text>
