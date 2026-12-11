@@ -590,6 +590,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-rings circle:last-child { stroke: none; }
 .board-graph-surface .graph-edge-hit { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
 .board-graph-surface .graph-edge-visible { fill: none; }
+.board-graph-surface .graph-edge:focus { outline: none; }
 .board-graph-surface .graph-edge:focus-visible { outline: none; }
 .board-graph-surface .graph-edge:focus-visible > path.graph-edge-visible { stroke: #8dc8ff; stroke-width: 5; filter: drop-shadow(0 0 7px rgba(141,200,255,.9)); }
 .board-graph-surface .graph-edge--confidence-low > path.graph-edge-visible { opacity: .48; }
