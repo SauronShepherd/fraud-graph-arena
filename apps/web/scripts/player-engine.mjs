@@ -257,11 +257,19 @@ class PlayerEngine {
       .map((step, index) => ({ step, index }))
       .filter(({ step }) => step.action !== "mark" && step.action !== "open")
       .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""} ${step.why || ""}`));
+    const stableResolutionCandidate = captureCandidates.find(({ step }) => {
+      const target = typeof step.target === "string" ? step.target : JSON.stringify(step.target ?? "");
+      return step.action === "click" && /submit investigation/i.test(target);
+    });
     for (let i = captureCandidates.length - 1; i > 0; i -= 1) {
       const j = Math.floor(this.random() * (i + 1));
       [captureCandidates[i], captureCandidates[j]] = [captureCandidates[j], captureCandidates[i]];
     }
-    this.captureStepIndexes = new Set(captureCandidates.slice(0, 20).map(({ index }) => index));
+    const randomCaptureCandidates = captureCandidates.filter(({ index }) => index !== stableResolutionCandidate?.index);
+    const selectedCaptureCandidates = stableResolutionCandidate
+      ? [stableResolutionCandidate, ...randomCaptureCandidates.slice(0, MAX_SCREENSHOTS - 1)]
+      : randomCaptureCandidates.slice(0, MAX_SCREENSHOTS);
+    this.captureStepIndexes = new Set(selectedCaptureCandidates.map(({ index }) => index));
     this.profile = PROFILES[options.profile];
     this.logDir = resolve(REPO_DIR, ".fga", "player-engine", "runs");
     mkdirSync(this.logDir, { recursive: true });
@@ -413,6 +421,35 @@ class PlayerEngine {
       media: { screenshot: this.lastScreenshot },
     });
     return this.lastScreenshot;
+  }
+
+  async stabilizeScreenshotForStep(step) {
+    if (step.action !== "click") return;
+    const target = typeof step.target === "string" ? step.target : JSON.stringify(step.target ?? "");
+    if (!/submit investigation/i.test(target)) return;
+
+    // Filing is an async route transition. A screenshot taken immediately
+    // after the click records the modal backdrop instead of the immutable
+    // receipt, which makes the visual checkpoint misleading. Wait for the
+    // public resolution screen to own the document before capturing it.
+    await this.page.locator("#resolution-title").waitFor({ state: "visible", timeout: 30_000 });
+    const comicImage = this.page.locator("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage img").first();
+    if (await comicImage.count()) {
+      await comicImage.waitFor({ state: "visible", timeout: 30_000 });
+      await comicImage.evaluate(async (image) => {
+        if (image instanceof HTMLImageElement && typeof image.decode === "function") await image.decode().catch(() => undefined);
+      });
+    }
+    await this.page.waitForFunction(() => {
+      const title = document.querySelector("#resolution-title");
+      if (!(title instanceof HTMLElement)) return false;
+      const style = window.getComputedStyle(title);
+      const box = title.getBoundingClientRect();
+      const image = document.querySelector("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage img");
+      const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+      return style.display !== "none" && style.visibility !== "hidden" && box.width > 0 && box.height > 0 && imageReady;
+    }, null, { timeout: 30_000 });
+    await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   }
 
   async restartBrowserForMedia() {
@@ -669,7 +706,9 @@ class PlayerEngine {
       await this.humanDelay("before");
       const outcome = await this.executeAction(step);
       await this.humanDelay("after");
-      const screenshot = this.options.screenshots && this.screenshotCount < MAX_SCREENSHOTS && this.captureStepIndexes.has(this.index)
+      const shouldCapture = this.options.screenshots && this.screenshotCount < MAX_SCREENSHOTS && this.captureStepIndexes.has(this.index);
+      if (shouldCapture) await this.stabilizeScreenshotForStep(step);
+      const screenshot = shouldCapture
         ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0"))
         : null;
       this.publish({
