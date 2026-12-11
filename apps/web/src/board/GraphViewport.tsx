@@ -75,7 +75,13 @@ const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
   // sufficient edge margin. Keep the first visible column readable while
   // preserving the virtual-world behaviour for dense graphs.
   const horizontalMargin = 64;
-  const verticalMargin = 40;
+  // Dense rows are laid out in a virtual world. At the board's compressed
+  // desktop lane, a 40-unit top margin leaves the next row grazing the
+  // inspector boundary; reserve a little more headroom so the viewport ends
+  // between rows instead of cutting through a node or its label. Compact
+  // graphs keep the tighter margin so their second row remains comfortably
+  // visible.
+  const verticalMargin = points.length > 20 ? 70 : 40;
   return {
     x: Math.min(0, horizontalMargin - minX),
     y: Math.min(0, verticalMargin - minY),

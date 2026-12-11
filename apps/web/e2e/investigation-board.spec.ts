@@ -102,6 +102,11 @@ test.describe("integrated investigation board", () => {
           const box = element.getBoundingClientRect();
           return { top: box.top, bottom: box.bottom, left: box.left, right: box.right };
         }),
+        bottomIntersections: [...document.querySelectorAll(".graph-node")].filter((element) => {
+          const box = element.getBoundingClientRect();
+          const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+          return Boolean(canvas && box.top < canvas.bottom && box.bottom > canvas.bottom);
+        }).length,
       };
     });
     expect(geometry.canvas).not.toBeNull();
@@ -112,6 +117,7 @@ test.describe("integrated investigation board", () => {
       expect(node.top).toBeGreaterThanOrEqual(geometry.canvas.top - 1);
       expect(node.bottom).toBeLessThanOrEqual(geometry.canvas.bottom + 1);
     }
+    expect(geometry.bottomIntersections).toBe(0);
   });
 
   test("keeps compact graph labels clear of the lane edges", async ({ page }) => {
