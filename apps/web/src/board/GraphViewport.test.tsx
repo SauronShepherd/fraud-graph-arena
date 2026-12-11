@@ -35,6 +35,25 @@ describe("GraphViewport", () => {
     expect(container.querySelector(".graph-canvas")).toHaveAttribute("preserveAspectRatio", "xMidYMid meet");
   });
 
+  it("re-seeds existing nodes when expansion crosses into the dense layout", () => {
+    const { container, rerender } = render(<GraphViewport graph={graph} />);
+    const compactPosition = container.querySelector("[data-node-id='P1']")?.getAttribute("transform");
+    const nodes = Array.from({ length: 25 }, (_, index) => ({
+      record_id: index === 0 ? "P1" : `N${index.toString().padStart(2, "0")}`,
+      record_type: "PERSON_RECORD" as const,
+      record_subtype: "",
+      label: index === 0 ? "Puppy One" : `Node ${index}`,
+      source_system_id: "expansion",
+      provenance_ref: `r${index}`,
+      safe_summary: "Published expansion record.",
+    }));
+    rerender(<GraphViewport graph={{ projection_version: "2", nodes, edges: [], node_count: 25, edge_count: 0 }} />);
+    const densePosition = container.querySelector("[data-node-id='P1']")?.getAttribute("transform");
+    expect(densePosition).toBeTruthy();
+    expect(densePosition).not.toBe(compactPosition);
+    expect(screen.getByText("25 nodes · 0 rels")).toBeVisible();
+  });
+
   it("announces omitted graph content when the projection is partial", () => {
     render(<GraphViewport graph={{ ...graph, partial: true, omitted_node_count: 4, omitted_edge_count: 7 }} />);
     expect(screen.getByRole("status")).toHaveTextContent("Partial · 4n · 7r omitted");

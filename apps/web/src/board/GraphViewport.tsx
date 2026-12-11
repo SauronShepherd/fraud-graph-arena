@@ -259,9 +259,19 @@ export function GraphViewport({
   snapshotRef.current = snapshot;
   useEffect(() => {
     // Keep user-moved positions when status or working relations change; only seed new nodes.
+    // An expansion changes the deterministic grid's world bounds and can insert
+    // nodes into earlier rows. Preserving the old coordinates would mix two
+    // coordinate systems and leave the first dense rows clipped or unevenly
+    // spaced, so only same-node-set updates retain user positioning.
+    const previousCount = positionsRef.current.size;
+    const preservePositions =
+      previousCount === 0 || snapshotRef.current.nodes.length === previousCount;
     const seed = (old: Map<string, { x: number; y: number }>) =>
       new Map(
-        snapshotRef.current.nodes.map((n) => [n.id, old.get(n.id) ?? { ...n.position }]),
+        snapshotRef.current.nodes.map((n) => [
+          n.id,
+          preservePositions ? old.get(n.id) ?? { ...n.position } : { ...n.position },
+        ]),
       );
     positionsRef.current = seed(positionsRef.current);
     anchorsRef.current = new Map(positionsRef.current);

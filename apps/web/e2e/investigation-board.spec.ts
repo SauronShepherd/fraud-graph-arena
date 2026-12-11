@@ -120,6 +120,31 @@ test.describe("integrated investigation board", () => {
     expect(geometry.bottomIntersections).toBe(0);
   });
 
+  test("re-seeds the virtual grid when a node expansion changes the graph", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 2, 3);
+    const beforeCount = await page.locator(".graph-node").count();
+    await page.locator(".graph-node").first().press("Enter");
+    await expect(page.locator(".graph-expand-action")).toBeVisible();
+    await page.locator(".graph-expand-action").first().click({ force: true });
+    await expect(page.locator("[data-edge-id]")).not.toHaveCount(0, { timeout: 30_000 });
+    const geometry = await page.evaluate(() => {
+      const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+      const clippedVisibleNodes = [...document.querySelectorAll<HTMLElement>(".graph-node")].filter((element) => {
+        if (!canvas) return false;
+        const box = element.getBoundingClientRect();
+        const intersectsCanvas = box.right > canvas.left && box.left < canvas.right && box.bottom > canvas.top && box.top < canvas.bottom;
+        return intersectsCanvas && (box.top < canvas.top - 1 || box.bottom > canvas.bottom + 1);
+      }).length;
+      return {
+        nodeCount: document.querySelectorAll(".graph-node").length,
+        clippedVisibleNodes,
+      };
+    });
+    expect(geometry.nodeCount).toBeGreaterThan(beforeCount);
+    expect(geometry.clippedVisibleNodes).toBe(0);
+  });
+
   test("keeps compact graph labels clear of the lane edges", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 0, 1);
