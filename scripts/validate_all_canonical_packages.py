@@ -1,5 +1,6 @@
 from pathlib import Path
 import argparse,json,sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from fraud_graph_arena.case_data.validator import validate_package
 p=argparse.ArgumentParser(); p.add_argument('root'); p.add_argument('--report',required=True); a=p.parse_args()
 packages=sorted(x for x in Path(a.root).iterdir() if x.is_dir()); results=[{'package':x.name,'errors':validate_package(x)} for x in packages]
