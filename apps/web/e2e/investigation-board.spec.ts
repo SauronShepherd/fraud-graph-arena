@@ -114,6 +114,45 @@ test.describe("integrated investigation board", () => {
     }
   });
 
+  test("keeps compact graph labels clear of the lane edges", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 0, 1);
+    await expect(page.locator(".graph-node")).toHaveCount(10);
+    const geometry = await page.evaluate(() => {
+      const rect = (selector: string) => {
+        const element = document.querySelector(selector);
+        if (!element) return null;
+        const box = element.getBoundingClientRect();
+        return { top: box.top, bottom: box.bottom, left: box.left, right: box.right };
+      };
+      return {
+        canvas: rect(".board-graph-surface .graph-canvas"),
+        inspector: rect(".board-graph-surface .graph-inspector"),
+        firstRows: [...document.querySelectorAll(".graph-node")].slice(0, 8).map((element) => {
+          const box = element.getBoundingClientRect();
+          const label = element.querySelector(".graph-node-label")?.getBoundingClientRect();
+          return {
+            box: { top: box.top, bottom: box.bottom, left: box.left, right: box.right },
+            label: label && { top: label.top, bottom: label.bottom, left: label.left, right: label.right },
+          };
+        }),
+      };
+    });
+    expect(geometry.canvas).not.toBeNull();
+    expect(geometry.inspector).not.toBeNull();
+    if (!geometry.canvas || !geometry.inspector) return;
+    expect(geometry.canvas.bottom).toBeLessThanOrEqual(geometry.inspector.top + 1);
+    for (const node of geometry.firstRows) {
+      expect(node.box.left).toBeGreaterThanOrEqual(geometry.canvas.left - 1);
+      expect(node.box.bottom).toBeLessThanOrEqual(geometry.canvas.bottom + 1);
+      expect(node.label).not.toBeNull();
+      if (!node.label) continue;
+      expect(node.label.left).toBeGreaterThanOrEqual(geometry.canvas.left - 1);
+      expect(node.label.right).toBeLessThanOrEqual(geometry.canvas.right + 1);
+      expect(node.label.bottom).toBeLessThanOrEqual(geometry.canvas.bottom + 1);
+    }
+  });
+
   test("completes the graph investigation loop from node dossier to working relationship", async ({ page }) => {
     await openCase(page, 0, 2);
     const nodes = page.locator(".graph-node");

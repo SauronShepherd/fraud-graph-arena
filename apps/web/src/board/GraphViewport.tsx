@@ -71,10 +71,14 @@ const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
   if (!points.length) return { x: 0, y: 0 };
   const minX = Math.min(...points.map((point) => point.x));
   const minY = Math.min(...points.map((point) => point.y));
-  const margin = 40;
+  // Labels are centered on their node, so the node radius alone is not a
+  // sufficient edge margin. Keep the first visible column readable while
+  // preserving the virtual-world behaviour for dense graphs.
+  const horizontalMargin = 64;
+  const verticalMargin = 40;
   return {
-    x: Math.min(0, margin - minX),
-    y: Math.min(0, margin - minY),
+    x: Math.min(0, horizontalMargin - minX),
+    y: Math.min(0, verticalMargin - minY),
   };
 };
 
@@ -219,6 +223,9 @@ export function GraphViewport({
     instanceId === "graph" ? "graph-title" : `graph-title-${instanceId}`;
   const byId = new Map(snapshot.nodes.map((n) => [n.id, n]));
   const worldBounds = useMemo(() => graphWorldBounds(snapshot.nodes.length), [snapshot.nodes.length]);
+  const selectedEdge = selected
+    ? snapshot.edges.find((edge) => edge.id === selected)
+    : undefined;
   const stretchY = canvasScaleY > 1.0001;
   const renderScaleY = stretchY ? canvasScaleY : 1;
   const logicalHeight = H / renderScaleY;
@@ -840,11 +847,13 @@ export function GraphViewport({
             const connected =
               !selected ||
               active ||
-              snapshot.edges.some(
-                (e) =>
-                  (e.sourceId === selected || e.targetId === selected) &&
-                  (e.sourceId === node.id || e.targetId === node.id),
-              );
+              (selectedEdge
+                ? selectedEdge.sourceId === node.id || selectedEdge.targetId === node.id
+                : snapshot.edges.some(
+                    (e) =>
+                      (e.sourceId === selected || e.targetId === selected) &&
+                      (e.sourceId === node.id || e.targetId === node.id),
+                  ));
             const hub = isHub(node);
             const r = hub ? 35 : active ? 31 : 22;
             const show =

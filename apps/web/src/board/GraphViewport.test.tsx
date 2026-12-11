@@ -71,6 +71,13 @@ describe("GraphViewport", () => {
     expect(onNodeSelect).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the endpoints readable when a relationship is selected", () => {
+    const { container } = render(<GraphViewport graph={graph} />);
+    fireEvent.click(screen.getByRole("button", { name: "WORKS_FOR, E1" }));
+    expect(container.querySelector("[data-node-id='P1']")).not.toHaveClass("dimmed");
+    expect(container.querySelector("[data-node-id='O1']")).not.toHaveClass("dimmed");
+  });
+
   it("reports controlled relationship filters so the workspace can preserve them", () => {
     const onRelationshipFamiliesChange = vi.fn();
     render(<GraphViewport graph={graph} relationshipFamilies={null} onRelationshipFamiliesChange={onRelationshipFamiliesChange} />);
