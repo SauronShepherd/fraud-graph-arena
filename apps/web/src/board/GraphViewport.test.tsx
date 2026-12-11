@@ -73,9 +73,12 @@ describe("GraphViewport", () => {
 
   it("keeps the endpoints readable when a relationship is selected", () => {
     const { container } = render(<GraphViewport graph={graph} />);
+    const transform = screen.getByTestId("graph-transform");
+    const before = transform.getAttribute("transform");
     fireEvent.click(screen.getByRole("button", { name: "WORKS_FOR, E1" }));
     expect(container.querySelector("[data-node-id='P1']")).not.toHaveClass("dimmed");
     expect(container.querySelector("[data-node-id='O1']")).not.toHaveClass("dimmed");
+    expect(transform.getAttribute("transform")).not.toBe(before);
   });
 
   it("reports controlled relationship filters so the workspace can preserve them", () => {

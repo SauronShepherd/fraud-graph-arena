@@ -341,6 +341,20 @@ export function GraphViewport({
     visibleEdges,
     visibleNodes,
   ]);
+  const fitToNodes = (ids: readonly string[], padding = 100) => {
+    const points = ids.map((id) => positions.get(id) ?? byId.get(id)?.position).filter((point): point is { x: number; y: number } => Boolean(point));
+    if (!points.length) return;
+    const minX = Math.min(...points.map((point) => point.x));
+    const maxX = Math.max(...points.map((point) => point.x));
+    const minY = Math.min(...points.map((point) => point.y));
+    const maxY = Math.max(...points.map((point) => point.y));
+    const width = Math.max(120, maxX - minX + padding);
+    const height = Math.max(100, maxY - minY + padding);
+    const visibleHeight = logicalHeight;
+    const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, Math.min((W - 80) / width, Math.max(120, visibleHeight - 80) / height)));
+    setZoom(nextZoom);
+    setPan({ x: (C.x - (minX + maxX) / 2) * nextZoom, y: (viewportCenterY - (minY + maxY) / 2) * nextZoom });
+  };
   const selectNode = (id: string | null) => {
     setLocal(id);
     onNodeSelect?.(id);
@@ -348,6 +362,11 @@ export function GraphViewport({
   const selectEdge = (id: string | null) => {
     setLocal(id);
     onEdgeSelect?.(id);
+    const edge = id ? snapshot.edges.find((candidate) => candidate.id === id) : undefined;
+    // Keep the relationship's two endpoints and one readable context band in
+    // the lane. A larger edge-specific margin prevents adjacent virtual rows
+    // from grazing the canvas edges after the focus jump.
+    if (edge) fitToNodes([edge.sourceId, edge.targetId], 180);
   };
   const clickNode = (id: string) => {
     if (!relateMode) return selectNode(id);
@@ -398,20 +417,6 @@ export function GraphViewport({
     onEdgeSelect?.(null);
     setPan(defaultPanForGraph(snapshot.nodes.map((node) => node.position)));
     setZoom(1);
-  };
-  const fitToNodes = (ids: readonly string[]) => {
-    const points = ids.map((id) => positions.get(id) ?? byId.get(id)?.position).filter((point): point is { x: number; y: number } => Boolean(point));
-    if (!points.length) return;
-    const minX = Math.min(...points.map((point) => point.x));
-    const maxX = Math.max(...points.map((point) => point.x));
-    const minY = Math.min(...points.map((point) => point.y));
-    const maxY = Math.max(...points.map((point) => point.y));
-    const width = Math.max(120, maxX - minX + 100);
-    const height = Math.max(100, maxY - minY + 100);
-    const visibleHeight = logicalHeight;
-    const nextZoom = Math.min(2.5, Math.max(MIN_ZOOM, Math.min((W - 80) / width, Math.max(120, visibleHeight - 80) / height)));
-    setZoom(nextZoom);
-    setPan({ x: (C.x - (minX + maxX) / 2) * nextZoom, y: (viewportCenterY - (minY + maxY) / 2) * nextZoom });
   };
   const applyRadialLayout = () => {
     const next = graphRadialPositions(snapshot.nodes.map((node) => node.id));

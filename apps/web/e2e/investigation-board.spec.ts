@@ -159,6 +159,43 @@ test.describe("integrated investigation board", () => {
     }
   });
 
+  test("focuses selected relationship endpoints inside the graph lane", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 0, 3);
+    await page.getByRole("button", { name: "GraphFrames, 1 coin, 1m" }).click();
+    await page.getByRole("textbox", { name: "Genie command" }).fill("List all relationships using GraphFrames");
+    await page.getByRole("button", { name: "Run Genie command" }).click();
+    await expect(page.locator(".typewriter-line--graphframes")).toBeVisible({ timeout: 30_000 });
+
+    const edge = page.locator("[data-edge-id]").first();
+    await expect(edge).toHaveCount(1);
+    await edge.click({ force: true });
+    await edge.press("Enter");
+
+    const geometry = await page.evaluate(() => {
+      const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+      const selectedEdge = document.querySelector<HTMLElement>("[data-edge-id][aria-pressed='true']");
+      const brightNodes = [...document.querySelectorAll<HTMLElement>(".graph-node")].filter((node) => !node.classList.contains("dimmed"));
+      const intersects = (node: HTMLElement, edge: "top" | "bottom") => {
+        if (!canvas) return false;
+        const box = node.getBoundingClientRect();
+        return edge === "top" ? box.top < canvas.top : box.bottom > canvas.bottom;
+      };
+      return {
+        selected: selectedEdge?.dataset.edgeId ?? null,
+        bright: brightNodes.length,
+        topIntersections: brightNodes.filter((node) => intersects(node, "top")).length,
+        bottomIntersections: brightNodes.filter((node) => intersects(node, "bottom")).length,
+      };
+    });
+
+    expect(geometry.selected).toBeTruthy();
+    expect(geometry.bright).toBeGreaterThanOrEqual(2);
+    expect(geometry.topIntersections).toBe(0);
+    expect(geometry.bottomIntersections).toBe(0);
+    await expect(page.locator(".graph-context-panel")).toContainText("selected relationship");
+  });
+
   test("completes the graph investigation loop from node dossier to working relationship", async ({ page }) => {
     await openCase(page, 0, 2);
     const nodes = page.locator(".graph-node");
