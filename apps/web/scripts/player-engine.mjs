@@ -555,7 +555,11 @@ class PlayerEngine {
           if (state.state === "board" && checkedBubbleCount === 0) throw new Error("Opening comic reached the board without exposing a visible authored speech bubble.");
           break;
         }
-        await this.page.waitForTimeout(Math.max(220, Math.round(420 * SPEEDS[this.options.speed])));
+        await this.page.waitForFunction((previousIndex) => {
+          if (document.querySelector("main.board-shell")) return true;
+          const comic = document.querySelector(".panel-by-panel--immersive");
+          return Number(comic?.getAttribute("data-comic-index")) !== previousIndex;
+        }, state.comicIndex, { timeout: 15_000 });
       }
       if (visitedComicPages.size === 0) throw new Error("Opening comic did not expose a playable vignette.");
       if (expectedComicPageCount !== null && visitedComicPages.size !== expectedComicPageCount) {
