@@ -14,9 +14,16 @@ TEXTLESS_PRESENTATION_CASES = {
     "PANAMA_PAWPERS",
     "ACADEMY_001",
 }
+LEGACY_STORY_CASES = {
+    "BONE_LEDGER",
+    "MADDOG",
+    "CEO_BARKED_TWICE",
+    "ACADEMY_T01",
+    "ACADEMY_T02",
+    "ACADEMY_T03",
+}
 PRESENTATION_FRAME_COUNTS = {
-    "ACADEMY_001": (4, 3),
-    **{case_id: (6, 6) for case_id in TEXTLESS_PRESENTATION_CASES if case_id != "ACADEMY_001"},
+    **{case_id: (3, 3) for case_id in TEXTLESS_PRESENTATION_CASES},
 }
 
 
@@ -30,12 +37,15 @@ def test_every_published_case_has_explicit_six_panel_crop_coordinates() -> None:
     assert report["frames"] == 180
 
 
-def test_textless_presentation_manifest_requires_six_short_dialogue_frames() -> None:
+def test_textless_presentation_manifest_requires_three_short_story_frames() -> None:
     report = validate_presentation()
 
     assert report["status"] == "PASS", report["errors"]
     assert report["cases"] == len(TEXTLESS_PRESENTATION_CASES)
-    assert report["frames_per_side"] == 6
+    assert report["legacy_cases"] == len(LEGACY_STORY_CASES)
+    assert report["total_cases"] == 14
+    assert report["frames_per_side"] == 3
+    assert report["max_pages_per_sequence"] == 3
     assert report["max_dialogue_chars"] == 40
 
 
@@ -58,4 +68,23 @@ def test_textless_runtime_sequences_render_all_frames_with_short_bubbles() -> No
         assert len(opening.pages) == opening_count
         assert all(page.timeline and page.timeline["embedded_dialogue"] is False for page in opening.pages)
         assert all(len(str(bubble["text"])) <= 40 for page in opening.pages for bubble in page.timeline["bubbles"])
+        assert all(page.timeline["sheet_frame"] in {1, 3, 4, 6} for page in opening.pages)
         assert all(len(pages) == closing_count for pages in closing.variants.values())
+
+
+def test_every_runtime_comic_story_is_limited_to_three_pages() -> None:
+    import sys
+
+    sys.path.insert(0, "src")
+    from fraud_graph_arena.case_packages import CasePackageRegistry
+    from fraud_graph_arena.narrative import ComicKind
+    from fraud_graph_arena.narrative.adapters.memory import InMemoryNarrativeRepository
+
+    registry = CasePackageRegistry()
+    repository = InMemoryNarrativeRepository(registry)
+    for package in registry.published():
+        opening = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.OPENING)
+        closing = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=ComicKind.CLOSING)
+        assert opening is not None and closing is not None
+        assert len(opening.pages) <= 3
+        assert all(len(pages) <= 3 for pages in closing.variants.values())

@@ -105,6 +105,8 @@ export interface ComicBubble {
 export interface ComicPanelTimeline {
   id: string;
   position: number;
+  sheet_frame?: number;
+  sheet_page_index?: number;
   image_url: string;
   duration_ms: number;
   transition: string;

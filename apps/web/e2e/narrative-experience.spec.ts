@@ -30,7 +30,7 @@ test("the opening comic advances one complete vignette per input", async ({ page
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
 });
 
-test("textless missing-case sheets expose six concise overlay vignettes", async ({ page }) => {
+test("textless missing-case sheets expose three concise story vignettes", async ({ page }) => {
   await enterPathsFromRoot(page);
   await page.locator("button.selection-hotspot--adult-dog").click();
   await page.locator("button.selection-hotspot--case-2").click();
@@ -38,7 +38,7 @@ test("textless missing-case sheets expose six concise overlay vignettes", async 
   const comic = page.locator(".panel-by-panel--immersive");
   const status = comic.locator("p[role=\"status\"]");
   await expect(comic).toBeVisible();
-  await expect(status).toHaveText(/Vignette 1 of 6/);
+  await expect(status).toHaveText(/Vignette 1 of 3/);
   await expect(comic.locator(".panel-by-panel__stage")).toHaveAttribute("data-comic-sheet", "true");
   await expect(comic.locator(".panel-by-panel__stage")).not.toHaveAttribute("data-comic-embedded-dialogue", "true");
   await expect(comic.locator(".panel-by-panel__stage")).toHaveAttribute("data-comic-dialogue-mode", "short-overlay");
@@ -48,8 +48,8 @@ test("textless missing-case sheets expose six concise overlay vignettes", async 
   await expect(comic.locator(".panel-by-panel__bubble")).toHaveCount(2);
   await expect.poll(async () => comic.locator(".panel-by-panel__bubble").allTextContents()).toEqual(["DETECTIVEBusy is not guilty.", "PARTNERTrace the rewards."]);
 
-  for (let frame = 1; frame < 6; frame += 1) await comic.click();
-  await expect(status).toHaveText(/Vignette 6 of 6/);
+  for (let frame = 1; frame < 3; frame += 1) await comic.click();
+  await expect(status).toHaveText(/Vignette 3 of 3/);
   await page.keyboard.press("Escape");
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
 });

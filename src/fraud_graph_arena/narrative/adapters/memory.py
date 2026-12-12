@@ -44,6 +44,26 @@ def _short_presentation(case_id: str, kind: ComicKind) -> list[dict[str, Any]] |
     return [frame for frame in frames if isinstance(frame, dict)]
 
 
+def _legacy_story_frames(case_id: str, kind: ComicKind) -> list[int] | None:
+    cases = _comic_presentation_manifest().get("legacy_cases", {})
+    case = cases.get(case_id)
+    if not isinstance(case, dict):
+        return None
+    key = "opening" if kind == ComicKind.OPENING else "closing"
+    frames = case.get(key)
+    if not isinstance(frames, list) or not frames:
+        return None
+    values: list[int] = []
+    for frame in frames:
+        try:
+            value = int(frame)
+        except (TypeError, ValueError):
+            continue
+        if value > 0:
+            values.append(value)
+    return values or None
+
+
 def _short_bubbles(panel: dict[str, Any], *, panel_id: str, texts: list[str]) -> list[dict[str, Any]]:
     source_bubbles = panel.get("bubbles") if isinstance(panel.get("bubbles"), list) else []
     bubbles: list[dict[str, Any]] = []
@@ -83,11 +103,25 @@ def _presentation_panels(
     kind: ComicKind,
 ) -> list[dict[str, Any]] | None:
     frames = _short_presentation(package.case_id, kind)
-    if not frames or not source_panels:
+    legacy_frames = _legacy_story_frames(package.case_id, kind)
+    if not source_panels or (not frames and not legacy_frames):
         return None
     panels: list[dict[str, Any]] = []
+    if not frames and legacy_frames:
+        for index, source_frame in enumerate(legacy_frames):
+            source_index = min(max(source_frame - 1, 0), len(source_panels) - 1)
+            panel = dict(source_panels[source_index])
+            panel.update({"position": index + 1, "sheet_page_index": source_index})
+            panels.append(panel)
+        return panels
+
     for index, frame in enumerate(frames):
-        source = source_panels[min(index, len(source_panels) - 1)]
+        try:
+            sheet_frame = int(frame.get("sheet_frame", index + 1))
+        except (TypeError, ValueError):
+            sheet_frame = index + 1
+        sheet_frame = max(1, min(6, sheet_frame))
+        source = source_panels[min(sheet_frame - 1, len(source_panels) - 1)]
         panel = dict(source)
         panel_id = f"{source['id']}_FRAME_{index + 1:02d}"
         dialogue = frame.get("dialogue")
@@ -99,6 +133,8 @@ def _presentation_panels(
             {
                 "id": panel_id,
                 "position": index + 1,
+                "sheet_frame": sheet_frame,
+                "sheet_page_index": sheet_frame - 1,
                 "caption": caption,
                 "alt_text": f"{package.title}, vignette {index + 1}: {caption}",
                 "transcript": f"{caption} " + " ".join(
@@ -180,7 +216,11 @@ def _scripted_pages(
         panels = presentation_panels or source_panels
         for index, panel in enumerate(panels):
             caption = str(panel["caption"])
-            canonical_asset = _canonical_comic_asset(str(panel["id"]), kind, index, str(panel["image_url"]))
+            try:
+                sheet_page_index = int(panel.get("sheet_page_index", int(panel.get("sheet_frame", index + 1)) - 1))
+            except (TypeError, ValueError):
+                sheet_page_index = index
+            canonical_asset = _canonical_comic_asset(str(panel["id"]), kind, max(0, sheet_page_index), str(panel["image_url"]))
             scripted_pages.append(
                 ComicPage(
                     id=str(panel["id"]),

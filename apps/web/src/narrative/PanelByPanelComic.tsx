@@ -36,6 +36,13 @@ function safeBubblePosition(position: ComicBubble["position"]): ComicBubble["pos
   };
 }
 
+function requestedSheetIndex(page: ComicPage | undefined, fallback: number): number {
+  const pageIndex = page?.timeline?.sheet_page_index;
+  if (typeof pageIndex === "number" && Number.isFinite(pageIndex)) return Math.max(0, pageIndex);
+  const frame = page?.timeline?.sheet_frame;
+  return typeof frame === "number" && Number.isFinite(frame) ? Math.max(0, frame - 1) : fallback;
+}
+
 export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange, showNavigation = false, onImageError, audioManager, immersive = false, onComplete, onSkip }: Props) {
   const [fallbackAudioManager] = useState(() => new AudioManager());
   const manager = audioManager ?? fallbackAudioManager;
@@ -49,7 +56,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   const index = currentIndex ?? internalIndex;
   const page = pages[Math.min(Math.max(index, 0), pages.length - 1)];
   const timeline = page?.timeline;
-  const sheetLookupIndex = pages.length === 1 ? (currentIndex ?? sheetFrame) : index;
+  const sheetLookupIndex = pages.length === 1 ? (currentIndex ?? sheetFrame) : requestedSheetIndex(page, index);
   const resolvedSheet: ComicSheetFrame | null = page
     ? resolveComicSheetFrame(page.id, sequence.kind, sheetLookupIndex)
     : null;
@@ -84,7 +91,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     setElapsed(0);
     setImageFailed(false);
     const nextPage = pages[bounded];
-    const nextFrame = nextPage ? resolveComicSheetFrame(nextPage.id, sequence.kind, pages.length === 1 ? 0 : bounded)?.frame ?? 0 : 0;
+    const nextFrame = nextPage ? resolveComicSheetFrame(nextPage.id, sequence.kind, pages.length === 1 ? 0 : requestedSheetIndex(nextPage, bounded))?.frame ?? 0 : 0;
     setSheetFrame(nextFrame);
     setPlaying(immersive);
   };
@@ -92,7 +99,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
   useEffect(() => {
     setElapsed(0);
     setImageFailed(false);
-    setSheetFrame(resolveComicSheetFrame(page?.id ?? "", sequence.kind, pages.length === 1 ? (currentIndex ?? 0) : index)?.frame ?? 0);
+    setSheetFrame(resolveComicSheetFrame(page?.id ?? "", sequence.kind, pages.length === 1 ? (currentIndex ?? 0) : requestedSheetIndex(page, index))?.frame ?? 0);
     setPlaying(immersive);
   }, [currentIndex, immersive, index, page?.id, pages.length, sequence.kind]);
 
@@ -102,7 +109,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     if (!nextPage) return;
     const nextImage = new window.Image();
     nextImage.decoding = "async";
-    nextImage.src = resolveComicSheetFrame(nextPage.id, sequence.kind, index + 1)?.asset ?? nextPage.timeline?.image_url ?? nextPage.image_url;
+    nextImage.src = resolveComicSheetFrame(nextPage.id, sequence.kind, requestedSheetIndex(nextPage, index + 1))?.asset ?? nextPage.timeline?.image_url ?? nextPage.image_url;
   }, [index, pages, sequence.preload_next]);
 
   useEffect(() => {

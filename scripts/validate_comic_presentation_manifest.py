@@ -17,11 +17,14 @@ def validate_presentation(root: Path = ROOT) -> dict[str, Any]:
         return {"status": "FAIL", "cases": 0, "errors": [f"missing {PRESENTATION_PATH}"]}
     value = json.loads(PRESENTATION_PATH.read_text(encoding="utf-8"))
     frame_count = int(value.get("frame_count", 0))
+    max_pages = int(value.get("max_pages_per_sequence", 0))
     max_chars = int(value.get("short_dialogue_max_chars", 0))
     if value.get("schema_version") != "fga-comic-presentation-v1":
         errors.append("schema_version must be fga-comic-presentation-v1")
-    if frame_count != 6:
-        errors.append(f"frame_count must be 6, found {frame_count}")
+    if frame_count != 3:
+        errors.append(f"frame_count must be 3, found {frame_count}")
+    if max_pages != 3:
+        errors.append(f"max_pages_per_sequence must be 3, found {max_pages}")
     if max_chars <= 0:
         errors.append("short_dialogue_max_chars must be positive")
     cases = value.get("cases", {})
@@ -31,14 +34,13 @@ def validate_presentation(root: Path = ROOT) -> dict[str, Any]:
 
     sheet_manifest = json.loads(SHEET_PATH.read_text(encoding="utf-8")) if SHEET_PATH.is_file() else {}
     sheets = sheet_manifest.get("sheets", {}) if isinstance(sheet_manifest, dict) else {}
-    case_frame_counts = {"ACADEMY_001": {"opening": 4, "closing": 3}}
     for case_id, case in cases.items():
         if not isinstance(case, dict):
             errors.append(f"{case_id}: expected an object")
             continue
         for side in ("opening", "closing"):
             frames = case.get(side)
-            expected_count = case_frame_counts.get(case_id, {}).get(side, frame_count)
+            expected_count = frame_count
             if not isinstance(frames, list) or len(frames) != expected_count:
                 errors.append(f"{case_id}.{side}: expected {expected_count} frames")
                 continue
@@ -48,6 +50,12 @@ def validate_presentation(root: Path = ROOT) -> dict[str, Any]:
                     continue
                 if not str(frame.get("caption", "")).strip():
                     errors.append(f"{case_id}.{side}[{index}]: missing caption")
+                try:
+                    sheet_frame = int(frame.get("sheet_frame", index))
+                except (TypeError, ValueError):
+                    sheet_frame = 0
+                if not 1 <= sheet_frame <= 6:
+                    errors.append(f"{case_id}.{side}[{index}]: sheet_frame must be between 1 and 6")
                 dialogue = frame.get("dialogue")
                 if not isinstance(dialogue, list) or len(dialogue) != 2:
                     errors.append(f"{case_id}.{side}[{index}]: expected two short dialogue lines")
@@ -75,11 +83,42 @@ def validate_presentation(root: Path = ROOT) -> dict[str, Any]:
                 elif not (root / "apps" / "web" / "public" / asset.lstrip("/")).is_file():
                     errors.append(f"{case_id}: missing presentation asset {asset}")
 
+    legacy_cases = value.get("legacy_cases", {})
+    if not isinstance(legacy_cases, dict) or not legacy_cases:
+        errors.append("legacy_cases must be a non-empty object")
+        legacy_cases = {}
+    for case_id, case in legacy_cases.items():
+        if not isinstance(case, dict):
+            errors.append(f"legacy {case_id}: expected an object")
+            continue
+        for side in ("opening", "closing"):
+            frames = case.get(side)
+            if not isinstance(frames, list) or len(frames) != max_pages:
+                errors.append(f"legacy {case_id}.{side}: expected {max_pages} source frames")
+                continue
+            kind = "OPENING" if side == "opening" else "CLOSING"
+            available_frames = sum(
+                6 for sheet in sheets.values()
+                if isinstance(sheet, dict) and sheet.get("case_id") == case_id and sheet.get("kind") == kind
+            )
+            for index, frame in enumerate(frames, start=1):
+                try:
+                    source_frame = int(frame)
+                except (TypeError, ValueError):
+                    source_frame = 0
+                if not 1 <= source_frame <= available_frames:
+                    errors.append(
+                        f"legacy {case_id}.{side}[{index}]: source frame must be between 1 and {available_frames}"
+                    )
+
     return {
         "status": "PASS" if not errors else "FAIL",
         "presentation": str(PRESENTATION_PATH.relative_to(root)),
         "cases": len(cases),
+        "legacy_cases": len(legacy_cases),
+        "total_cases": len(cases) + len(legacy_cases),
         "frames_per_side": frame_count,
+        "max_pages_per_sequence": max_pages,
         "max_dialogue_chars": max_chars,
         "errors": sorted(set(errors)),
     }
