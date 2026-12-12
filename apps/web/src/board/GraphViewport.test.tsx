@@ -34,6 +34,10 @@ describe("GraphViewport", () => {
     expect(screen.getByText("Virtual world · pan / zoom")).toBeVisible();
     expect(container.querySelector("[data-testid=\"graph-minimap-viewport\"]")).not.toBeNull();
     expect(container.querySelector(".graph-canvas")).toHaveAttribute("preserveAspectRatio", "xMidYMid meet");
+    expect(screen.getByTestId("graph-transform")).toHaveAttribute(
+      "transform",
+      expect.stringContaining("scale(1.2)"),
+    );
   });
 
   it("keeps the last medium-graph label row above the inspector", () => {

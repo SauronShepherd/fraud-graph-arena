@@ -68,8 +68,14 @@ const centerPanForWorld = (count: number, centerY = C.y) => {
   };
 };
 
-const defaultZoomForGraph = (points: readonly { x: number; y: number }[]) =>
-  points.length > 40 ? 0.9 : 1;
+const defaultZoomForGraph = (points: readonly { x: number; y: number }[]) => {
+  // Dense graphs are a virtual world, not a poster that must fit in one
+  // frame. Start with a readable local window and leave the minimap/pan
+  // controls responsible for reaching the rest of the world.
+  if (points.length > 220) return 1.2;
+  if (points.length > 40) return 0.9;
+  return 1;
+};
 
 const defaultPanForGraph = (
   points: readonly { x: number; y: number }[],
@@ -89,7 +95,14 @@ const defaultPanForGraph = (
   // between rows instead of cutting through a node or its label. Compact
   // graphs keep the tighter margin so their second row remains comfortably
   // visible.
-  const verticalMargin = points.length > 40 ? 66 : points.length > 20 ? 70 : 40;
+  const verticalMargin =
+    points.length > 220
+      ? 112
+      : points.length > 40
+        ? 66
+        : points.length > 20
+          ? 70
+          : 40;
   const lowerContentLimit =
     points.length <= 40
       ? H - 56 - maxY - C.y * (1 - zoom) - maxY * (zoom - 1)

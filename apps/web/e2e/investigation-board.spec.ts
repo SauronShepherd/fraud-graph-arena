@@ -145,6 +145,40 @@ test.describe("integrated investigation board", () => {
     expect(geometry.clippedVisibleNodes).toBe(0);
   });
 
+  test("keeps an expanded medium graph in readable collision-safe rows", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 3, 2);
+    await page.locator(".graph-node").first().click();
+    await expect(page.locator(".graph-expand-action")).toBeVisible();
+    await page.locator(".graph-expand-action").click();
+    await expect(page.locator(".graph-node").nth(2)).toBeVisible({ timeout: 30_000 });
+    expect(await page.locator(".graph-node").count()).toBeGreaterThan(2);
+
+    const geometry = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll<SVGGElement>(".graph-node")];
+      const centers = nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+      });
+      const rows: number[] = [];
+      for (const center of centers.map((point) => point.y).sort((a, b) => a - b)) {
+        if (!rows.some((row) => Math.abs(row - center) <= 8)) rows.push(center);
+      }
+      let minimumDistance = Number.POSITIVE_INFINITY;
+      for (let first = 0; first < centers.length; first += 1) {
+        for (let second = first + 1; second < centers.length; second += 1) {
+          minimumDistance = Math.min(
+            minimumDistance,
+            Math.hypot(centers[first].x - centers[second].x, centers[first].y - centers[second].y),
+          );
+        }
+      }
+      return { rows: rows.length, minimumDistance };
+    });
+    expect(geometry.rows).toBeGreaterThanOrEqual(3);
+    expect(geometry.minimumDistance).toBeGreaterThan(24);
+  });
+
   test("keeps compact graph labels clear of the lane edges", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 0, 1);
