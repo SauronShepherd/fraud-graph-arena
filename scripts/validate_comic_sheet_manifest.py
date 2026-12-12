@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -96,6 +97,28 @@ def validate_manifest(root: Path = ROOT) -> dict[str, Any]:
                 elif sheet.get("case_id") != package.case_id or sheet.get("kind") != expected_kind:
                     errors.append(f"{package.case_id}: {sheet_id} binding metadata mismatch")
 
+    generated_textless_assets = sorted(
+        {
+            root / "apps" / "web" / "public" / str(sheet.get("asset", "")).lstrip("/")
+            for sheet in sheets.values()
+            if isinstance(sheet, dict) and str(sheet.get("asset", "")).endswith("_legacy_textless.png")
+        }
+    )
+    generated_hashes: dict[str, list[str]] = {}
+    for asset in generated_textless_assets:
+        if asset.is_file():
+            digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+            generated_hashes.setdefault(digest, []).append(asset.name)
+    duplicate_generated_assets = {
+        digest: names for digest, names in generated_hashes.items() if len(names) > 1
+    }
+    if len(generated_textless_assets) != 16:
+        errors.append(
+            f"expected 16 generated textless sheets, found {len(generated_textless_assets)}"
+        )
+    if duplicate_generated_assets:
+        errors.append("generated textless sheets must not reuse identical binary assets")
+
     return {
         "status": "PASS" if not errors else "FAIL",
         "manifest": str(MANIFEST_PATH.relative_to(root)),
@@ -103,6 +126,9 @@ def validate_manifest(root: Path = ROOT) -> dict[str, Any]:
         "published_cases": len(published),
         "sheets": len(sheets),
         "frames": sum(len(sheet.get("panels", [])) for sheet in sheets.values() if isinstance(sheet, dict)),
+        "generated_textless_sheets": len(generated_textless_assets),
+        "unique_generated_textless_sheets": len(generated_hashes),
+        "duplicate_generated_textless_assets": duplicate_generated_assets,
         "errors": sorted(set(errors)),
     }
 

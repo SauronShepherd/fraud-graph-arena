@@ -35,6 +35,9 @@ def test_every_published_case_has_explicit_six_panel_crop_coordinates() -> None:
     assert report["published_cases"] == 14
     assert report["sheets"] == 30
     assert report["frames"] == 180
+    assert report["generated_textless_sheets"] == 16
+    assert report["unique_generated_textless_sheets"] == 16
+    assert report["duplicate_generated_textless_assets"] == {}
 
 
 def test_textless_presentation_manifest_requires_three_short_story_frames() -> None:
