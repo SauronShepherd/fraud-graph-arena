@@ -51,7 +51,7 @@ def test_fga16_inventory_has_complete_authored_page_sequences() -> None:
     assert report["missing_dynamic_comic_sheet_assets"] == []
     assert report["orphan_assets"] == 0
     assert report["unique_binary_assets"] == 100
-    assert report["art_source_counts"] == {"shared-environment": 66, "generated-textless-sheet": 168, "case-specific": 38}
+    assert report["art_source_counts"] == {"generated-comic-sheet": 104, "legacy-sheet": 168}
     assert all(item["opening"] in {4, 6, 12} for item in report["case_reports"])
     assert all(set(item["closing_variants"]) == {"EXCELLENT", "PARTIAL", "FAILED"} for item in report["case_reports"])
     assert all(set(item["closing_variants"].values()) in ({3}, {6}, {12}) for item in report["case_reports"])
@@ -59,15 +59,15 @@ def test_fga16_inventory_has_complete_authored_page_sequences() -> None:
 
 def test_legacy_sheets_are_split_into_independent_vignette_assets_with_transcripts() -> None:
     registry = CasePackageRegistry()
-    textless_sheet_case_ids = {"ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03", "BONE_LEDGER", "CEO_BARKED_TWICE", "MADDOG"}
+    legacy_sheet_case_ids = {"ACADEMY_T01", "ACADEMY_T02", "ACADEMY_T03", "BONE_LEDGER", "CEO_BARKED_TWICE", "MADDOG"}
     for package in registry.published():
         script = load_comic_script(package.package_dir, package.case_id)
         assert script is not None
         panels = list(script["sequences"]["opening"]["panels"])
         panels.extend(script["sequences"]["closing"]["variants"]["EXCELLENT"]["panels"])
-        if package.case_id in textless_sheet_case_ids:
+        if package.case_id in legacy_sheet_case_ids:
             assert panels
-            assert all(panel["embedded_dialogue"] is False for panel in panels)
+            assert all(panel["embedded_dialogue"] is True for panel in panels)
             assert all(
                 (parts := Path(panel["image_url"]).name.rsplit("_", 2))[-2].isdigit()
                 and parts[-1].removesuffix(".png").isdigit()
@@ -75,9 +75,10 @@ def test_legacy_sheets_are_split_into_independent_vignette_assets_with_transcrip
             )
             assert all(panel["alt_text"].strip() and panel["transcript"].strip() for panel in panels)
             assert all(GENERIC_LEGACY_TEXT not in panel["transcript"] for panel in panels)
-            assert all(panel["art_source"] == "generated-textless-sheet" for panel in panels)
+            assert all(panel["art_source"] == "legacy-sheet" for panel in panels)
         else:
-            assert all(panel["embedded_dialogue"] is False for panel in panels)
+            assert all(panel["embedded_dialogue"] is True for panel in panels)
+            assert all(panel["art_source"] == "generated-comic-sheet" for panel in panels)
 
 
 def test_closing_art_uses_available_branch_variant_or_declares_fallback() -> None:
@@ -88,7 +89,7 @@ def test_closing_art_uses_available_branch_variant_or_declares_fallback() -> Non
         assert script is not None
         for variant, panels in script["sequences"]["closing"]["variants"].items():
             for panel in panels["panels"]:
-                if panel["art_source"] in {"legacy-sheet", "generated-textless-sheet"}:
+                if panel["art_source"] in {"legacy-sheet", "generated-textless-sheet", "generated-comic-sheet"}:
                     assert panel["art_fallback"] is False
                 elif panel["art_source"] == "shared-environment":
                     assert panel["art_fallback"] is True

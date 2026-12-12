@@ -11,8 +11,17 @@ test("the opening comic advances one complete vignette per input", async ({ page
   const status = comic.locator("p[role=\"status\"]");
   await expect(comic).toBeVisible();
   await expect(status).toContainText("Vignette 1 of");
-  await expect(comic.locator(".panel-by-panel__bubbles")).toBeVisible();
-  await expect(comic.locator(".panel-by-panel__bubble").first()).toBeVisible();
+  // The authoritative comic sheets contain their lettering inside each
+  // restored vignette. Assert the crop contract and the embedded-dialogue
+  // marker instead of looking for a duplicated HTML bubble layer.
+  const stage = comic.locator(".panel-by-panel__stage");
+  await expect(stage).toHaveAttribute("data-comic-sheet", "true");
+  await expect(stage).toHaveAttribute("data-comic-embedded-dialogue", "true");
+  await expect(comic.locator(".panel-by-panel__crop")).toHaveAttribute("data-comic-crop", "true");
+  const frame = comic.locator(".panel-by-panel__crop img");
+  await expect(frame).toBeVisible();
+  await expect.poll(async () => frame.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(comic.locator(".panel-by-panel__bubbles")).toHaveCount(0);
 
   await comic.click();
   await expect(status).toContainText("Vignette 2 of");

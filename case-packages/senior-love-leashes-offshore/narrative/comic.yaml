@@ -45,10 +45,10 @@ sequences:
       transcript: 'Love Leashes Offshore opens with a profile, a promise and a distant
         account. DETECTIVE: The relationship is real to the victim. The persona may
         not be. PARTNER: Then we separate trust from control.'
-      embedded_dialogue: false
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
       bubbles:
       - id: s2_opening_love_leashes_offshore_01-detective
         speaker: DETECTIVE
@@ -106,10 +106,10 @@ sequences:
       transcript: 'A crisis arrives after weeks of careful attention. DETECTIVE: The
         request is emotional, but the route is financial. PARTNER: Follow both without
         making loneliness the punchline.'
-      embedded_dialogue: false
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
       bubbles:
       - id: s2_opening_love_leashes_offshore_02-detective
         speaker: DETECTIVE
@@ -168,10 +168,10 @@ sequences:
       transcript: 'A mule, a forwarder and a beneficiary occupy different points on
         the same money trail. DETECTIVE: Receiving funds is not the same as designing the
         scheme. PARTNER: The roles need their own evidence.'
-      embedded_dialogue: false
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
       bubbles:
       - id: s2_opening_love_leashes_offshore_03-detective
         speaker: DETECTIVE
@@ -229,10 +229,10 @@ sequences:
       transcript: 'The case accepts a review of persona, pressure, movement and benefit.
         DETECTIVE: We investigate how trust became a transfer. PARTNER: And we leave
         the victim human in every panel.'
-      embedded_dialogue: false
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
       bubbles:
       - id: s2_opening_love_leashes_offshore_04-detective
         speaker: DETECTIVE
@@ -297,10 +297,10 @@ sequences:
           transcript: 'The relationship mechanism and offshore transfer route are
             supported. DETECTIVE: The file distinguishes controller, mule and victim.
             PARTNER: That is the humane conclusion and the accurate one.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_01-detective
             speaker: DETECTIVE
@@ -359,10 +359,10 @@ sequences:
           transcript: 'The evidence shows movement without making every intermediary
             the principal. DETECTIVE: Benefit, custody and pressure do not collapse
             into one role. PARTNER: The map can remain complicated.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_02-detective
             speaker: DETECTIVE
@@ -421,10 +421,10 @@ sequences:
           transcript: 'The offshore story closes with the harm and the mechanism both
             visible. DETECTIVE: Case closed. Loneliness was exploited, not mocked.
             PARTNER: File it carefully.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_excellent_03-detective
             speaker: DETECTIVE
@@ -488,10 +488,10 @@ sequences:
           transcript: 'The persona and payment route are credible, but one intermediary
             remains unresolved. DETECTIVE: The story is supported. The role map is
             not complete. PARTNER: Keep the uncertainty attached to the right dog.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_01-detective
             speaker: DETECTIVE
@@ -549,10 +549,10 @@ sequences:
           transcript: 'The board keeps pressure and participation separate. DETECTIVE:
             A victim can become a route without becoming the architect. PARTNER: That
             distinction is the case.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_02-detective
             speaker: DETECTIVE
@@ -609,10 +609,10 @@ sequences:
             one honest next question.'
           transcript: 'The file pauses with one honest next question. DETECTIVE: Partial
             is better than a cruel shortcut. PARTNER: The rain can wait outside.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_partial_03-detective
             speaker: DETECTIVE
@@ -675,10 +675,10 @@ sequences:
           transcript: 'The first conclusion mistakes the receiving account for the
             controller. DETECTIVE: A route is not an author. PARTNER: The relationship
             file needs a wider frame.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_01-detective
             speaker: DETECTIVE
@@ -736,10 +736,10 @@ sequences:
           transcript: 'The emotional story is used to convict the wrong participant.
             DETECTIVE: Victim and intermediary are not synonyms. PARTNER: The board
             owes them separate roles.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_02-detective
             speaker: DETECTIVE
@@ -797,10 +797,10 @@ sequences:
           transcript: 'The case goes cold without turning vulnerability into a joke.
             DETECTIVE: Start again with persona, pressure and benefit. PARTNER: The
             file stays human.'
-          embedded_dialogue: false
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
           bubbles:
           - id: s2_closing_love_leashes_offshore_failed_03-detective
             speaker: DETECTIVE

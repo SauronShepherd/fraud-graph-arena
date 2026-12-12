@@ -1,26 +1,47 @@
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
 from typing import Any
 
 from fraud_graph_arena.case_packages import CasePackage, CasePackageRegistry
 from fraud_graph_arena.narrative.comic import load_comic_script, sequence_comic_metadata
 from fraud_graph_arena.narrative.domain import ComicKind, ComicPage, ComicSequence
+from fraud_graph_arena.paths import project_root
 
 
-_COMIC_SHEET_FRAME_COUNT = 6
 _COMIC_SHEET_PREFIX = re.compile(r"^([APTS][0-9]+)")
 
 
+@lru_cache(maxsize=1)
+def _comic_sheet_manifest() -> dict[str, Any]:
+    path = project_root() / "apps" / "web" / "src" / "narrative" / "comic-sheet-manifest.json"
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    return value
+
+
 def _canonical_comic_asset(panel_id: str, kind: ComicKind, index: int, fallback: str) -> str:
-    """Return the drawn FGA06 sheet for every published playable vignette."""
+    """Return the configured comic sheet for every published playable vignette."""
 
     match = _COMIC_SHEET_PREFIX.match(panel_id)
     if not match:
         return fallback
     side = "OPEN" if kind == ComicKind.OPENING else "CLOSE"
-    sheet = index // _COMIC_SHEET_FRAME_COUNT + 1
-    return f"/assets/comics/{match.group(1)}_{side}_{sheet}_comic.png"
+    manifest = _comic_sheet_manifest()
+    sheets = manifest.get("sheets", {})
+    frame_count = int(manifest.get("frame_count_per_sheet", 6))
+    candidates = sorted(
+        (str(sheet_id) for sheet_id in sheets if str(sheet_id).startswith(f"{match.group(1)}_{side}_")),
+        key=lambda sheet_id: int(sheet_id.rsplit("_", 1)[-1]),
+    )
+    sheet_index = index // frame_count
+    if sheet_index >= len(candidates):
+        return fallback
+    asset = sheets[candidates[sheet_index]].get("asset")
+    return str(asset) if asset else fallback
 
 
 def _page(package: CasePackage, raw: dict[str, Any]) -> ComicPage:

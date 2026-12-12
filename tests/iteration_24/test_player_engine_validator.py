@@ -173,3 +173,17 @@ def test_player_engine_waits_for_comic_art_before_capturing_a_vignette() -> None
 
     assert 'this.page.locator(".comic-experience .panel-by-panel--immersive")' in source
     assert 'image.naturalWidth > 0 && image.naturalHeight > 0' in source
+
+
+def test_player_engine_keeps_all_controls_and_run_state_in_one_collapsible_rail() -> None:
+    source = (Path(__file__).parents[2] / "apps/web/scripts/player-engine.mjs").read_text(encoding="utf-8")
+
+    assert "<main id='layout' class='layout'>" in source
+    assert source.count("class='control-rail'") == 1
+    assert source.count("id='summary'") == 1
+    assert source.count("id='state'") == 1
+    assert "data-control='toggle-rail'" in source
+    assert ".layout{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr)" in source
+    assert ".layout.rail-collapsed" in source
+    assert "minmax(300px,24vw)" not in source
+    assert "<section><h2>Run summary" not in source

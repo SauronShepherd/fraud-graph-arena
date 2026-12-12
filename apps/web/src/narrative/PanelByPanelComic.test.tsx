@@ -88,7 +88,7 @@ describe("PanelByPanelComic", () => {
 
     expect(screen.getByRole("img", { name: "Alt for P2_OPENING_01" })).toHaveAttribute(
       "src",
-      "/assets/comics/P2_OPEN_1_comic.png",
+      "/assets/comics/P2_OPEN_1.png",
     );
   });
 
@@ -103,7 +103,7 @@ describe("PanelByPanelComic", () => {
           currentIndex={sheet === "2" ? 6 : 0}
         />,
       );
-      expect(screen.getByRole("img", { name: /Alt for/ })).toHaveAttribute("src", `/assets/comics/${sheetId}_comic.png`);
+      expect(screen.getByRole("img", { name: /Alt for/ })).toHaveAttribute("src", `/assets/comics/${sheetId}.png`);
       unmount();
     }
   });
@@ -204,7 +204,7 @@ describe("PanelByPanelComic", () => {
     fireEvent.click(screen.getByRole("img", { name: "Alt for T1_OPENING_01" }).parentElement!);
 
     await waitFor(() => expect(onIndexChange).toHaveBeenCalledWith(1));
-    expect(document.querySelector(".panel-by-panel__stage")).toHaveStyle({ "--sheet-offset-x": "-50%" });
+    expect(document.querySelector(".panel-by-panel")).toHaveAttribute("data-comic-frame", "1");
   });
 
   it("does not autoplay immersive vignettes", () => {

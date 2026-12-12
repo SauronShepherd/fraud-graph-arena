@@ -12,6 +12,12 @@ def _media() -> dict:
     return json.loads((project_root() / "config/narrative/media-manifest.v3.json").read_text(encoding="utf-8"))
 
 
+def _comic_sheet_assets() -> set[str]:
+    manifest_path = project_root() / "apps/web/src/narrative/comic-sheet-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return {sheet["asset"] for sheet in manifest["sheets"].values()}
+
+
 def test_selection_and_radio_assets_are_shipped() -> None:
     media = _media()
     assets_root = project_root() / "apps/web/public/assets"
@@ -25,6 +31,7 @@ def test_canonical_comics_are_the_only_playable_narrative_visual_route() -> None
     registry = CasePackageRegistry()
     repository = InMemoryNarrativeRepository(registry)
     assets_root = project_root() / "apps/web/public/assets"
+    comic_sheet_assets = _comic_sheet_assets()
     for package in registry.published():
         for kind in (ComicKind.OPENING, ComicKind.CLOSING):
             sequence = repository.get_sequence(case_id=package.case_id, case_version=package.case_version, kind=kind)
@@ -33,8 +40,9 @@ def test_canonical_comics_are_the_only_playable_narrative_visual_route() -> None
             assert pages
             for page in pages:
                 assert page.image_url.startswith("/assets/comics/")
-                assert page.image_url.endswith("_comic.png"), page.image_url
-                assert page.timeline is None or str(page.timeline.get("image_url", "")).endswith("_comic.png")
+                assert page.image_url in comic_sheet_assets, page.image_url
+                if page.timeline is not None and page.timeline.get("image_url"):
+                    assert str(page.timeline["image_url"]) in comic_sheet_assets
                 assert (assets_root / page.image_url.removeprefix("/assets/")).is_file()
 
 

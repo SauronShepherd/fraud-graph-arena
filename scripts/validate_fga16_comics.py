@@ -133,7 +133,7 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                         errors.append(f"{package.case_id}: panel {panel_id} missing explicit {field}")
                 art_source = str(panel.get("art_source", ""))
                 art_variant = str(panel.get("art_variant", ""))
-                if art_source not in {"legacy-sheet", "generated-textless-sheet", "case-specific", "shared-environment"}:
+                if art_source not in {"legacy-sheet", "generated-comic-sheet", "generated-textless-sheet", "case-specific", "shared-environment"}:
                     errors.append(f"{package.case_id}: panel {panel_id} has invalid art_source")
                 if not art_variant:
                     errors.append(f"{package.case_id}: panel {panel_id} missing art_variant")
@@ -144,7 +144,7 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                     errors.append(f"{package.case_id}: panel {panel_id} still uses generic legacy template text")
                 if package.case_id in LEGACY_SHEET_PAGE_COUNTS and not LEGACY_PANEL_FILE.search(asset_path.name):
                     errors.append(f"{package.case_id}: legacy panel is not an independent vignette asset: {asset_path.name}")
-                minimum_bubbles = 1 if panel.get("embedded_dialogue") or panel.get("art_source") == "generated-textless-sheet" else 2
+                minimum_bubbles = 1 if panel.get("embedded_dialogue") or panel.get("art_source") in {"generated-textless-sheet", "generated-comic-sheet"} else 2
                 if len(panel.get("bubbles", [])) < minimum_bubbles:
                     errors.append(f"{package.case_id}: panel {panel_id} needs authored dialogue")
                 if len({str(bubble["text"]) for bubble in panel.get("bubbles", [])}) != len(panel.get("bubbles", [])):

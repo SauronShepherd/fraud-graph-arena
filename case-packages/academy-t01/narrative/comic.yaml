@@ -42,9 +42,9 @@ sequences:
       alt_text: Rainy Biscuit Corner storefront at closing time.
       transcript: 'Biscuit Corner is closing when a register discrepancy is reported.
         NARRATOR: Biscuit Corner. Closing time.'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_01-narrator
@@ -80,9 +80,9 @@ sequences:
         Corner.
       transcript: 'Nell Newf asks the detective to investigate Register 2. NELL NEWF:
         Detective, thanks for coming so quickly. You said a register came up short?'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_02-nell-newf
@@ -121,9 +121,9 @@ sequences:
       transcript: 'The register is short by 120 BSC, with 700 counted against an expected
         820. NELL NEWF: Register 2 is short by 120 BSC. DETECTIVE: How much should
         have been there? NELL NEWF: 820. We counted 700.'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_03-nell-newf
@@ -206,9 +206,9 @@ sequences:
         that he took the money. DETECTIVE: Who worked the drawer? NELL NEWF: Buster
         Bulldog handled the evening shift. Do you know if he took it? DETECTIVE: No.
         I only know the numbers don''t match.'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_04-detective
@@ -291,9 +291,9 @@ sequences:
         register activity and the missing amount. NELL NEWF: I loaded the opening
         records into the case. These tell us who worked, what the register did, and
         what was missing. DETECTIVE: Good. We start with what the board already shows.'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_05-nell-newf
@@ -355,9 +355,9 @@ sequences:
         the graph. DETECTIVE: Is Buster already our suspect? NELL NEWF: Not yet. DETECTIVE:
         Working Register 2 explains access. It does not prove guilt. Now we follow
         the graph.'
-      embedded_dialogue: false
-      art_source: generated-textless-sheet
-      art_variant: GENERATED_TEXTLESS_SHEET
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
       bubbles:
       - id: t1_opening_academy_t01_06-detective
@@ -449,9 +449,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Excellent outcome: The missing
             amount is reconciled without inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_01-detective
@@ -514,9 +514,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Excellent outcome: The
             missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_02-nell-newf
@@ -619,9 +619,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Excellent outcome: The missing
             amount is reconciled without inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_03-detective
@@ -681,9 +681,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Excellent
             outcome: The missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_04-detective
@@ -724,9 +724,9 @@ sequences:
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Excellent outcome: The missing amount is reconciled without
             inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_05-detective
@@ -768,9 +768,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Excellent
             outcome: The missing amount is reconciled without inventing a culprit.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_excellent_06-detective
@@ -859,9 +859,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Partial outcome: The discrepancy
             is located, but one transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_01-detective
@@ -924,9 +924,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Partial outcome: The
             discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_02-nell-newf
@@ -1029,9 +1029,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Partial outcome: The discrepancy
             is located, but one transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_03-detective
@@ -1091,9 +1091,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Partial
             outcome: The discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_04-detective
@@ -1134,9 +1134,9 @@ sequences:
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Partial outcome: The discrepancy is located, but one
             transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_05-detective
@@ -1178,9 +1178,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Partial
             outcome: The discrepancy is located, but one transfer remains unresolved.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_partial_06-detective
@@ -1269,9 +1269,9 @@ sequences:
             records. DETECTIVE: Buster Bulldog. Nell Newf. Biscuit Corner. Register
             2. That tells you who was around the drawer. Failed outcome: The first
             total was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_01-detective
@@ -1334,9 +1334,9 @@ sequences:
             context. NELL NEWF: But context is not proof. DETECTIVE: So we need records
             tied to the missing 120 BSC. NELL NEWF: Exactly. Failed outcome: The first
             total was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_02-nell-newf
@@ -1439,9 +1439,9 @@ sequences:
             shortage. DETECTIVE: Genie, show the records connected to the 120 BSC
             shortage. NARRATOR: A precise question. Failed outcome: The first total
             was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_03-detective
@@ -1501,9 +1501,9 @@ sequences:
           transcript: 'The records form a chain from login to drawer opening, shortage
             and admission. DETECTIVE: Now we have a chain. Not just a suspect. Failed
             outcome: The first total was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_04-detective
@@ -1543,9 +1543,9 @@ sequences:
             logs into Register 2. Later, the drawer is opened with no sale. At closing,
             the till is 120 BSC short. The next morning, Buster sends a message admitting
             he took the 120. Failed outcome: The first total was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_05-detective
@@ -1587,9 +1587,9 @@ sequences:
             you access, action, loss and admission. NELL NEWF: Exactly. DETECTIVE:
             That makes Buster our culprit—and clears you. Case T1 begins. Failed outcome:
             The first total was trusted too quickly.'
-          embedded_dialogue: false
-          art_source: generated-textless-sheet
-          art_variant: GENERATED_TEXTLESS_SHEET
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
           bubbles:
           - id: t1_closing_academy_t01_failed_06-detective

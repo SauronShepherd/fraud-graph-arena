@@ -1,0 +1,2419 @@
+{
+  "schema_version": "fga-comic-sheet-crops-v1",
+  "coordinate_unit": "normalized",
+  "frame_order": "row-major",
+  "frame_count_per_sheet": 6,
+  "description": "Authoritative crop map for every playable Fraud Graph Arena comic sheet. Coordinates are top-left inclusive and bottom-right exclusive, normalized to the source bitmap.",
+  "cases": {
+    "BONE_LEDGER": {
+      "path_id": "ADULT_DOG",
+      "opening_sheets": [
+        "A1_OPEN_1"
+      ],
+      "closing_sheets": [
+        "A1_CLOSE_1"
+      ]
+    },
+    "DOWNLINE": {
+      "path_id": "ADULT_DOG",
+      "opening_sheets": [
+        "A2_OPEN_1"
+      ],
+      "closing_sheets": [
+        "A2_CLOSE_1"
+      ]
+    },
+    "PHANTOM_VET": {
+      "path_id": "ADULT_DOG",
+      "opening_sheets": [
+        "A3_OPEN_1"
+      ],
+      "closing_sheets": [
+        "A3_CLOSE_1"
+      ]
+    },
+    "GOLDEN_HYDRANT": {
+      "path_id": "ADULT_DOG",
+      "opening_sheets": [
+        "A4_OPEN_1"
+      ],
+      "closing_sheets": [
+        "A4_CLOSE_1"
+      ]
+    },
+    "MADDOG": {
+      "path_id": "PUPPY",
+      "opening_sheets": [
+        "P1_OPEN_1",
+        "P1_OPEN_2"
+      ],
+      "closing_sheets": [
+        "P1_CLOSE_1",
+        "P1_CLOSE_2"
+      ]
+    },
+    "CEO_BARKED_TWICE": {
+      "path_id": "PUPPY",
+      "opening_sheets": [
+        "P2_OPEN_1"
+      ],
+      "closing_sheets": [
+        "P2_CLOSE_1"
+      ]
+    },
+    "BISCUIT_RELIEF": {
+      "path_id": "PUPPY",
+      "opening_sheets": [
+        "P3_OPEN_1"
+      ],
+      "closing_sheets": [
+        "P3_CLOSE_1"
+      ]
+    },
+    "CRYPTO_KENNEL_LONG_CON": {
+      "path_id": "SENIOR_DOG",
+      "opening_sheets": [
+        "S1_OPEN_1"
+      ],
+      "closing_sheets": [
+        "S1_CLOSE_1"
+      ]
+    },
+    "LOVE_LEASHES_OFFSHORE": {
+      "path_id": "SENIOR_DOG",
+      "opening_sheets": [
+        "S2_OPEN_1"
+      ],
+      "closing_sheets": [
+        "S2_CLOSE_1"
+      ]
+    },
+    "PANAMA_PAWPERS": {
+      "path_id": "SENIOR_DOG",
+      "opening_sheets": [
+        "S3_OPEN_1"
+      ],
+      "closing_sheets": [
+        "S3_CLOSE_1"
+      ]
+    },
+    "ACADEMY_001": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "opening_sheets": [
+        "T0_OPEN_1"
+      ],
+      "closing_sheets": [
+        "T0_CLOSE_1"
+      ]
+    },
+    "ACADEMY_T01": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "opening_sheets": [
+        "T1_OPEN_1"
+      ],
+      "closing_sheets": [
+        "T1_CLOSE_1"
+      ]
+    },
+    "ACADEMY_T02": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "opening_sheets": [
+        "T2_OPEN_1"
+      ],
+      "closing_sheets": [
+        "T2_CLOSE_1"
+      ]
+    },
+    "ACADEMY_T03": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "opening_sheets": [
+        "T3_OPEN_1"
+      ],
+      "closing_sheets": [
+        "T3_CLOSE_1"
+      ]
+    }
+  },
+  "sheets": {
+    "A1_OPEN_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "BONE_LEDGER",
+      "kind": "OPENING",
+      "asset": "/assets/comics/A1_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A1_CLOSE_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "BONE_LEDGER",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/A1_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A2_OPEN_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "DOWNLINE",
+      "kind": "OPENING",
+      "asset": "/assets/comics/A2_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A2_CLOSE_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "DOWNLINE",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/A2_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A3_OPEN_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "PHANTOM_VET",
+      "kind": "OPENING",
+      "asset": "/assets/comics/A3_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A3_CLOSE_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "PHANTOM_VET",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/A3_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A4_OPEN_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "GOLDEN_HYDRANT",
+      "kind": "OPENING",
+      "asset": "/assets/comics/A4_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "A4_CLOSE_1": {
+      "path_id": "ADULT_DOG",
+      "case_id": "GOLDEN_HYDRANT",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/A4_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P1_OPEN_1": {
+      "path_id": "PUPPY",
+      "case_id": "MADDOG",
+      "kind": "OPENING",
+      "asset": "/assets/comics/P1_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P1_OPEN_2": {
+      "path_id": "PUPPY",
+      "case_id": "MADDOG",
+      "kind": "OPENING",
+      "asset": "/assets/comics/P1_OPEN_2.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P1_CLOSE_1": {
+      "path_id": "PUPPY",
+      "case_id": "MADDOG",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/P1_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P1_CLOSE_2": {
+      "path_id": "PUPPY",
+      "case_id": "MADDOG",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/P1_CLOSE_2.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P2_OPEN_1": {
+      "path_id": "PUPPY",
+      "case_id": "CEO_BARKED_TWICE",
+      "kind": "OPENING",
+      "asset": "/assets/comics/P2_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P2_CLOSE_1": {
+      "path_id": "PUPPY",
+      "case_id": "CEO_BARKED_TWICE",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/P2_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P3_OPEN_1": {
+      "path_id": "PUPPY",
+      "case_id": "BISCUIT_RELIEF",
+      "kind": "OPENING",
+      "asset": "/assets/comics/P3_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "P3_CLOSE_1": {
+      "path_id": "PUPPY",
+      "case_id": "BISCUIT_RELIEF",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/P3_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S1_OPEN_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "CRYPTO_KENNEL_LONG_CON",
+      "kind": "OPENING",
+      "asset": "/assets/comics/S1_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S1_CLOSE_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "CRYPTO_KENNEL_LONG_CON",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/S1_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S2_OPEN_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "LOVE_LEASHES_OFFSHORE",
+      "kind": "OPENING",
+      "asset": "/assets/comics/S2_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S2_CLOSE_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "LOVE_LEASHES_OFFSHORE",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/S2_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S3_OPEN_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "PANAMA_PAWPERS",
+      "kind": "OPENING",
+      "asset": "/assets/comics/S3_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "S3_CLOSE_1": {
+      "path_id": "SENIOR_DOG",
+      "case_id": "PANAMA_PAWPERS",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/S3_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T0_OPEN_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_001",
+      "kind": "OPENING",
+      "asset": "/assets/comics/T0_OPEN_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T0_CLOSE_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_001",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/T0_CLOSE_1.png",
+      "source": "generated-style-match",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T1_OPEN_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T01",
+      "kind": "OPENING",
+      "asset": "/assets/comics/T1_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T1_CLOSE_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T01",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/T1_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T2_OPEN_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T02",
+      "kind": "OPENING",
+      "asset": "/assets/comics/T2_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T2_CLOSE_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T02",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/T2_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T3_OPEN_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T03",
+      "kind": "OPENING",
+      "asset": "/assets/comics/T3_OPEN_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    },
+    "T3_CLOSE_1": {
+      "path_id": "DETECTIVE_ACADEMY",
+      "case_id": "ACADEMY_T03",
+      "kind": "CLOSING",
+      "asset": "/assets/comics/T3_CLOSE_1.png",
+      "source": "provided-legacy-sheet",
+      "embedded_dialogue": true,
+      "panels": [
+        {
+          "position": 1,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 2,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.006
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.329
+          }
+        },
+        {
+          "position": 3,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 4,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.337
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.661
+          }
+        },
+        {
+          "position": 5,
+          "top_left": {
+            "x": 0.008,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.493,
+            "y": 0.946
+          }
+        },
+        {
+          "position": 6,
+          "top_left": {
+            "x": 0.507,
+            "y": 0.669
+          },
+          "bottom_right": {
+            "x": 0.992,
+            "y": 0.946
+          }
+        }
+      ]
+    }
+  }
+}
