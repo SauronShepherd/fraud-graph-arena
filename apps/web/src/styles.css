@@ -284,7 +284,7 @@ h2 { margin-top: .2rem; }
 .panel-by-panel--immersive .panel-by-panel__stage img { position: relative; z-index: 0; display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .panel-by-panel--immersive .panel-by-panel__stage::before { position: absolute; inset: 0; z-index: 1; content: ""; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, rgba(3,2,1,.08) 72%, rgba(3,2,1,.55) 100%); }
 .panel-by-panel--immersive .panel-by-panel__stage::after { z-index: 1; }
-.panel-by-panel--immersive .panel-by-panel__stage[data-comic-sheet="true"] { display: grid; place-items: center; }
+.panel-by-panel--immersive .panel-by-panel__stage[data-comic-sheet="true"] { display: grid; place-items: center; background: radial-gradient(ellipse at center, #4a3322 0%, #241810 48%, #0b0806 100%); }
 .panel-by-panel--immersive .panel-by-panel__crop img { position: absolute; max-width: none; max-height: none; object-fit: fill; }
 
 .text-button { border: 0; padding: .75rem; background: transparent; color: #d9b46c; text-decoration: underline; cursor: pointer; }

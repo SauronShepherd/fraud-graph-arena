@@ -62,6 +62,8 @@ test("short overlay bubbles stay anchored to the vignette on mobile", async ({ p
 
   const comic = page.locator(".panel-by-panel--immersive");
   await expect(comic).toBeVisible();
+  const stage = comic.locator(".panel-by-panel__stage");
+  await expect(stage).toHaveCSS("background-image", /radial-gradient/);
   const crop = comic.locator(".panel-by-panel__crop");
   const bubbles = comic.locator(".panel-by-panel__bubbles");
   await expect(crop).toBeVisible();
