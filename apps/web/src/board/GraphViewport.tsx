@@ -88,19 +88,16 @@ const defaultPanForGraph = (
   // preserving the virtual-world behaviour for dense graphs.
   const horizontalMargin = 64;
   // Dense rows are laid out in a virtual world. At the board's compressed
-  // desktop lane, a 40-unit top margin leaves the next row grazing the
-  // inspector boundary; reserve a little more headroom so the viewport ends
-  // between rows instead of cutting through a node or its label. Compact
-  // graphs keep the tighter margin so their second row remains comfortably
-  // visible.
+  // desktop lane, compact graphs need enough top margin for the first row,
+  // while the lower bound must leave room for a hub halo, label and id.
   const verticalMargin =
     points.length > 220
-      ? 112
+      ? 40
       : points.length > 40
         ? 44
         : points.length > 20
           ? 70
-          : 40;
+          : 48;
   const lowerContentLimit =
     points.length <= 40
       ? H - 56 - maxY - C.y * (1 - zoom) - maxY * (zoom - 1)

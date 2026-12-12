@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { graphGridPositions, graphLayoutGap, graphRadialPositions, graphWorldBounds } from "./graphPresentation";
+import { graphGridPositions, graphLayoutGap, graphRadialPositions, graphVerticalGap, graphWorldBounds } from "./graphPresentation";
 
 function minPairDistance(points: Array<{ x: number; y: number }>): number {
   let minimum = Number.POSITIVE_INFINITY;
@@ -28,6 +28,15 @@ describe("graph presentation layout", () => {
     expect(minPairDistance(points)).toBeGreaterThanOrEqual(118);
     expect(bounds.maxX).toBeGreaterThan(1120);
     expect(bounds.maxY).toBeGreaterThan(620);
+  });
+
+  it("gives very dense rows extra vertical room for selected node details", () => {
+    const ids = Array.from({ length: 241 }, (_, index) => `N${index}`);
+    const points = [...graphGridPositions(ids).values()];
+    const rows = [...new Set(points.map((point) => point.y))].sort((a, b) => a - b);
+
+    expect(graphVerticalGap(ids.length)).toBe(164);
+    expect(Math.min(...rows.slice(1).map((row, index) => row - rows[index]))).toBe(164);
   });
 
   it("uses multiple collision-safe rings instead of one compressed circle", () => {

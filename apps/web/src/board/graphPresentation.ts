@@ -30,6 +30,10 @@ export function graphLayoutGap(count: number): number {
   return GRAPH_LAYOUT_GAP;
 }
 
+export function graphVerticalGap(count: number): number {
+  return count > 220 ? 164 : graphLayoutGap(count);
+}
+
 const hubTypes = new Set([
   "ORGANIZATION_RECORD",
   "ORG_RECORD",
@@ -123,8 +127,9 @@ function radialMaxRadius(count: number): number {
 export function graphWorldBounds(count: number) {
   const { columns, rows } = denseGridShape(count);
   const gap = graphLayoutGap(count);
+  const verticalGap = graphVerticalGap(count);
   const gridWidth = (columns - 1) * gap + GRAPH_LAYOUT_PADDING * 2;
-  const gridHeight = (rows - 1) * gap + GRAPH_LAYOUT_PADDING * 2;
+  const gridHeight = (rows - 1) * verticalGap + GRAPH_LAYOUT_PADDING * 2;
   const radialDiameter = radialMaxRadius(count) * 2 + GRAPH_LAYOUT_PADDING * 2;
   const width = Math.max(GRAPH_VIEWPORT.width, gridWidth, radialDiameter);
   const height = Math.max(GRAPH_VIEWPORT.height, gridHeight, radialDiameter);
@@ -141,9 +146,10 @@ export function graphGridPositions(ids: readonly string[]): Map<string, GraphPoi
   const { columns, rows } = denseGridShape(count);
   const compact = count <= 20;
   const gap = graphLayoutGap(count);
+  const verticalGap = graphVerticalGap(count);
   const world = graphWorldBounds(count);
   const contentWidth = (columns - 1) * gap;
-  const contentHeight = (rows - 1) * (compact ? 132 : gap);
+  const contentHeight = (rows - 1) * (compact ? 132 : verticalGap);
   const originX = compact
     ? GRAPH_VIEWPORT.width / 2 - contentWidth / 2
     : (world.minX + world.maxX - contentWidth) / 2;
@@ -152,7 +158,7 @@ export function graphGridPositions(ids: readonly string[]): Map<string, GraphPoi
     : (world.minY + world.maxY - contentHeight) / 2;
   return new Map(ids.map((id, index) => [id, {
     x: originX + (index % columns) * gap,
-    y: originY + Math.floor(index / columns) * (compact ? 132 : gap),
+    y: originY + Math.floor(index / columns) * (compact ? 132 : verticalGap),
   }]));
 }
 
