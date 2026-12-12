@@ -94,7 +94,7 @@ const defaultPanForGraph = (
     points.length > 220
       ? 40
       : points.length > 40
-        ? 44
+        ? 56
         : points.length > 20
           ? 70
           : 48;

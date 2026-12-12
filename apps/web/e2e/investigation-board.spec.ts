@@ -120,6 +120,23 @@ test.describe("integrated investigation board", () => {
     expect(geometry.bottomIntersections).toBe(0);
   });
 
+  test("keeps the 180-node ledger graph between readable lane rows", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 2, 1);
+    await expect(page.locator(".graph-node")).toHaveCount(180);
+    const geometry = await page.evaluate(() => {
+      const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+      if (!canvas) return { canvas: null, clipped: 0 };
+      const clipped = [...document.querySelectorAll<HTMLElement>(".graph-node")].filter((element) => {
+        const box = element.getBoundingClientRect();
+        return box.right > canvas.left && box.left < canvas.right && box.bottom > canvas.top && box.top < canvas.bottom && (box.top < canvas.top - 1 || box.bottom > canvas.bottom + 1);
+      }).length;
+      return { canvas: { top: canvas.top, bottom: canvas.bottom }, clipped };
+    });
+    expect(geometry.canvas).not.toBeNull();
+    expect(geometry.clipped).toBe(0);
+  });
+
   test("re-seeds the virtual grid when a node expansion changes the graph", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 2, 3);
