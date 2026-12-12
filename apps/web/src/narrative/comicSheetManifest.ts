@@ -18,6 +18,7 @@ export interface ComicSheetDefinition {
   asset: string;
   source: string;
   embedded_dialogue: boolean;
+  dialogue_mode?: "embedded" | "short-overlay";
   panels: ComicCropRect[];
 }
 
@@ -25,6 +26,7 @@ export interface ComicSheetFrame {
   sheetId: string;
   asset: string;
   embeddedDialogue: boolean;
+  dialogueMode: "embedded" | "short-overlay";
   frame: number;
   crop: ComicCropRect;
 }
@@ -57,6 +59,7 @@ export function resolveComicSheetFrame(pageId: string, kind: ComicSheetDefinitio
     sheetId,
     asset: definition.asset,
     embeddedDialogue: definition.embedded_dialogue,
+    dialogueMode: definition.dialogue_mode ?? (definition.embedded_dialogue ? "embedded" : "short-overlay"),
     frame,
     crop,
   };

@@ -263,7 +263,11 @@ h2 { margin-top: .2rem; }
 .panel-by-panel__bubble--thought::after { border-radius: 50%; transform: translate(-50%, -50%); }
 .panel-by-panel__bubble--caption { border-radius: .2rem; background: #f0d58b; font-family: Georgia, serif; text-transform: none; }
 .panel-by-panel__bubble--shout { border-color: #7a251c; background: #ffe2a8; border-radius: .25rem; transform: rotate(-1deg); }
+.panel-by-panel__stage[data-comic-dialogue-mode="short-overlay"] .panel-by-panel__bubble { border: 2px solid #2b1c10; border-radius: 48% 52% 46% 54%; background: #d7b77e; color: #20150d; box-shadow: .14rem .18rem 0 rgba(26,16,8,.78); font-family: Georgia, "Times New Roman", serif; font-size: clamp(.64rem, 1.08vw, .94rem); font-style: italic; font-weight: 700; line-height: 1.12; text-transform: uppercase; }
+.panel-by-panel__stage[data-comic-dialogue-mode="short-overlay"] .panel-by-panel__bubble-speaker { display: none; }
+.panel-by-panel__stage[data-comic-dialogue-mode="short-overlay"] .panel-by-panel__bubble::after { width: .68rem; height: .68rem; }
 .panel-by-panel__stage[data-comic-sheet="true"] { aspect-ratio: auto; }
+.panel-by-panel__stage[data-comic-sheet="true"] .panel-by-panel__bubbles { width: min(100cqw, calc(100cqh * var(--comic-crop-ratio))); height: min(100cqh, calc(100cqw / var(--comic-crop-ratio))); inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
 .panel-by-panel__stage.effect-rain::after, .panel-by-panel__stage.effect-lamp-flicker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 0 42%, rgba(245,221,167,.11) 47%, transparent 52%); mix-blend-mode: screen; animation: panel-noir-shimmer 3.2s ease-in-out infinite; }
 .panel-by-panel__stage.effect-film-burn { animation: panel-film-burn 800ms ease-out; }
 .panel-by-panel__stage.effect-ink-wash { animation: panel-ink-wash 700ms ease-out; }

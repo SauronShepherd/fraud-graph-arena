@@ -30,6 +30,58 @@ test("the opening comic advances one complete vignette per input", async ({ page
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
 });
 
+test("textless missing-case sheets expose six concise overlay vignettes", async ({ page }) => {
+  await enterPathsFromRoot(page);
+  await page.locator("button.selection-hotspot--adult-dog").click();
+  await page.locator("button.selection-hotspot--case-2").click();
+
+  const comic = page.locator(".panel-by-panel--immersive");
+  const status = comic.locator("p[role=\"status\"]");
+  await expect(comic).toBeVisible();
+  await expect(status).toHaveText(/Vignette 1 of 6/);
+  await expect(comic.locator(".panel-by-panel__stage")).toHaveAttribute("data-comic-sheet", "true");
+  await expect(comic.locator(".panel-by-panel__stage")).not.toHaveAttribute("data-comic-embedded-dialogue", "true");
+  await expect(comic.locator(".panel-by-panel__stage")).toHaveAttribute("data-comic-dialogue-mode", "short-overlay");
+  await expect(comic.locator(".panel-by-panel__bubbles")).toBeVisible();
+  await expect(comic.getByText("Busy is not guilty.")).toBeVisible();
+  await expect(comic.locator(".panel-by-panel__crop img")).toHaveAttribute("src", "/assets/comics/A2_OPEN_1_legacy_textless.png");
+  await expect(comic.locator(".panel-by-panel__bubble")).toHaveCount(2);
+  await expect.poll(async () => comic.locator(".panel-by-panel__bubble").allTextContents()).toEqual(["DETECTIVEBusy is not guilty.", "PARTNERTrace the rewards."]);
+
+  for (let frame = 1; frame < 6; frame += 1) await comic.click();
+  await expect(status).toHaveText(/Vignette 6 of 6/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+});
+
+test("short overlay bubbles stay anchored to the vignette on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await enterPathsFromRoot(page);
+  await page.locator("button.selection-hotspot--adult-dog").click();
+  await page.locator("button.selection-hotspot--case-2").click();
+
+  const comic = page.locator(".panel-by-panel--immersive");
+  await expect(comic).toBeVisible();
+  const crop = comic.locator(".panel-by-panel__crop");
+  const bubbles = comic.locator(".panel-by-panel__bubbles");
+  await expect(crop).toBeVisible();
+  await expect(bubbles).toBeVisible();
+  const cropBox = await crop.boundingBox();
+  const bubbleLayerBox = await bubbles.boundingBox();
+  expect(cropBox).not.toBeNull();
+  expect(bubbleLayerBox).not.toBeNull();
+  expect(Math.abs((bubbleLayerBox?.x ?? 0) - (cropBox?.x ?? 0))).toBeLessThanOrEqual(1);
+  expect(Math.abs((bubbleLayerBox?.y ?? 0) - (cropBox?.y ?? 0))).toBeLessThanOrEqual(1);
+  for (const bubble of await comic.locator(".panel-by-panel__bubble").all()) {
+    const bubbleBox = await bubble.boundingBox();
+    expect(bubbleBox).not.toBeNull();
+    expect((bubbleBox?.x ?? 0) + (bubbleBox?.width ?? 0)).toBeLessThanOrEqual((cropBox?.x ?? 0) + (cropBox?.width ?? 0) + 1);
+    expect((bubbleBox?.y ?? 0) + (bubbleBox?.height ?? 0)).toBeLessThanOrEqual((cropBox?.y ?? 0) + (cropBox?.height ?? 0) + 1);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+});
+
 test("the opening narrative keeps fallback and quiet controls usable", async ({ page }) => {
   await page.route("**/assets/**", async (route) => {
     if (/\.(?:png|jpe?g|webp|svg)(?:\?|$)/i.test(route.request().url())) return route.abort();

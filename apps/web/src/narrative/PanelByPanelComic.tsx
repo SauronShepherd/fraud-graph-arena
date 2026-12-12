@@ -5,6 +5,7 @@ import { AUDIO_SOURCES } from "./audioSources";
 import { COMIC_ART_SHEET_IDS, COMIC_SHEET_FRAME_COUNT, resolveComicSheetFrame, type ComicSheetFrame } from "./comicSheetManifest";
 
 export { COMIC_ART_SHEET_IDS } from "./comicSheetManifest";
+export { comicSheetManifestForTest } from "./comicSheetManifest";
 
 interface Props {
   pages: ComicPage[];
@@ -64,6 +65,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
     left: `${-(100 * crop.top_left.x / cropWidth)}%`,
     top: `${-(100 * crop.top_left.y / cropHeight)}%`,
   } : undefined;
+  const stageStyle = crop ? { "--comic-crop-ratio": `${cropWidth / cropHeight}` } as CSSProperties : undefined;
   const music = sequence.comic ? {
     ...sequence.comic.music,
     url: AUDIO_SOURCES[sequence.kind === "OPENING" ? "radio-case-open" : "radio-case-close"],
@@ -183,7 +185,7 @@ export function PanelByPanelComic({ pages, sequence, currentIndex, onIndexChange
 
   if (!page) return null;
   return <div className={`panel-by-panel${immersive ? " panel-by-panel--immersive" : ""}`} aria-label="Panel by panel comic player" data-comic-index={index} data-comic-page-id={page.id} data-comic-page-count={pages.length} data-comic-sheet-id={resolvedSheet?.sheetId} data-comic-frame={resolvedSheet?.frame} onClick={immersive ? advanceOrReveal : undefined}>
-    <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} data-comic-embedded-dialogue={resolvedSheet?.embeddedDialogue ? "true" : undefined} key={`${page.id}-${resolvedSheet?.frame ?? "page"}`}>
+    <div className={`panel-by-panel__stage effect-${timeline?.effect ?? "still"} transition-${timeline?.transition ?? "fade"}`} data-comic-sheet={isComicSheet ? "true" : undefined} data-comic-embedded-dialogue={resolvedSheet?.embeddedDialogue ? "true" : undefined} data-comic-dialogue-mode={resolvedSheet?.dialogueMode} style={stageStyle} key={`${page.id}-${resolvedSheet?.frame ?? "page"}`}>
       {imageFailed ? <div className="comic-fallback" role="region" aria-label={`Fallback for ${page.alt_text}`}><span aria-hidden="true">🐾</span><p>Illustration unavailable. The transcript remains available to read.</p>{immersive ? <p className="comic-transcript comic-fallback__transcript">{transcriptText}</p> : null}</div> : isComicSheet && crop ? <div className="panel-by-panel__crop" data-comic-crop="true" data-crop-frame={resolvedSheet?.frame} style={{ "--comic-crop-ratio": `${cropWidth / cropHeight}` } as CSSProperties}><img data-optional-asset="true" src={imageSource} alt={page.alt_text} style={cropImageStyle} onError={() => { setImageFailed(true); onImageError?.(page.id); }} /></div> : <img data-optional-asset="true" src={imageSource} alt={page.alt_text} onError={() => { setImageFailed(true); onImageError?.(page.id); }} />}
       {visibleBubbles.length > 0 ? <div className="panel-by-panel__bubbles" aria-label="Comic dialogue">
         {visibleBubbles.map((bubble) => {

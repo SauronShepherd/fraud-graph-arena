@@ -152,6 +152,16 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         case_reports.append({"case_id": package.case_id, "opening": len(opening), "closing_variants": {name: len(variants.get(name, {}).get("panels", [])) for name in CLOSURE_VARIANTS}, "panels": occurrences})
 
     asset_root = root / "apps" / "web" / "public" / "assets" / "comics"
+    # The runtime compositor may select a textless, tone-graded sheet from the
+    # authoritative crop manifest even when the authored YAML keeps its
+    # semantic fallback image. Count those effective assets as referenced so
+    # the inventory covers what the player can actually render.
+    sheet_manifest_path = root / "apps" / "web" / "src" / "narrative" / "comic-sheet-manifest.json"
+    if sheet_manifest_path.is_file():
+        sheet_manifest = json.loads(sheet_manifest_path.read_text(encoding="utf-8"))
+        for sheet in sheet_manifest.get("sheets", {}).values():
+            if isinstance(sheet, dict) and str(sheet.get("asset", "")).startswith("/assets/"):
+                referenced_assets.add(root / "apps" / "web" / "public" / str(sheet["asset"]).lstrip("/"))
     shipped_assets = set(asset_root.glob("*.png")) if asset_root.is_dir() else set()
     dynamic_assets = {asset_root / name for name in DYNAMIC_COMIC_SHEET_ASSETS}
     missing_dynamic_assets = dynamic_assets - shipped_assets

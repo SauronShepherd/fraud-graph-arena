@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { COMIC_ART_SHEET_IDS, PanelByPanelComic } from "./PanelByPanelComic";
+import { COMIC_ART_SHEET_IDS, PanelByPanelComic, comicSheetManifestForTest } from "./PanelByPanelComic";
 import type { ComicPage, ComicSequence } from "../api/contracts";
 
 function page(id: string, imageUrl: string, timelineImageUrl?: string): ComicPage {
@@ -93,6 +93,7 @@ describe("PanelByPanelComic", () => {
   });
 
   it("routes every dynamic narrative sheet through the drawn art inventory", () => {
+    const manifest = comicSheetManifestForTest() as { sheets: Record<string, { asset: string }> };
     for (const sheetId of COMIC_ART_SHEET_IDS) {
       const [pathId, side, sheet] = sheetId.split("_");
       const kind = side === "OPEN" ? "OPENING" : "CLOSING";
@@ -103,7 +104,7 @@ describe("PanelByPanelComic", () => {
           currentIndex={sheet === "2" ? 6 : 0}
         />,
       );
-      expect(screen.getByRole("img", { name: /Alt for/ })).toHaveAttribute("src", `/assets/comics/${sheetId}.png`);
+      expect(screen.getByRole("img", { name: /Alt for/ })).toHaveAttribute("src", manifest.sheets[sheetId].asset);
       unmount();
     }
   });

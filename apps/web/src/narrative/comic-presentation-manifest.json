@@ -1,0 +1,147 @@
+{
+  "schema_version": "fga-comic-presentation-v1",
+  "frame_count": 6,
+  "short_dialogue_max_chars": 40,
+  "description": "Runtime presentation copy for textless comic sheets. Art stays in the sheet manifest; dialogue is short, accessible overlay text.",
+  "cases": {
+    "DOWNLINE": {
+      "opening": [
+        { "caption": "The network looks busy. That is not a verdict.", "dialogue": ["Busy is not guilty.", "Trace the rewards."] },
+        { "caption": "A product and a ladder share the same records.", "dialogue": ["Separate sales from recruiting.", "Follow each payment."] },
+        { "caption": "The map shows who joins, who pays and who benefits.", "dialogue": ["Roles can overlap.", "Control still needs proof."] },
+        { "caption": "Losses do not disappear inside the downline.", "dialogue": ["Find the money path.", "Keep victims distinct."] },
+        { "caption": "A clean comparison can test the story.", "dialogue": ["Use the baseline.", "Test the exceptions."] },
+        { "caption": "The case is ready for the board.", "dialogue": ["No verdict yet.", "Only linked evidence."] }
+      ],
+      "closing": [
+        { "caption": "The money path is mapped.", "dialogue": ["The incentives point upward.", "The operators stand apart."] },
+        { "caption": "Participants and controllers are not the same.", "dialogue": ["Name the role.", "Protect the victim."] },
+        { "caption": "The product claim has a baseline.", "dialogue": ["Compare real sales.", "Keep the scope bounded."] },
+        { "caption": "The graph now supports the mechanism.", "dialogue": ["The pattern is repeatable.", "The record can stand."] },
+        { "caption": "The receipt keeps uncertainty visible.", "dialogue": ["State what is proven.", "Leave the rest open."] },
+        { "caption": "The case closes on the evidence.", "dialogue": ["Control is the finding.", "Not every referral is fraud."] }
+      ]
+    },
+    "PHANTOM_VET": {
+      "opening": [
+        { "caption": "A clinic reports appointments that no patient remembers.", "dialogue": ["The calendar looks crowded.", "The rooms do not."] },
+        { "caption": "Invoices arrive in a tight, repeated rhythm.", "dialogue": ["Compare time and care.", "Look for real visits."] },
+        { "caption": "Patient notes repeat while treatment details vanish.", "dialogue": ["Templates leave a pattern.", "Records should vary."] },
+        { "caption": "Claims follow the phantom appointments.", "dialogue": ["Trace the billing.", "Do not blame the patients."] },
+        { "caption": "The clinic and the scheme may be separate.", "dialogue": ["Protect real care.", "Isolate the billing pattern."] },
+        { "caption": "The board has a bounded medical lead.", "dialogue": ["We need support.", "Then we can act."] }
+      ],
+      "closing": [
+        { "caption": "Real care is separated from phantom billing.", "dialogue": ["Patients stay protected.", "The pattern stands apart."] },
+        { "caption": "The timing and invoices align too closely.", "dialogue": ["The records converge.", "The mechanism is clear."] },
+        { "caption": "Unsupported claims are removed from the receipt.", "dialogue": ["Keep the scope narrow.", "Do not overclaim."] },
+        { "caption": "The clinic can return to ordinary work.", "dialogue": ["Stop the template.", "Restore clean records."] },
+        { "caption": "The evidence supports a bounded finding.", "dialogue": ["The pattern is proven.", "The wider clinic is not."] },
+        { "caption": "The case closes with patients protected.", "dialogue": ["That is the result.", "Evidence before accusation."] }
+      ]
+    },
+    "GOLDEN_HYDRANT": {
+      "opening": [
+        { "caption": "A routine fire-hydrant contract grows after award.", "dialogue": ["The first contract looks ordinary.", "Follow the change."] },
+        { "caption": "The change order adds work and a new price.", "dialogue": ["What changed?","Who approved it?"] },
+        { "caption": "Invoices inflate while the scope expands.", "dialogue": ["Compare units and records.", "Check the justification."] },
+        { "caption": "The vendor connects to a contracting officer.", "dialogue": ["A link is not guilt.", "It is a lead."] },
+        { "caption": "The graph separates routine work from the exception.", "dialogue": ["Keep real maintenance.", "Test the inflated part."] },
+        { "caption": "The board has a contract-fraud candidate.", "dialogue": ["Bound the finding.", "Preserve the records."] }
+      ],
+      "closing": [
+        { "caption": "Routine maintenance remains supported.", "dialogue": ["Keep legitimate work.", "Separate the change."] },
+        { "caption": "The expansion lacks a clean assessment.", "dialogue": ["The scope grew fast.", "The support did not."] },
+        { "caption": "Invoices and ownership reinforce the link.", "dialogue": ["The records agree.", "The risk is bounded."] },
+        { "caption": "The receipt names one vendor and one mechanism.", "dialogue": ["Target the evidence.", "Do not accuse the city."] },
+        { "caption": "Other contractors remain outside the finding.", "dialogue": ["Keep the scope fair.", "Retain their work."] },
+        { "caption": "The case closes with a targeted referral.", "dialogue": ["The pattern is enough.", "The claim stays bounded."] }
+      ]
+    },
+    "BISCUIT_RELIEF": {
+      "opening": [
+        { "caption": "A biscuit charity reports more deliveries than receipts.", "dialogue": ["The mission looks real.", "The numbers need a check."] },
+        { "caption": "Vendor invoices exceed the delivery manifest.", "dialogue": ["Compare what arrived.", "Measure the gap."] },
+        { "caption": "A related vendor shares a director with the fund.", "dialogue": ["A link is a lead.", "Find the benefit."] },
+        { "caption": "The missing biscuits form a bounded diversion.", "dialogue": ["Keep the charity in scope.", "Protect real volunteers."] },
+        { "caption": "The graph separates relief from the related entity.", "dialogue": ["Trace the purchase.", "Trace the delivery."] },
+        { "caption": "The board can test one gap at a time.", "dialogue": ["Do not overclaim.", "Recover what records support."] }
+      ],
+      "closing": [
+        { "caption": "The charity and volunteers remain genuine.", "dialogue": ["Protect the relief work.", "Name the diversion."] },
+        { "caption": "The delivery gap is tied to related entities.", "dialogue": ["The variance is bounded.", "The trail is traceable."] },
+        { "caption": "No wider overclaim is supported by the ledger.", "dialogue": ["Use the records.", "Stop at the boundary."] },
+        { "caption": "Recovery and controls become the next action.", "dialogue": ["Recover the gap.", "Strengthen oversight."] },
+        { "caption": "The receipt keeps legitimate aid visible.", "dialogue": ["The mission continues.", "The risk is isolated."] },
+        { "caption": "The case closes with a bounded finding.", "dialogue": ["Evidence protects people.", "That is the point."] }
+      ]
+    },
+    "CRYPTO_KENNEL_LONG_CON": {
+      "opening": [
+        { "caption": "Wallets, devices and payments repeat across a kennel network.", "dialogue": ["Names can mislead.", "Resolve the owner."] },
+        { "caption": "Several wallets share one device and address.", "dialogue": ["Shared access matters.", "It is not proof alone."] },
+        { "caption": "Payments travel in a directed repeating cycle.", "dialogue": ["Map the cycle.", "Find the controller."] },
+        { "caption": "Some dog records were merged too quickly.", "dialogue": ["Split false matches.", "Keep real identity links."] },
+        { "caption": "A bakery uses the same network but clears its records.", "dialogue": ["Infrastructure is not fraud.", "Check the payments."] },
+        { "caption": "The board has a control hypothesis.", "dialogue": ["Test the links.", "Keep innocent businesses clear."] }
+      ],
+      "closing": [
+        { "caption": "Wallet identity and control are resolved.", "dialogue": ["The owner is identified.", "The false merge is split."] },
+        { "caption": "The payment cycle repeats under one controller.", "dialogue": ["The loop is evidence.", "The records confirm it."] },
+        { "caption": "The bakery records clear a legitimate business.", "dialogue": ["Shared infrastructure is not guilt.", "The bakery is clear."] },
+        { "caption": "The graph distinguishes real and false links.", "dialogue": ["Keep the true merge.", "Reject the shortcut."] },
+        { "caption": "The final receipt names the control path.", "dialogue": ["The pattern is bounded.", "The evidence is joined."] },
+        { "caption": "The case closes with the right identity.", "dialogue": ["Correct merge.", "False merge prevented."] }
+      ]
+    },
+    "LOVE_LEASHES_OFFSHORE": {
+      "opening": [
+        { "caption": "A rescue charity pays a leash supplier above market.", "dialogue": ["The mission may be real.", "Trace the margin."] },
+        { "caption": "Ownership links the charity, supplier and offshore firms.", "dialogue": ["Map control first.", "Do not infer guilt."] },
+        { "caption": "Invoices and transfers leave the operating budget.", "dialogue": ["Follow the funds.", "Compare real costs."] },
+        { "caption": "A foreign account is a destination, not a verdict.", "dialogue": ["Jurisdiction is context.", "Evidence is the test."] },
+        { "caption": "Legitimate animal care remains visible.", "dialogue": ["Protect the rescue work.", "Isolate diversion risk."] },
+        { "caption": "The board has a bounded ownership lead.", "dialogue": ["Check the records.", "Keep the claim precise."] }
+      ],
+      "closing": [
+        { "caption": "Ownership and control are documented.", "dialogue": ["The link is supported.", "The scope stays bounded."] },
+        { "caption": "Leash invoices sit above the market benchmark.", "dialogue": ["The pricing is abnormal.", "The records are consistent."] },
+        { "caption": "Transfers reach related offshore accounts.", "dialogue": ["Follow the destination.", "Do not blame the charity."] },
+        { "caption": "Legitimate care and volunteers remain protected.", "dialogue": ["Keep real work.", "Target the diversion."] },
+        { "caption": "The receipt distinguishes risk from guilt.", "dialogue": ["Offshore is not a verdict.", "Control is the evidence."] },
+        { "caption": "The case closes with remediation actions.", "dialogue": ["Recover and control.", "Protect the rescue."] }
+      ]
+    },
+    "PANAMA_PAWPERS": {
+      "opening": [
+        { "caption": "A Panama structure links wallets, companies and services.", "dialogue": ["Shared is not controlled.", "Map the decision maker."] },
+        { "caption": "Nominees sit between records and the controller.", "dialogue": ["Separate the layers.", "Follow the money."] },
+        { "caption": "Some shared services support real businesses.", "dialogue": ["Infrastructure is common.", "Look for control."] },
+        { "caption": "Payments connect the structure to a kennel controller.", "dialogue": ["The link is stronger.", "Check the source."] },
+        { "caption": "Legitimate businesses remain in the graph.", "dialogue": ["Do not flatten the network.", "Keep the scope fair."] },
+        { "caption": "The board has a multi-source lead.", "dialogue": ["Join the records.", "Then state the limit."] }
+      ],
+      "closing": [
+        { "caption": "Ownership and payment links converge.", "dialogue": ["Control is supported.", "The path is repeatable."] },
+        { "caption": "Nominee layers do not erase the controller.", "dialogue": ["The records still connect.", "The scope stays precise."] },
+        { "caption": "Legitimate businesses and shared services are cleared.", "dialogue": ["Shared is not guilt.", "Keep them outside."] },
+        { "caption": "The evidence comes from independent sources.", "dialogue": ["One record is not enough.", "Together they converge."] },
+        { "caption": "The final receipt names the supported links.", "dialogue": ["State the finding.", "Leave suspicion out."] },
+        { "caption": "The case closes without blaming a location.", "dialogue": ["Control is the finding.", "Context is not guilt."] }
+      ]
+    },
+    "ACADEMY_001": {
+      "opening": [
+        { "caption": "The academy begins with an empty evidence board.", "dialogue": ["Start with what is visible.", "No claims yet."] },
+        { "caption": "A clean board is a safe starting point.", "dialogue": ["Ask a bounded question.", "Then gather records."] },
+        { "caption": "The first lesson separates fact from suspicion.", "dialogue": ["Evidence is verifiable.", "Suspicion is a question."] },
+        { "caption": "The detective checks the board before acting.", "dialogue": ["Do not invent a culprit.", "Keep the scope clear."] }
+      ],
+      "closing": [
+        { "caption": "Conclusion: the empty board taught safe navigation.", "dialogue": ["Claims stayed bounded.", "No culprit invented."] },
+        { "caption": "Evidence and suspicion stayed separate.", "dialogue": ["The distinction matters.", "It protects people."] },
+        { "caption": "The method is ready for a real case.", "dialogue": ["Ask precise questions.", "Follow the records."] }
+      ]
+    }
+  }
+}

@@ -291,9 +291,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "DOWNLINE",
       "kind": "OPENING",
-      "asset": "/assets/comics/A2_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A2_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -367,9 +368,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "DOWNLINE",
       "kind": "CLOSING",
-      "asset": "/assets/comics/A2_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A2_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -443,9 +445,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "PHANTOM_VET",
       "kind": "OPENING",
-      "asset": "/assets/comics/A3_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A3_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -519,9 +522,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "PHANTOM_VET",
       "kind": "CLOSING",
-      "asset": "/assets/comics/A3_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A3_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -595,9 +599,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "GOLDEN_HYDRANT",
       "kind": "OPENING",
-      "asset": "/assets/comics/A4_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A4_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -671,9 +676,10 @@
       "path_id": "ADULT_DOG",
       "case_id": "GOLDEN_HYDRANT",
       "kind": "CLOSING",
-      "asset": "/assets/comics/A4_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/A4_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1203,9 +1209,10 @@
       "path_id": "PUPPY",
       "case_id": "BISCUIT_RELIEF",
       "kind": "OPENING",
-      "asset": "/assets/comics/P3_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/P3_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1279,9 +1286,10 @@
       "path_id": "PUPPY",
       "case_id": "BISCUIT_RELIEF",
       "kind": "CLOSING",
-      "asset": "/assets/comics/P3_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/P3_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1355,9 +1363,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "CRYPTO_KENNEL_LONG_CON",
       "kind": "OPENING",
-      "asset": "/assets/comics/S1_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S1_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1431,9 +1440,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "CRYPTO_KENNEL_LONG_CON",
       "kind": "CLOSING",
-      "asset": "/assets/comics/S1_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S1_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1507,9 +1517,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "LOVE_LEASHES_OFFSHORE",
       "kind": "OPENING",
-      "asset": "/assets/comics/S2_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S2_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1583,9 +1594,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "LOVE_LEASHES_OFFSHORE",
       "kind": "CLOSING",
-      "asset": "/assets/comics/S2_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S2_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1659,9 +1671,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "PANAMA_PAWPERS",
       "kind": "OPENING",
-      "asset": "/assets/comics/S3_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S3_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1735,9 +1748,10 @@
       "path_id": "SENIOR_DOG",
       "case_id": "PANAMA_PAWPERS",
       "kind": "CLOSING",
-      "asset": "/assets/comics/S3_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/S3_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1811,9 +1825,10 @@
       "path_id": "DETECTIVE_ACADEMY",
       "case_id": "ACADEMY_001",
       "kind": "OPENING",
-      "asset": "/assets/comics/T0_OPEN_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/T0_OPEN_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,
@@ -1887,9 +1902,10 @@
       "path_id": "DETECTIVE_ACADEMY",
       "case_id": "ACADEMY_001",
       "kind": "CLOSING",
-      "asset": "/assets/comics/T0_CLOSE_1.png",
-      "source": "generated-style-match",
-      "embedded_dialogue": true,
+      "asset": "/assets/comics/T0_CLOSE_1_legacy_textless.png",
+      "source": "generated-textless-legacy-grade",
+      "embedded_dialogue": false,
+      "dialogue_mode": "short-overlay",
       "panels": [
         {
           "position": 1,

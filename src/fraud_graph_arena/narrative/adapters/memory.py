@@ -23,6 +23,99 @@ def _comic_sheet_manifest() -> dict[str, Any]:
     return value
 
 
+@lru_cache(maxsize=1)
+def _comic_presentation_manifest() -> dict[str, Any]:
+    path = project_root() / "apps" / "web" / "src" / "narrative" / "comic-presentation-manifest.json"
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"{path}: expected a JSON object")
+    return value
+
+
+def _short_presentation(case_id: str, kind: ComicKind) -> list[dict[str, Any]] | None:
+    cases = _comic_presentation_manifest().get("cases", {})
+    case = cases.get(case_id)
+    if not isinstance(case, dict):
+        return None
+    key = "opening" if kind == ComicKind.OPENING else "closing"
+    frames = case.get(key)
+    if not isinstance(frames, list) or not frames:
+        return None
+    return [frame for frame in frames if isinstance(frame, dict)]
+
+
+def _short_bubbles(panel: dict[str, Any], *, panel_id: str, texts: list[str]) -> list[dict[str, Any]]:
+    source_bubbles = panel.get("bubbles") if isinstance(panel.get("bubbles"), list) else []
+    bubbles: list[dict[str, Any]] = []
+    default_positions = (
+        {"x": 4, "y": 4, "w": 30, "h": 11},
+        {"x": 66, "y": 7, "w": 30, "h": 11},
+    )
+    default_origins = (
+        {"x": 72, "y": 100},
+        {"x": 15, "y": 100},
+    )
+    default_speakers = ("DETECTIVE", "PARTNER")
+    for bubble_index, text in enumerate(texts[:2]):
+        source = source_bubbles[bubble_index] if bubble_index < len(source_bubbles) else {}
+        source = source if isinstance(source, dict) else {}
+        bubble = dict(source)
+        bubble.update(
+            {
+                "id": f"{panel_id}-short-{bubble_index + 1}",
+                "speaker": str(source.get("speaker") or default_speakers[bubble_index]),
+                "text": str(text),
+                "appear_ms": 0,
+                "visible_ms": 100000,
+                "position": default_positions[bubble_index],
+                "origin": default_origins[bubble_index],
+                "style": str(source.get("style") or "speech"),
+            }
+        )
+        bubbles.append(bubble)
+    return bubbles
+
+
+def _presentation_panels(
+    package: CasePackage,
+    source_panels: list[dict[str, Any]],
+    *,
+    kind: ComicKind,
+) -> list[dict[str, Any]] | None:
+    frames = _short_presentation(package.case_id, kind)
+    if not frames or not source_panels:
+        return None
+    panels: list[dict[str, Any]] = []
+    for index, frame in enumerate(frames):
+        source = source_panels[min(index, len(source_panels) - 1)]
+        panel = dict(source)
+        panel_id = f"{source['id']}_FRAME_{index + 1:02d}"
+        dialogue = frame.get("dialogue")
+        if not isinstance(dialogue, list):
+            dialogue = []
+        dialogue_text = [str(text) for text in dialogue if str(text).strip()]
+        caption = str(frame.get("caption") or source.get("caption") or "")
+        panel.update(
+            {
+                "id": panel_id,
+                "position": index + 1,
+                "caption": caption,
+                "alt_text": f"{package.title}, vignette {index + 1}: {caption}",
+                "transcript": f"{caption} " + " ".join(
+                    f"{bubble['speaker']}: {bubble['text']}"
+                    for bubble in _short_bubbles(source, panel_id=panel_id, texts=dialogue_text)
+                ),
+                "embedded_dialogue": False,
+                "art_source": "generated-textless-sheet",
+                "art_variant": "TEXTLESS_LEGACY",
+                "art_fallback": False,
+                "bubbles": _short_bubbles(source, panel_id=panel_id, texts=dialogue_text),
+            }
+        )
+        panels.append(panel)
+    return panels
+
+
 def _canonical_comic_asset(panel_id: str, kind: ComicKind, index: int, fallback: str) -> str:
     """Return the configured comic sheet for every published playable vignette."""
 
@@ -82,7 +175,10 @@ def _scripted_pages(
         if kind == ComicKind.CLOSING:
             sequence = sequence["variants"][str(variant or "EXCELLENT").upper()]
         scripted_pages: list[ComicPage] = []
-        for index, panel in enumerate(sequence["panels"]):
+        source_panels = sequence["panels"]
+        presentation_panels = _presentation_panels(package, source_panels, kind=kind)
+        panels = presentation_panels or source_panels
+        for index, panel in enumerate(panels):
             caption = str(panel["caption"])
             canonical_asset = _canonical_comic_asset(str(panel["id"]), kind, index, str(panel["image_url"]))
             scripted_pages.append(
