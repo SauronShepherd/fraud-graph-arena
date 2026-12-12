@@ -19,6 +19,17 @@ export const GRAPH_VIEWPORT = { width: 1120, height: 620 } as const;
 export const GRAPH_LAYOUT_GAP = 118;
 const GRAPH_LAYOUT_PADDING = 80;
 
+/**
+ * Keep medium graphs readable in the board's shallow investigation lane while
+ * preserving the smaller deterministic world step for genuinely dense graphs.
+ */
+export function graphLayoutGap(count: number): number {
+  if (count <= 20) return 150;
+  if (count <= 40) return 132;
+  if (count <= 120) return 124;
+  return GRAPH_LAYOUT_GAP;
+}
+
 const hubTypes = new Set([
   "ORGANIZATION_RECORD",
   "ORG_RECORD",
@@ -96,12 +107,13 @@ function denseGridShape(count: number) {
 
 function radialMaxRadius(count: number): number {
   if (count <= 1) return 0;
+  const gap = graphLayoutGap(count);
   let remaining = count - 1;
   let ring = 0;
   let radius = 0;
   while (remaining > 0) {
-    radius = 120 + ring * GRAPH_LAYOUT_GAP;
-    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / GRAPH_LAYOUT_GAP));
+    radius = 120 + ring * gap;
+    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / gap));
     remaining -= capacity;
     ring += 1;
   }
@@ -110,8 +122,9 @@ function radialMaxRadius(count: number): number {
 
 export function graphWorldBounds(count: number) {
   const { columns, rows } = denseGridShape(count);
-  const gridWidth = (columns - 1) * GRAPH_LAYOUT_GAP + GRAPH_LAYOUT_PADDING * 2;
-  const gridHeight = (rows - 1) * GRAPH_LAYOUT_GAP + GRAPH_LAYOUT_PADDING * 2;
+  const gap = graphLayoutGap(count);
+  const gridWidth = (columns - 1) * gap + GRAPH_LAYOUT_PADDING * 2;
+  const gridHeight = (rows - 1) * gap + GRAPH_LAYOUT_PADDING * 2;
   const radialDiameter = radialMaxRadius(count) * 2 + GRAPH_LAYOUT_PADDING * 2;
   const width = Math.max(GRAPH_VIEWPORT.width, gridWidth, radialDiameter);
   const height = Math.max(GRAPH_VIEWPORT.height, gridHeight, radialDiameter);
@@ -127,10 +140,10 @@ export function graphGridPositions(ids: readonly string[]): Map<string, GraphPoi
   const count = ids.length;
   const { columns, rows } = denseGridShape(count);
   const compact = count <= 20;
-  const gap = compact ? 150 : GRAPH_LAYOUT_GAP;
+  const gap = graphLayoutGap(count);
   const world = graphWorldBounds(count);
   const contentWidth = (columns - 1) * gap;
-  const contentHeight = (rows - 1) * (compact ? 132 : GRAPH_LAYOUT_GAP);
+  const contentHeight = (rows - 1) * (compact ? 132 : gap);
   const originX = compact
     ? GRAPH_VIEWPORT.width / 2 - contentWidth / 2
     : (world.minX + world.maxX - contentWidth) / 2;
@@ -139,20 +152,21 @@ export function graphGridPositions(ids: readonly string[]): Map<string, GraphPoi
     : (world.minY + world.maxY - contentHeight) / 2;
   return new Map(ids.map((id, index) => [id, {
     x: originX + (index % columns) * gap,
-    y: originY + Math.floor(index / columns) * (compact ? 132 : GRAPH_LAYOUT_GAP),
+    y: originY + Math.floor(index / columns) * (compact ? 132 : gap),
   }]));
 }
 
 export function graphRadialPositions(ids: readonly string[]): Map<string, GraphPoint> {
   const world = graphWorldBounds(ids.length);
+  const gap = graphLayoutGap(ids.length);
   const center = { x: (world.minX + world.maxX) / 2, y: (world.minY + world.maxY) / 2 };
   const positions: [string, GraphPoint][] = [];
   if (ids.length > 0) positions.push([ids[0], center]);
   let cursor = 1;
   let ring = 0;
   while (cursor < ids.length) {
-    const radius = 120 + ring * GRAPH_LAYOUT_GAP;
-    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / GRAPH_LAYOUT_GAP));
+    const radius = 120 + ring * gap;
+    const capacity = Math.max(6, Math.floor((Math.PI * 2 * radius) / gap));
     const count = Math.min(capacity, ids.length - cursor);
     for (let index = 0; index < count; index += 1) {
       const angle = ((index / count) * Math.PI * 2) - Math.PI / 2;

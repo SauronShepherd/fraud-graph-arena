@@ -149,3 +149,27 @@ def test_validator_rejects_a_blank_or_loading_capture(tmp_path: Path) -> None:
 
     assert result["verdict"] == "FAIL"
     assert any("implausibly small" in problem for problem in result["screenshots"][0]["problems_detected"])
+
+
+def test_player_engine_stabilizes_the_board_before_capturing_after_a_comic() -> None:
+    source = (Path(__file__).parents[2] / "apps/web/scripts/player-engine.mjs").read_text(encoding="utf-8")
+
+    assert 'if (step.action === "play_comic")' in source
+    assert 'this.page.locator("main.board-shell").waitFor' in source
+    assert 'this.page.locator("#board-title").waitFor' in source
+    assert 'this.page.locator(".graph-canvas").waitFor' in source
+
+
+def test_player_engine_waits_for_genie_ready_before_capturing_a_query() -> None:
+    source = (Path(__file__).parents[2] / "apps/web/scripts/player-engine.mjs").read_text(encoding="utf-8")
+
+    assert 'step.action === "press" && step.key === "Enter" && !step.target' in source
+    assert 'this.page.locator(".typewriter-line").last().waitFor' in source
+    assert 'this.page.locator(".typewriter-roll__status").filter({ hasText: "READY" })' in source
+
+
+def test_player_engine_waits_for_comic_art_before_capturing_a_vignette() -> None:
+    source = (Path(__file__).parents[2] / "apps/web/scripts/player-engine.mjs").read_text(encoding="utf-8")
+
+    assert 'this.page.locator(".comic-experience .panel-by-panel--immersive")' in source
+    assert 'image.naturalWidth > 0 && image.naturalHeight > 0' in source

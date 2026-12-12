@@ -424,6 +424,89 @@ class PlayerEngine {
   }
 
   async stabilizeScreenshotForStep(step) {
+    if (this.page.url().includes("/intro")) {
+      const comic = this.page.locator(".comic-experience .panel-by-panel--immersive");
+      await comic.waitFor({ state: "visible", timeout: 30_000 });
+      const stage = comic.locator(".panel-by-panel__stage").first();
+      await stage.waitFor({ state: "visible", timeout: 30_000 });
+      const image = stage.locator("img").first();
+      if (await image.count()) {
+        await image.waitFor({ state: "visible", timeout: 30_000 });
+        await image.evaluate(async (element) => {
+          if (element instanceof HTMLImageElement && typeof element.decode === "function") await element.decode().catch(() => undefined);
+        });
+      } else {
+        await stage.locator(".comic-fallback").waitFor({ state: "visible", timeout: 30_000 });
+      }
+      await this.page.waitForFunction(() => {
+        const stage = document.querySelector(".comic-experience .panel-by-panel__stage");
+        if (!(stage instanceof HTMLElement)) return false;
+        const box = stage.getBoundingClientRect();
+        const image = stage.querySelector("img");
+        const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+        return imageReady && box.width >= window.innerWidth * 0.9 && box.height >= window.innerHeight * 0.9;
+      }, null, { timeout: 30_000 });
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    if (step.action === "play_comic") {
+      // The comic can finish while BoardPage is still rebuilding the
+      // authoritative workspace. Do not preserve the transient loading screen
+      // as visual evidence; wait for the real board contract before capture.
+      await this.page.locator("main.board-shell").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.locator("#board-title").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.locator(".graph-canvas").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      return;
+    }
+    if (step.action === "press" && step.key === "Enter" && !step.target) {
+      // Entering a Genie command starts an async local request. Wait for the
+      // typewriter to return to READY so a checkpoint does not freeze the
+      // transient PROCESSING state as visual evidence.
+      const typewriter = this.page.locator(".typewriter");
+      if (await typewriter.count()) {
+        await this.page.locator(".typewriter-line").last().waitFor({ state: "visible", timeout: 30_000 });
+        await this.page.locator(".typewriter-roll__status").filter({ hasText: "READY" }).waitFor({ state: "visible", timeout: 30_000 });
+        await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      return;
+    }
+    if (this.page.url().includes("/resolution")) {
+      // Resolution screenshots can be scheduled by a later wait_for step,
+      // after the submit click has already completed. Wait for the closing
+      // stage itself, not only the receipt heading: the first render can have
+      // a zero-height stage while the comic sheet is still being laid out.
+      await this.page.locator("#resolution-title").waitFor({ state: "visible", timeout: 30_000 });
+      const comic = this.page.locator("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel--immersive");
+      if (await comic.count()) {
+        const stage = comic.locator(".panel-by-panel__stage").first();
+        await stage.waitFor({ state: "visible", timeout: 30_000 });
+        const image = stage.locator("img").first();
+        if (await image.count()) {
+          await image.waitFor({ state: "visible", timeout: 30_000 });
+          await image.evaluate(async (element) => {
+            if (element instanceof HTMLImageElement && typeof element.decode === "function") await element.decode().catch(() => undefined);
+          });
+        } else {
+          await stage.locator(".comic-fallback").waitFor({ state: "visible", timeout: 30_000 });
+        }
+        await this.page.waitForFunction(() => {
+          const stage = document.querySelector("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage");
+          const title = document.querySelector("#resolution-title");
+          if (!(stage instanceof HTMLElement) || !(title instanceof HTMLElement)) return false;
+          const stageBox = stage.getBoundingClientRect();
+          const titleBox = title.getBoundingClientRect();
+          const image = stage.querySelector("img");
+          const fallback = stage.querySelector(".comic-fallback");
+          const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+          const imageBox = image?.getBoundingClientRect();
+          const imageSized = !imageBox || (imageBox.width >= stageBox.width * 0.9 && imageBox.height >= stageBox.height * 0.9);
+          const fallbackReady = fallback instanceof HTMLElement && fallback.getBoundingClientRect().height >= stageBox.height * 0.9;
+          return titleBox.width > 0 && titleBox.height > 0 && stageBox.width >= window.innerWidth * 0.6 && stageBox.height >= Math.max(220, window.innerHeight * 0.3) && ((imageReady && imageSized) || fallbackReady);
+        }, null, { timeout: 30_000 });
+      }
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      return;
+    }
     if (step.action !== "click") return;
     const target = typeof step.target === "string" ? step.target : JSON.stringify(step.target ?? "");
     if (!/submit investigation/i.test(target)) return;

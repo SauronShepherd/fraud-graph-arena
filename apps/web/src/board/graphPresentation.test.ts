@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { graphGridPositions, graphRadialPositions, graphWorldBounds } from "./graphPresentation";
+import { graphGridPositions, graphLayoutGap, graphRadialPositions, graphWorldBounds } from "./graphPresentation";
 
 function minPairDistance(points: Array<{ x: number; y: number }>): number {
   let minimum = Number.POSITIVE_INFINITY;
@@ -12,6 +12,14 @@ function minPairDistance(points: Array<{ x: number; y: number }>): number {
 }
 
 describe("graph presentation layout", () => {
+  it("gives medium graphs extra deterministic separation before dense mode", () => {
+    const ids = Array.from({ length: 23 }, (_, index) => `N${index}`);
+    const points = [...graphGridPositions(ids).values()];
+
+    expect(graphLayoutGap(ids.length)).toBe(132);
+    expect(minPairDistance(points)).toBeGreaterThanOrEqual(132);
+  });
+
   it("keeps dense grid nodes separated in a virtual world", () => {
     const ids = Array.from({ length: 241 }, (_, index) => `N${index}`);
     const points = [...graphGridPositions(ids).values()];

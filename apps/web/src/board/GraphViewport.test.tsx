@@ -36,6 +36,24 @@ describe("GraphViewport", () => {
     expect(container.querySelector(".graph-canvas")).toHaveAttribute("preserveAspectRatio", "xMidYMid meet");
   });
 
+  it("keeps the last medium-graph label row above the inspector", () => {
+    const nodes = Array.from({ length: 23 }, (_, index) => ({
+      record_id: `N${index.toString().padStart(3, "0")}`,
+      record_type: "PERSON_RECORD" as const,
+      record_subtype: "",
+      label: `Node ${index}`,
+      source_system_id: "benchmark",
+      provenance_ref: `r${index}`,
+      safe_summary: "Published benchmark record.",
+    }));
+    render(<GraphViewport graph={{ projection_version: "1", nodes, edges: [], node_count: nodes.length, edge_count: 0 }} />);
+
+    expect(screen.getByTestId("graph-transform")).toHaveAttribute(
+      "transform",
+      expect.stringContaining(" -164) scale(1)"),
+    );
+  });
+
   it("re-seeds existing nodes when expansion crosses into the dense layout", () => {
     const { container, rerender } = render(<GraphViewport graph={graph} />);
     const compactPosition = container.querySelector("[data-node-id='P1']")?.getAttribute("transform");

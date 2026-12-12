@@ -19,6 +19,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterable
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "apps" / "web" / "player-engine" / "cases.json"
 MIN_SCREENSHOT_BYTES = 12_000
@@ -41,6 +43,38 @@ def _png_dimensions(path: Path) -> tuple[int, int] | None:
     if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
         return None
     return struct.unpack(">II", data[16:24])
+
+
+def _comic_dark_state(path: Path) -> tuple[float, float] | None:
+    """Return mean luminance and near-black fraction for a comic checkpoint."""
+    try:
+        with Image.open(path) as image:
+            sample = image.convert("L")
+            sample.thumbnail((120, 75))
+            get_flattened_data = getattr(sample, "get_flattened_data", None)
+            pixels = list(get_flattened_data() if callable(get_flattened_data) else sample.getdata())
+    except (OSError, ValueError):
+        return None
+    if not pixels:
+        return None
+    return sum(pixels) / len(pixels), sum(pixel < 16 for pixel in pixels) / len(pixels)
+
+
+def _resolution_comic_dark_state(path: Path) -> tuple[float, float] | None:
+    """Return luminance for the closing-comic region of a resolution receipt."""
+    try:
+        with Image.open(path) as image:
+            sample = image.convert("L")
+            width, height = sample.size
+            sample = sample.crop((int(width * 0.10), int(height * 0.38), int(width * 0.90), int(height * 0.93)))
+            sample.thumbnail((120, 75))
+            get_flattened_data = getattr(sample, "get_flattened_data", None)
+            pixels = list(get_flattened_data() if callable(get_flattened_data) else sample.getdata())
+    except (OSError, ValueError):
+        return None
+    if not pixels:
+        return None
+    return sum(pixels) / len(pixels), sum(pixel < 16 for pixel in pixels) / len(pixels)
 
 
 def _sha256(path: Path) -> str:
@@ -116,12 +150,12 @@ def _context_for_step(records: list[dict[str, Any]]) -> dict[int, dict[str, Any]
 
 
 def _screen_name(url: str, context: dict[str, Any]) -> str:
-    if "/intro" in url or context.get("action") == "play_comic":
-        return "comic"
     if "/board" in url:
         return "board"
     if "/resolution" in url or context.get("target") == "resolution":
         return "resolution"
+    if "/intro" in url or context.get("action") == "play_comic":
+        return "comic"
     if "comic" in str(context.get("screen", "")).casefold():
         return "comic"
     if "/paths" in url or "case_" in str(context.get("target", "")):
@@ -261,6 +295,7 @@ def validate_run(run_log: Path, *, root: Path = ROOT, catalog_path: Path = DEFAU
         if digest and digest not in hashes:
             hashes[digest] = _relative(path, root)
         problems: list[str] = []
+        screen_name = _screen_name(target_url, context)
         if not path.is_file():
             problems.append("file missing")
         elif path.stat().st_size < MIN_SCREENSHOT_BYTES:
@@ -271,14 +306,22 @@ def validate_run(run_log: Path, *, root: Path = ROOT, catalog_path: Path = DEFAU
             problems.append("selection screen capture is forbidden")
         if duplicate_of:
             problems.append(f"duplicate of {duplicate_of}; discard before visual analysis")
-        verdict = "FAIL" if any(problem in problems for problem in ("file missing", "selection screen capture is forbidden")) or dimensions is None or any(problem.startswith("screenshot is implausibly small") for problem in problems) else ("NO VERIFICADO" if duplicate_of else "PASS")
+        if screen_name == "comic" and "/intro" in target_url and path.is_file():
+            dark_state = _comic_dark_state(path)
+            if dark_state and dark_state[0] < 55 and dark_state[1] > 0.80:
+                problems.append(f"comic art is overwhelmingly dark (mean luminance {dark_state[0]:.1f}, near-black fraction {dark_state[1]:.3f}); likely unloaded or collapsed")
+        if screen_name == "resolution" and "/resolution" in target_url and path.is_file():
+            dark_state = _resolution_comic_dark_state(path)
+            if dark_state and dark_state[0] < 45 and dark_state[1] > 0.65:
+                problems.append(f"resolution comic art is overwhelmingly dark (mean luminance {dark_state[0]:.1f}, near-black fraction {dark_state[1]:.3f}); likely unloaded or collapsed")
+        verdict = "FAIL" if any(problem in problems for problem in ("file missing", "selection screen capture is forbidden")) or dimensions is None or any(problem.startswith("screenshot is implausibly small") or problem.startswith("comic art is overwhelmingly dark") or problem.startswith("resolution comic art is overwhelmingly dark") for problem in problems) else ("NO VERIFICADO" if duplicate_of else "PASS")
         if verdict == "FAIL":
             screenshot_errors.extend(problems)
         screenshot_inventory.append({
             "path": _relative(path, root),
             "hash": digest,
             "viewport": {"width": dimensions[0], "height": dimensions[1]} if dimensions else None,
-            "screen": _screen_name(target_url, context),
+            "screen": screen_name,
             "case": record.get("caseId") or context.get("caseId"),
             "path_key": catalog_by_id.get(record.get("caseId") or context.get("caseId"), {}).get("pathKey"),
             "origin": "Test Center player-engine",

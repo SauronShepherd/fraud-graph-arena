@@ -68,10 +68,17 @@ const centerPanForWorld = (count: number, centerY = C.y) => {
   };
 };
 
-const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
+const defaultZoomForGraph = (points: readonly { x: number; y: number }[]) =>
+  points.length > 40 ? 0.9 : 1;
+
+const defaultPanForGraph = (
+  points: readonly { x: number; y: number }[],
+  zoom = defaultZoomForGraph(points),
+) => {
   if (!points.length) return { x: 0, y: 0 };
   const minX = Math.min(...points.map((point) => point.x));
   const minY = Math.min(...points.map((point) => point.y));
+  const maxY = Math.max(...points.map((point) => point.y));
   // Labels are centered on their node, so the node radius alone is not a
   // sufficient edge margin. Keep the first visible column readable while
   // preserving the virtual-world behaviour for dense graphs.
@@ -82,10 +89,18 @@ const defaultPanForGraph = (points: readonly { x: number; y: number }[]) => {
   // between rows instead of cutting through a node or its label. Compact
   // graphs keep the tighter margin so their second row remains comfortably
   // visible.
-  const verticalMargin = points.length > 20 ? 70 : 40;
+  const verticalMargin = points.length > 40 ? 66 : points.length > 20 ? 70 : 40;
+  const lowerContentLimit =
+    points.length <= 40
+      ? H - 56 - maxY - C.y * (1 - zoom) - maxY * (zoom - 1)
+      : 0;
   return {
-    x: Math.min(0, horizontalMargin - minX),
-    y: Math.min(0, verticalMargin - minY),
+    x: Math.min(0, horizontalMargin - C.x * (1 - zoom) - minX * zoom),
+    y: Math.min(
+      0,
+      verticalMargin - C.y * (1 - zoom) - minY * zoom,
+      lowerContentLimit,
+    ),
   };
 };
 
@@ -293,8 +308,10 @@ export function GraphViewport({
     setAnchors(anchorsRef.current);
     setVelocities(velocitiesRef.current);
     setPhysics(false);
-    setPan(defaultPanForGraph(snapshotRef.current.nodes.map((node) => node.position)));
-    setZoom(1);
+    const points = snapshotRef.current.nodes.map((node) => node.position);
+    const nextZoom = defaultZoomForGraph(points);
+    setPan(defaultPanForGraph(points, nextZoom));
+    setZoom(nextZoom);
   }, [structureKey]);
   useEffect(() => {
     positionsRef.current = positions;
@@ -438,8 +455,10 @@ export function GraphViewport({
     setLocal(null);
     onNodeSelect?.(null);
     onEdgeSelect?.(null);
-    setPan(defaultPanForGraph(snapshot.nodes.map((node) => node.position)));
-    setZoom(1);
+    const points = snapshot.nodes.map((node) => node.position);
+    const nextZoom = defaultZoomForGraph(points);
+    setPan(defaultPanForGraph(points, nextZoom));
+    setZoom(nextZoom);
   };
   const applyRadialLayout = () => {
     const next = graphRadialPositions(snapshot.nodes.map((node) => node.id));
@@ -456,8 +475,10 @@ export function GraphViewport({
     setPositions(next);
     setAnchors(new Map([...next].map(([id, point]) => [id, { ...point }])));
     setVelocities(new Map());
-    setPan(defaultPanForGraph(Array.from(next.values())));
-    setZoom(1);
+    const points = Array.from(next.values());
+    const nextZoom = defaultZoomForGraph(points);
+    setPan(defaultPanForGraph(points, nextZoom));
+    setZoom(nextZoom);
     setLayout("GRID");
     wake();
   };
