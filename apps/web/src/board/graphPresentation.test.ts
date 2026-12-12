@@ -36,6 +36,7 @@ describe("graph presentation layout", () => {
     const rows = [...new Set(points.map((point) => point.y))].sort((a, b) => a - b);
 
     expect(graphVerticalGap(ids.length)).toBe(164);
+    expect(graphVerticalGap(123)).toBe(132);
     expect(Math.min(...rows.slice(1).map((row, index) => row - rows[index]))).toBe(164);
   });
 

@@ -31,7 +31,7 @@ export function graphLayoutGap(count: number): number {
 }
 
 export function graphVerticalGap(count: number): number {
-  return count > 220 ? 164 : graphLayoutGap(count);
+  return count > 220 ? 164 : count > 120 ? 132 : graphLayoutGap(count);
 }
 
 const hubTypes = new Set([

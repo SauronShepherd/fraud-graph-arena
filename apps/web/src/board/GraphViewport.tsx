@@ -94,7 +94,9 @@ const defaultPanForGraph = (
     points.length > 220
       ? 40
       : points.length > 40
-        ? 56
+        ? points.length > 120
+          ? 52
+          : 56
         : points.length > 20
           ? 70
           : 48;
@@ -102,8 +104,9 @@ const defaultPanForGraph = (
     points.length <= 40
       ? H - 56 - maxY - C.y * (1 - zoom) - maxY * (zoom - 1)
       : 0;
+  const horizontalPan = horizontalMargin - C.x * (1 - zoom) - minX * zoom;
   return {
-    x: Math.min(0, horizontalMargin - C.x * (1 - zoom) - minX * zoom),
+    x: points.length > 220 ? horizontalPan : Math.min(0, horizontalPan),
     y: Math.min(
       0,
       verticalMargin - C.y * (1 - zoom) - minY * zoom,

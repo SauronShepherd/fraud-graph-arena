@@ -137,6 +137,28 @@ test.describe("integrated investigation board", () => {
     expect(geometry.clipped).toBe(0);
   });
 
+  test("keeps the 120-node executive graph between readable lane rows", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 1, 2);
+    await expect(page.locator(".graph-node")).toHaveCount(120);
+    await page.locator(".graph-node").first().press("Enter");
+    await expect(page.locator(".graph-expand-action")).toBeVisible();
+    await page.locator(".graph-expand-action").click();
+    await expect(page.locator("[data-edge-id]")).not.toHaveCount(0, { timeout: 30_000 });
+    expect(await page.locator(".graph-node").count()).toBeGreaterThan(120);
+    const geometry = await page.evaluate(() => {
+      const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+      if (!canvas) return { canvas: null, clipped: 0 };
+      const clipped = [...document.querySelectorAll<HTMLElement>(".graph-node")].filter((element) => {
+        const box = element.getBoundingClientRect();
+        return box.right > canvas.left && box.left < canvas.right && box.bottom > canvas.top && box.top < canvas.bottom && (box.top < canvas.top - 1 || box.bottom > canvas.bottom + 1);
+      }).length;
+      return { canvas: { top: canvas.top, bottom: canvas.bottom }, clipped };
+    });
+    expect(geometry.canvas).not.toBeNull();
+    expect(geometry.clipped).toBe(0);
+  });
+
   test("re-seeds the virtual grid when a node expansion changes the graph", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 2, 3);
@@ -151,7 +173,12 @@ test.describe("integrated investigation board", () => {
         if (!canvas) return false;
         const box = element.getBoundingClientRect();
         const intersectsCanvas = box.right > canvas.left && box.left < canvas.right && box.bottom > canvas.top && box.top < canvas.bottom;
-        return intersectsCanvas && (box.top < canvas.top - 1 || box.bottom > canvas.bottom + 1);
+        return intersectsCanvas && (
+          box.top < canvas.top - 1 ||
+          box.bottom > canvas.bottom + 1 ||
+          box.left < canvas.left - 1 ||
+          box.right > canvas.right + 1
+        );
       }).length;
       return {
         nodeCount: document.querySelectorAll(".graph-node").length,
