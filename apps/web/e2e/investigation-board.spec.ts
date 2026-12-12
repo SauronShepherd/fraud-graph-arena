@@ -189,6 +189,39 @@ test.describe("integrated investigation board", () => {
     expect(geometry.clippedVisibleNodes).toBe(0);
   });
 
+  test("keeps a selected very-dense node inside the graph lane", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 2, 3);
+    await expect(page.locator(".graph-node")).toHaveCount(240);
+    await page.locator(".graph-node").first().press("Enter");
+    const expand = page.locator(".graph-expand-action").first();
+    if (await expand.count()) {
+      await expand.click({ force: true });
+      await expect(page.locator("[data-edge-id]")).not.toHaveCount(0, { timeout: 30_000 });
+    }
+    await page.locator("[data-edge-id]").first().click({ force: true });
+    await page.locator("[data-edge-id]").first().press("Enter");
+    await page.locator(".graph-node").first().press("Enter");
+    await expect(page.locator(".graph-fraud-action")).toBeVisible();
+    await page.locator(".graph-fraud-action").click();
+    const geometry = await page.evaluate(() => {
+      const canvas = document.querySelector(".board-graph-surface .graph-canvas")?.getBoundingClientRect();
+      const selected = document.querySelector<HTMLElement>(".graph-node--selected")?.getBoundingClientRect();
+      if (!canvas || !selected) return { canvas: null, selected: null };
+      return {
+        canvas: { left: canvas.left, right: canvas.right, top: canvas.top, bottom: canvas.bottom },
+        selected: { left: selected.left, right: selected.right, top: selected.top, bottom: selected.bottom },
+      };
+    });
+    expect(geometry.canvas).not.toBeNull();
+    expect(geometry.selected).not.toBeNull();
+    if (!geometry.canvas || !geometry.selected) return;
+    expect(geometry.selected.left).toBeGreaterThanOrEqual(geometry.canvas.left - 1);
+    expect(geometry.selected.right).toBeLessThanOrEqual(geometry.canvas.right + 1);
+    expect(geometry.selected.top).toBeGreaterThanOrEqual(geometry.canvas.top - 1);
+    expect(geometry.selected.bottom).toBeLessThanOrEqual(geometry.canvas.bottom + 1);
+  });
+
   test("keeps an expanded medium graph in readable collision-safe rows", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 3, 2);

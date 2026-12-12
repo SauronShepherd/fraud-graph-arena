@@ -409,6 +409,33 @@ export function GraphViewport({
   const selectNode = (id: string | null) => {
     setLocal(id);
     onNodeSelect?.(id);
+    if (!id) return;
+    const node = byId.get(id);
+    const point = positions.get(id) ?? node?.position;
+    if (!point) return;
+    // Selecting a node can follow an edge fit. In a virtual graph that fit may
+    // leave the next keyboard target on the canvas boundary. Nudge only as
+    // much as necessary to keep the selected halo and label readable while
+    // preserving the surrounding graph context.
+    const horizontalExtent = (node && isHub(node) ? 35 : 31) + 34;
+    const topExtent = (node && isHub(node) ? 35 : 31) + 12;
+    const bottomExtent = (node && isHub(node) ? 35 : 31) + 44;
+    const safeMargin = 8;
+    let nextX = pan.x;
+    let nextY = pan.y;
+    const left = viewportMinX + safeMargin;
+    const right = viewportMinX + viewportWidth - safeMargin;
+    const top = viewportMinY + safeMargin;
+    const bottom = viewportMinY + viewportHeight - safeMargin;
+    if (point.x - horizontalExtent < left)
+      nextX += (left - (point.x - horizontalExtent)) * zoom;
+    else if (point.x + horizontalExtent > right)
+      nextX -= (point.x + horizontalExtent - right) * zoom;
+    if (point.y - topExtent < top)
+      nextY += (top - (point.y - topExtent)) * zoom;
+    else if (point.y + bottomExtent > bottom)
+      nextY -= (point.y + bottomExtent - bottom) * zoom;
+    if (nextX !== pan.x || nextY !== pan.y) setPan({ x: nextX, y: nextY });
   };
   const selectEdge = (id: string | null) => {
     setLocal(id);
