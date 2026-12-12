@@ -40,6 +40,29 @@ describe("GraphViewport", () => {
     );
   });
 
+  it("keeps labels visible for dense but navigable graph windows", () => {
+    const nodes = Array.from({ length: 180 }, (_, index) => ({
+      record_id: `N${index.toString().padStart(3, "0")}`,
+      record_type: "PERSON_RECORD" as const,
+      record_subtype: "",
+      label: `Node ${index}`,
+      source_system_id: "benchmark",
+      provenance_ref: `r${index}`,
+      safe_summary: "Published benchmark record.",
+    }));
+    const { container } = render(
+      <GraphViewport
+        graph={{ projection_version: "1", nodes, edges: [], node_count: nodes.length, edge_count: 0 }}
+      />,
+    );
+    expect(container.querySelector(".graph-canvas--dense")).not.toBeNull();
+    expect(container.querySelectorAll(".graph-node-label")).toHaveLength(180);
+    expect(screen.getByTestId("graph-transform")).toHaveAttribute(
+      "transform",
+      expect.stringContaining("scale(1)"),
+    );
+  });
+
   it("keeps the last medium-graph label row above the inspector", () => {
     const nodes = Array.from({ length: 23 }, (_, index) => ({
       record_id: `N${index.toString().padStart(3, "0")}`,

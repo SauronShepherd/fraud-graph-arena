@@ -72,9 +72,7 @@ const defaultZoomForGraph = (points: readonly { x: number; y: number }[]) => {
   // Dense graphs are a virtual world, not a poster that must fit in one
   // frame. Start with a readable local window and leave the minimap/pan
   // controls responsible for reaching the rest of the world.
-  if (points.length > 220) return 1.2;
-  if (points.length > 40) return 0.9;
-  return 1;
+  return points.length > 220 ? 1.2 : 1;
 };
 
 const defaultPanForGraph = (
@@ -99,7 +97,7 @@ const defaultPanForGraph = (
     points.length > 220
       ? 112
       : points.length > 40
-        ? 66
+        ? 44
         : points.length > 20
           ? 70
           : 40;
@@ -910,9 +908,17 @@ export function GraphViewport({
                   ));
             const hub = isHub(node);
             const r = hub ? 35 : active ? 31 : 22;
+            const labelFitsViewport =
+              p.x - (r + 34) >= viewportMinX &&
+              p.x + (r + 34) <= viewportMinX + viewportWidth &&
+              p.y - (r + 14) >= viewportMinY &&
+              p.y + r + 44 <= viewportMinY + viewportHeight;
             const show =
-              visibleNodes.length <= 30 || active || hover === node.id;
-            const showId = visibleNodes.length <= 30 || active || hover === node.id;
+              visibleNodes.length <= 30 ||
+              active ||
+              hover === node.id ||
+              (density === "dense" && zoom >= 1 && labelFitsViewport);
+            const showId = show;
             return (
               <g
                 key={node.id}
@@ -993,6 +999,7 @@ export function GraphViewport({
                 <text
                   className={`graph-node-label${show ? "" : " hidden-label"}`}
                   opacity={show ? 1 : 0}
+                  style={{ display: show ? undefined : "none" }}
                   y={r + 22}
                 >
                   {shortLabel(node.label)}
@@ -1001,6 +1008,7 @@ export function GraphViewport({
                   className="graph-node-id"
                   y={r + 34}
                   opacity={showId ? (active ? 1 : 0.7) : 0}
+                  style={{ display: showId ? undefined : "none" }}
                 >
                   {node.id}
                 </text>

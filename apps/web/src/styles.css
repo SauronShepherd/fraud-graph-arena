@@ -918,6 +918,8 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector strong { font-size:13px; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector span { font-size:12px; }
 .app-shell--investigation_board .board-graph-surface .graph-legend { font-size:12px; }
+.app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-label { font-size:11px; }
+.app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-id { font-size:9px; }
 .app-shell--investigation_board .typewriter-roll__brand,
 .app-shell--investigation_board .typewriter-roll__status,
 .app-shell--investigation_board .typewriter-feed__empty,
