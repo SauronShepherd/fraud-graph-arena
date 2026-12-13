@@ -2,7 +2,7 @@
 
 This package is a local, CPU-only authoring tool. It extracts deterministic MP3 descriptors, evaluates declarative memberships, aggregates optional instrument time segments and writes the generated browser assets. It is not imported by the deployed game and must not be added to the web/runtime dependency set.
 
-The default instrument model is the pinned YAMNet ONNX export (`--instrument-model yamnet`). On first use, the tagger downloads the model and class map to the user cache, verifies both SHA-256 values, and never writes model weights to Git, the web bundle or Databricks. Use `--instrument-model none` to reproduce a no-model run. Instrument estimates are time segments from AudioSet classes; the tagger unions overlapping intervals and reports a fraction of analysed time in `[0, 1]`. It never derives an instrument percentage from a filename or a heuristic spectral guess.
+The default instrument model is the pinned YAMNet ONNX export (`--instrument-model yamnet`). On first use, the tagger downloads the model and class map to the user cache, verifies both SHA-256 values, and never writes model weights to Git or the web bundle. Use `--instrument-model none` to reproduce a no-model run. Instrument estimates are time segments from AudioSet classes; the tagger unions overlapping intervals and reports a fraction of analysed time in `[0, 1]`. It never derives an instrument percentage from a filename or a heuristic spectral guess.
 
 ```powershell
 python -m tools.audio_tagger generate --instrument-model yamnet
