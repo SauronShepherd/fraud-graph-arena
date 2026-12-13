@@ -222,6 +222,46 @@ test.describe("integrated investigation board", () => {
     expect(geometry.selected.bottom).toBeLessThanOrEqual(geometry.canvas.bottom + 1);
   });
 
+  test("keeps the fraud action actionable after an edge-fit node reselection", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await openCase(page, 0, 3);
+    const nodes = page.locator("[data-node-id]");
+    const count = await nodes.count();
+    const candidates = [...new Set([
+      ...Array.from({ length: Math.min(12, count) }, (_, index) => index),
+      ...Array.from({ length: Math.ceil(Math.min(300, count) / 10) }, (_, index) => index * 10),
+      Math.floor(count * .25), Math.floor(count * .5), Math.floor(count * .75), count - 1,
+    ])].filter((index) => index >= 0 && index < count);
+    let expanded = false;
+    for (const index of candidates) {
+      await nodes.nth(index).press("Enter");
+      const expand = page.locator(".graph-expand-action").first();
+      if (!(await expand.count())) continue;
+      await expand.click({ force: true });
+      try {
+        await expect(page.locator("[data-edge-id]")).not.toHaveCount(0, { timeout: 5_000 });
+        expanded = true;
+        break;
+      } catch {
+        // Continue through the same candidate set as the player engine.
+      }
+    }
+    expect(expanded).toBe(true);
+    await page.locator("[data-edge-id]").first().click({ force: true });
+    await page.locator("[data-edge-id]").first().press("Enter");
+    await page.locator("#genie-command").fill("How many records are there?");
+    await page.locator("#genie-command").press("Enter");
+    await expect(page.getByText(/record_count=/).first()).toBeVisible({ timeout: 30_000 });
+    await page.locator("[data-node-id]").first().press("Enter");
+    const fraudAction = page.locator(".graph-fraud-action").first();
+    await expect(fraudAction).toBeVisible();
+    const fraudBox = await fraudAction.boundingBox();
+    expect(fraudBox).not.toBeNull();
+    if (fraudBox) await page.mouse.move(fraudBox.x + fraudBox.width / 2, fraudBox.y + fraudBox.height / 2, { steps: 12 });
+    await fraudAction.click({ delay: 52 });
+    await expect(fraudAction).toHaveClass(/is-marked/);
+  });
+
   test("keeps an expanded medium graph in readable collision-safe rows", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openCase(page, 3, 2);
