@@ -522,10 +522,6 @@ class ExternalGenieBackend:
         return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=explanation, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": True}, provenance={"provider": self.name, "operation_id": operation_id, "provider_sql_available": provider_sql_available, "provider_sql_guard": provider_sql_reason, "canonical_sql_exposed": sql is not None, "safe_result_guard": "accepted", "actual_engine_run": status == str(GenieStatus.COMPLETED), "execution_mode": "REMOTE_GENIE", "fallback_reason": None}, stats=stats, error_code=error_code, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
 
 
-class DatabricksGenieBackend(ExternalGenieBackend):
-    name = "DATABRICKS_GENIE"
-
-
 class LakebaseSqlExecutor:
     def __init__(self, connection: Any) -> None:
         self.connection = connection
