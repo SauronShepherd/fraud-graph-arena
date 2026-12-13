@@ -1149,7 +1149,6 @@
               "AUTO",
               "LOCAL",
               "LAKEBASE",
-              "DATABRICKS_SQL",
               "GENIE"
             ],
             "title": "Target",
