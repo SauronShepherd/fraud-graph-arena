@@ -15,7 +15,7 @@ export interface BoardEngineMode {
 export const BOARD_ENGINE_MODES: readonly BoardEngineMode[] = Object.freeze([
   { id: "graphframes", api: "GRAPHFRAMES", label: "GraphFrames", cost: 1, minutes: 1, includes: "equal relationships and simple prompts" },
   { id: "zingg", api: "ZINGG", label: "Zingg", cost: 2, minutes: 2, includes: "equal and similar relationships with simple prompts" },
-  { id: "genie", api: "GENIE", label: "Databricks Genie", cost: 3, minutes: 3, includes: "equal and similar relationships with complex Genie prompts" },
+  { id: "genie", api: "GENIE", label: "Local Genie", cost: 3, minutes: 3, includes: "equal and similar relationships with complex local prompts" },
 ]);
 
 export function boardEngineMode(id: BoardEngineId): BoardEngineMode {

@@ -163,7 +163,7 @@ export interface Workspace {
   time_start_seconds?: number;
   graph: Graph;
 }
-export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "DATABRICKS_SQL" | "GENIE";
+export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "GENIE";
 export type GenieQueryMode = "NORMAL" | "GRAPHFRAMES" | "ZINGG" | "GENIE";
 export interface GenieOperation {
   operation_id: string;

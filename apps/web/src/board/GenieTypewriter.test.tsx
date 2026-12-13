@@ -26,7 +26,7 @@ describe("GenieTypewriter query modes", () => {
 
     expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeVisible();
     expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeVisible();
-    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /Local Genie.*3 coins.*3m/i })).toBeVisible();
     expect(screen.queryByRole("button", { name: /Normal.*1 coin.*1m/i })).toBeNull();
   });
 
@@ -35,7 +35,7 @@ describe("GenieTypewriter query modes", () => {
 
     expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeEnabled();
-    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Local Genie.*3 coins.*3m/i })).toBeDisabled();
   });
 
   it("disables engines that exceed the available time", () => {
@@ -43,7 +43,7 @@ describe("GenieTypewriter query modes", () => {
 
     expect(screen.getByRole("button", { name: /GraphFrames.*1 coin.*1m/i })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Zingg.*2 coins.*2m/i })).toBeDisabled();
-    expect(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Local Genie.*3 coins.*3m/i })).toBeDisabled();
   });
 
   it("routes branded local modes to the configured Lakebase boundary", async () => {
@@ -61,7 +61,7 @@ describe("GenieTypewriter query modes", () => {
     const onCommandCost = vi.fn();
     render(<GenieTypewriter workspace={workspace} onCommandCost={onCommandCost} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Local Genie.*3 coins.*3m/i }));
     fireEvent.change(screen.getByRole("textbox", { name: "Genie command" }), { target: { value: "Explain this case" } });
     fireEvent.click(screen.getByRole("button", { name: "Run Genie command" }));
 
@@ -74,7 +74,7 @@ describe("GenieTypewriter query modes", () => {
     const onCommandCost = vi.fn();
     render(<GenieTypewriter workspace={workspace} onCommandCost={onCommandCost} />);
 
-    fireEvent.click(screen.getByRole("button", { name: /Databricks Genie.*3 coins.*3m/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Local Genie.*3 coins.*3m/i }));
     fireEvent.change(screen.getByRole("textbox", { name: "Genie command" }), { target: { value: "Explain this case" } });
     fireEvent.click(screen.getByRole("button", { name: "Run Genie command" }));
 
