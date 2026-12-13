@@ -31,18 +31,35 @@ test.describe("integrated investigation board", () => {
       const dossierBox = await page.locator(".board-graph-dossier").boundingBox();
       const controlsBox = await page.locator(".board-graph-surface .graph-controls").boundingBox();
       const dossierToggleBox = await page.getByRole("button", { name: "Hide dossier" }).boundingBox();
+      const surfaceBox = await page.locator(".board-graph-surface").boundingBox();
       const canvasBox = await page.locator(".board-graph-surface .graph-canvas").boundingBox();
       const inspectorBox = await page.locator(".board-graph-surface .graph-inspector").boundingBox();
       const legendBox = await page.locator(".board-graph-surface .graph-legend").boundingBox();
       const minimapBox = await page.locator(".board-graph-surface .graph-minimap").boundingBox();
+      const toolbarActionBoxes = await page.locator(".board-graph-surface .graph-toolbar__actions button").evaluateAll((buttons) => buttons.map((button) => {
+        const box = button.getBoundingClientRect();
+        return { x: box.x, y: box.y, right: box.right, bottom: box.bottom, width: box.width, height: box.height };
+      }));
       expect(radioBox).not.toBeNull();
       expect(dossierBox).not.toBeNull();
       expect(controlsBox).not.toBeNull();
       expect(dossierToggleBox).not.toBeNull();
+      expect(surfaceBox).not.toBeNull();
       expect(canvasBox).not.toBeNull();
       expect(inspectorBox).not.toBeNull();
       expect(legendBox).not.toBeNull();
       expect(minimapBox).not.toBeNull();
+      expect(toolbarActionBoxes).toHaveLength(3);
+      if (surfaceBox) {
+        for (const actionBox of toolbarActionBoxes) {
+          expect(actionBox.width).toBeGreaterThan(0);
+          expect(actionBox.height).toBeGreaterThan(0);
+          expect(actionBox.x).toBeGreaterThanOrEqual(surfaceBox.x - 1);
+          expect(actionBox.right).toBeLessThanOrEqual(surfaceBox.x + surfaceBox.width + 1);
+          expect(actionBox.y).toBeGreaterThanOrEqual(surfaceBox.y - 1);
+          expect(actionBox.bottom).toBeLessThanOrEqual(surfaceBox.y + surfaceBox.height + 1);
+        }
+      }
       const overlaps = (a: NonNullable<typeof canvasBox>, b: NonNullable<typeof canvasBox>) =>
         a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
       if (radioBox && dossierBox && controlsBox && dossierToggleBox) {
@@ -59,7 +76,23 @@ test.describe("integrated investigation board", () => {
         expect(overlaps(canvasBox, inspectorBox)).toBe(false);
         expect(overlaps(inspectorBox, legendBox)).toBe(false);
         expect(overlaps(legendBox, minimapBox)).toBe(false);
+        if (dossierToggleBox) {
+          expect(overlaps(dossierToggleBox, legendBox)).toBe(false);
+          expect(overlaps(dossierToggleBox, minimapBox)).toBe(false);
+        }
       }
+      if (controlsBox) {
+        for (const actionBox of toolbarActionBoxes) {
+          expect(overlaps({ x: actionBox.x, y: actionBox.y, width: actionBox.width, height: actionBox.height }, controlsBox)).toBe(false);
+        }
+      }
+      const controlsNodeOverlapCount = await page.evaluate(() => {
+        const controls = document.querySelector(".graph-controls")?.getBoundingClientRect();
+        if (!controls) return -1;
+        const overlapsNode = (node: DOMRect) => controls.left < node.right && controls.right > node.left && controls.top < node.bottom && controls.bottom > node.top;
+        return [...document.querySelectorAll(".graph-node")].filter((element) => overlapsNode(element.getBoundingClientRect())).length;
+      });
+      expect(controlsNodeOverlapCount).toBe(0);
       await assertNoScroll(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await page.reload();

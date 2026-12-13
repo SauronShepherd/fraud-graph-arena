@@ -961,3 +961,28 @@ h2 { margin-top: .2rem; }
   .app-shell--investigation_board .board-graph-region:not(.board-graph-region--dossier-collapsed) .board-dossier-toggle,
   .app-shell--investigation_board .board-graph-region--dossier-collapsed .board-dossier-toggle { top:4px; right:8px; bottom:auto; }
 }
+/* Keep the dossier toggle in the dossier header at mid-size desktop/tablet widths.
+   A bottom placement collides with the minimap and legend while leaving document
+   dimensions unchanged, so overflow checks alone cannot catch it. */
+@media (min-width:701px) and (max-width:1400px) {
+  .app-shell--investigation_board .board-graph-region:not(.board-graph-region--dossier-collapsed) .board-dossier-toggle,
+  .app-shell--investigation_board .board-graph-region--dossier-collapsed .board-dossier-toggle { top:16px; right:16px; bottom:auto; z-index:24; }
+}
+/* Reserve a real visual lane below the controls. Without this, the SVG canvas
+   starts underneath the floating toolbar at compact desktop/tablet widths and
+   the first graph row becomes unreadable even though the page does not scroll. */
+@media (min-width:1101px) and (max-width:1400px) {
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:190px 12px 132px; height:calc(100% - 322px); }
+}
+@media (min-width:701px) and (max-width:1100px) {
+  .app-shell--investigation_board .board-graph-surface .graph-toolbar { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:8px; }
+  .app-shell--investigation_board .board-graph-surface .graph-toolbar__actions { grid-column:1 / -1; justify-content:flex-end; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:230px 12px 132px; height:calc(100% - 362px); }
+}
+@media (min-width:701px) and (max-width:900px) {
+  .app-shell--investigation_board .board-graph-surface .graph-controls { top:130px; }
+}
+@media (max-width:700px) {
+  .app-shell--investigation_board .board-graph-surface .graph-controls { top:148px; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas { inset:238px 12px 106px; height:calc(100% - 344px); }
+}
