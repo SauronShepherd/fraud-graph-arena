@@ -159,11 +159,11 @@ describe("PanelByPanelComic", () => {
     expect(screen.getByRole("note", { name: /PARTNER: Then read the links/i })).toBeInTheDocument();
   });
 
-  it("keeps bubbles visible when artwork is textless", () => {
-    const textless = page("textless", "/textless.png");
-    render(<PanelByPanelComic pages={[textless]} sequence={sequence(false)} />);
+  it("keeps bubbles visible when generated artwork has no embedded dialogue", () => {
+    const generated = page("generated", "/generated.png");
+    render(<PanelByPanelComic pages={[generated]} sequence={sequence(false)} />);
 
-    expect(screen.getByRole("img", { name: "Alt for textless" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Alt for generated" })).toBeInTheDocument();
     expect(screen.getByText("A bounded question.")).toBeInTheDocument();
   });
 

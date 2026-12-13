@@ -525,7 +525,7 @@ h2 { margin-top: .2rem; }
 .launch-gate__title { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(226, 173, 74, .3); }
 .launch-gate__hint { color: #e6bd6b; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; animation: launch-hint-pulse 2.2s ease-in-out infinite; }
 @keyframes launch-detective-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-.45rem) scale(1.015); } }
-@keyframes launch-hint-pulse { 0%, 100% { opacity: .58; } 50% { opacity: 1; } }
+@keyframes launch-hint-pulse { 0%, 100% { text-shadow: 0 0 0 rgba(230, 189, 107, 0); } 50% { text-shadow: 0 0 .55rem rgba(230, 189, 107, .45); } }
 .screen-transition-overlay { position: fixed; inset: 0; z-index: 1000; background: #050505; pointer-events: none; animation: screen-fade-in 500ms ease-out; }
 @keyframes screen-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {

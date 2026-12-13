@@ -2,8 +2,8 @@
   "schema_version": "fga-comic-presentation-v1",
   "frame_count": 3,
   "max_pages_per_sequence": 3,
-  "short_dialogue_max_chars": 40,
-  "description": "Short story beats for comic opening and closing. The source sheet keeps six crop coordinates, but the player presents at most three selected vignettes per sequence.",
+  "short_dialogue_max_chars": 34,
+  "description": "Short story beats for comic opening and closing. Each sequence presents at most three selected vignettes from a six-frame sheet; generated sheets are textless so the player renders only two brief dialogue lines per vignette.",
   "cases": {
     "DOWNLINE": {
       "opening": [

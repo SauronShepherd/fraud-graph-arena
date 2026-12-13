@@ -1,6 +1,36 @@
 import { expect, test } from "./fixtures/guarded-page";
 
-import { enterPathsFromRoot, openCase } from "./current-game";
+import { enterPathsFromRoot, openCase, PATHS, submitFirstEvidence } from "./current-game";
+
+const GENERATED_COMIC_CASES = [
+  { pathIndex: 2, caseIndex: 2, openAsset: "/assets/comics/A2_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/A2_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 2, caseIndex: 3, openAsset: "/assets/comics/A3_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/A3_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 2, caseIndex: 4, openAsset: "/assets/comics/A4_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/A4_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 1, caseIndex: 3, openAsset: "/assets/comics/P3_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/P3_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 3, caseIndex: 2, openAsset: "/assets/comics/S1_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/S1_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 3, caseIndex: 1, openAsset: "/assets/comics/S2_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/S2_CLOSE_1_generated_sepia.png" },
+  { pathIndex: 3, caseIndex: 3, openAsset: "/assets/comics/S3_OPEN_1_generated_sepia.png", closeAsset: "/assets/comics/S3_CLOSE_1_generated_sepia.png" },
+] as const;
+
+async function assertThreeFrameGeneratedComic(page: import("@playwright/test").Page, asset: string) {
+  const comic = page.locator(".panel-by-panel--immersive");
+  const status = comic.locator("p[role=\"status\"]");
+  const stage = comic.locator(".panel-by-panel__stage");
+  await expect(comic).toBeVisible();
+  await expect(status).toHaveText(/Vignette 1 of 3/);
+  await expect(stage).toHaveAttribute("data-comic-sheet", "true");
+  await expect(stage).not.toHaveAttribute("data-comic-embedded-dialogue", "true");
+  await expect(stage).toHaveAttribute("data-comic-dialogue-mode", "short-overlay");
+  await expect(comic.locator(".panel-by-panel__crop img")).toHaveAttribute("src", asset);
+  await expect(comic.locator(".panel-by-panel__bubble")).toHaveCount(2);
+  const dialogue = await comic.locator(".panel-by-panel__bubble > span:not(.panel-by-panel__bubble-speaker)").allTextContents();
+  expect(dialogue.every((line) => line.length <= 34)).toBe(true);
+  for (let frame = 1; frame < 3; frame += 1) {
+    await comic.click();
+    await expect(status).toHaveText(new RegExp(`Vignette ${frame + 1} of 3`));
+  }
+  return comic;
+}
 
 test("the opening comic advances one complete vignette per input", async ({ page }) => {
   await enterPathsFromRoot(page);
@@ -30,7 +60,7 @@ test("the opening comic advances one complete vignette per input", async ({ page
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
 });
 
-test("textless missing-case sheets expose three concise story vignettes", async ({ page }) => {
+test("generated reference sheets expose three concise story vignettes", async ({ page }) => {
   await enterPathsFromRoot(page);
   await page.locator("button.selection-hotspot--adult-dog").click();
   await page.locator("button.selection-hotspot--case-2").click();
@@ -44,7 +74,7 @@ test("textless missing-case sheets expose three concise story vignettes", async 
   await expect(comic.locator(".panel-by-panel__stage")).toHaveAttribute("data-comic-dialogue-mode", "short-overlay");
   await expect(comic.locator(".panel-by-panel__bubbles")).toBeVisible();
   await expect(comic.getByText("Busy is not guilty.")).toBeVisible();
-  await expect(comic.locator(".panel-by-panel__crop img")).toHaveAttribute("src", "/assets/comics/A2_OPEN_1_legacy_textless.png");
+  await expect(comic.locator(".panel-by-panel__crop img")).toHaveAttribute("src", "/assets/comics/A2_OPEN_1_generated_sepia.png");
   await expect(comic.locator(".panel-by-panel__bubble")).toHaveCount(2);
   await expect.poll(async () => comic.locator(".panel-by-panel__bubble").allTextContents()).toEqual(["DETECTIVEBusy is not guilty.", "PARTNERTrace the rewards."]);
 
@@ -82,6 +112,31 @@ test("short overlay bubbles stay anchored to the vignette on mobile", async ({ p
   }
   await page.keyboard.press("Escape");
   await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+});
+
+test("every generated opening comic uses three distinct short-overlay vignettes", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const story of GENERATED_COMIC_CASES) {
+    const path = PATHS[story.pathIndex];
+    await page.goto("/paths");
+    await expect(page.getByRole("heading", { name: /choose your investigation path/i })).toBeVisible();
+    await page.locator(`button.selection-hotspot--${path.slug}`).click();
+    await page.locator(`button.selection-hotspot--case-${story.caseIndex}`).click();
+    await assertThreeFrameGeneratedComic(page, story.openAsset);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("main.board-shell")).toBeVisible({ timeout: 30_000 });
+  }
+});
+
+test("every generated closing comic keeps the same concise three-vignette contract", async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const story of GENERATED_COMIC_CASES) {
+    await openCase(page, story.pathIndex, story.caseIndex);
+    await submitFirstEvidence(page);
+    await assertThreeFrameGeneratedComic(page, story.closeAsset);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#resolution-title")).toBeVisible({ timeout: 30_000 });
+  }
 });
 
 test("the opening narrative keeps fallback and quiet controls usable", async ({ page }) => {

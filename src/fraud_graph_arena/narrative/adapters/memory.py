@@ -143,7 +143,7 @@ def _presentation_panels(
                 ),
                 "embedded_dialogue": False,
                 "art_source": "generated-textless-sheet",
-                "art_variant": "TEXTLESS_LEGACY",
+                "art_variant": "GENERATED_SEPIA_REFERENCE",
                 "art_fallback": False,
                 "bubbles": _short_bubbles(source, panel_id=panel_id, texts=dialogue_text),
             }

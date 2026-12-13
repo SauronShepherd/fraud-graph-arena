@@ -1,4 +1,4 @@
-"""Validate textless comic presentation pages and their short dialogue contract."""
+"""Validate reference-grade comic presentation pages and short dialogue."""
 
 from __future__ import annotations
 
@@ -71,15 +71,15 @@ def validate_presentation(root: Path = ROOT) -> dict[str, Any]:
         if prefix:
             for side in ("OPEN", "CLOSE"):
                 sheet = sheets.get(f"{prefix}_{side}_1", {})
-                if sheet.get("source") != "generated-textless-legacy-grade":
-                    errors.append(f"{case_id}: {prefix}_{side}_1 is not a legacy textless sheet")
+                if sheet.get("source") != "generated-sepia-reference-grade":
+                    errors.append(f"{case_id}: {prefix}_{side}_1 is not a sepia reference-grade sheet")
                 if sheet.get("embedded_dialogue") is not False:
                     errors.append(f"{case_id}: {prefix}_{side}_1 must render dialogue as overlay")
                 if sheet.get("dialogue_mode") != "short-overlay":
                     errors.append(f"{case_id}: {prefix}_{side}_1 must use short-overlay dialogue mode")
                 asset = str(sheet.get("asset", ""))
-                if not asset.endswith("_legacy_textless.png"):
-                    errors.append(f"{case_id}: {prefix}_{side}_1 must use a legacy textless asset")
+                if not asset.endswith("_generated_sepia.png"):
+                    errors.append(f"{case_id}: {prefix}_{side}_1 must use a generated sepia asset")
                 elif not (root / "apps" / "web" / "public" / asset.lstrip("/")).is_file():
                     errors.append(f"{case_id}: missing presentation asset {asset}")
 

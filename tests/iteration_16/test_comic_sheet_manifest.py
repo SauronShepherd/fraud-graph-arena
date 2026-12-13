@@ -4,7 +4,7 @@ from scripts.validate_comic_sheet_manifest import validate_manifest
 from scripts.validate_comic_presentation_manifest import validate_presentation
 
 
-TEXTLESS_PRESENTATION_CASES = {
+GENERATED_PRESENTATION_CASES = {
     "DOWNLINE",
     "PHANTOM_VET",
     "GOLDEN_HYDRANT",
@@ -23,7 +23,7 @@ LEGACY_STORY_CASES = {
     "ACADEMY_T03",
 }
 PRESENTATION_FRAME_COUNTS = {
-    **{case_id: (3, 3) for case_id in TEXTLESS_PRESENTATION_CASES},
+    **{case_id: (3, 3) for case_id in GENERATED_PRESENTATION_CASES},
 }
 
 
@@ -35,24 +35,24 @@ def test_every_published_case_has_explicit_six_panel_crop_coordinates() -> None:
     assert report["published_cases"] == 14
     assert report["sheets"] == 30
     assert report["frames"] == 180
-    assert report["generated_textless_sheets"] == 16
-    assert report["unique_generated_textless_sheets"] == 16
-    assert report["duplicate_generated_textless_assets"] == {}
+    assert report["generated_reference_sheets"] == 16
+    assert report["unique_generated_reference_sheets"] == 16
+    assert report["duplicate_generated_reference_assets"] == {}
 
 
-def test_textless_presentation_manifest_requires_three_short_story_frames() -> None:
+def test_generated_presentation_manifest_requires_three_short_story_frames() -> None:
     report = validate_presentation()
 
     assert report["status"] == "PASS", report["errors"]
-    assert report["cases"] == len(TEXTLESS_PRESENTATION_CASES)
+    assert report["cases"] == len(GENERATED_PRESENTATION_CASES)
     assert report["legacy_cases"] == len(LEGACY_STORY_CASES)
     assert report["total_cases"] == 14
     assert report["frames_per_side"] == 3
     assert report["max_pages_per_sequence"] == 3
-    assert report["max_dialogue_chars"] == 40
+    assert report["max_dialogue_chars"] == 34
 
 
-def test_textless_runtime_sequences_render_all_frames_with_short_bubbles() -> None:
+def test_generated_runtime_sequences_render_all_frames_with_short_bubbles() -> None:
     import sys
 
     sys.path.insert(0, "src")
@@ -62,7 +62,7 @@ def test_textless_runtime_sequences_render_all_frames_with_short_bubbles() -> No
 
     registry = CasePackageRegistry()
     repository = InMemoryNarrativeRepository(registry)
-    for case_id in TEXTLESS_PRESENTATION_CASES:
+    for case_id in GENERATED_PRESENTATION_CASES:
         package = registry.require(case_id)
         opening = repository.get_sequence(case_id=case_id, case_version=package.case_version, kind=ComicKind.OPENING)
         closing = repository.get_sequence(case_id=case_id, case_version=package.case_version, kind=ComicKind.CLOSING)
@@ -70,7 +70,7 @@ def test_textless_runtime_sequences_render_all_frames_with_short_bubbles() -> No
         opening_count, closing_count = PRESENTATION_FRAME_COUNTS[case_id]
         assert len(opening.pages) == opening_count
         assert all(page.timeline and page.timeline["embedded_dialogue"] is False for page in opening.pages)
-        assert all(len(str(bubble["text"])) <= 40 for page in opening.pages for bubble in page.timeline["bubbles"])
+        assert all(len(str(bubble["text"])) <= 34 for page in opening.pages for bubble in page.timeline["bubbles"])
         assert all(page.timeline["sheet_frame"] in {1, 3, 4, 6} for page in opening.pages)
         assert all(len(pages) == closing_count for pages in closing.variants.values())
 
