@@ -604,7 +604,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-edge--confidence-documented > path.graph-edge-visible { opacity: 1; filter: drop-shadow(0 0 2px rgba(238,201,125,.45)); }
 .board-graph-surface .graph-edge--favorite > path.graph-edge-visible { stroke-width: 5; filter: drop-shadow(0 0 5px rgba(244,200,95,.72)); }
 .board-graph-surface .graph-edge path.graph-edge-visible { transition: stroke-width .15s, opacity .15s; }
-.board-graph-surface .graph-edge-label { fill: #e7c783; font: 700 9px ui-monospace, monospace; letter-spacing: .04em; paint-order: stroke; stroke: #080705; stroke-width: 3px; }
+.board-graph-surface .graph-edge-label { fill: #e7c783; font: 700 12px ui-monospace, monospace; letter-spacing: .04em; paint-order: stroke; stroke: #080705; stroke-width: 3px; }
 .board-graph-surface .graph-node { cursor: pointer; outline: none; }
 .board-graph-surface .graph-node-halo { fill: none; stroke-width: 1; stroke-dasharray: 2 4; opacity: .7; }
 .board-graph-surface .graph-node--hub .graph-node-halo { stroke-width: 2; stroke-dasharray: 3 6; opacity: .9; animation: graph-orbit-pulse 2.8s ease-in-out infinite; }
@@ -618,7 +618,7 @@ h2 { margin-top: .2rem; }
 .board-graph-surface .graph-node-glyph { fill: #f7ddb0; text-anchor: middle; font: 700 17px Georgia, serif; pointer-events: none; }
 .board-graph-surface .graph-node-label { fill: #f0d7a0; text-anchor: middle; font: 700 10px ui-monospace, monospace; letter-spacing: .02em; pointer-events: none; }
 .board-graph-surface .graph-node-label.hidden-label { opacity: 0; }
-.board-graph-surface .graph-node-id { fill: #a98651; text-anchor: middle; font: 7px ui-monospace, monospace; pointer-events: none; }
+.board-graph-surface .graph-node-id { fill: #a98651; text-anchor: middle; font: 12px ui-monospace, monospace; pointer-events: none; }
 .board-graph-surface .graph-canvas--dense .graph-edge-visible { opacity: .58; }
 .board-graph-surface .graph-canvas--very-dense .graph-edge-visible { opacity: .38; stroke-width: 2; }
 .board-graph-surface .graph-canvas--dense .graph-edge--active .graph-edge-visible,
@@ -918,8 +918,8 @@ h2 { margin-top: .2rem; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector strong { font-size:13px; }
 .app-shell--investigation_board .board-graph-surface .graph-inspector span { font-size:12px; }
 .app-shell--investigation_board .board-graph-surface .graph-legend { font-size:12px; }
-.app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-label { font-size:11px; }
-.app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-id { font-size:9px; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-label { font-size:12px; }
+  .app-shell--investigation_board .board-graph-surface .graph-canvas--dense .graph-node-id { font-size:12px; }
 .app-shell--investigation_board .typewriter-roll__brand,
 .app-shell--investigation_board .typewriter-roll__status,
 .app-shell--investigation_board .typewriter-feed__empty,
