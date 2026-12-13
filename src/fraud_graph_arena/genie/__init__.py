@@ -2,7 +2,6 @@
 
 from .adapters import (
     BackendUnavailableError,
-    DatabricksSqlBackend,
     ExternalGenieBackend,
     LakebaseSqlBackend,
     LocalGenieBackend,
@@ -30,7 +29,6 @@ __all__ = [
     "BackendResult",
     "CANONICAL_SQL_DIALECT",
     "CONTRACT_VERSION",
-    "DatabricksSqlBackend",
     "ExecutionTarget",
     "GenieMode",
     "ExternalGenieBackend",

@@ -260,16 +260,6 @@ def test_lakebase_backend_receives_the_canonical_statement() -> None:
     assert lakebase.statements[0].parameters == {"case_id": "FGA_CASE_01"}
 
 
-def test_sql_backend_is_optional_and_reports_unconfigured_target_without_remote_access() -> None:
-    response = GenieApplicationService().execute(
-        GenieRequest("How many records are there?", target=ExecutionTarget.DATABRICKS_SQL, request_id="sql-optional-1")
-    )
-
-    assert response.status == GenieStatus.UNAVAILABLE
-    assert response.operations[0].error_code == "SQL_BACKEND_NOT_CONFIGURED"
-    assert response.operations[0].sql is None
-
-
 class FakeCursor:
     description = (SimpleNamespace(name="case_id"), SimpleNamespace(name="record_count"))
 

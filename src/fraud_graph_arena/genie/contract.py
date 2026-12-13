@@ -18,7 +18,6 @@ class ExecutionTarget(StrEnum):
     AUTO = "AUTO"
     LOCAL = "LOCAL"
     LAKEBASE = "LAKEBASE"
-    DATABRICKS_SQL = "DATABRICKS_SQL"
     GENIE = "GENIE"
 
 

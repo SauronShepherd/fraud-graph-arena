@@ -17,7 +17,6 @@ _SUPPORTED_TARGETS = {
     ExecutionTarget.AUTO,
     ExecutionTarget.LOCAL,
     ExecutionTarget.LAKEBASE,
-    ExecutionTarget.DATABRICKS_SQL,
     ExecutionTarget.GENIE,
 }
 

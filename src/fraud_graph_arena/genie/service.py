@@ -44,13 +44,11 @@ class GenieApplicationService:
         *,
         local_backend: GenieBackend | None = None,
         lakebase_backend: GenieBackend | None = None,
-        databricks_sql_backend: GenieBackend | None = None,
         live_genie_backend: GenieBackend | None = None,
     ) -> None:
         self.local_backend = local_backend or LocalGenieBackend()
         self.backends: dict[ExecutionTarget, GenieBackend | None] = {
             ExecutionTarget.LAKEBASE: lakebase_backend,
-            ExecutionTarget.DATABRICKS_SQL: databricks_sql_backend,
         }
         self.live_genie_backend = live_genie_backend
 
@@ -118,7 +116,7 @@ class GenieApplicationService:
             if sql_backend is None:
                 return BackendResult(status=GenieStatus.UNAVAILABLE, route=f"{request.target}_FAST_PATH", backend=str(request.target), explanation=f"El backend {request.target} está preparado, pero no está configurado en este entorno.", intent=local.intent, error_code="SQL_BACKEND_NOT_CONFIGURED", provenance={"reason": "backend_not_configured", "local_backend": local.backend})
             return self._run_backend(sql_backend, request, command, operation_id)
-        if request.target in {ExecutionTarget.LOCAL, ExecutionTarget.LAKEBASE, ExecutionTarget.DATABRICKS_SQL}:
+        if request.target in {ExecutionTarget.LOCAL, ExecutionTarget.LAKEBASE}:
             return local
         if self.live_genie_backend is None:
             return replace(local, status=GenieStatus.UNAVAILABLE, route="LIVE_GENIE_REQUIRED", backend="NONE", explanation="No he podido interpretar esa orden con seguridad y Genie real no está disponible en este entorno.", error_code="GENIE_BACKEND_NOT_CONFIGURED", provenance={**dict(local.provenance), "reason": "live_genie_not_configured", "local_backend": local.backend})

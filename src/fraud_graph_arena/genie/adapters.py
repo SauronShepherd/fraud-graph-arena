@@ -220,18 +220,6 @@ def _sql_literal(value: Any) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
-def _bind_databricks_sql(statement: SqlStatement) -> str:
-    parameters = dict(statement.parameters)
-
-    def replace(match: re.Match[str]) -> str:
-        name = match.group(1)
-        if name not in parameters:
-            raise ValueError(f"missing SQL parameter: {name}")
-        return _sql_literal(parameters[name])
-
-    return _CANONICAL_PARAMETER.sub(replace, statement.sql)
-
-
 def _stats(rows: tuple[dict[str, Any], ...], columns: tuple[str, ...], duration_ms: float) -> QueryStats:
     encoded = json.dumps(rows, ensure_ascii=False, default=str, separators=(",", ":")).encode("utf-8")
     return QueryStats(
@@ -411,11 +399,6 @@ class LakebaseSqlBackend(SqlBackend):
         super().__init__(dialect=ExecutionTarget.LAKEBASE, executor=executor, name="LAKEBASE_SQL", **kwargs)
 
 
-class DatabricksSqlBackend(SqlBackend):
-    def __init__(self, executor: SqlExecutor, **kwargs: Any) -> None:
-        super().__init__(dialect=ExecutionTarget.DATABRICKS_SQL, executor=executor, name="DATABRICKS_SQL", **kwargs)
-
-
 def _provider_intent(raw: Mapping[str, Any]) -> GenieIntent | None:
     value = raw.get("intent")
     if not isinstance(value, Mapping):
@@ -566,19 +549,3 @@ class LakebaseSqlExecutor:
         return SqlExecutionResult(columns=columns, rows=rows, duration_ms=(perf_counter() - started) * 1000)
 
 
-class DatabricksWarehouseExecutor:
-    def __init__(self, warehouse: Any) -> None:
-        self.warehouse = warehouse
-
-    def execute(self, statement: SqlStatement) -> SqlExecutionResult:
-        started = perf_counter()
-        raw = self.warehouse.execute(_bind_databricks_sql(statement))
-        result = raw.get("result", {}) if isinstance(raw, Mapping) else {}
-        data = result.get("data_array", []) if isinstance(result, Mapping) else []
-        schema = result.get("schema", {}) if isinstance(result, Mapping) else {}
-        schema_columns = schema.get("columns", []) if isinstance(schema, Mapping) else []
-        columns = tuple(str(item.get("name", item)) if isinstance(item, Mapping) else str(item) for item in schema_columns)
-        if not columns and data:
-            columns = tuple(f"column_{index + 1}" for index in range(len(data[0])))
-        rows = tuple({column: value for column, value in zip(columns, row, strict=False)} for row in data)
-        return SqlExecutionResult(columns=columns, rows=rows, duration_ms=(perf_counter() - started) * 1000, execution_id=str(raw.get("statement_id")) if isinstance(raw, Mapping) and raw.get("statement_id") else None)
