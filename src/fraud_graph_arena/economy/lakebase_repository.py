@@ -6,7 +6,7 @@ from .repository import SqliteLedgerRepository
 
 
 class LakebaseLedgerRepository(SqliteLedgerRepository):
-    """Credit ledger backed by the Databricks Lakebase endpoint."""
+    """Credit ledger backed by the optional PostgreSQL store."""
 
     def __init__(self, database: LakebaseDatabase) -> None:
         self._database = database

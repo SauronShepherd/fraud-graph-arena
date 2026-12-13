@@ -6,7 +6,7 @@ from .repository import SqliteSubmissionRepository
 
 
 class LakebaseSubmissionRepository(SqliteSubmissionRepository):
-    """Case submissions backed by the Databricks Lakebase endpoint."""
+    """Case submissions backed by the optional PostgreSQL store."""
 
     def __init__(self, database: LakebaseDatabase) -> None:
         self._database = database
