@@ -26,6 +26,7 @@ const SPEEDS = {
   normal: 1,
   fast: 0.65,
 };
+const MAX_SCREENSHOTS = 10;
 
 const PATH_TARGETS = {
   academy: "button.selection-hotspot--detective-academy",
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     openPanel: true,
     recordVideo: false,
     screenshots: false,
+    exitOnComplete: false,
     seed: 20261207,
   };
   for (let index = 0; index < argv.length; index += 1) {
@@ -68,6 +70,7 @@ function parseArgs(argv) {
     if (value === "--autoplay") args.autoplay = true;
     if (value === "--record-video") args.recordVideo = true;
     if (value === "--screenshots") args.screenshots = true;
+    if (value === "--exit-on-complete") args.exitOnComplete = true;
     if (value === "--headless") args.headed = false;
     if (value === "--no-open-panel") args.openPanel = false;
     index += value.startsWith("--") && next && !next.startsWith("--") ? 1 : 0;
@@ -75,6 +78,29 @@ function parseArgs(argv) {
   if (!PROFILES[args.profile]) throw new Error("Unknown profile: " + args.profile);
   if (!SPEEDS[args.speed]) throw new Error("Unknown speed: " + args.speed);
   return args;
+}
+
+function printHelp() {
+  console.log(`FGA Player Engine
+
+Usage: node apps/web/scripts/player-engine.mjs [options]
+
+Options:
+  --case <id>                 Run one catalog case (default: ACADEMY_T01)
+  --cases <id,id,...>         Run selected catalog cases
+  --all                       Run all complete catalog cases
+  --profile <name>            novice_slow, novice_normal, novice_impulsive, methodical
+  --speed <name>              slow, normal, fast
+  --seed <number>             Reproducible movement and screenshot selection seed
+  --autoplay                  Start the scenario automatically
+  --exit-on-complete          Exit 0 on success and 1 on scenario failure
+  --headless                  Run Chrome headlessly
+  --no-open-panel             Do not open the visual control panel
+  --screenshots               Enable bounded gameplay screenshots
+  --record-video              Record the gameplay session
+  --base-url <url>            Local game URL (default: http://127.0.0.1:8000)
+  --help                      Show this help without starting Chrome
+`);
 }
 
 function randomBetween(random, range) {
@@ -165,7 +191,7 @@ function caseSteps(caseDefinition) {
     { action: "click", target: "case_" + caseDefinition.caseIndex, caseId: caseDefinition.id, why: "Open the selected case file through the UI." },
     { action: "wait_for", target: "text:Press Escape to skip the comic.", caseId: caseDefinition.id, why: "Wait for the opening comic to be ready." },
     { action: "observe", ms: 900, caseId: caseDefinition.id, why: "Read the first panel before advancing its transcript." },
-    { action: "play_comic", caseId: caseDefinition.id, why: "Inspect each embedded comic vignette as artwork and advance panel by panel until the board opens; no dialogue overlay should appear." },
+    { action: "play_comic", caseId: caseDefinition.id, why: "Inspect each comic vignette and confirm its authored speech bubbles remain visible while advancing panel by panel until the board opens." },
     { action: "wait_for", target: "board", timeout: 30000, caseId: caseDefinition.id, why: "Confirm that the board appears after the comic." },
     { action: "assert_visible", target: "graph", caseId: caseDefinition.id, why: "Check that the central graph is available." },
     { action: "assert_visible", target: "css:.board-graph-dossier", caseId: caseDefinition.id, why: "Check that the graph dossier is persistent on the same board." },
@@ -227,6 +253,23 @@ class PlayerEngine {
     this.events = [];
     this.listeners = new Set();
     this.random = createRandom(options.seed);
+    const captureCandidates = this.steps
+      .map((step, index) => ({ step, index }))
+      .filter(({ step }) => step.action !== "mark" && step.action !== "open")
+      .filter(({ step }) => !/path|case.?selection|select.?path|select.?case/i.test(`${step.action || ""} ${step.target || ""} ${step.screen || ""} ${step.why || ""}`));
+    const stableResolutionCandidate = captureCandidates.find(({ step }) => {
+      const target = typeof step.target === "string" ? step.target : JSON.stringify(step.target ?? "");
+      return step.action === "click" && /submit investigation/i.test(target);
+    });
+    for (let i = captureCandidates.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(this.random() * (i + 1));
+      [captureCandidates[i], captureCandidates[j]] = [captureCandidates[j], captureCandidates[i]];
+    }
+    const randomCaptureCandidates = captureCandidates.filter(({ index }) => index !== stableResolutionCandidate?.index);
+    const selectedCaptureCandidates = stableResolutionCandidate
+      ? [stableResolutionCandidate, ...randomCaptureCandidates.slice(0, MAX_SCREENSHOTS - 1)]
+      : randomCaptureCandidates.slice(0, MAX_SCREENSHOTS);
+    this.captureStepIndexes = new Set(selectedCaptureCandidates.map(({ index }) => index));
     this.profile = PROFILES[options.profile];
     this.logDir = resolve(REPO_DIR, ".fga", "player-engine", "runs");
     mkdirSync(this.logDir, { recursive: true });
@@ -261,6 +304,11 @@ class PlayerEngine {
         lastScreenshot: this.lastScreenshot,
         videoPath: this.videoPath,
         videoFinalized: Boolean(this.videoPath),
+      },
+      capturePlan: {
+        seed: this.options.seed,
+        maxScreenshots: MAX_SCREENSHOTS,
+        selectedStepIndexes: [...this.captureStepIndexes].sort((left, right) => left - right),
       },
       events: this.events.slice(-500),
     };
@@ -322,11 +370,20 @@ class PlayerEngine {
       phase: "engine",
       status: "ready",
       action: "launch_chrome",
+      scenario: this.scenario.name || "unnamed",
+      profile: this.options.profile,
+      speed: this.options.speed,
+      seed: this.options.seed,
+      caseIds: this.selectedCaseIds,
       target: this.options.baseUrl,
       why: "Open visible Chrome with an isolated profile so the run is reproducible.",
       message: "Chrome is ready; the engine is paused until Play or Step is pressed.",
+      capturePlan: {
+        seed: this.options.seed,
+        maxScreenshots: MAX_SCREENSHOTS,
+        selectedStepIndexes: [...this.captureStepIndexes].sort((left, right) => left - right),
+      },
     });
-    if (this.options.autoplay) this.play();
   }
 
   async close() {
@@ -346,6 +403,8 @@ class PlayerEngine {
 
   async captureScreenshot(label = "manual") {
     if (!this.page) throw new Error("Chrome is not available for screenshots.");
+    const url = this.page.url();
+    if (/\/paths(?:\/|$)/i.test(url)) return null;
     this.screenshotCount += 1;
     const safeLabel = String(label).replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "") || "capture";
     const filename = String(this.screenshotCount).padStart(4, "0") + "-" + safeLabel + ".png";
@@ -362,6 +421,118 @@ class PlayerEngine {
       media: { screenshot: this.lastScreenshot },
     });
     return this.lastScreenshot;
+  }
+
+  async stabilizeScreenshotForStep(step) {
+    if (this.page.url().includes("/intro")) {
+      const comic = this.page.locator(".comic-experience .panel-by-panel--immersive");
+      await comic.waitFor({ state: "visible", timeout: 30_000 });
+      const stage = comic.locator(".panel-by-panel__stage").first();
+      await stage.waitFor({ state: "visible", timeout: 30_000 });
+      const image = stage.locator("img").first();
+      if (await image.count()) {
+        await image.waitFor({ state: "visible", timeout: 30_000 });
+        await image.evaluate(async (element) => {
+          if (element instanceof HTMLImageElement && typeof element.decode === "function") await element.decode().catch(() => undefined);
+        });
+      } else {
+        await stage.locator(".comic-fallback").waitFor({ state: "visible", timeout: 30_000 });
+      }
+      await this.page.waitForFunction(() => {
+        const stage = document.querySelector(".comic-experience .panel-by-panel__stage");
+        if (!(stage instanceof HTMLElement)) return false;
+        const box = stage.getBoundingClientRect();
+        const image = stage.querySelector("img");
+        const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+        return imageReady && box.width >= window.innerWidth * 0.9 && box.height >= window.innerHeight * 0.9;
+      }, null, { timeout: 30_000 });
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    if (step.action === "play_comic") {
+      // The comic can finish while BoardPage is still rebuilding the
+      // authoritative workspace. Do not preserve the transient loading screen
+      // as visual evidence; wait for the real board contract before capture.
+      await this.page.locator("main.board-shell").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.locator("#board-title").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.locator(".graph-canvas").waitFor({ state: "visible", timeout: 30_000 });
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      return;
+    }
+    if (step.action === "press" && step.key === "Enter" && !step.target) {
+      // Entering a Genie command starts an async local request. Wait for the
+      // typewriter to return to READY so a checkpoint does not freeze the
+      // transient PROCESSING state as visual evidence.
+      const typewriter = this.page.locator(".typewriter");
+      if (await typewriter.count()) {
+        await this.page.locator(".typewriter-line").last().waitFor({ state: "visible", timeout: 30_000 });
+        await this.page.locator(".typewriter-roll__status").filter({ hasText: "READY" }).waitFor({ state: "visible", timeout: 30_000 });
+        await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      }
+      return;
+    }
+    if (this.page.url().includes("/resolution")) {
+      // Resolution screenshots can be scheduled by a later wait_for step,
+      // after the submit click has already completed. Wait for the closing
+      // stage itself, not only the receipt heading: the first render can have
+      // a zero-height stage while the comic sheet is still being laid out.
+      await this.page.locator("#resolution-title").waitFor({ state: "visible", timeout: 30_000 });
+      const comic = this.page.locator("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel--immersive");
+      if (await comic.count()) {
+        const stage = comic.locator(".panel-by-panel__stage").first();
+        await stage.waitFor({ state: "visible", timeout: 30_000 });
+        const image = stage.locator("img").first();
+        if (await image.count()) {
+          await image.waitFor({ state: "visible", timeout: 30_000 });
+          await image.evaluate(async (element) => {
+            if (element instanceof HTMLImageElement && typeof element.decode === "function") await element.decode().catch(() => undefined);
+          });
+        } else {
+          await stage.locator(".comic-fallback").waitFor({ state: "visible", timeout: 30_000 });
+        }
+        await this.page.waitForFunction(() => {
+          const stage = document.querySelector("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage");
+          const title = document.querySelector("#resolution-title");
+          if (!(stage instanceof HTMLElement) || !(title instanceof HTMLElement)) return false;
+          const stageBox = stage.getBoundingClientRect();
+          const titleBox = title.getBoundingClientRect();
+          const image = stage.querySelector("img");
+          const fallback = stage.querySelector(".comic-fallback");
+          const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+          const imageBox = image?.getBoundingClientRect();
+          const imageSized = !imageBox || (imageBox.width >= stageBox.width * 0.9 && imageBox.height >= stageBox.height * 0.9);
+          const fallbackReady = fallback instanceof HTMLElement && fallback.getBoundingClientRect().height >= stageBox.height * 0.9;
+          return titleBox.width > 0 && titleBox.height > 0 && stageBox.width >= window.innerWidth * 0.6 && stageBox.height >= Math.max(220, window.innerHeight * 0.3) && ((imageReady && imageSized) || fallbackReady);
+        }, null, { timeout: 30_000 });
+      }
+      await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      return;
+    }
+    if (step.action !== "click") return;
+    const target = typeof step.target === "string" ? step.target : JSON.stringify(step.target ?? "");
+    if (!/submit investigation/i.test(target)) return;
+
+    // Filing is an async route transition. A screenshot taken immediately
+    // after the click records the modal backdrop instead of the immutable
+    // receipt, which makes the visual checkpoint misleading. Wait for the
+    // public resolution screen to own the document before capturing it.
+    await this.page.locator("#resolution-title").waitFor({ state: "visible", timeout: 30_000 });
+    const comicImage = this.page.locator("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage img").first();
+    if (await comicImage.count()) {
+      await comicImage.waitFor({ state: "visible", timeout: 30_000 });
+      await comicImage.evaluate(async (image) => {
+        if (image instanceof HTMLImageElement && typeof image.decode === "function") await image.decode().catch(() => undefined);
+      });
+    }
+    await this.page.waitForFunction(() => {
+      const title = document.querySelector("#resolution-title");
+      if (!(title instanceof HTMLElement)) return false;
+      const style = window.getComputedStyle(title);
+      const box = title.getBoundingClientRect();
+      const image = document.querySelector("[data-resolution-screen='public'] .resolution-dialogue .panel-by-panel__stage img");
+      const imageReady = !(image instanceof HTMLImageElement) || (image.complete && image.naturalWidth > 0 && image.naturalHeight > 0);
+      return style.display !== "none" && style.visibility !== "hidden" && box.width > 0 && box.height > 0 && imageReady;
+    }, null, { timeout: 30_000 });
+    await this.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   }
 
   async restartBrowserForMedia() {
@@ -464,16 +635,56 @@ class PlayerEngine {
       return;
     }
     if (action === "play_comic") {
+      let checkedBubbleCount = 0;
+      let lastComicIndex = -1;
+      const visitedComicPages = new Set();
+      let expectedComicPageCount = null;
       for (let attempt = 0; attempt < 80; attempt += 1) {
         const state = await this.page.evaluate(() => {
-          if (document.querySelector("main.board-shell")) return "board";
+          if (document.querySelector("main.board-shell")) return { state: "board", bubbleCount: 0 };
           const stage = document.querySelector(".panel-by-panel__stage");
-          if (!stage) return "done";
+          if (!stage) return { state: "done", bubbleCount: 0 };
+          const comic = document.querySelector(".panel-by-panel--immersive");
+          const comicIndex = Number(comic?.getAttribute("data-comic-index"));
+          const comicPageId = comic?.getAttribute("data-comic-page-id") ?? "";
+          const comicPageCount = Number(comic?.getAttribute("data-comic-page-count"));
+          if (!Number.isInteger(comicIndex) || comicIndex < 0 || !comicPageId || !Number.isInteger(comicPageCount) || comicPageCount < 1) {
+            return { state: "invalid-progress", bubbleCount: 0, comicIndex, comicPageId, comicPageCount };
+          }
+          const bubbleCount = [...document.querySelectorAll(".panel-by-panel__bubble")].filter((bubble) => {
+            const rect = bubble.getBoundingClientRect();
+            const style = window.getComputedStyle(bubble);
+            return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden";
+          }).length;
+          const embeddedDialogue = stage.getAttribute("data-comic-embedded-dialogue") === "true";
+          if (!bubbleCount && !embeddedDialogue) return { state: "missing-bubbles", bubbleCount: 0, embeddedDialogue: false };
           stage.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-          return "clicked";
+          return { state: "clicked", bubbleCount: bubbleCount || (embeddedDialogue ? 1 : 0), embeddedDialogue, comicIndex, comicPageId, comicPageCount };
         });
-        if (state !== "clicked") break;
-        await this.page.waitForTimeout(Math.max(220, Math.round(420 * SPEEDS[this.options.speed])));
+        if (state.state === "invalid-progress") throw new Error(`Comic progress metadata is invalid: ${JSON.stringify(state)}`);
+        if (state.state === "missing-bubbles") throw new Error("Comic vignette has no visible authored speech bubble.");
+        if (state.state === "clicked") {
+          if (state.comicIndex !== lastComicIndex + 1) throw new Error(`Comic vignette sequence jumped from ${lastComicIndex} to ${state.comicIndex}.`);
+          if (visitedComicPages.has(state.comicPageId)) throw new Error(`Comic vignette repeated page ${state.comicPageId}.`);
+          if (expectedComicPageCount === null) expectedComicPageCount = state.comicPageCount;
+          if (state.comicPageCount !== expectedComicPageCount) throw new Error("Comic page count changed while playing.");
+          visitedComicPages.add(state.comicPageId);
+          lastComicIndex = state.comicIndex;
+        }
+        checkedBubbleCount += state.bubbleCount;
+        if (state.state !== "clicked") {
+          if (state.state === "board" && checkedBubbleCount === 0) throw new Error("Opening comic reached the board without exposing a visible authored speech bubble.");
+          break;
+        }
+        await this.page.waitForFunction((previousIndex) => {
+          if (document.querySelector("main.board-shell")) return true;
+          const comic = document.querySelector(".panel-by-panel--immersive");
+          return Number(comic?.getAttribute("data-comic-index")) !== previousIndex;
+        }, state.comicIndex, { timeout: 15_000 });
+      }
+      if (visitedComicPages.size === 0) throw new Error("Opening comic did not expose a playable vignette.");
+      if (expectedComicPageCount !== null && visitedComicPages.size !== expectedComicPageCount) {
+        throw new Error(`Opening comic stopped after ${visitedComicPages.size} of ${expectedComicPageCount} vignettes.`);
       }
       return;
     }
@@ -552,7 +763,11 @@ class PlayerEngine {
     }
     if (action === "assert_visible") {
       const locator = targetLocator(this.page, step.target);
-      const activeLocator = step.first ? locator.first() : locator;
+      // Text assertions can intentionally match both the visible transcript
+      // and its aria-live mirror.  Check one concrete match so Playwright's
+      // strict locator mode does not turn a valid duplicated accessibility
+      // representation into a false engine failure.
+      const activeLocator = locator.first();
       if (!(await activeLocator.isVisible())) throw new Error("Expected target to be visible: " + step.target);
       return;
     }
@@ -575,7 +790,11 @@ class PlayerEngine {
       await this.humanDelay("before");
       const outcome = await this.executeAction(step);
       await this.humanDelay("after");
-      const screenshot = this.options.screenshots ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0")) : null;
+      const shouldCapture = this.options.screenshots && this.screenshotCount < MAX_SCREENSHOTS && this.captureStepIndexes.has(this.index);
+      if (shouldCapture) await this.stabilizeScreenshotForStep(step);
+      const screenshot = shouldCapture
+        ? await this.captureScreenshot("step-" + String(this.index + 1).padStart(3, "0"))
+        : null;
       this.publish({
         phase: "step",
         status: "passed",
@@ -623,6 +842,7 @@ class PlayerEngine {
         why: "Check that the complete scenario finishes without failures.",
         message: "Scenario completed.",
       });
+      this.options.onComplete?.();
     } else if (this.status !== "failed") {
       this.status = "paused";
       this.publish({
@@ -646,7 +866,9 @@ class PlayerEngine {
       why: "Continue the run with human profile and timing.",
       message: "Playback started.",
     });
-    void this.pump().catch(() => {});
+    void this.pump().catch((error) => {
+      this.options.onFailure?.(error);
+    });
   }
 
   pause() {
@@ -757,21 +979,20 @@ function panelHtml() {
     ":root{color-scheme:dark;font-family:Inter,Segoe UI,sans-serif;background:#111;color:#ead8b0}",
     "*{box-sizing:border-box}html,body{height:100%;overflow:hidden}body{margin:0;background:radial-gradient(circle at 20% 0,#3b2918,#111 45%);color:#ead8b0}",
     "header{height:62px;padding:10px 18px;border-bottom:1px solid #6f5128;background:#17100a;display:flex;justify-content:space-between;gap:14px;align-items:center}",
-    "h1{font-size:18px;margin:0;color:#f0c56c}small{color:#aa8d61}.header-actions{display:flex;align-items:center;gap:8px}.layout{display:grid;grid-template-columns:minmax(240px,18vw) minmax(430px,1fr) minmax(300px,24vw);gap:10px;padding:10px;height:calc(100vh - 104px);min-height:0}",
-    "section{border:1px solid #5e4425;background:#18120c;box-shadow:0 12px 30px #0008;min-height:0;display:flex;flex-direction:column;overflow:hidden}section h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#d9a94f;padding:9px 11px;margin:0;border-bottom:1px solid #4f3922;flex:0 0 auto}",
-    ".navigation{height:42px;padding:6px 14px;border-bottom:1px solid #4f3922;background:#100c08;display:grid;grid-template-columns:auto minmax(130px,1fr) minmax(160px,1.3fr) minmax(170px,1.8fr);gap:10px;align-items:center;font-size:11px}.navigation strong{color:#f0c56c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.navigation span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-label{color:#9e896b;text-transform:uppercase;letter-spacing:.08em}.nav-url{color:#8ebbd2;font-family:ui-monospace,monospace}.nav-progress{height:3px;background:#332414;overflow:hidden}.nav-progress span{display:block;height:100%;background:#c99035;transition:width .2s ease}",
+    "h1{font-size:18px;margin:0;color:#f0c56c}small{color:#aa8d61}.header-actions{display:flex;align-items:center;gap:8px}.layout{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);gap:10px;padding:10px;height:calc(100vh - 104px);min-height:0}.control-rail,.game-panel{border:1px solid #5e4425;background:#18120c;box-shadow:0 12px 30px #0008;min-height:0;display:flex;flex-direction:column;overflow:hidden}.control-rail{transition:visibility .18s ease,opacity .18s ease}.rail-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid #4f3922;flex:0 0 auto}.rail-header h2,.game-panel__header h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#d9a94f;padding:0;margin:0;border:0}.rail-subtitle{margin:4px 0 0;font-size:10px;color:#9e896b}.rail-scroll{display:flex;flex-direction:column;min-height:0;overflow:auto}.rail-section{flex:0 0 auto;border:0;border-bottom:1px solid #4f3922;box-shadow:none;min-height:0;display:flex;flex-direction:column;overflow:hidden}.rail-section>h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#d9a94f;padding:8px 11px;margin:0;border-bottom:1px solid #3d2c1b;flex:0 0 auto}.rail-section--timeline{flex:1 1 280px;min-height:180px}.game-panel__header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-bottom:1px solid #4f3922;flex:0 0 auto}.rail-toggle{border:1px solid #a87b38;background:#2c1d0f;color:#f2d89b;padding:6px 8px;cursor:pointer;white-space:nowrap}.rail-toggle:hover{background:#543617}.rail-toggle--open{display:none}",
+    ".preview{padding:10px;background:#0b0907;display:flex;flex-direction:column;gap:6px;min-height:0;flex:1}.preview-frame{min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;border:1px solid #604521;background:#15100b}.preview-frame img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}.preview-note{margin:0;color:#9e896b;font-size:10px;flex:0 0 auto}",
+    ".navigation{height:42px;padding:6px 14px;border-bottom:1px solid #4f3922;background:#100c08;display:grid;grid-template-columns:auto minmax(130px,1fr) minmax(160px,1.3fr) minmax(170px,1.8fr) minmax(70px,.4fr);gap:10px;align-items:center;font-size:11px}.navigation strong{color:#f0c56c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.navigation span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-label{color:#9e896b;text-transform:uppercase;letter-spacing:.08em}.nav-url{color:#8ebbd2;font-family:ui-monospace,monospace}.nav-progress{height:3px;background:#332414;overflow:hidden}.nav-progress span{display:block;height:100%;background:#c99035;transition:width .2s ease}",
     ".controls{display:flex;flex-wrap:wrap;gap:6px;padding:9px}.controls button,.command button,.media button{border:1px solid #a87b38;background:#2c1d0f;color:#f2d89b;padding:7px 9px;cursor:pointer}.controls button:hover,.command button:hover,.media button:hover{background:#543617}.controls button:disabled,.media button:disabled{opacity:.45;cursor:not-allowed}",
     ".meta{padding:9px 11px;border-bottom:1px solid #4f3922;display:grid;gap:4px;font-size:11px;flex:0 0 auto}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#5d4323;color:#f5d992}.status-running{color:#71d09a}.status-failed{color:#ff8b7b}.status-completed{color:#8ed6ff}",
     ".picker{flex:0 0 145px;overflow:auto;padding:5px}.picker label{display:flex;gap:7px;align-items:center;padding:5px 7px;border-bottom:1px solid #332414;font-size:11px;color:#d9c394}.picker label:hover{background:#2b1b0e}.picker small{display:block;color:#917955}.timeline{flex:1;min-height:0;overflow:auto;padding:5px}.event{border-left:3px solid #66502d;padding:6px 8px;margin:5px 0;background:#21170d;font-size:11px}.event.running{border-color:#e3b658}.event.passed{border-color:#5ac48a}.event.failed{border-color:#e06a5d}.event .top{display:flex;justify-content:space-between;gap:6px;color:#f1d38f}.event p{margin:4px 0;color:#c5ad84}.event .why{color:#8f795c}.event .target{color:#83b8cd;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-    ".console{padding:9px 11px;flex:0 0 auto}.console label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;margin-bottom:7px}.console select{background:#0b0a08;color:#ead8b0;border:1px solid #604521;padding:5px}.console textarea{width:100%;height:76px;background:#0b0a08;color:#d6c39b;border:1px solid #604521;padding:8px;font:11px ui-monospace,monospace;resize:none}.console p{font-size:10px;color:#9e896b;margin:5px 0}.state{padding:9px 11px;font:11px ui-monospace,monospace;color:#cbb587;white-space:pre-wrap;overflow:auto;min-height:0;flex:1}.media{padding:9px 11px;border-bottom:1px solid #4f3922;flex:0 0 auto}.media-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin:5px 0}.media input{accent-color:#c99035}.media-path{color:#8ebbd2;font:10px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}",
-    "@media(max-width:1100px){.layout{grid-template-columns:230px minmax(360px,1fr) 270px;gap:7px;padding:7px}.navigation{grid-template-columns:auto minmax(120px,1fr) minmax(140px,1fr) 90px}.header-actions{gap:4px}}@media(max-width:860px){html,body{overflow:auto}.layout{height:auto;min-height:calc(100vh - 104px);grid-template-columns:1fr 1fr}.layout>section:first-child{grid-row:span 2}.navigation{grid-template-columns:auto 1fr 90px}.nav-url{display:none}}@media(max-width:620px){.layout{grid-template-columns:1fr}.layout>section:first-child{grid-row:auto}.navigation{grid-template-columns:auto 1fr}.nav-progress{display:none}}",
+    ".console{padding:9px 11px;flex:0 0 auto}.console label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;margin-bottom:7px}.console select{background:#0b0a08;color:#ead8b0;border:1px solid #604521;padding:5px}.console textarea{width:100%;height:76px;background:#0b0a08;color:#d6c39b;border:1px solid #604521;padding:8px;font:11px ui-monospace,monospace;resize:none}.console p{font-size:10px;color:#9e896b;margin:5px 0}.state{padding:9px 11px;font:11px ui-monospace,monospace;color:#cbb587;white-space:pre-wrap;overflow:auto;min-height:0;flex:0 1 180px}.media{padding:9px 11px;border-bottom:1px solid #4f3922;flex:0 0 auto}.media-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin:5px 0}.media input{accent-color:#c99035}.media-path{color:#8ebbd2;font:10px ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}.layout.rail-collapsed{grid-template-columns:0 minmax(0,1fr);gap:0;padding-left:0}.layout.rail-collapsed .control-rail{visibility:hidden;opacity:0;min-width:0;border:0;box-shadow:none}.layout.rail-collapsed .rail-toggle--open{display:inline-flex}",
+    "@media(max-width:1100px){.layout{grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:7px;padding:7px}.navigation{grid-template-columns:auto minmax(120px,1fr) minmax(140px,1fr) minmax(130px,1fr) 70px}.header-actions{gap:4px}}@media(max-width:860px){html,body{overflow:auto}.layout{height:auto;min-height:calc(100vh - 104px);display:block;position:relative;padding:7px}.control-rail{position:absolute;z-index:5;inset:7px auto 7px 7px;width:min(360px,calc(100vw - 14px));height:calc(100% - 14px);transition:transform .2s ease,visibility .2s ease;box-shadow:16px 0 34px #000b}.layout.rail-collapsed{display:block;padding:7px}.layout.rail-collapsed .control-rail{visibility:visible;opacity:1;transform:translateX(calc(-100% - 14px));border:1px solid #5e4425;box-shadow:16px 0 34px #000b}.game-panel{min-height:calc(100vh - 118px)}.navigation{grid-template-columns:auto 1fr 90px}.nav-url{display:none}}@media(max-width:620px){header{padding:10px}.layout{min-height:calc(100vh - 116px)}.navigation{height:auto;min-height:42px;grid-template-columns:auto 1fr}.nav-progress{display:none}.game-panel{min-height:calc(100vh - 130px)}}",
     "</style></head><body>",
     "<header><div><h1>FGA Player Engine</h1><small>Full-screen test center · visible Chrome · human-paced</small></div><div class='header-actions'><button data-control='fullscreen'>Fullscreen</button><div id='status' class='pill'>idle</div></div></header>",
     "<nav class='navigation' aria-live='polite'><span class='nav-label'>Navigation</span><strong id='nav-action'>idle</strong><span id='nav-target'>Waiting for the next movement.</span><span class='nav-url' id='nav-url'>about:blank</span><div class='nav-progress' aria-label='Scenario progress'><span id='nav-progress-bar' style='width:0%'></span></div></nav>",
-    "<main class='layout'>",
-    "<section><h2>Controls</h2><div class='controls'><button data-control='play'>Play</button><button data-control='pause'>Pause</button><button data-control='step'>Step</button><button data-control='reset'>Reset</button></div><div class='meta' id='meta'></div><h2>Cases</h2><div class='controls'><button data-control='select-all'>All</button><button data-control='clear'>Clear</button><button data-control='apply'>Apply selection</button></div><div class='picker' id='picker'></div><h2>Movements</h2><div class='timeline' id='timeline'></div></section>",
-    "<section><h2>Player profile</h2><div class='console'><label>Profile <select id='profile'><option value='novice_slow'>Slow novice</option><option value='novice_normal'>Normal novice</option><option value='novice_impulsive'>Impulsive novice</option><option value='methodical'>Methodical</option></select></label><label>Speed <select id='speed'><option value='slow'>Slow</option><option value='normal'>Normal</option><option value='fast'>Fast</option></select></label></div><h2>Optional console</h2><div class='console'><p>Manual commands are optional and do not advance the scenario.</p><textarea id='command'>{\"action\":\"observe\",\"ms\":1200,\"why\":\"Observe the screen as a new player\"}</textarea><button data-control='command'>Run command</button></div><h2>Media capture</h2><div class='media'><label class='media-row'><span>Record video</span><input id='record-video' type='checkbox'></label><label class='media-row'><span>Screenshot after each movement</span><input id='capture-screenshots' type='checkbox'></label><button data-control='capture'>Take screenshot now</button><div class='media-path' id='media-path'>Media folder will appear here.</div></div><h2>State</h2><div class='state' id='state'></div></section>",
-    "<section><h2>Run summary</h2><div class='state' id='summary'></div><h2>Usage</h2><div class='console'><p>Play runs the scenario. Step executes one movement. Pause leaves Chrome visible for manual inspection. Reset returns to about:blank; backend mutations are not undone.</p><p>The JSONL log is stored in .fga/player-engine/runs.</p><p>Video is finalized when the Chrome session closes. Screenshots are saved immediately.</p></div></section>",
+    "<main id='layout' class='layout'>",
+    "<aside class='control-rail' id='control-rail' aria-label='Test Center controls'><div class='rail-header'><div><h2>Test Center</h2><p class='rail-subtitle'>Controls, evidence and run state</p></div><button class='rail-toggle' data-control='toggle-rail' aria-expanded='true' aria-controls='control-rail'>Collapse</button></div><div class='rail-scroll'><section class='rail-section'><h2>Controls</h2><div class='controls'><button data-control='play'>Play</button><button data-control='pause'>Pause</button><button data-control='step'>Step</button><button data-control='reset'>Reset</button></div><div class='meta' id='meta'></div></section><section class='rail-section'><h2>Cases</h2><div class='controls'><button data-control='select-all'>All</button><button data-control='clear'>Clear</button><button data-control='apply'>Apply selection</button></div><div class='picker' id='picker'></div></section><section class='rail-section rail-section--timeline'><h2>Movements</h2><div class='timeline' id='timeline'></div></section><section class='rail-section'><h2>Player profile</h2><div class='console'><label>Profile <select id='profile'><option value='novice_slow'>Slow novice</option><option value='novice_normal'>Normal novice</option><option value='novice_impulsive'>Impulsive novice</option><option value='methodical'>Methodical</option></select></label><label>Speed <select id='speed'><option value='slow'>Slow</option><option value='normal'>Normal</option><option value='fast'>Fast</option></select></label></div></section><section class='rail-section'><h2>Optional console</h2><div class='console'><p>Manual commands are optional and do not advance the scenario.</p><textarea id='command'>{\"action\":\"observe\",\"ms\":1200,\"why\":\"Observe the screen as a new player\"}</textarea><button data-control='command'>Run command</button></div></section><section class='rail-section'><h2>Media capture</h2><div class='media'><label class='media-row'><span>Record video</span><input id='record-video' type='checkbox'></label><label class='media-row'><span>Screenshot after each movement</span><input id='capture-screenshots' type='checkbox'></label><button data-control='capture'>Take screenshot now</button><div class='media-path' id='media-path'>Media folder will appear here.</div></div></section><section class='rail-section'><h2>State</h2><div class='state' id='state'></div></section><section class='rail-section'><h2>Run summary</h2><div class='state' id='summary'></div></section><section class='rail-section'><h2>Usage</h2><div class='console'><p>Play runs the scenario. Step executes one movement. Pause leaves Chrome visible for manual inspection. Reset returns to about:blank; backend mutations are not undone.</p><p>The JSONL log is stored in .fga/player-engine/runs.</p><p>Video is finalized when the Chrome session closes. Screenshots are saved immediately.</p></div></section></div></aside>",
+    "<section class='game-panel'><div class='game-panel__header'><h2>Live game under test</h2><button class='rail-toggle rail-toggle--open' data-control='toggle-rail' aria-expanded='false' aria-controls='control-rail'>Show test panel</button></div><div class='preview'><div class='preview-frame'><img id='game-preview' alt='Live preview of the game under test' src='/preview.png'></div><p class='preview-note'>This is the same browser page controlled by the engine.</p></div></section>",
     "</main>",
     "<script>",
     "let current;",
@@ -788,9 +1009,13 @@ function panelHtml() {
     "const mediaPath = document.querySelector('#media-path');",
     "const recordVideo = document.querySelector('#record-video');",
     "const captureScreenshots = document.querySelector('#capture-screenshots');",
-    "function render(value){current=value;status.textContent=value.status;status.className='pill status-'+value.status;meta.textContent=value.scenario+' · '+value.index+'/'+value.total;const navigation=value.navigation||{};navAction.textContent=(navigation.action||'idle')+' · '+(navigation.step||0)+'/'+(navigation.total||value.total||0);navTarget.textContent=navigation.message||navigation.target||'Waiting for the next movement.';navUrl.textContent=navigation.url||'about:blank';navProgress.style.width=((navigation.total?Math.min(100,(navigation.step/navigation.total)*100):0))+'%';recordVideo.checked=Boolean(value.media&&value.media.recordVideo);captureScreenshots.checked=Boolean(value.media&&value.media.screenshots);mediaPath.textContent=value.media&&value.media.lastScreenshot ? 'Last capture: '+value.media.lastScreenshot : 'Media folder: '+((value.media&&value.media.directory)||'not initialized');picker.innerHTML='';(value.cases||[]).forEach(function(item){const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.value=item.id;input.checked=(value.selectedCaseIds||[]).includes(item.id);const copy=document.createElement('span');copy.textContent=item.id+' · '+item.pathName;label.append(input,copy);picker.append(label)});timeline.innerHTML='';value.events.slice().reverse().forEach(function(event){const row=document.createElement('article');row.className='event '+event.status;const top=document.createElement('div');top.className='top';top.textContent='#'+event.sequence+' · '+(event.caseId||'engine')+' · '+(event.action||'event')+' · '+event.status;const msg=document.createElement('p');msg.textContent=event.message||'';const target=document.createElement('p');target.className='target';target.textContent=event.target||'';const why=document.createElement('p');why.className='why';why.textContent='Why: '+(event.why||'');row.append(top,msg,target,why);timeline.append(row)});stateBox.textContent=JSON.stringify({baseUrl:value.baseUrl,profile:value.profile,speed:value.speed,seed:value.seed,index:value.index,total:value.total,selectedCaseIds:value.selectedCaseIds,media:value.media},null,2);summary.textContent='Last event: '+(value.events[0] ? value.events[value.events.length-1].message : 'none')+'\\n\\nLog: .fga/player-engine/runs';}",
+    "const layout = document.querySelector('#layout');",
+    "const railToggleButtons = document.querySelectorAll('[data-control=toggle-rail]');",
+    "function setRailCollapsed(collapsed){layout.classList.toggle('rail-collapsed',collapsed);layout.dataset.railCollapsed=String(collapsed);railToggleButtons.forEach(function(button){button.setAttribute('aria-expanded',String(!collapsed));button.textContent=collapsed?'Show test panel':'Collapse'});try{window.localStorage.setItem('fga.test-center.rail-collapsed',String(collapsed))}catch(error){void error}}",
+    "function render(value){current=value;status.textContent=value.status;status.className='pill status-'+value.status;meta.textContent=value.scenario+' · '+value.index+'/'+value.total;const navigation=value.navigation||{};navAction.textContent=(navigation.action||'idle')+' · '+(navigation.step||0)+'/'+(navigation.total||value.total||0);navTarget.textContent=navigation.message||navigation.target||'Waiting for the next movement.';navUrl.textContent=navigation.url||'about:blank';navProgress.style.width=((navigation.total?Math.min(100,(navigation.step/navigation.total)*100):0))+'%';recordVideo.checked=Boolean(value.media&&value.media.recordVideo);captureScreenshots.checked=Boolean(value.media&&value.media.screenshots);mediaPath.textContent=value.media&&value.media.lastScreenshot ? 'Last capture: '+value.media.lastScreenshot : 'Media folder: '+((value.media&&value.media.directory)||'not initialized');document.querySelector('#game-preview').src='/preview.png?sequence='+(value.events.length||0);picker.innerHTML='';(value.cases||[]).forEach(function(item){const label=document.createElement('label');const input=document.createElement('input');input.type='checkbox';input.value=item.id;input.checked=(value.selectedCaseIds||[]).includes(item.id);const copy=document.createElement('span');copy.textContent=item.id+' · '+item.pathName;label.append(input,copy);picker.append(label)});timeline.innerHTML='';value.events.slice().reverse().forEach(function(event){const row=document.createElement('article');row.className='event '+event.status;const top=document.createElement('div');top.className='top';top.textContent='#'+event.sequence+' · '+(event.caseId||'engine')+' · '+(event.action||'event')+' · '+event.status;const msg=document.createElement('p');msg.textContent=event.message||'';const target=document.createElement('p');target.className='target';target.textContent=event.target||'';const why=document.createElement('p');why.className='why';why.textContent='Why: '+(event.why||'');row.append(top,msg,target,why);timeline.append(row)});stateBox.textContent=JSON.stringify({baseUrl:value.baseUrl,profile:value.profile,speed:value.speed,seed:value.seed,index:value.index,total:value.total,selectedCaseIds:value.selectedCaseIds,media:value.media},null,2);summary.textContent='Last event: '+(value.events[0] ? value.events[value.events.length-1].message : 'none')+'\\n\\nLog: .fga/player-engine/runs';}",
     "async function post(path,body){await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:body?JSON.stringify(body):'{}'})}",
-    "document.querySelectorAll('[data-control]').forEach(function(button){button.addEventListener('click',async function(){const control=button.dataset.control;if(control==='command'){let command;try{command=JSON.parse(document.querySelector('#command').value)}catch(error){alert(error.message);return}await post('/control/command',command)}else if(control==='select-all'){document.querySelectorAll('#picker input').forEach(function(input){input.checked=true})}else if(control==='clear'){document.querySelectorAll('#picker input').forEach(function(input){input.checked=false})}else if(control==='apply'){await post('/control/select',{caseIds:Array.from(document.querySelectorAll('#picker input:checked')).map(function(input){return input.value})})}else if(control==='fullscreen'){if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen().catch(function(){})}}else if(control==='capture'){await post('/control/capture')}else await post('/control/'+control)})});",
+    "document.querySelectorAll('[data-control]').forEach(function(button){button.addEventListener('click',async function(){const control=button.dataset.control;if(control==='toggle-rail'){setRailCollapsed(!layout.classList.contains('rail-collapsed'));return}if(control==='command'){let command;try{command=JSON.parse(document.querySelector('#command').value)}catch(error){alert(error.message);return}await post('/control/command',command)}else if(control==='select-all'){document.querySelectorAll('#picker input').forEach(function(input){input.checked=true})}else if(control==='clear'){document.querySelectorAll('#picker input').forEach(function(input){input.checked=false})}else if(control==='apply'){await post('/control/select',{caseIds:Array.from(document.querySelectorAll('#picker input:checked')).map(function(input){return input.value})})}else if(control==='fullscreen'){if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen().catch(function(){})}}else if(control==='capture'){await post('/control/capture')}else await post('/control/'+control)})});",
+    "try{setRailCollapsed(window.localStorage.getItem('fga.test-center.rail-collapsed')==='true')}catch(error){setRailCollapsed(false)}",
     "document.querySelector('#profile').addEventListener('change',function(event){post('/control/config',{profile:event.target.value})});document.querySelector('#speed').addEventListener('change',function(event){post('/control/config',{speed:event.target.value})});",
     "document.querySelector('#record-video').addEventListener('change',function(event){post('/control/media',{video:event.target.checked,screenshots:document.querySelector('#capture-screenshots').checked})});document.querySelector('#capture-screenshots').addEventListener('change',function(event){post('/control/media',{video:document.querySelector('#record-video').checked,screenshots:event.target.checked})});document.addEventListener('fullscreenchange',function(){document.querySelector('[data-control=fullscreen]').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});",
     "fetch('/api/state').then(function(response){return response.json()}).then(render);",
@@ -810,13 +1035,17 @@ function openPanel(url) {
 }
 
 async function main() {
+  if (process.argv.slice(2).includes("--help")) {
+    printHelp();
+    return;
+  }
   const options = parseArgs(process.argv.slice(2));
   const scenario = scenarioFor(options);
   const engine = new PlayerEngine(options, scenario);
   await engine.launch();
 
   const clients = new Set();
-  const server = createServer((request, response) => {
+  const server = createServer(async (request, response) => {
     const url = new URL(request.url, "http://127.0.0.1");
     if (request.method === "GET" && url.pathname === "/") {
       response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
@@ -825,6 +1054,16 @@ async function main() {
     }
     if (request.method === "GET" && url.pathname === "/api/state") {
       sendJson(response, 200, engine.snapshot());
+      return;
+    }
+    if (request.method === "GET" && url.pathname === "/preview.png") {
+      try {
+        const image = await engine.page.screenshot({ type: "png" });
+        response.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "no-store" });
+        response.end(image);
+      } catch (error) {
+        sendJson(response, 503, { error: error instanceof Error ? error.message : String(error) });
+      }
       return;
     }
     if (request.method === "GET" && url.pathname === "/events") {
@@ -869,14 +1108,19 @@ async function main() {
     if (options.openPanel) openPanel(panelUrl);
   });
 
-  const shutdown = async () => {
+  const shutdown = async (exitCode = 0) => {
+    if (shutdown.running) return;
+    shutdown.running = true;
     server.close();
     for (const client of clients) client.end();
     await engine.close();
-    process.exit(0);
+    process.exit(exitCode);
   };
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
+  options.onComplete = options.exitOnComplete ? shutdown : null;
+  options.onFailure = options.exitOnComplete ? () => shutdown(1) : null;
+  if (options.autoplay) engine.play();
 }
 
 main().catch((error) => {

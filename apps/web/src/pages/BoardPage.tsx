@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import type { Graph, Workspace } from "../api/contracts";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Graph, GraphEdge, Workspace } from "../api/contracts";
 import { Loading } from "../components/Loading";
 import { ProblemPanel } from "../components/ProblemPanel";
 import { rememberRound } from "../state/session";
+import { expandGraph } from "../api/graph";
 import { GraphViewport } from "../board/GraphViewport";
 import {
   GraphContextPanel,
@@ -10,21 +11,22 @@ import {
 } from "../board/GraphContextPanel";
 import { CaseSubmissionPanel } from "../board/CaseSubmissionPanel";
 import { selectBoardMode } from "../board/layout";
-import { DebugOverlay } from "../board/DebugOverlay";
-import { AudioControls, useAudioManager } from "../narrative/AudioControls";
 import { useScreenData } from "../screen-system/useScreenData";
 import { useScreenLocation } from "../screen-system/BrowserNavigationAdapter";
 import { useScreenRuntime } from "../screen-system/ScreenRuntimeContext";
-import { expandGraph } from "../api/graph";
-import { ArticleGraphLab } from "../board/ArticleGraphLab";
-import { GenieTypewriter } from "../board/GenieTypewriter";
+import { GenieTypewriter, type ConsoleKind } from "../board/GenieTypewriter";
+import { BoardRadio } from "../board/BoardRadio";
+import { useAudioManager } from "../narrative/AudioControls";
 
-const BOARD_ARTWORK = "/assets/board/v1/fga-investigation-board-canonical-v1.png";
-const BOARD_TIME_LIMIT_SECONDS = 20 * 60;
-
+const BOARD_ARTWORK =
+  "/assets/board/v1/fga-investigation-board-canonical-v1.png";
 function formatBoardTime(seconds: number): string {
-  const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
-  const remainder = Math.max(0, seconds % 60).toString().padStart(2, "0");
+  const minutes = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
+  const remainder = Math.max(0, seconds % 60)
+    .toString()
+    .padStart(2, "0");
   return `${minutes}:${remainder}`;
 }
 
@@ -32,7 +34,6 @@ export function BoardPage() {
   const { context: routeContext } = useScreenLocation();
   const roundId = String(routeContext.roundId ?? "");
   const { dispatchAction, transitionLocked } = useScreenRuntime();
-  const audioManager = useAudioManager();
   const [attempt, setAttempt] = useState(0);
   const {
     model: workspace,
@@ -45,22 +46,38 @@ export function BoardPage() {
   );
   const radioAudio = useAudioManager();
   const [compact, setCompact] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [localTimeRemaining, setLocalTimeRemaining] = useState(1200);
+  const [localTimeStart, setLocalTimeStart] = useState(1200);
+  const [localMoneyRemaining, setLocalMoneyRemaining] = useState<number | null>(
+    null,
+  );
+  const [localMoneyStart, setLocalMoneyStart] = useState<number | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
   const [graph, setGraph] = useState<Graph | null>(null);
   const [workingEdges, setWorkingEdges] = useState<GraphEdge[]>([]);
   const [investigatedIds, setInvestigatedIds] = useState<string[]>([]);
   const [graphError, setGraphError] = useState("");
-  const [relationshipFamilies, setRelationshipFamilies] = useState<string[] | null>(null);
-  const [articleGraphOpen, setArticleGraphOpen] = useState(false);
+  const [relationshipFamilies, setRelationshipFamilies] = useState<
+    string[] | null
+  >(null);
+  const [fraudRecordIds, setFraudRecordIds] = useState<string[]>([]);
+  const [claimIds, setClaimIds] = useState<string[]>([]);
+  const [favoriteTargets, setFavoriteTargets] = useState<GraphTarget[]>([]);
   const [boardElement, setBoardElement] = useState<HTMLElement | null>(null);
-  const expansionSequence = useRef(0);
-  const expansionAbort = useRef<AbortController | null>(null);
+  const [investigatorOpen, setInvestigatorOpen] = useState(false);
+  const [dossierCollapsed, setDossierCollapsed] = useState(false);
+  const investigatorOpenButtonRef = useRef<HTMLButtonElement>(null);
+  const investigatorCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const investigatorPanelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!boardElement) return;
-    const updateMode = () => setCompact(selectBoardMode(boardElement.clientWidth, boardElement.clientHeight) === "COMPACT");
+    const updateMode = () =>
+      setCompact(
+        selectBoardMode(boardElement.clientWidth, boardElement.clientHeight) ===
+          "COMPACT",
+      );
     updateMode();
     if (typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver(updateMode);
@@ -72,51 +89,69 @@ export function BoardPage() {
   }, [boardElement]);
 
   useEffect(() => {
-    if (!workspace || workspace.round.status !== "ACTIVE") {
-      setElapsedSeconds(0);
+    if (workspace) {
+      setLocalTimeRemaining(workspace.round.time_remaining_seconds ?? 1200);
+      setLocalTimeStart(workspace.time_start_seconds ?? 1200);
+      setLocalMoneyRemaining(
+        workspace.round.money_remaining ?? workspace.round.credits_remaining,
+      );
+      setLocalMoneyStart(
+        workspace.coins_start ?? workspace.round.credits_remaining,
+      );
+    }
+  }, [
+    workspace?.round?.id,
+    workspace?.round?.time_remaining_seconds,
+    workspace?.round?.credits_remaining,
+    workspace?.round?.money_remaining,
+    workspace?.coins_start,
+    workspace?.time_start_seconds,
+  ]);
+  useEffect(() => {
+    if (workspace) rememberRound(workspace.round.id);
+    else if (roundId) rememberRound(roundId);
+  }, [workspace, roundId]);
+  useEffect(() => {
+    setSelectedNodeId(null);
+    setSelectedEdgeId(null);
+    setRelationshipFamilies(null);
+    setFraudRecordIds([]);
+    setClaimIds([]);
+    setFavoriteTargets([]);
+    setWorkingEdges([]);
+    setInvestigatedIds([]);
+  }, [workspace?.round.id]);
+  useEffect(() => {
+    setGraph(workspace?.graph ?? null);
+  }, [workspace?.graph]);
+  useEffect(() => {
+    if (!investigatorOpen) {
+      document.body.style.overflow = "";
       return;
     }
-    const startedAt = workspace.round.started_at ? Date.parse(workspace.round.started_at) : Date.now();
-    const update = () => setElapsedSeconds(Math.max(0, Math.floor((Date.now() - startedAt) / 1000)));
-    update();
-    const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
-  }, [workspace?.round.id, workspace?.round.started_at, workspace?.round.status]);
-  useEffect(() => { if (workspace) rememberRound(workspace.round.id); else if (roundId) rememberRound(roundId); }, [workspace, roundId]);
-  useEffect(() => { setSelectedNodeId(null); setSelectedEdgeId(null); setRelationshipFamilies(null); }, [workspace?.round.id]);
-  useEffect(() => { setGraph(workspace?.graph ?? null); }, [workspace?.graph]);
-  useEffect(() => () => {
-    expansionAbort.current?.abort();
-    expansionAbort.current = null;
-  }, [roundId]);
-
-  if (loadProblem) return <ProblemPanel problem={loadProblem} onRetry={() => { setAttempt((n) => n + 1); retry(); }} />;
-  if (!workspace) return <Loading message="Recovering the case file from authoritative state…" />;
-  const currentGraph = graph ?? workspace.graph;
-  const score = workspace.round.score ?? 0;
-  const leads = workspace.round.frauds_found ?? workspace.suspect_count;
-  const timeRemaining = workspace.round.time_remaining_seconds ?? Math.max(0, BOARD_TIME_LIMIT_SECONDS - elapsedSeconds);
-  const credits = workspace.round.money_remaining ?? workspace.round.credits_remaining;
-  const handleExpand = (nodeId: string) => {
-    if (!currentGraph) return;
-    setGraphError("");
-    setExpandingNodeId(nodeId);
-    const sequence = ++expansionSequence.current;
-    expansionAbort.current?.abort();
-    const controller = new AbortController();
-    expansionAbort.current = controller;
-    void expandGraph(roundId, currentGraph, nodeId, controller.signal)
-      .then((expanded) => {
-        if (sequence === expansionSequence.current) setGraph(expanded);
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted || sequence !== expansionSequence.current) return;
-        setGraphError("The evidence room could not expand this view. Nothing has been changed.");
-      })
-      .finally(() => {
-        if (sequence === expansionSequence.current) {
-          expansionAbort.current = null;
-          setExpandingNodeId(null);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    investigatorCloseButtonRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setInvestigatorOpen(false);
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable =
+          investigatorPanelRef.current?.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
         }
       }
     };
@@ -172,7 +207,7 @@ export function BoardPage() {
   const leads = fraudRecordIds.length;
   const fraudSlots = Math.max(3, workspace.suspect_count ?? 0);
   const timeRemaining = localTimeRemaining;
-  const timePressure = timeRemaining <= localTimeStart * 0.1 ? "critical" : timeRemaining <= localTimeStart * 0.25 ? "warning" : "normal";
+  const timePressure = timeRemaining <= 60 ? "critical" : timeRemaining <= 180 ? "warning" : "normal";
   const credits =
     localMoneyRemaining ??
     workspace.round.money_remaining ??
@@ -183,18 +218,15 @@ export function BoardPage() {
       setInvestigatedIds((ids) => (ids.includes(id) ? ids : [...ids, id]));
     setSelectedNodeId(id);
     setSelectedEdgeId(null);
-    if (id) setBoardFeedback(`Selected node ${id}.`);
   };
   const selectEdge = (id: string | null) => {
     setSelectedEdgeId(id);
     setSelectedNodeId(null);
-    if (id) setBoardFeedback(`Selected relationship ${id}.`);
   };
   const addWorkingRelationship = (sourceId: string, targetId: string) => {
     const existingWorking = currentGraph.edges.find((edge) => edge.relationship_id.startsWith("WORK-") && ((edge.source_record_id === sourceId && edge.target_record_id === targetId) || (edge.source_record_id === targetId && edge.target_record_id === sourceId)));
     if (existingWorking) {
       selectEdge(existingWorking.relationship_id);
-      setBoardFeedback(`Working relationship ${existingWorking.relationship_id} is already on the board.`);
       return;
     }
     const [first, second] = [sourceId, targetId].sort();
@@ -215,7 +247,6 @@ export function BoardPage() {
       },
     ]);
     selectEdge(id);
-    setBoardFeedback(`Working relationship ${id} added.`);
   };
   const deleteWorkingRelationship = (id: string) => {
     setWorkingEdges((edges) =>
@@ -228,7 +259,6 @@ export function BoardPage() {
     try {
       const expanded = await expandGraph(roundId, currentGraph, nodeId);
       setGraph(expanded);
-      setBoardFeedback(`Expanded the published neighbourhood for ${nodeId}.`);
     } catch (error) {
       setGraphError(
         error instanceof Error
@@ -254,7 +284,6 @@ export function BoardPage() {
     setFraudRecordIds((current) =>
       current.includes(id) ? current : [...current, id],
     );
-    setBoardFeedback(`Marked ${id} as a fraud candidate.`);
     return true;
   };
   const toggleFraud = (id: string) => {
@@ -263,7 +292,6 @@ export function BoardPage() {
         ? current.filter((value) => value !== id)
         : [...current, id],
     );
-    setBoardFeedback(`Updated fraud candidate ${id}.`);
   };
   const selectClaimByCommand = (id: string) => {
     if (!workspace.claim_options.some((claim) => claim.claim_id === id))
@@ -273,7 +301,6 @@ export function BoardPage() {
         ? current.filter((value) => value !== id)
         : [...current, id],
     );
-    setBoardFeedback(`Updated evidence claim ${id}.`);
     return true;
   };
   const toggleClaim = (id: string) =>
@@ -350,43 +377,243 @@ export function BoardPage() {
     setLocalTimeRemaining(nextTime);
   };
 
-  return <main ref={setBoardElement} data-board-mode={compact ? "COMPACT" : "FULL"} className={`board-shell${compact ? " board-shell--compact" : ""}`} aria-labelledby="board-title">
-    <div className="board-artboard">
-      <img className="board-art" src={BOARD_ARTWORK} alt="" aria-hidden="true" />
-      <header className="board-hud" data-region="BOARD_STATUS">
-        <div className="board-hud__path"><small>PATH</small><span>{workspace.path_name}</span></div>
-        <div className="board-hud__case"><small>CASE</small><h1 id="board-title">{workspace.case.name}</h1><span className="board-hud__case-id">{workspace.case.id}</span></div>
-        <div className="board-hud__stats">
-          <div className="board-hud__metric"><small>SCORE</small><strong>{score.toLocaleString()}</strong></div>
-          <div className="board-hud__metric"><small>LEADS</small><strong>{leads}</strong></div>
-          <div className="board-hud__metric"><small>TIME LEFT</small><strong>{workspace.round.status === "ACTIVE" ? formatBoardTime(timeRemaining) : "—"}</strong></div>
-          <div className="board-hud__metric"><small>CREDITS</small><strong>{credits ?? "—"}</strong></div>
-        </div>
-        <button className="board-hud__lab" type="button" onClick={() => setArticleGraphOpen(true)} aria-label="Open the FGA graph lab">⌘</button>
-      </header>
-      <section className="board-graph-region" data-region="GRAPH_VIEWPORT" data-graph-density={currentGraph && currentGraph.nodes.length > 30 ? "dense" : "normal"} aria-label="Investigation graph region">
-        <div className="board-graph-region__heading"><h2>Investigation graph</h2><p>Drag to pan · scroll to zoom · click a node to select</p></div>
-        {graphError && <p className="board-graph-error" role="alert">{graphError}</p>}
-        {currentGraph && <GraphViewport graph={currentGraph} selectedNodeId={selectedNodeId} selectedEdgeId={selectedEdgeId} onNodeSelect={setSelectedNodeId} onEdgeSelect={setSelectedEdgeId} expandingNodeId={expandingNodeId} onExpand={handleExpand} relationshipFamilies={relationshipFamilies} onRelationshipFamiliesChange={setRelationshipFamilies} />}
-      </section>
-      <section className="board-typewriter-region" data-region="TYPEWRITER_CONTROLS" aria-label="Genie typewriter">
-        <GenieTypewriter workspace={workspace}>
-          <details className="board-investigator-drawer">
-            <summary>Open graph tools · Zingg · evidence ledger</summary>
-            <div className="board-investigator-drawer__body">
-              <h2 className="sr-only" id="board-tools-title">Investigation tools</h2>
-              <InvestigationActions workspace={workspace} graph={currentGraph} selectedNodeId={selectedNodeId} boardMode onMutation={() => setAttempt((value) => value + 1)} />
-              <details className="board-tool-section board-submission-section" name="board-toolset">
-                <summary>File the investigation · review suspects and claims</summary>
-                <CaseSubmissionPanel workspace={workspace} graph={currentGraph} />
-              </details>
+  return (
+    <main
+      ref={setBoardElement}
+      data-board-mode={compact ? "COMPACT" : "FULL"}
+      className={`board-shell${compact ? " board-shell--compact" : ""}`}
+      aria-labelledby="board-title"
+    >
+      <div className="board-artboard">
+        <img
+          className="board-art"
+          data-optional-asset="true"
+          src={BOARD_ARTWORK}
+          alt=""
+          aria-hidden="true"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/assets/board/v1/fallback.svg";
+          }}
+        />
+        <header className="board-hud" data-region="BOARD_STATUS">
+          <div className="board-hud__path">
+            <small>INVESTIGATION PATH</small>
+            <span>{workspace.path_name}</span>
+            <em>ACTIVE CASE FILE</em>
+          </div>
+          <div className="board-hud__case">
+            <small>CASE FILE · {workspace.case.id}</small>
+            <h1 id="board-title">{workspace.case.name}</h1>
+            <span className="board-hud__case-id">
+              FIELD DOSSIER · {workspace.round.status}
+            </span>
+          </div>
+          <div className="board-hud__stats">
+            <div className="board-hud__metric board-hud__metric--frauds">
+              <small>FRAUDS FOUND</small>
+              <strong>
+                {leads} <span>/ {workspace.suspect_count || "—"}</span>
+              </strong>
+                <i aria-hidden="true">
+                  {Array.from({ length: fraudSlots }, (_, index) => (
+                    <b key={index} className={leads > index ? "is-filled" : ""} />
+                  ))}
+                </i>
             </div>
-          </details>
-        </GenieTypewriter>
-      </section>
-      <div className="board-hud__tools"><AudioControls manager={audioManager} /><button className="board-back-button" type="button" disabled={transitionLocked} onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}>Back to {workspace.path_name}</button></div>
-      <ArticleGraphLab open={articleGraphOpen} onClose={() => setArticleGraphOpen(false)} />
-    </div>
-    <DebugOverlay mode={compact ? "COMPACT" : "FULL"} />
-  </main>;
+            <div className={`board-hud__metric board-hud__metric--time board-hud__metric--time-${timePressure}`} aria-live="polite">
+              <small>TIME REMAINING</small>
+              <strong>
+                {workspace.round.status === "ACTIVE"
+                  ? formatBoardTime(timeRemaining)
+                  : "—"}
+              </strong>
+              <i aria-hidden="true">
+                <b
+                  style={{
+                    width: `${Math.max(0, Math.min(100, (timeRemaining / Math.max(1, localTimeStart)) * 100))}%`,
+                  }}
+                />
+              </i>
+            </div>
+            <div className="board-hud__metric board-hud__metric--money">
+              <small>FIELD FUNDS</small>
+              <strong>{credits ?? "—"}</strong>
+              <span className="board-hud__metric-note">CREDITS AVAILABLE</span>
+            </div>
+          </div>
+          <BoardRadio
+            manager={radioAudio}
+            pressure={{
+              coinsLeft: credits ?? 0,
+              coinsStart: localMoneyStart ?? credits ?? 0,
+              timeLeftSeconds: timeRemaining,
+              timeStartSeconds: localTimeStart,
+            }}
+          />
+        </header>
+        <section
+          className={`board-graph-region${dossierCollapsed ? " board-graph-region--dossier-collapsed" : ""}`}
+          data-region="GRAPH_VIEWPORT"
+          data-graph-density={
+            currentGraph.nodes.length > 30 ? "dense" : "normal"
+          }
+          aria-label="Investigation graph region"
+        >
+          {graphError && (
+            <p className="board-graph-error" role="alert">
+              {graphError}
+            </p>
+          )}
+          <div className="board-graph-surface">
+            <GraphViewport
+              graph={currentGraph}
+              selectedNodeId={selectedNodeId}
+              selectedEdgeId={selectedEdgeId}
+              onNodeSelect={selectNode}
+              onEdgeSelect={selectEdge}
+              relationshipFamilies={relationshipFamilies}
+              onRelationshipFamiliesChange={setRelationshipFamilies}
+              fraudRecordIds={fraudRecordIds}
+              investigatedRecordIds={investigatedIds}
+              favoriteRecordIds={favoriteTargets.filter((target) => target.kind === "node").map((target) => target.id)}
+              favoriteEdgeIds={favoriteTargets.filter((target) => target.kind === "edge").map((target) => target.id)}
+              userAddedEdgeIds={userAddedEdgeIds}
+              onAddRelationship={addWorkingRelationship}
+            />
+          </div>
+          <button
+            type="button"
+            className="board-dossier-toggle"
+            aria-controls="graph-context-dossier"
+            aria-expanded={!dossierCollapsed}
+            onClick={() => setDossierCollapsed((collapsed) => !collapsed)}
+          >
+            {dossierCollapsed ? "Show dossier" : "Hide dossier"}
+          </button>
+          <aside
+            id="graph-context-dossier"
+            className={`board-graph-dossier${dossierCollapsed ? " is-collapsed" : ""}`}
+            aria-label="Persistent graph dossier"
+          >
+            <GraphContextPanel
+              graph={currentGraph}
+              selectedNodeId={selectedNodeId}
+              selectedEdgeId={selectedEdgeId}
+              onNodeSelect={selectNode}
+              onEdgeSelect={selectEdge}
+              favoriteTargets={favoriteTargets}
+              onToggleFavorite={toggleFavorite}
+              fraudRecordIds={fraudRecordIds}
+              onToggleFraud={toggleFraud}
+              onExpandNode={(nodeId) => void expandSelectedNode(nodeId)}
+              userAddedEdgeIds={userAddedEdgeIds}
+              onDeleteRelationship={deleteWorkingRelationship}
+            />
+          </aside>
+        </section>
+        <section
+          className="board-typewriter-region"
+          data-region="TYPEWRITER_CONTROLS"
+          aria-label="Genie typewriter"
+        >
+          <GenieTypewriter
+            key={workspace.round.id}
+            workspace={workspace}
+            onNodeSelect={selectNodeByCommand}
+            onEdgeSelect={selectEdgeByCommand}
+            onFraudSelect={markFraudByCommand}
+            onClaimSelect={selectClaimByCommand}
+            onClearSelection={() => {
+              setSelectedNodeId(null);
+              setSelectedEdgeId(null);
+            }}
+            onRelationshipsReveal={revealRelationships}
+            onCommandCost={applyCommandCost}
+            onBalanceUpdate={applyCommandBalance}
+            creditsRemaining={credits}
+            timeRemainingSeconds={timeRemaining}
+            queryTarget="LAKEBASE"
+          >
+            <p className="typewriter-command-help">
+              LOCAL BOARD COMMANDS · INSPECT NODE &lt;id&gt; · INSPECT EDGE
+              &lt;id&gt; · MARK FRAUD &lt;id&gt; · USE CLAIM &lt;id&gt;
+            </p>
+          </GenieTypewriter>
+        </section>
+        <button
+          ref={investigatorOpenButtonRef}
+          className="board-investigator-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-expanded={investigatorOpen}
+          onClick={() => setInvestigatorOpen(true)}
+        >
+          File investigation
+        </button>
+        {investigatorOpen ? (
+          <div className="board-investigator-modal" role="presentation">
+            <button
+              className="board-investigator-modal__backdrop"
+              type="button"
+              aria-label="Close file investigation"
+              onClick={() => setInvestigatorOpen(false)}
+            />
+            <section
+              ref={investigatorPanelRef}
+              className="board-investigator-modal__panel"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="investigation-dialog-title"
+            >
+              <header className="board-investigator-modal__header">
+                <div>
+                  <span className="board-investigator-modal__eyebrow">
+                    Case submission
+                  </span>
+                  <h2 id="investigation-dialog-title">
+                    File the investigation
+                  </h2>
+                  <p>
+                    Review your candidates and evidence before creating the
+                    immutable receipt.
+                  </p>
+                </div>
+                <button
+                  ref={investigatorCloseButtonRef}
+                  className="board-investigator-modal__close"
+                  type="button"
+                  aria-label="Close file investigation"
+                  onClick={() => setInvestigatorOpen(false)}
+                >
+                  ×
+                </button>
+              </header>
+              <div className="board-investigator-modal__content">
+                <CaseSubmissionPanel
+                  workspace={workspace}
+                  graph={currentGraph}
+                  creditsRemaining={credits}
+                  selectedSuspectIds={fraudRecordIds}
+                  selectedClaimIds={claimIds}
+                  onSuspectToggle={toggleFraud}
+                  onClaimToggle={toggleClaim}
+                />
+              </div>
+            </section>
+          </div>
+        ) : null}
+        <div className="board-hud__tools">
+          <button
+            className="board-back-button"
+            type="button"
+            disabled={transitionLocked}
+            onClick={() => void dispatchAction("RETURN_TO_CATALOGUE")}
+          >
+            Back to {workspace.path_name}
+          </button>
+        </div>
+      </div>
+    </main>
+  );
 }

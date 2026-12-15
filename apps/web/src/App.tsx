@@ -144,7 +144,7 @@ export function App() {
   };
   return (
     <div className={`app-shell app-shell--${screen.toLowerCase()}`}>
-      <img className="game-background" src={background} alt="" aria-hidden="true" />
+      <img className="game-background" data-optional-asset="true" src={background} alt="" aria-hidden="true" />
       <div className="game-background__scrim" aria-hidden="true" />
       <audio ref={navigationMusic} data-game-music data-navigation-music src={AUDIO_SOURCES["menu-selection"]} preload="auto" loop aria-label="Fraud Graph Arena menu music" />
       <div className="app-content" aria-hidden={screen === "LAUNCH" && !launchOpen ? true : undefined}>

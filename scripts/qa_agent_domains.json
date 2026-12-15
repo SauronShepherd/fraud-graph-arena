@@ -1,0 +1,113 @@
+{
+  "schema_version": "fga.qa.agent-domains.v1",
+  "branch": "codex/fga-audit-fixes-20261208",
+  "report_dir_env": "FGA_QA_REPORT_DIR",
+  "domains": [
+    {
+      "id": "selection",
+      "label": "Launch, path and case selection",
+      "cwd": "apps/web",
+      "write_scope": ["apps/web/src/screen-system", "apps/web/src/pages/selection"],
+      "visual_states": ["launch", "path selection", "case selection", "keyboard focus", "malformed URL", "refresh"],
+      "case_scope": "all paths and all exposed cases",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/test/navigation.test.tsx", "src/test/session.test.ts", "src/screen-system/routeCodec.test.ts", "src/screen-system/machine.test.ts"]
+      ]
+    },
+    {
+      "id": "comics",
+      "label": "Panel-by-panel comics and speech bubbles",
+      "cwd": ".",
+      "write_scope": ["apps/web/src/narrative", "apps/web/public/assets/comics", "src/fraud_graph_arena/narrative/adapters/memory.py", "tests/iteration_20/test_media_contract.py", "scripts/validate_fga16_comics.py"],
+      "visual_states": ["opening comic", "closing comic", "bubble", "caption", "thought", "reduced motion", "fallback"],
+      "case_scope": "all 14 runtime packages and all closing variants",
+      "checks": [
+        ["npm", "--prefix", "apps/web", "test", "--", "--run", "src/narrative/PanelByPanelComic.test.tsx", "src/narrative/transcript.test.ts"],
+        ["python", "scripts/validate_fga16_comics.py"]
+      ]
+    },
+    {
+      "id": "board-hud",
+      "label": "Board HUD, top panel, dossier and art direction",
+      "cwd": "apps/web",
+      "write_scope": ["apps/web/src/board/CaseSubmissionPanel.tsx", "apps/web/src/styles.css"],
+      "visual_states": ["HUD", "radio standby", "radio playing", "dossier open", "dossier collapsed", "modal", "empty state"],
+      "case_scope": "all paths, all board resolutions and eight required viewports",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/board/BoardRadio.test.tsx", "src/board/CaseSubmissionPanel.test.tsx"],
+        ["python", "scripts/validate_board_manifest.py", "--require-approved-artwork"]
+      ]
+    },
+    {
+      "id": "graph",
+      "label": "Graph engine, layouts, interaction and virtual world",
+      "cwd": "apps/web",
+      "write_scope": ["apps/web/src/graph-engine", "apps/web/src/board/GraphViewport.tsx", "apps/web/src/board/graphPresentation.ts", "apps/web/src/board/graphTokens.ts"],
+      "visual_states": ["small graph", "medium graph", "dense graph", "node focus", "edge focus", "hover", "minimap", "pan", "zoom", "keyboard"],
+      "case_scope": "all graph-bearing cases, including partial projections and expansions",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/graph-engine/physics.test.ts", "src/board/graphPresentation.test.ts", "src/board/GraphViewport.test.tsx"]
+      ]
+    },
+    {
+      "id": "genie",
+      "label": "Local Genie typewriter and bounded intent handling",
+      "cwd": "apps/web",
+      "write_scope": ["apps/web/src/board/GenieTypewriter.tsx", "apps/web/src/board/engineModes.ts", "src/fraud_graph_arena/services"],
+      "visual_states": ["idle", "typing", "loading", "partial receipt", "completed receipt", "wrong intent", "double click", "error"],
+      "case_scope": "all cases and all bounded local commands",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/board/GenieTypewriter.test.tsx", "src/board/engineModes.test.ts"],
+        ["python", "-m", "pytest", "-q", "tests/iteration_17/test_genie_fast_path.py", "tests/iteration_21/test_genie_service.py"]
+      ]
+    },
+    {
+      "id": "local-analytics",
+      "label": "GraphFrames and Zingg local engine surfaces",
+      "cwd": ".",
+      "write_scope": ["scripts/run_genie_emulator.py", "tests/iteration_20", "tests/iteration_21/test_fga09_fga10_emulators.py"],
+      "visual_states": ["engine selector", "cost", "bounded query", "graph expansion", "receipt", "engine error"],
+      "case_scope": "all graph and entity-resolution commands in local emulators",
+      "checks": [
+        ["python", "-m", "pytest", "-q", "tests/iteration_20/test_genie_emulator.py", "tests/iteration_21/test_fga09_fga10_emulators.py"]
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "Song tagging, radio and adaptive favourites",
+      "cwd": "apps/web",
+      "write_scope": ["apps/web/src/narrative/radioSelectorCore.js", "apps/web/src/narrative/adaptiveRadio.test.ts", "apps/web/src/board/BoardRadio.tsx"],
+      "visual_states": ["radio off", "radio on", "station change", "tagging", "fallback audio", "favourite prediction"],
+      "case_scope": "all paths and narrative transitions",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/narrative/adaptiveRadio.test.ts", "src/narrative/audio.test.ts"],
+        ["python", "-m", "pytest", "-q", "tests/iteration_16_radio"]
+      ]
+    },
+    {
+      "id": "cases",
+      "label": "Case packages, outcomes, ledger and Test Center evidence",
+      "cwd": ".",
+      "write_scope": ["case-data", "apps/web/e2e", "apps/web/scripts/player-engine.mjs", "scripts/validate_player_engine_run.py", "scripts/run_continuous_qa.py"],
+      "visual_states": ["launch", "progress", "receipt", "claims", "excellent", "partial", "failed", "ledger", "closing"],
+      "case_scope": "14 packages, 10 strategies, four paths and all outcome variants",
+      "checks": [
+        ["python", "scripts/validate_case_packages.py"],
+        ["python", "scripts/validate_all_canonical_packages.py", "case-data/canonical/v1", "--report", ".fga/canonical-packages.json"],
+        ["python", "-m", "pytest", "-q", "tests/iteration_24"]
+      ]
+    },
+    {
+      "id": "accessibility-responsive",
+      "label": "Cross-cutting navigation, accessibility and responsive contracts",
+      "cwd": "apps/web",
+      "write_scope": [],
+      "visual_states": ["keyboard focus", "Escape", "back", "forward", "reduced motion", "mobile", "tablet", "desktop"],
+      "case_scope": "all screens and required viewports; read-only contract gate",
+      "checks": [
+        ["npm", "test", "--", "--run", "src/board/layout.test.ts", "src/screen-system/ScreenHost.test.tsx", "src/screen-system/machine.test.ts", "src/screen-system/routeCodec.test.ts"],
+        ["python", "../../scripts/validate_screen_definitions.py"]
+      ]
+    }
+  ]
+}

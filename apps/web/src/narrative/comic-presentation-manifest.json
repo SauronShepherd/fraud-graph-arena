@@ -1,0 +1,113 @@
+{
+  "schema_version": "fga-comic-presentation-v1",
+  "frame_count": 3,
+  "max_pages_per_sequence": 3,
+  "short_dialogue_max_chars": 34,
+  "description": "Short story beats for comic opening and closing. Each sequence presents at most three selected vignettes from a six-frame sheet; generated sheets are textless so the player renders only two brief dialogue lines per vignette.",
+  "cases": {
+    "DOWNLINE": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "The network looks busy. That is not a verdict.", "dialogue": ["Busy is not guilty.", "Trace the rewards."] },
+        { "sheet_frame": 3, "caption": "The map shows who joins, who pays and who benefits.", "dialogue": ["Separate roles.", "Prove control."] },
+        { "sheet_frame": 6, "caption": "The case is ready for the board.", "dialogue": ["No verdict yet.", "Link the evidence."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "The money path is mapped.", "dialogue": ["Trace the rewards.", "Name the controller."] },
+        { "sheet_frame": 4, "caption": "The graph now supports the mechanism.", "dialogue": ["The pattern repeats.", "Keep scope bounded."] },
+        { "sheet_frame": 6, "caption": "The case closes on the evidence.", "dialogue": ["Control is the finding.", "Not every referral."] }
+      ]
+    },
+    "PHANTOM_VET": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "A clinic reports appointments no patient remembers.", "dialogue": ["The calendar looks crowded.", "The rooms do not."] },
+        { "sheet_frame": 3, "caption": "Patient notes repeat while treatment details vanish.", "dialogue": ["Templates leave a pattern.", "Records should vary."] },
+        { "sheet_frame": 6, "caption": "The board has a bounded medical lead.", "dialogue": ["We need support.", "Then we can act."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Real care is separated from phantom billing.", "dialogue": ["Patients stay protected.", "The pattern stands apart."] },
+        { "sheet_frame": 4, "caption": "The clinic can return to ordinary work.", "dialogue": ["Stop the template.", "Restore clean records."] },
+        { "sheet_frame": 6, "caption": "The case closes with patients protected.", "dialogue": ["That is the result.", "Evidence before accusation."] }
+      ]
+    },
+    "GOLDEN_HYDRANT": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "A routine fire-hydrant contract grows after award.", "dialogue": ["The first contract looks ordinary.", "Follow the change."] },
+        { "sheet_frame": 3, "caption": "Invoices inflate while the scope expands.", "dialogue": ["Compare units and records.", "Check the justification."] },
+        { "sheet_frame": 6, "caption": "The board has a contract-fraud candidate.", "dialogue": ["Bound the finding.", "Preserve the records."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Routine maintenance remains supported.", "dialogue": ["Keep legitimate work.", "Separate the change."] },
+        { "sheet_frame": 4, "caption": "Invoices and ownership reinforce the link.", "dialogue": ["The records agree.", "The risk is bounded."] },
+        { "sheet_frame": 6, "caption": "The case closes with a targeted referral.", "dialogue": ["The pattern is enough.", "The claim stays bounded."] }
+      ]
+    },
+    "BISCUIT_RELIEF": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "A biscuit charity reports more deliveries than receipts.", "dialogue": ["The mission looks real.", "The numbers need a check."] },
+        { "sheet_frame": 3, "caption": "A related vendor shares a director with the fund.", "dialogue": ["A link is a lead.", "Find the benefit."] },
+        { "sheet_frame": 6, "caption": "The board can test one gap at a time.", "dialogue": ["Do not overclaim.", "Recover what records support."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "The charity and volunteers remain genuine.", "dialogue": ["Protect the relief work.", "Name the diversion."] },
+        { "sheet_frame": 4, "caption": "Recovery and controls become the next action.", "dialogue": ["Recover the gap.", "Strengthen oversight."] },
+        { "sheet_frame": 6, "caption": "The case closes with a bounded finding.", "dialogue": ["Evidence protects people.", "That is the point."] }
+      ]
+    },
+    "CRYPTO_KENNEL_LONG_CON": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "Wallets, devices and payments repeat across a kennel network.", "dialogue": ["Names can mislead.", "Resolve the owner."] },
+        { "sheet_frame": 3, "caption": "Payments travel in a directed repeating cycle.", "dialogue": ["Map the cycle.", "Find the controller."] },
+        { "sheet_frame": 6, "caption": "The board has a control hypothesis.", "dialogue": ["Test the links.", "Keep innocent businesses clear."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Wallet identity and control are resolved.", "dialogue": ["The owner is identified.", "The false merge is split."] },
+        { "sheet_frame": 4, "caption": "The graph distinguishes real and false links.", "dialogue": ["Keep the true merge.", "Reject the shortcut."] },
+        { "sheet_frame": 6, "caption": "The case closes with the right identity.", "dialogue": ["Correct merge.", "False merge prevented."] }
+      ]
+    },
+    "LOVE_LEASHES_OFFSHORE": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "A rescue charity pays a leash supplier above market.", "dialogue": ["The mission may be real.", "Trace the margin."] },
+        { "sheet_frame": 3, "caption": "Invoices and transfers leave the operating budget.", "dialogue": ["Follow the funds.", "Compare real costs."] },
+        { "sheet_frame": 6, "caption": "The board has a bounded ownership lead.", "dialogue": ["Check the records.", "Keep the claim precise."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Ownership and control are documented.", "dialogue": ["The link is supported.", "The scope stays bounded."] },
+        { "sheet_frame": 4, "caption": "Legitimate care and volunteers remain protected.", "dialogue": ["Keep real work.", "Target the diversion."] },
+        { "sheet_frame": 6, "caption": "The case closes with remediation actions.", "dialogue": ["Recover and control.", "Protect the rescue."] }
+      ]
+    },
+    "PANAMA_PAWPERS": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "A Panama structure links wallets, companies and services.", "dialogue": ["Shared is not controlled.", "Map the decision maker."] },
+        { "sheet_frame": 4, "caption": "Payments connect the structure to a kennel controller.", "dialogue": ["The link is stronger.", "Check the source."] },
+        { "sheet_frame": 6, "caption": "The board has a multi-source lead.", "dialogue": ["Join the records.", "State the limit."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Ownership and payment links converge.", "dialogue": ["Control is supported.", "The path is repeatable."] },
+        { "sheet_frame": 4, "caption": "The evidence comes from independent sources.", "dialogue": ["One record is not enough.", "Together they converge."] },
+        { "sheet_frame": 6, "caption": "The case closes without blaming a location.", "dialogue": ["Control is the finding.", "Context is not guilt."] }
+      ]
+    },
+    "ACADEMY_001": {
+      "opening": [
+        { "sheet_frame": 1, "caption": "The academy begins with an empty evidence board.", "dialogue": ["Start with what is visible.", "No claims yet."] },
+        { "sheet_frame": 3, "caption": "The first lesson separates fact from suspicion.", "dialogue": ["Evidence is verifiable.", "Suspicion is a question."] },
+        { "sheet_frame": 6, "caption": "The detective checks the board before acting.", "dialogue": ["Do not invent a culprit.", "Keep the scope clear."] }
+      ],
+      "closing": [
+        { "sheet_frame": 1, "caption": "Conclusion: the empty board taught safe navigation.", "dialogue": ["Claims stayed bounded.", "No culprit invented."] },
+        { "sheet_frame": 3, "caption": "Evidence and suspicion stayed separate.", "dialogue": ["The distinction matters.", "It protects people."] },
+        { "sheet_frame": 6, "caption": "The method is ready for a real case.", "dialogue": ["Ask precise questions.", "Follow the records."] }
+      ]
+    }
+  },
+  "legacy_cases": {
+      "BONE_LEDGER": { "opening": [1, 3, 6], "closing": [1, 3, 6] },
+      "MADDOG": { "opening": [1, 6, 12], "closing": [1, 6, 12] },
+      "CEO_BARKED_TWICE": { "opening": [1, 3, 6], "closing": [1, 3, 6] },
+      "ACADEMY_T01": { "opening": [1, 3, 6], "closing": [1, 3, 6] },
+      "ACADEMY_T02": { "opening": [1, 3, 6], "closing": [1, 3, 6] },
+      "ACADEMY_T03": { "opening": [1, 3, 6], "closing": [1, 3, 6] }
+  }
+}

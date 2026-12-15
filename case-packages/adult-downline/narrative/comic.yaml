@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: DOWNLINE_OPENING
@@ -41,9 +44,11 @@ sequences:
       transcript: 'The Downline arrives wearing the smile of a legitimate product
         network. DETECTIVE: A busy network is not yet a pyramid. PARTNER: Then we
         find out what the rewards actually follow.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a2_opening_downline_01-detective
         speaker: DETECTIVE
         text: A busy network is not yet a pyramid.
@@ -58,6 +63,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -77,6 +85,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -94,9 +105,11 @@ sequences:
       transcript: 'The product is visible. The recruitment ladder is louder. DETECTIVE:
         Sales, referrals and bonuses need separate columns. PARTNER: Every dog in
         the downline gets a role, not a verdict.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a2_opening_downline_02-detective
         speaker: DETECTIVE
         text: Sales, referrals and bonuses need separate columns.
@@ -111,6 +124,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -130,6 +146,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +166,11 @@ sequences:
       transcript: 'A participant can lose money and still recruit somebody else. DETECTIVE:
         Mixed roles are not a contradiction. PARTNER: They are the part the easy story
         leaves out.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a2_opening_downline_03-detective
         speaker: DETECTIVE
         text: Mixed roles are not a contradiction.
@@ -164,6 +185,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -183,6 +207,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -200,9 +227,11 @@ sequences:
       transcript: 'The case accepts an investigation into who benefits from the ladder.
         DETECTIVE: We follow the incentives before we call the structure a crime.
         PARTNER: Good. The bark should come after the evidence.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a2_opening_downline_04-detective
         speaker: DETECTIVE
         text: We follow the incentives before we call the structure a crime.
@@ -217,6 +246,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,6 +268,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -261,9 +296,11 @@ sequences:
           transcript: 'The supported recruitment pattern separates from ordinary retail
             activity. DETECTIVE: The downline is mapped by incentive, not by noise.
             PARTNER: That is a useful kind of restraint.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_excellent_01-detective
             speaker: DETECTIVE
             text: The downline is mapped by incentive, not by noise.
@@ -278,6 +315,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -297,6 +337,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -315,9 +358,11 @@ sequences:
           transcript: 'The receipt keeps exploited participants distinct from the
             operators who benefit. DETECTIVE: Participation and control are different
             claims. PARTNER: The file remembers both.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_excellent_02-detective
             speaker: DETECTIVE
             text: Participation and control are different claims.
@@ -332,6 +377,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -351,6 +399,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -369,9 +420,11 @@ sequences:
           transcript: 'The case closes with a mechanism that can stand without accusing
             everyone below it. DETECTIVE: The downline is understood. PARTNER: And
             nobody gets convicted for having a referral code.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_excellent_03-detective
             speaker: DETECTIVE
             text: The downline is understood.
@@ -386,6 +439,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -405,6 +461,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -428,9 +487,11 @@ sequences:
           transcript: 'Recruitment is visible, but the product-side comparison remains
             incomplete. DETECTIVE: The pattern is credible and still needs a clean
             baseline. PARTNER: No baseline, no final claim.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_partial_01-detective
             speaker: DETECTIVE
             text: The pattern is credible and still needs a clean baseline.
@@ -445,6 +506,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -464,6 +528,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -482,9 +549,11 @@ sequences:
           transcript: 'The board keeps participants, beneficiaries and bystanders
             in separate roles. DETECTIVE: A crowded network needs careful nouns. PARTNER:
             The right noun can save a victim from the wrong ending.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_partial_02-detective
             speaker: DETECTIVE
             text: A crowded network needs careful nouns.
@@ -499,6 +568,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -518,6 +590,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -535,9 +610,11 @@ sequences:
           transcript: 'The downline closes with one question left on the board. DETECTIVE:
             Partial, documented and ready for review. PARTNER: That is better than
             a dramatic shortcut.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_partial_03-detective
             speaker: DETECTIVE
             text: Partial, documented and ready for review.
@@ -552,6 +629,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -571,6 +651,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -593,9 +676,11 @@ sequences:
           transcript: 'The first reading treated every recruiter as the same actor.
             DETECTIVE: Activity is not control. PARTNER: And loss does not turn a
             victim into the principal.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_failed_01-detective
             speaker: DETECTIVE
             text: Activity is not control.
@@ -610,6 +695,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -629,6 +717,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -646,9 +737,11 @@ sequences:
           transcript: 'The network becomes a verdict because it is visually persuasive.
             DETECTIVE: The graph is doing too much moral work. PARTNER: Take that
             job away from the graph.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_failed_02-detective
             speaker: DETECTIVE
             text: The graph is doing too much moral work.
@@ -663,6 +756,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -682,6 +778,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -699,9 +798,11 @@ sequences:
           transcript: 'The case goes cold without deleting the recruitment evidence.
             DETECTIVE: Start again with roles, incentives and benefit. PARTNER: The
             downline can wait.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a2_closing_downline_failed_03-detective
             speaker: DETECTIVE
             text: Start again with roles, incentives and benefit.
@@ -716,6 +817,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -735,6 +839,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US

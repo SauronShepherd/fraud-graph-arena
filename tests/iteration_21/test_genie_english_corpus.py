@@ -84,7 +84,6 @@ def test_every_english_prompt_matches_its_declared_sql(group_id: str, case: dict
             assert operation.sql.dialect == CANONICAL_SQL_DIALECT
             assert render_sql(operation.intent, dialect=ExecutionTarget.AUTO).sql == expected_sql
             assert render_sql(operation.intent, dialect=ExecutionTarget.LAKEBASE).sql == expected_sql
-            assert render_sql(operation.intent, dialect=ExecutionTarget.DATABRICKS_SQL).sql == expected_sql
             assert render_sql(operation.intent, dialect=ExecutionTarget.GENIE).sql == expected_sql
             lowered = expected_sql.lower()
             assert all(marker not in lowered for marker in ("sda_dev", "sandbox", "fga_active_", "truth"))

@@ -9,7 +9,6 @@ from typing import Any
 from fraud_graph_arena.observability import current_recorder
 
 from .adapters import GenieBackend, LocalGenieBackend
-from fraud_graph_arena.genie_emulator import LocalGenieEmulator, REFUSED_PROTECTED_DATA
 from .contract import CONTRACT_VERSION, BackendResult, ExecutionTarget, GenieMode, GenieOperationResult, GenieRequest, GenieResponse, GenieStatus
 
 
@@ -45,13 +44,11 @@ class GenieApplicationService:
         *,
         local_backend: GenieBackend | None = None,
         lakebase_backend: GenieBackend | None = None,
-        databricks_sql_backend: GenieBackend | None = None,
         live_genie_backend: GenieBackend | None = None,
     ) -> None:
         self.local_backend = local_backend or LocalGenieBackend()
         self.backends: dict[ExecutionTarget, GenieBackend | None] = {
             ExecutionTarget.LAKEBASE: lakebase_backend,
-            ExecutionTarget.DATABRICKS_SQL: databricks_sql_backend,
         }
         self.live_genie_backend = live_genie_backend
 
@@ -85,27 +82,12 @@ class GenieApplicationService:
         return response
 
     def _run_remote(self, request: GenieRequest, command: str, operation_id: str) -> BackendResult:
-        # Classify hard refusals locally, without executing the local backend.
-        # Remote Genie mode must not pay the latency of a second full query.
-        decision = LocalGenieEmulator().classify(command)
-        if decision.route == REFUSED_PROTECTED_DATA:
-            return BackendResult(
-                status=GenieStatus.REFUSED,
-                route=REFUSED_PROTECTED_DATA,
-                backend="LOCAL_GUARD",
-                explanation="La superficie Genie no expone verdad protegida ni claves de respuesta.",
-                error_code="PROTECTED_DATA_REQUEST",
-                provenance={"reason": decision.reason, "execution_mode": "LOCAL_GUARD_ONLY"},
-            )
-        if decision.reason == "sql_like_or_quoted_input":
-            return BackendResult(
-                status=GenieStatus.UNSAFE,
-                route="REFUSED_UNSAFE_INPUT",
-                backend="LOCAL_GUARD",
-                explanation="No ejecuto ni reenvío SQL introducido en una orden de jugador.",
-                error_code="UNSAFE_COMMAND_INPUT",
-                provenance={"reason": decision.reason, "execution_mode": "LOCAL_GUARD_ONLY"},
-            )
+        # Hard safety refusals are decided locally before any external provider
+        # sees the player's text. Supported safe commands may still be sent to
+        # the explicitly selected remote Genie backend.
+        local_guard = self._run_backend(self.local_backend, request, command, operation_id)
+        if local_guard.status in {GenieStatus.REFUSED, GenieStatus.UNSAFE}:
+            return local_guard
         if self.live_genie_backend is None:
             return BackendResult(
                 status=GenieStatus.UNAVAILABLE,
@@ -134,7 +116,7 @@ class GenieApplicationService:
             if sql_backend is None:
                 return BackendResult(status=GenieStatus.UNAVAILABLE, route=f"{request.target}_FAST_PATH", backend=str(request.target), explanation=f"El backend {request.target} está preparado, pero no está configurado en este entorno.", intent=local.intent, error_code="SQL_BACKEND_NOT_CONFIGURED", provenance={"reason": "backend_not_configured", "local_backend": local.backend})
             return self._run_backend(sql_backend, request, command, operation_id)
-        if request.target in {ExecutionTarget.LOCAL, ExecutionTarget.LAKEBASE, ExecutionTarget.DATABRICKS_SQL}:
+        if request.target in {ExecutionTarget.LOCAL, ExecutionTarget.LAKEBASE}:
             return local
         if self.live_genie_backend is None:
             return replace(local, status=GenieStatus.UNAVAILABLE, route="LIVE_GENIE_REQUIRED", backend="NONE", explanation="No he podido interpretar esa orden con seguridad y Genie real no está disponible en este entorno.", error_code="GENIE_BACKEND_NOT_CONFIGURED", provenance={**dict(local.provenance), "reason": "live_genie_not_configured", "local_backend": local.backend})

@@ -1,4 +1,4 @@
-"""Optional Lakebase connection boundary for remote Databricks deployments."""
+"""Optional PostgreSQL connection boundary for durable deployments."""
 
 from __future__ import annotations
 

@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: ACADEMY_001_OPENING
@@ -41,9 +44,11 @@ sequences:
       transcript: 'The Academy door opens on The Empty Evidence Board. DETECTIVE:
         A clean board is not an empty lesson. PARTNER: Then we begin with what is
         visible.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: t0_opening_academy_001_01-detective
         speaker: DETECTIVE
         text: A clean board is not an empty lesson.
@@ -58,6 +63,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -77,6 +85,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -94,9 +105,11 @@ sequences:
       transcript: 'The first room has no culprit, only a clock and a few honest questions.
         DETECTIVE: The case starts before the suspicion. PARTNER: Good. That keeps
         the first leap on a short leash.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: t0_opening_academy_001_02-detective
         speaker: DETECTIVE
         text: The case starts before the suspicion.
@@ -111,6 +124,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -130,6 +146,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +166,11 @@ sequences:
       transcript: 'A map can invite a story before the records have earned one. DETECTIVE:
         Connections are evidence, not guilt. PARTNER: And a dog with a magnifying
         glass is still not a judge.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: t0_opening_academy_001_03-detective
         speaker: DETECTIVE
         text: Connections are evidence, not guilt.
@@ -164,6 +185,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -183,6 +207,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -200,9 +227,11 @@ sequences:
       transcript: 'The empty board waits for its first careful investigator. DETECTIVE:
         Assignment accepted. We learn the rules before we chase the shadow. PARTNER:
         The Academy is open. Try not to accuse the furniture.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: t0_opening_academy_001_04-detective
         speaker: DETECTIVE
         text: Assignment accepted. We learn the rules before we chase the shadow.
@@ -217,6 +246,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,6 +268,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -260,9 +295,11 @@ sequences:
           transcript: 'The first lesson closes with a bounded conclusion. DETECTIVE:
             The board stayed honest because the claim stayed inside the evidence.
             PARTNER: That is a clean start, detective.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_excellent_01-detective
             speaker: DETECTIVE
             text: The board stayed honest because the claim stayed inside the evidence.
@@ -277,6 +314,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -296,6 +336,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -313,9 +356,11 @@ sequences:
           transcript: 'The map remains a map, not a verdict. DETECTIVE: We separated
             a useful lead from a convenient villain. PARTNER: The innocent actors
             keep their names.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_excellent_02-detective
             speaker: DETECTIVE
             text: We separated a useful lead from a convenient villain.
@@ -330,6 +375,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -349,6 +397,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -365,9 +416,11 @@ sequences:
             the first receipt.'
           transcript: 'The Academy stamps the first receipt. DETECTIVE: Case closed.
             The next question is ready. PARTNER: File it under: progress without fireworks.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_excellent_03-detective
             speaker: DETECTIVE
             text: Case closed. The next question is ready.
@@ -382,6 +435,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -401,6 +457,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -423,9 +482,11 @@ sequences:
           transcript: 'The lesson found a direction and left one edge unresolved.
             DETECTIVE: A useful lead is not the same as a finished claim. PARTNER:
             At least the uncertainty is still visible.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_partial_01-detective
             speaker: DETECTIVE
             text: A useful lead is not the same as a finished claim.
@@ -440,6 +501,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -459,6 +523,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -475,9 +542,11 @@ sequences:
             the unanswered question in the light.'
           transcript: 'The board keeps the unanswered question in the light. DETECTIVE:
             We stop where the records stop. PARTNER: That is restraint, not failure.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_partial_02-detective
             speaker: DETECTIVE
             text: We stop where the records stop.
@@ -492,6 +561,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -511,6 +583,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -527,9 +602,11 @@ sequences:
             for a second pass.'
           transcript: 'The file waits for a second pass. DETECTIVE: The Academy is
             patient. PARTNER: The chair is less patient, but it has no vote.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_partial_03-detective
             speaker: DETECTIVE
             text: The Academy is patient.
@@ -544,6 +621,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -563,6 +643,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -585,9 +668,11 @@ sequences:
           transcript: 'The first conclusion was too large for the evidence. DETECTIVE:
             A neat story is not a connected trail. PARTNER: Then we return to the
             first record.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_failed_01-detective
             speaker: DETECTIVE
             text: A neat story is not a connected trail.
@@ -602,6 +687,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -621,6 +709,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -638,9 +729,11 @@ sequences:
           transcript: 'The board rejects the shortcut and preserves the clues. DETECTIVE:
             No innocent actor gets promoted to culprit by impatience. PARTNER: The
             rules were written for exactly this moment.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_failed_02-detective
             speaker: DETECTIVE
             text: No innocent actor gets promoted to culprit by impatience.
@@ -655,6 +748,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -674,6 +770,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -691,9 +790,11 @@ sequences:
           transcript: 'The Academy leaves the case open. DETECTIVE: Start again. Keep
             the evidence. Change the question. PARTNER: No rewrite. One more careful
             pass.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: t0_closing_academy_001_failed_03-detective
             speaker: DETECTIVE
             text: Start again. Keep the evidence. Change the question.
@@ -708,6 +809,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -727,6 +831,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US

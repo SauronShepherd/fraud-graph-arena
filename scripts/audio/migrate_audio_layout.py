@@ -90,8 +90,15 @@ def apply(entries: list[dict[str, Any]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help="apply the planned renames and catalog rewrites; required for mutation",
+    )
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args()
+    if not args.dry_run and not args.apply:
+        parser.error("refusing to mutate the audio inventory without --apply")
     entries = plan()
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
     args.manifest.write_text(json.dumps({"schema_version": "fga-audio-migration-manifest-v1", "entries": entries}, indent=2) + "\n", encoding="utf-8")

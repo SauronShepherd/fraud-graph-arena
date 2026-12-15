@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: BISCUIT_RELIEF_OPENING
@@ -41,9 +44,11 @@ sequences:
       transcript: 'Biscuit Relief opens with a crisis, a photograph and a payment
         link. DETECTIVE: Urgency is not proof of a charity. PARTNER: Then we help
         the cause by checking the route.'
-      art_source: case-specific
-      art_variant: BUDGET
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: p3_opening_biscuit_relief_01-detective
         speaker: DETECTIVE
         text: Urgency is not proof of a charity.
@@ -58,6 +63,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -77,6 +85,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -94,9 +105,11 @@ sequences:
       transcript: 'A familiar name appears beside a new account. DETECTIVE: A borrowed
         identity can look generous from a distance. PARTNER: We verify the organisation
         before we judge the volunteer.'
-      art_source: case-specific
-      art_variant: BUDGET
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: p3_opening_biscuit_relief_02-detective
         speaker: DETECTIVE
         text: A borrowed identity can look generous from a distance.
@@ -111,6 +124,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -130,6 +146,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +166,11 @@ sequences:
       transcript: 'The fundraiser asks for speed and treats questions as cruelty.
         DETECTIVE: Pressure is part of the mechanism. PARTNER: And sympathy is not
         an evidence class.'
-      art_source: case-specific
-      art_variant: BUDGET
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: p3_opening_biscuit_relief_03-detective
         speaker: DETECTIVE
         text: Pressure is part of the mechanism.
@@ -164,6 +185,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -183,6 +207,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -200,9 +227,11 @@ sequences:
       transcript: 'The case accepts a review of charity identity, processor and beneficiary.
         DETECTIVE: We protect donors and volunteers from the shortcut story. PARTNER:
         The biscuit tin stays on the table until the receipt is clean.'
-      art_source: case-specific
-      art_variant: PARTIAL
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: p3_opening_biscuit_relief_04-detective
         speaker: DETECTIVE
         text: We protect donors and volunteers from the shortcut story.
@@ -217,6 +246,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,6 +268,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -260,9 +295,11 @@ sequences:
           transcript: 'The false appeal separates from the legitimate relief infrastructure.
             DETECTIVE: The mechanism is supported without turning concern into guilt.
             PARTNER: That is a useful kind of mercy.'
-          art_source: case-specific
-          art_variant: PARTIAL
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_excellent_01-detective
             speaker: DETECTIVE
             text: The mechanism is supported without turning concern into guilt.
@@ -277,6 +314,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -296,6 +336,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -313,9 +356,11 @@ sequences:
           transcript: 'The receipt keeps the volunteer, donor and beneficiary roles
             distinct. DETECTIVE: A person can amplify a lie without controlling it.
             PARTNER: The file remembers the difference.'
-          art_source: case-specific
-          art_variant: PARTIAL
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_excellent_02-detective
             speaker: DETECTIVE
             text: A person can amplify a lie without controlling it.
@@ -330,6 +375,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -349,6 +397,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -366,9 +417,11 @@ sequences:
           transcript: 'The relief case closes with the payment route bounded. DETECTIVE:
             The story asked for trust. The records asked for patience. PARTNER: Patience
             wins this round.'
-          art_source: case-specific
-          art_variant: PARTIAL
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_excellent_03-detective
             speaker: DETECTIVE
             text: The story asked for trust. The records asked for patience.
@@ -383,6 +436,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -402,6 +458,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -424,9 +483,11 @@ sequences:
           transcript: 'The false appeal is likely, but the processor''s role remains
             open. DETECTIVE: The crisis is real. The account still needs verification.
             PARTNER: Do not punish the infrastructure for being reusable.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_partial_01-detective
             speaker: DETECTIVE
             text: The crisis is real. The account still needs verification.
@@ -441,6 +502,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -460,6 +524,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -478,9 +545,11 @@ sequences:
           transcript: 'The board keeps the volunteer''s intentions separate from the
             fraud mechanism. DETECTIVE: A bad link can travel through a good motive.
             PARTNER: That is why we keep the donor in frame.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_partial_02-detective
             speaker: DETECTIVE
             text: A bad link can travel through a good motive.
@@ -495,6 +564,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -514,6 +586,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -531,9 +606,11 @@ sequences:
           transcript: 'The case pauses with a clean next question. DETECTIVE: Partial
             is safer than turning compassion into a verdict. PARTNER: The biscuits
             are not evidence of control.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_partial_03-detective
             speaker: DETECTIVE
             text: Partial is safer than turning compassion into a verdict.
@@ -548,6 +625,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -567,6 +647,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -589,9 +672,11 @@ sequences:
           transcript: 'The first conclusion treated every fundraiser as the same actor.
             DETECTIVE: Urgency is not identity. PARTNER: And a donor is not a detective
             by accident.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_failed_01-detective
             speaker: DETECTIVE
             text: Urgency is not identity.
@@ -606,6 +691,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -625,6 +713,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -642,9 +733,11 @@ sequences:
           transcript: 'The emotional story overwhelms the payment records. DETECTIVE:
             Sympathy can open the file. It cannot close it. PARTNER: Read the account
             before the caption.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_failed_02-detective
             speaker: DETECTIVE
             text: Sympathy can open the file. It cannot close it.
@@ -659,6 +752,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -678,6 +774,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -696,9 +795,11 @@ sequences:
           transcript: 'The relief file goes cold without mocking the people who wanted
             to help. DETECTIVE: Start again with identity, payment and role. PARTNER:
             The tin stays open to honest questions.'
-          art_source: case-specific
-          art_variant: COLD
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: p3_closing_biscuit_relief_failed_03-detective
             speaker: DETECTIVE
             text: Start again with identity, payment and role.
@@ -713,6 +814,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -732,6 +836,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US

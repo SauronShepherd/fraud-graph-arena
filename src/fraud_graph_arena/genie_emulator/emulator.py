@@ -9,7 +9,6 @@ from fraud_graph_arena.case_packages.registry import CasePackageRegistry
 
 
 LOCAL_FAST_PATH = "LOCAL_FAST_PATH"
-DATABRICKS_FAST_PATH = "DATABRICKS_FAST_PATH"
 LIVE_GENIE_REQUIRED = "LIVE_GENIE_REQUIRED"
 REFUSED_PROTECTED_DATA = "REFUSED_PROTECTED_DATA"
 FAST_PATH_RULE_VERSION = "fga17-genie-in-my-local-v1"
@@ -78,23 +77,6 @@ class GenieFastPathDecision:
 
 
 @dataclass(frozen=True, slots=True)
-class DatabricksFastPathPlan:
-    """A safe SQL plan that a governed Databricks caller may execute."""
-
-    status: str
-    route: str
-    question: str
-    sql: str
-    reason: str
-    intent: GenieIntent | None
-
-    def to_dict(self) -> dict[str, Any]:
-        value = asdict(self)
-        value["intent"] = self.intent.to_dict() if self.intent else None
-        return value
-
-
-@dataclass(frozen=True, slots=True)
 class GenieEmulatorResponse:
     status: str
     mode: str
@@ -141,28 +123,6 @@ def _extract_case_id(normalized: str) -> str | None:
 def _extract_case_version(normalized: str) -> str | None:
     match = re.search(r"(?:case[_ ]?version|version)\s*[:=]?\s*([0-9][0-9a-z._-]*)", normalized)
     return match.group(1) if match else None
-
-
-def render_databricks_sql(
-    intent: GenieIntent,
-    *,
-    catalog: str = "sda_dev",
-    schema: str = "sandbox",
-) -> str:
-    """Return the provider-neutral SQL for a Databricks-compatible target.
-
-    ``catalog`` and ``schema`` remain accepted for source compatibility with
-    the first FGA-17 helper.  Namespace binding belongs to the injected
-    warehouse adapter; this function must not create a second, engine-specific
-    SQL contract.
-    """
-    del catalog, schema
-    # Import lazily to avoid the dependency cycle: the canonical SQL module
-    # imports ``GenieIntent`` from this emulator module.
-    from fraud_graph_arena.genie.contract import ExecutionTarget
-    from fraud_graph_arena.genie.sql import render_sql
-
-    return render_sql(intent, dialect=ExecutionTarget.DATABRICKS_SQL).sql
 
 
 def _canonical_statement(intent: GenieIntent):
@@ -290,39 +250,6 @@ class LocalGenieEmulator:
                 intent,
             )
         return self._listing(question, packages, intent)
-
-    def databricks_sql(self, question: str, *, catalog: str = "sda_dev", schema: str = "sandbox") -> str:
-        """Return a safe fast-path statement or fail closed before Genie routing."""
-        plan = self.databricks_plan(question, catalog=catalog, schema=schema)
-        if plan.route != DATABRICKS_FAST_PATH:
-            raise ValueError(f"question is not eligible for the Databricks fast path: {plan.reason}")
-        return plan.sql
-
-    def databricks_plan(
-        self,
-        question: str,
-        *,
-        catalog: str = "sda_dev",
-        schema: str = "sandbox",
-    ) -> DatabricksFastPathPlan:
-        """Build a governed SQL plan without opening a Databricks connection.
-
-        The caller may pass ``plan.sql`` to its existing read-only warehouse
-        adapter. Unsupported questions never produce SQL, so the caller can
-        forward them to real Genie instead.
-        """
-        decision = self.classify(question)
-        if decision.route != LOCAL_FAST_PATH or decision.intent is None:
-            status = "REFUSED" if decision.route == REFUSED_PROTECTED_DATA else "DEFERRED"
-            return DatabricksFastPathPlan(status, decision.route, question, "", decision.reason, None)
-        return DatabricksFastPathPlan(
-            "READY",
-            DATABRICKS_FAST_PATH,
-            question,
-            render_databricks_sql(decision.intent, catalog=catalog, schema=schema),
-            decision.reason,
-            decision.intent,
-        )
 
     def _packages(self, case_id: str | None, version: str | None):
         # A published package without a canonical projection is a legacy UI

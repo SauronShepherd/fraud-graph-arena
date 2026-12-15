@@ -6,7 +6,7 @@ from .repository import SqliteEntityResolutionRepository
 
 
 class LakebaseEntityResolutionRepository(SqliteEntityResolutionRepository):
-    """Identity-resolution history backed by the Databricks Lakebase endpoint."""
+    """Identity-resolution history backed by the optional PostgreSQL store."""
 
     def __init__(self, database: LakebaseDatabase) -> None:
         self._database = database

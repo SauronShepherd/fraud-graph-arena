@@ -10,15 +10,12 @@ const appToken = process.env.FGA_APP_TOKEN?.trim();
 
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: process.env.FGA_QA_ARTIFACTS ? undefined : "**/visual-audit.spec.ts",
   fullyParallel: false,
   workers: 1,
   retries: 0,
   use: {
     baseURL: remoteBaseURL ?? "http://127.0.0.1:8000",
     trace: "retain-on-failure",
-    screenshot: "only-on-failure",
-    video: "retain-on-failure",
     ...(appToken ? { extraHTTPHeaders: { Authorization: `Bearer ${appToken}` } } : {})
   },
   ...(remoteBaseURL ? {} : {

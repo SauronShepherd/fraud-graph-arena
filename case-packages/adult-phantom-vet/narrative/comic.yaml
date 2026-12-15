@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: PHANTOM_VET_OPENING
@@ -41,9 +44,11 @@ sequences:
       transcript: 'The Phantom Vet begins with claims that look ordinary on paper.
         DETECTIVE: A provider credential opens a door. It does not prove a visit.
         PARTNER: Then we compare care, billing and identity.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a3_opening_phantom_vet_01-detective
         speaker: DETECTIVE
         text: A provider credential opens a door. It does not prove a visit.
@@ -58,6 +63,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -77,6 +85,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -94,9 +105,11 @@ sequences:
       transcript: 'The clinic exists in one record and disappears in another. DETECTIVE:
         The address is real. The service still needs a witness. PARTNER: Paperwork
         can be present without care being present.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a3_opening_phantom_vet_02-detective
         speaker: DETECTIVE
         text: The address is real. The service still needs a witness.
@@ -111,6 +124,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -130,6 +146,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +166,11 @@ sequences:
       transcript: 'A patient record travels farther than the patient ever did. DETECTIVE:
         Movement of data is not proof of consent or control. PARTNER: Keep harm and
         custody in separate boxes.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a3_opening_phantom_vet_03-detective
         speaker: DETECTIVE
         text: Movement of data is not proof of consent or control.
@@ -164,6 +185,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -183,6 +207,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -200,9 +227,11 @@ sequences:
       transcript: 'The case accepts a review of the claim, the provider and the payment.
         DETECTIVE: We investigate the gap between a service and its invoice. PARTNER:
         The clinic gets no supernatural exemption.'
-      art_source: case-specific
-      art_variant: OPEN
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
       art_fallback: false
+      bubbles:
       - id: a3_opening_phantom_vet_04-detective
         speaker: DETECTIVE
         text: We investigate the gap between a service and its invoice.
@@ -217,6 +246,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,6 +268,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -262,9 +297,11 @@ sequences:
             in every connected actor. DETECTIVE: The claim is about false service
             evidence, not visual proximity. PARTNER: That distinction protects real
             providers and patients.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_excellent_01-detective
             speaker: DETECTIVE
             text: The claim is about false service evidence, not visual proximity.
@@ -279,6 +316,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -298,6 +338,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -315,9 +358,11 @@ sequences:
           transcript: 'The records separate credential, custody, authorisation and
             benefit. DETECTIVE: The phantom is the gap between the claim and the service.
             PARTNER: A gap can be proven without inventing a monster.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_excellent_02-detective
             speaker: DETECTIVE
             text: The phantom is the gap between the claim and the service.
@@ -332,6 +377,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -351,6 +399,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -368,9 +419,11 @@ sequences:
           transcript: 'The clinic file closes with a defensible evidence route. DETECTIVE:
             The receipt names what the records carry. PARTNER: And leaves the rest
             in the waiting room.'
-          art_source: case-specific
-          art_variant: CLEAN
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_excellent_03-detective
             speaker: DETECTIVE
             text: The receipt names what the records carry.
@@ -385,6 +438,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -404,6 +460,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -427,9 +486,11 @@ sequences:
           transcript: 'The claim pattern is strong, but the provider-control link
             remains open. DETECTIVE: The clinic is suspicious. The role assignment
             is not finished. PARTNER: Suspicion is allowed to be incomplete.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_partial_01-detective
             speaker: DETECTIVE
             text: The clinic is suspicious. The role assignment is not finished.
@@ -444,6 +505,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -463,6 +527,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -480,9 +547,11 @@ sequences:
           transcript: 'The board keeps the patient, provider and processor roles distinct.
             DETECTIVE: A payment route cannot do every job in the story. PARTNER:
             Good. Nobody gets blamed for receiving a timestamp.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_partial_02-detective
             speaker: DETECTIVE
             text: A payment route cannot do every job in the story.
@@ -497,6 +566,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -516,6 +588,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -533,9 +608,11 @@ sequences:
           transcript: 'The file pauses with the service gap still visible. DETECTIVE:
             Partial is the honest clinical note. PARTNER: The next record may be the
             one that speaks.'
-          art_source: case-specific
-          art_variant: PARTIAL
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
           art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_partial_03-detective
             speaker: DETECTIVE
             text: Partial is the honest clinical note.
@@ -550,6 +627,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -569,6 +649,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -591,9 +674,11 @@ sequences:
           transcript: 'The first conclusion treated the busiest provider as the controller.
             DETECTIVE: Volume is not authorship. PARTNER: The clinic needs roles,
             not a popularity contest.'
-          art_source: case-specific
-          art_variant: PARTIAL
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_failed_01-detective
             speaker: DETECTIVE
             text: Volume is not authorship.
@@ -608,6 +693,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -627,6 +715,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -644,9 +735,11 @@ sequences:
           transcript: 'The evidence is returned to the claim that started the file.
             DETECTIVE: We separate billing from care before we name responsibility.
             PARTNER: That is the only safe shortcut.'
-          art_source: case-specific
-          art_variant: PARTIAL
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_failed_02-detective
             speaker: DETECTIVE
             text: We separate billing from care before we name responsibility.
@@ -661,6 +754,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -680,6 +776,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -696,9 +795,11 @@ sequences:
             open.'
           transcript: 'The phantom file remains open. DETECTIVE: Preserve the record.
             Remove the unsupported leap. PARTNER: The waiting room is still waiting.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: a3_closing_phantom_vet_failed_03-detective
             speaker: DETECTIVE
             text: Preserve the record. Remove the unsupported leap.
@@ -713,6 +814,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -732,6 +836,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US

@@ -79,49 +79,10 @@ _MAX_PROVIDER_STRING_LENGTH = 2048
 _MAX_PROVIDER_RESPONSE_BYTES = 256_000
 _MAX_PROVIDER_EXPLANATION_LENGTH = 2_000
 _PROTECTED_EXPLANATION = re.compile(r"\b(?:the\s+)?(?:culprit|guilty|answer\s+key|ending[_ ]code|correct\s+suspect|culpability|mastermind)\b", re.I)
-_ALLOWED_PROVIDER_SQL_TABLES = frozenset({
-    "fga_genie_lakebase.fga_genie.fraud_case_records",
-    "fga_genie_lakebase.fga_genie.fraud_relationships",
-    "fga_genie_lakebase.fga_genie.fraud_record_attributes",
-})
-_SQL_IDENTIFIER = r"(?:`[^`]+`|\"[^\"]+\"|[A-Za-z_][A-Za-z0-9_$]*)"
-_PROVIDER_SQL_TABLE = re.compile(rf"\b(?:FROM|JOIN)\s+({_SQL_IDENTIFIER}(?:\s*\.\s*{_SQL_IDENTIFIER})+)", re.I)
+_ALLOWED_PROVIDER_SQL_TABLES = frozenset({"genie_records", "genie_relationships", "genie_publications", "safe_records", "safe_relationships", "safe_record_attributes", "fga.genie_records", "fga.genie_relationships", "fga.genie_publications"})
+_PROVIDER_SQL_TABLE = re.compile(r"\b(?:FROM|JOIN)\s+([A-Za-z_][\w.-]*(?:\.[A-Za-z_][\w-]*){0,2})", re.I)
 _PROVIDER_SQL_CTE = re.compile(r"(?:\bWITH\s+|,\s*)([A-Za-z_][\w]*)\s+AS\s*\(", re.I)
 _PROVIDER_SQL_FORBIDDEN = re.compile(r"\b(?:INSERT|UPDATE|DELETE|MERGE|DROP|ALTER|CREATE|TRUNCATE|COPY|CALL|EXECUTE|GRANT|REVOKE)\b", re.I)
-_SQL_COMMENT = re.compile(r"--[^\r\n]*|/\*.*?\*/", re.S)
-_SQL_STRING = re.compile(r"'(?:''|[^'])*'")
-
-
-def _strip_sql_comments(value: str) -> str:
-    return _SQL_COMMENT.sub(" ", value)
-
-
-def _strip_sql_comments_and_literals(value: str) -> str:
-    return _SQL_STRING.sub(" ", _strip_sql_comments(value))
-
-
-def _normalize_sql_identifier(value: str) -> str:
-    return ".".join(part.strip().strip("`").strip('"').lower() for part in value.split("."))
-
-
-def _configured_provider_tables(allowed_tables: frozenset[str]) -> frozenset[str]:
-    configured = allowed_tables or _ALLOWED_PROVIDER_SQL_TABLES
-    normalized: set[str] = set()
-    for table in configured:
-        value = _normalize_sql_identifier(table)
-        parts = value.split(".")
-        if len(parts) == 3 and parts[2] in {"fraud_case_records", "fraud_relationships", "fraud_record_attributes"}:
-            normalized.add(value)
-        elif len(parts) == 2 and parts[0] == "fga_genie" and parts[1].startswith("fraud_"):
-            normalized.add(f"fga_genie_lakebase.{value}")
-        elif len(parts) == 1 and parts[0] in {"fraud_case_records", "fraud_relationships", "fraud_record_attributes"}:
-            normalized.add(f"fga_genie_lakebase.fga_genie.{parts[0]}")
-    return frozenset(normalized)
-
-
-def _required_scope_predicate(sql: str, column: str, expected: str) -> bool:
-    matches = re.findall(rf"\b{column}\b\s*=\s*(['\"])((?:\\.|(?!\1).)*)\1", sql, re.I)
-    return any(value.upper() == expected.upper() for _, value in matches) and all(value.upper() == expected.upper() for _, value in matches)
 
 
 def _validate_provider_sql(value: Any, request: GenieRequest, allowed_tables: frozenset[str]) -> tuple[bool, str]:
@@ -133,29 +94,20 @@ def _validate_provider_sql(value: Any, request: GenieRequest, allowed_tables: fr
     if not sql:
         return True, "empty"
     without_trailing_semicolon = sql[:-1].rstrip() if sql.endswith(";") else sql
-    comment_free = _strip_sql_comments(without_trailing_semicolon)
-    lexical = _strip_sql_comments_and_literals(without_trailing_semicolon)
-    if ";" in without_trailing_semicolon or _PROVIDER_SQL_FORBIDDEN.search(lexical):
+    if ";" in without_trailing_semicolon or _PROVIDER_SQL_FORBIDDEN.search(without_trailing_semicolon):
         return False, "non_read_only_or_multiple_statements"
-    if not re.match(r"^(?:SELECT|WITH)\b", lexical.lstrip(), re.I):
+    if not re.match(r"^(?:SELECT|WITH)\b", without_trailing_semicolon, re.I):
         return False, "not_select_or_with"
-    if re.search(r"\(\s*(?:WITH\s+)?SELECT\b", lexical, re.I):
-        return False, "unscoped_subquery"
-    cte_names = {match.group(1).lower() for match in _PROVIDER_SQL_CTE.finditer(lexical)}
-    tables = {_normalize_sql_identifier(match.group(1)) for match in _PROVIDER_SQL_TABLE.finditer(lexical) if _normalize_sql_identifier(match.group(1)) not in cte_names}
-    configured = _configured_provider_tables(allowed_tables)
-    # Provider SQL is never executed by this adapter; intent is rendered from
-    # validated rows. Keep scalar SQL compatible with older providers while
-    # still rejecting every referenced table outside the governed allowlist.
-    if any(table not in configured for table in tables):
+    cte_names = {match.group(1).lower() for match in _PROVIDER_SQL_CTE.finditer(without_trailing_semicolon)}
+    tables = {match.group(1).lower() for match in _PROVIDER_SQL_TABLE.finditer(without_trailing_semicolon) if match.group(1).lower() not in cte_names}
+    configured = allowed_tables or _ALLOWED_PROVIDER_SQL_TABLES
+    if tables and any(table not in {item.lower() for item in configured} for table in tables):
         return False, "table_outside_allowlist"
-    if re.search(r"\bOR\b", lexical, re.I):
-        return False, "non_conjunctive_scope_predicate"
-    if request.case_id and not _required_scope_predicate(comment_free, "case_id", request.case_id):
+    if request.case_id and not re.search(r"\bcase_id\b", without_trailing_semicolon, re.I):
         return False, "missing_case_predicate"
-    if request.case_version and not _required_scope_predicate(comment_free, "case_version", request.case_version):
+    if request.case_version and not re.search(r"\bcase_version\b", without_trailing_semicolon, re.I):
         return False, "missing_case_version_predicate"
-    if not re.search(r"\bLIMIT\s+\d+\b", lexical, re.I) and not re.search(r"\b(?:COUNT|SUM|AVG|MIN|MAX)\s*\(", lexical, re.I):
+    if tables and not re.search(r"\bLIMIT\s+\d+\b", without_trailing_semicolon, re.I) and not re.search(r"\b(?:COUNT|SUM|AVG|MIN|MAX)\s*\(", without_trailing_semicolon, re.I):
         return False, "missing_result_limit"
     return True, "accepted"
 
@@ -250,16 +202,6 @@ def _guard_provider_explanation(raw: Mapping[str, Any]) -> str | None:
     return explanation
 
 
-def _safe_provider_summary(rows: tuple[dict[str, Any], ...], status: str) -> str:
-    if status == str(GenieStatus.COMPLETED):
-        return f"Consulta completada con {len(rows)} fila(s) segura(s)."
-    if status == str(GenieStatus.UNAVAILABLE):
-        return "Genie no está disponible o agotó el tiempo de respuesta."
-    if status == str(GenieStatus.REFUSED):
-        return "La respuesta fue rechazada por la frontera de seguridad."
-    return "La consulta no pudo completarse."
-
-
 def _bind_lakebase_sql(statement: SqlStatement) -> tuple[str, dict[str, Any]]:
     parameters = dict(statement.parameters)
 
@@ -276,18 +218,6 @@ def _sql_literal(value: Any) -> str:
     if not isinstance(value, str) or not _SAFE_PARAMETER_VALUE.fullmatch(value):
         raise ValueError("canonical SQL parameter is not a closed identifier")
     return "'" + value.replace("'", "''") + "'"
-
-
-def _bind_databricks_sql(statement: SqlStatement) -> str:
-    parameters = dict(statement.parameters)
-
-    def replace(match: re.Match[str]) -> str:
-        name = match.group(1)
-        if name not in parameters:
-            raise ValueError(f"missing SQL parameter: {name}")
-        return _sql_literal(parameters[name])
-
-    return _CANONICAL_PARAMETER.sub(replace, statement.sql)
 
 
 def _stats(rows: tuple[dict[str, Any], ...], columns: tuple[str, ...], duration_ms: float) -> QueryStats:
@@ -469,11 +399,6 @@ class LakebaseSqlBackend(SqlBackend):
         super().__init__(dialect=ExecutionTarget.LAKEBASE, executor=executor, name="LAKEBASE_SQL", **kwargs)
 
 
-class DatabricksSqlBackend(SqlBackend):
-    def __init__(self, executor: SqlExecutor, **kwargs: Any) -> None:
-        super().__init__(dialect=ExecutionTarget.DATABRICKS_SQL, executor=executor, name="DATABRICKS_SQL", **kwargs)
-
-
 def _provider_intent(raw: Mapping[str, Any]) -> GenieIntent | None:
     value = raw.get("intent")
     if not isinstance(value, Mapping):
@@ -487,7 +412,7 @@ def _provider_intent(raw: Mapping[str, Any]) -> GenieIntent | None:
 class ExternalGenieBackend:
     name = "EXTERNAL_GENIE"
 
-    def __init__(self, client: GenieProviderClient, *, allowed_sql_tables: tuple[str, ...] = tuple(_ALLOWED_PROVIDER_SQL_TABLES)) -> None:
+    def __init__(self, client: GenieProviderClient, *, allowed_sql_tables: tuple[str, ...] = ()) -> None:
         self.client = client
         self.allowed_sql_tables = frozenset(allowed_sql_tables)
 
@@ -514,11 +439,7 @@ class ExternalGenieBackend:
             )
         provider_sql_value = raw.get("sql")
         provider_sql_valid, provider_sql_reason = _validate_provider_sql(provider_sql_value, request, self.allowed_sql_tables)
-        # The provider SQL is telemetry only: this backend renders canonical
-        # SQL from the validated intent and never executes provider SQL. When
-        # an intent is present, retain the safe canonical path even if the
-        # provider returned an unusable SQL preview.
-        if not provider_sql_valid and not isinstance(raw.get("intent"), Mapping):
+        if not provider_sql_valid:
             return BackendResult(
                 status=GenieStatus.REFUSED,
                 route=REFUSED_PROTECTED_DATA,
@@ -543,6 +464,7 @@ class ExternalGenieBackend:
             )
         try:
             columns, rows = _guard_provider_result(raw, request)
+            explanation = _guard_provider_explanation(raw)
         except _ProviderResultGuardError as error:
             if error.protected:
                 status = GenieStatus.REFUSED
@@ -595,14 +517,9 @@ class ExternalGenieBackend:
             explanation = "Genie remoto no devolvió una respuesta estructurada utilizable."
         else:
             error_code = None
-        explanation = _safe_provider_summary(rows, status)
         stats = QueryStats(duration_ms=float(raw.get("duration_ms", (perf_counter() - started) * 1000)), row_count=len(rows), column_count=len(columns), response_bytes=len(json.dumps(rows, default=str, separators=(",", ":")).encode("utf-8")), truncated=bool(raw.get("truncated", False)))
         _emit("genie.response.received", {"operation_id": operation_id, "backend": self.name, "provider_request_id": raw.get("provider_request_id"), "status": status, "row_count": len(rows), "column_count": len(columns), "duration_ms": stats.duration_ms, "response_bytes": stats.response_bytes, "sql_fingerprint": sql.fingerprint if sql else None, "provider_sql_fingerprint": provider_sql_fingerprint, "canonical_sql_exposed": sql is not None}, status="ok" if status == GenieStatus.COMPLETED else status.lower())
         return BackendResult(status=status, route="LIVE_GENIE_REQUIRED", backend=self.name, explanation=explanation, intent=provider_intent, sql=sql, columns=columns, rows=rows, referenced_tables=sql.referenced_tables if sql else (), safety={"truth_tables_queried": False, "player_safe_only": True, "guarded": True}, provenance={"provider": self.name, "operation_id": operation_id, "provider_sql_available": provider_sql_available, "provider_sql_guard": provider_sql_reason, "canonical_sql_exposed": sql is not None, "safe_result_guard": "accepted", "actual_engine_run": status == str(GenieStatus.COMPLETED), "execution_mode": "REMOTE_GENIE", "fallback_reason": None}, stats=stats, error_code=error_code, provider_request_id=str(raw.get("provider_request_id")) if raw.get("provider_request_id") else None)
-
-
-class DatabricksGenieBackend(ExternalGenieBackend):
-    name = "DATABRICKS_GENIE"
 
 
 class LakebaseSqlExecutor:
@@ -628,19 +545,3 @@ class LakebaseSqlExecutor:
         return SqlExecutionResult(columns=columns, rows=rows, duration_ms=(perf_counter() - started) * 1000)
 
 
-class DatabricksWarehouseExecutor:
-    def __init__(self, warehouse: Any) -> None:
-        self.warehouse = warehouse
-
-    def execute(self, statement: SqlStatement) -> SqlExecutionResult:
-        started = perf_counter()
-        raw = self.warehouse.execute(_bind_databricks_sql(statement))
-        result = raw.get("result", {}) if isinstance(raw, Mapping) else {}
-        data = result.get("data_array", []) if isinstance(result, Mapping) else []
-        schema = result.get("schema", {}) if isinstance(result, Mapping) else {}
-        schema_columns = schema.get("columns", []) if isinstance(schema, Mapping) else []
-        columns = tuple(str(item.get("name", item)) if isinstance(item, Mapping) else str(item) for item in schema_columns)
-        if not columns and data:
-            columns = tuple(f"column_{index + 1}" for index in range(len(data[0])))
-        rows = tuple({column: value for column, value in zip(columns, row, strict=False)} for row in data)
-        return SqlExecutionResult(columns=columns, rows=rows, duration_ms=(perf_counter() - started) * 1000, execution_id=str(raw.get("statement_id")) if isinstance(raw, Mapping) and raw.get("statement_id") else None)

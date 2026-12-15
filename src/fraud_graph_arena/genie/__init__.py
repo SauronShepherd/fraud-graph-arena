@@ -2,9 +2,6 @@
 
 from .adapters import (
     BackendUnavailableError,
-    DatabricksGenieBackend,
-    DatabricksSqlBackend,
-    DatabricksWarehouseExecutor,
     ExternalGenieBackend,
     LakebaseSqlBackend,
     LocalGenieBackend,
@@ -24,7 +21,6 @@ from .contract import (
     SqlExecutionResult,
     SqlStatement,
 )
-from .databricks_client import DatabricksGenieClient, DatabricksGenieClientError
 from .service import GenieApplicationService, split_commands
 from .sql import CANONICAL_SQL_DIALECT, render_canonical_sql, render_sql
 
@@ -33,11 +29,6 @@ __all__ = [
     "BackendResult",
     "CANONICAL_SQL_DIALECT",
     "CONTRACT_VERSION",
-    "DatabricksGenieBackend",
-    "DatabricksGenieClient",
-    "DatabricksGenieClientError",
-    "DatabricksSqlBackend",
-    "DatabricksWarehouseExecutor",
     "ExecutionTarget",
     "GenieMode",
     "ExternalGenieBackend",

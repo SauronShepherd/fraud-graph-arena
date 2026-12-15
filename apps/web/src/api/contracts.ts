@@ -89,9 +89,24 @@ export interface ComicPage {
   timeline?: ComicPanelTimeline | null;
 }
 
+export interface ComicBubble {
+  id: string;
+  speaker: string;
+  text: string;
+  appear_ms: number;
+  visible_ms: number;
+  position: { x: number; y: number; w: number; h: number };
+  origin: { x: number; y: number };
+  style: "speech" | "thought" | "caption" | "shout";
+  typewriter: { chars_per_second: number; cursor: boolean };
+  voice: { enabled: boolean; language: string; rate: number; pitch: number };
+}
+
 export interface ComicPanelTimeline {
   id: string;
   position: number;
+  sheet_frame?: number;
+  sheet_page_index?: number;
   image_url: string;
   duration_ms: number;
   transition: string;
@@ -99,13 +114,15 @@ export interface ComicPanelTimeline {
   caption: string;
   alt_text?: string;
   transcript?: string;
+  embedded_dialogue?: boolean;
+  bubbles: ComicBubble[];
 }
 
 export interface ComicPresentation {
   version: string;
   music: { enabled: boolean; url: string; volume: number; loop: boolean };
-  voice?: { enabled: boolean; language: string; rate: number; pitch: number };
-  defaults: { duration_ms: number; transition: string; effect: string };
+  voice: { enabled: boolean; language: string; rate: number; pitch: number };
+  defaults: { duration_ms: number; transition: string; effect: string; typewriter: { chars_per_second: number; cursor: boolean } };
   characters: Record<string, { name: string; voice: string }>;
 }
 
@@ -146,7 +163,8 @@ export interface Workspace {
   time_start_seconds?: number;
   graph: Graph;
 }
-export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "DATABRICKS_SQL" | "GENIE";
+export type GenieExecutionTarget = "AUTO" | "LOCAL" | "LAKEBASE" | "GENIE";
+export type GenieQueryMode = "NORMAL" | "GRAPHFRAMES" | "ZINGG" | "GENIE";
 export interface GenieOperation {
   operation_id: string;
   command: string;
@@ -157,6 +175,11 @@ export interface GenieOperation {
   columns: string[];
   rows: Array<Record<string, unknown>>;
   error_code?: string | null;
+  intent?: { subject?: string; operation?: string } | null;
+  safety?: Record<string, unknown>;
+  provenance?: Record<string, unknown>;
+  stats?: { row_count?: number; column_count?: number; truncated?: boolean };
+  provider_request_id?: string | null;
 }
 export interface GenieQueryResponse {
   request_id: string;
@@ -165,6 +188,10 @@ export interface GenieQueryResponse {
   route: string;
   operations: GenieOperation[];
   explanation: string | null;
+  safety?: Record<string, unknown>;
+  provenance?: Record<string, unknown>;
+  credits_remaining?: number;
+  time_remaining_seconds?: number;
 }
 export interface EvidenceClaimOption { claim_id: string; label: string; claim_type: string; required: boolean; }
 export interface GraphNode { record_id: string; record_type: string; record_subtype: string; label: string; source_system_id: string; provenance_ref: string; safe_summary: string; status?: string; }

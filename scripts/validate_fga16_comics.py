@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import hashlib
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -22,8 +23,8 @@ EXPECTED_CASES = 14
 OPENING_PANELS = 4
 CLOSING_PANELS = 3
 CLOSURE_VARIANTS = ("EXCELLENT", "PARTIAL", "FAILED")
-# The supplied illustrated comic sheets are 2x3 editorial sheets. The player
-# crops one static, speech-ballooned vignette from them at a time. Other
+# The six supplied legacy comic sources are 2x3 editorial sheets.  The
+# generator splits every sheet into six independent playable vignettes. Other
 # FGA-16 packages keep the authored 4+3 page cadence.
 LEGACY_SHEET_PAGE_COUNTS = {
     "ACADEMY_T01": (6, 6),
@@ -49,12 +50,22 @@ EXPECTED_PANEL_OCCURRENCES = sum(
     )
 )
 
-CANONICAL_COMIC_SHEETS = {
+LEGACY_PANEL_FILE = re.compile(r"_(?:\d{2})_(?:\d{2})\.png$")
+# Keep the supplied composite pages available as regeneration/compatibility
+# sources. Playable panels point to the independent crops instead.
+SOURCE_SHEET_ASSETS = {
     "T1_OPEN_1.png", "T1_CLOSE_1.png", "T2_OPEN_1.png", "T2_CLOSE_1.png",
     "T3_OPEN_1.png", "T3_CLOSE_1.png", "A1_OPEN_1.png", "A1_CLOSE_1.png",
     "P1_OPEN_1.png", "P1_OPEN_2.png", "P1_CLOSE_1.png", "P1_CLOSE_2.png",
     "P2_OPEN_1.png", "P2_CLOSE_1.png",
 }
+COMIC_SHEET_IDS = (
+    "A1_OPEN_1", "A1_CLOSE_1", "A2_OPEN_1", "A2_CLOSE_1", "A3_OPEN_1", "A3_CLOSE_1", "A4_OPEN_1", "A4_CLOSE_1",
+    "P1_OPEN_1", "P1_CLOSE_1", "P1_OPEN_2", "P1_CLOSE_2", "P2_OPEN_1", "P2_CLOSE_1", "P3_OPEN_1", "P3_CLOSE_1",
+    "S1_OPEN_1", "S1_CLOSE_1", "S2_OPEN_1", "S2_CLOSE_1", "S3_OPEN_1", "S3_CLOSE_1",
+    "T0_OPEN_1", "T0_CLOSE_1", "T1_OPEN_1", "T1_CLOSE_1", "T2_OPEN_1", "T2_CLOSE_1", "T3_OPEN_1", "T3_CLOSE_1",
+)
+DYNAMIC_COMIC_SHEET_ASSETS = {f"{sheet_id}_comic.png" for sheet_id in COMIC_SHEET_IDS}
 GENERIC_LEGACY_TEXT = "The frame establishes the place and the actors."
 
 
@@ -122,7 +133,7 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                         errors.append(f"{package.case_id}: panel {panel_id} missing explicit {field}")
                 art_source = str(panel.get("art_source", ""))
                 art_variant = str(panel.get("art_variant", ""))
-                if art_source not in {"legacy-sheet", "generated-textless-sheet", "case-specific", "shared-environment"}:
+                if art_source not in {"legacy-sheet", "generated-comic-sheet", "generated-textless-sheet", "case-specific", "shared-environment"}:
                     errors.append(f"{package.case_id}: panel {panel_id} has invalid art_source")
                 if not art_variant:
                     errors.append(f"{package.case_id}: panel {panel_id} missing art_variant")
@@ -131,9 +142,9 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
                     fallback_sequences.add(str(panel_id).rsplit("_", 1)[0])
                 if GENERIC_LEGACY_TEXT in " ".join(str(panel.get(field, "")) for field in ("caption", "alt_text", "transcript")):
                     errors.append(f"{package.case_id}: panel {panel_id} still uses generic legacy template text")
-                if package.case_id in LEGACY_SHEET_PAGE_COUNTS and asset_path.name not in CANONICAL_COMIC_SHEETS:
-                    errors.append(f"{package.case_id}: panel must use a canonical illustrated sheet: {asset_path.name}")
-                minimum_bubbles = 1 if panel.get("embedded_dialogue") or panel.get("art_source") == "generated-textless-sheet" else 2
+                if package.case_id in LEGACY_SHEET_PAGE_COUNTS and not LEGACY_PANEL_FILE.search(asset_path.name):
+                    errors.append(f"{package.case_id}: legacy panel is not an independent vignette asset: {asset_path.name}")
+                minimum_bubbles = 1 if panel.get("embedded_dialogue") or panel.get("art_source") in {"generated-textless-sheet", "generated-comic-sheet"} else 2
                 if len(panel.get("bubbles", [])) < minimum_bubbles:
                     errors.append(f"{package.case_id}: panel {panel_id} needs authored dialogue")
                 if len({str(bubble["text"]) for bubble in panel.get("bubbles", [])}) != len(panel.get("bubbles", [])):
@@ -141,8 +152,24 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         case_reports.append({"case_id": package.case_id, "opening": len(opening), "closing_variants": {name: len(variants.get(name, {}).get("panels", [])) for name in CLOSURE_VARIANTS}, "panels": occurrences})
 
     asset_root = root / "apps" / "web" / "public" / "assets" / "comics"
+    # The runtime compositor may select a textless, tone-graded sheet from the
+    # authoritative crop manifest even when the authored YAML keeps its
+    # semantic fallback image. Count those effective assets as referenced so
+    # the inventory covers what the player can actually render.
+    sheet_manifest_path = root / "apps" / "web" / "src" / "narrative" / "comic-sheet-manifest.json"
+    if sheet_manifest_path.is_file():
+        sheet_manifest = json.loads(sheet_manifest_path.read_text(encoding="utf-8"))
+        for sheet in sheet_manifest.get("sheets", {}).values():
+            if isinstance(sheet, dict) and str(sheet.get("asset", "")).startswith("/assets/"):
+                referenced_assets.add(root / "apps" / "web" / "public" / str(sheet["asset"]).lstrip("/"))
     shipped_assets = set(asset_root.glob("*.png")) if asset_root.is_dir() else set()
-    stale_assets = shipped_assets - referenced_assets
+    dynamic_assets = {asset_root / name for name in DYNAMIC_COMIC_SHEET_ASSETS}
+    missing_dynamic_assets = dynamic_assets - shipped_assets
+    errors.extend(f"dynamic comic sheet not shipped: {path.name}" for path in sorted(missing_dynamic_assets))
+    stale_assets = {
+        path for path in shipped_assets - referenced_assets
+        if path.name not in SOURCE_SHEET_ASSETS and path not in dynamic_assets
+    }
     missing_assets = referenced_assets - shipped_assets
     if missing_assets:
         errors.extend(f"asset not shipped: {path.name}" for path in sorted(missing_assets))
@@ -167,6 +194,8 @@ def validate_inventory(root: Path | None = None) -> dict[str, Any]:
         "unique_panel_ids": len(panel_ids),
         "referenced_assets": len(referenced_assets),
         "shipped_assets": len(shipped_assets),
+        "dynamic_comic_sheet_assets": len(DYNAMIC_COMIC_SHEET_ASSETS),
+        "missing_dynamic_comic_sheet_assets": sorted(path.name for path in missing_dynamic_assets),
         "orphan_assets": len(stale_assets),
         "unique_binary_assets": len(asset_hashes),
         "art_source_counts": art_source_counts,

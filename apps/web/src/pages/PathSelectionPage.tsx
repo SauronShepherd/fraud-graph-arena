@@ -18,7 +18,7 @@ export function PathSelectionPage() {
     <main className="selection-screen selection-screen--paths" aria-labelledby="path-selection-title">
       <div className="selection-stage">
         <div className="selection-artboard">
-          <img className="selection-stage__art" src={LEGACY_SELECTION_ART.path} alt="Four investigation paths: Detective Academy, Puppy, Adult Dog and Senior Dog." />
+          <img className="selection-stage__art" data-optional-asset="true" src={LEGACY_SELECTION_ART.path} alt="Four investigation paths: Detective Academy, Puppy, Adult Dog and Senior Dog." />
           <div className="selection-stage__veil" aria-hidden="true" />
           <header className="selection-heading">
             <p className="eyebrow">Step 1 of 4 · Investigation paths</p>

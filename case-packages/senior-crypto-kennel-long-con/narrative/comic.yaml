@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: CRYPTO_KENNEL_LONG_CON_OPENING
@@ -41,9 +44,11 @@ sequences:
       transcript: 'The Crypto Kennel Long Con begins with a balance that smiles back.
         DETECTIVE: The screen shows profit. The wallet shows a question. PARTNER:
         Then we test whether the investment exists outside the pixels.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: s1_opening_crypto_kennel_long_con_01-detective
         speaker: DETECTIVE
         text: The screen shows profit. The wallet shows a question.
@@ -58,6 +63,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -77,6 +85,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -94,9 +105,11 @@ sequences:
       transcript: 'A friendly voice moves the victim from conversation to platform.
         DETECTIVE: Grooming is part of the transaction. PARTNER: The first transfer
         is rarely the whole story.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: s1_opening_crypto_kennel_long_con_02-detective
         speaker: DETECTIVE
         text: Grooming is part of the transaction.
@@ -111,6 +124,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -130,6 +146,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -147,9 +166,11 @@ sequences:
       transcript: 'Withdrawal becomes a fee, then a tax, then another promise. DETECTIVE:
         A fabricated balance can keep asking for real money. PARTNER: Follow the route
         without blaming the person who was groomed.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: s1_opening_crypto_kennel_long_con_03-detective
         speaker: DETECTIVE
         text: A fabricated balance can keep asking for real money.
@@ -164,6 +185,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -183,6 +207,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -200,9 +227,11 @@ sequences:
       transcript: 'The case accepts a review of platform, wallet, persona and beneficiary.
         DETECTIVE: We investigate the long con one promise at a time. PARTNER: The
         pixels can wait for a ledger.'
-      art_source: shared-environment
-      art_variant: ENVIRONMENT
-      art_fallback: true
+      embedded_dialogue: true
+      art_source: generated-comic-sheet
+      art_variant: GENERATED_COMIC_SHEET
+      art_fallback: false
+      bubbles:
       - id: s1_opening_crypto_kennel_long_con_04-detective
         speaker: DETECTIVE
         text: We investigate the long con one promise at a time.
@@ -217,6 +246,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,6 +268,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -260,9 +295,11 @@ sequences:
           transcript: 'The false platform and staged withdrawal route are supported.
             DETECTIVE: The balance was a promise, not a balance in the world. PARTNER:
             That is the whole trick in one sentence.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_excellent_01-detective
             speaker: DETECTIVE
             text: The balance was a promise, not a balance in the world.
@@ -277,6 +314,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -296,6 +336,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -315,9 +358,11 @@ sequences:
             moving the proceeds. DETECTIVE: Trust explains the route. It does not
             assign control to the victim. PARTNER: A careful ending keeps that distinction
             alive.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_excellent_02-detective
             speaker: DETECTIVE
             text: Trust explains the route. It does not assign control to the victim.
@@ -332,6 +377,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -351,6 +399,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -368,9 +419,11 @@ sequences:
           transcript: 'The long con closes without treating crypto as the culprit.
             DETECTIVE: Case closed. The mechanism was confidence wearing a dashboard.
             PARTNER: The dashboard gets archived.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_excellent_03-detective
             speaker: DETECTIVE
             text: Case closed. The mechanism was confidence wearing a dashboard.
@@ -385,6 +438,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -404,6 +460,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -426,9 +485,11 @@ sequences:
           transcript: 'The fake balance is supported, but one wallet handoff remains
             unresolved. DETECTIVE: The platform is a strong lead. The beneficiary
             needs another record. PARTNER: Leave the wallet edge open.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_partial_01-detective
             speaker: DETECTIVE
             text: The platform is a strong lead. The beneficiary needs another record.
@@ -443,6 +504,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -462,6 +526,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -479,9 +546,11 @@ sequences:
           transcript: 'The board preserves the victim''s role as harm and exposure.
             DETECTIVE: A person can move money under pressure without controlling
             the network. PARTNER: That is not a footnote.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_partial_02-detective
             speaker: DETECTIVE
             text: A person can move money under pressure without controlling the network.
@@ -496,6 +565,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -515,6 +587,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -532,9 +607,11 @@ sequences:
           transcript: 'The case pauses with the withdrawal story bounded. DETECTIVE:
             Partial, precise and still useful. PARTNER: The pixels can keep lying.
             We will not.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_partial_03-detective
             speaker: DETECTIVE
             text: Partial, precise and still useful.
@@ -549,6 +626,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -568,6 +648,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -590,9 +673,11 @@ sequences:
           transcript: 'The screen''s promise becomes the conclusion. DETECTIVE: A
             displayed gain is not evidence of a real asset. PARTNER: The dashboard
             is a witness with a vested interest.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_failed_01-detective
             speaker: DETECTIVE
             text: A displayed gain is not evidence of a real asset.
@@ -607,6 +692,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -626,6 +714,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -644,9 +735,11 @@ sequences:
           transcript: 'The victim is treated as the operator because the money passed
             through them. DETECTIVE: Movement is not control. PARTNER: That is the
             first role error to remove.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_failed_02-detective
             speaker: DETECTIVE
             text: Movement is not control.
@@ -661,6 +754,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -680,6 +776,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -697,9 +796,11 @@ sequences:
           transcript: 'The long con goes cold while the platform evidence remains.
             DETECTIVE: Start again with grooming, platform and wallet custody. PARTNER:
             No one gets blamed for being promised a miracle.'
-          art_source: shared-environment
-          art_variant: ENVIRONMENT
-          art_fallback: true
+          embedded_dialogue: true
+          art_source: generated-comic-sheet
+          art_variant: GENERATED_COMIC_SHEET
+          art_fallback: false
+          bubbles:
           - id: s1_closing_crypto_kennel_long_con_failed_03-detective
             speaker: DETECTIVE
             text: Start again with grooming, platform and wallet custody.
@@ -714,6 +815,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -733,6 +837,9 @@ sequences:
               x: 15
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US

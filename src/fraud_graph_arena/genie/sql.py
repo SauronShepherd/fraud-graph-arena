@@ -17,7 +17,6 @@ _SUPPORTED_TARGETS = {
     ExecutionTarget.AUTO,
     ExecutionTarget.LOCAL,
     ExecutionTarget.LAKEBASE,
-    ExecutionTarget.DATABRICKS_SQL,
     ExecutionTarget.GENIE,
 }
 
@@ -125,4 +124,8 @@ def render_sql(
         raise ValueError(f"unsupported SQL target: {dialect}") from error
     if target not in _SUPPORTED_TARGETS:
         raise ValueError(f"intent cannot be rendered for {target}")
-    return render_canonical_sql(intent, schema=schema if target == ExecutionTarget.LAKEBASE else "")
+    # The public fast-path contract remains schema-neutral for the default
+    # migration schema, while an explicitly selected dedicated Lakebase
+    # schema must qualify its read model.
+    effective_schema = schema.strip() if target == ExecutionTarget.LAKEBASE and schema.strip() not in {"", "sandbox"} else ""
+    return render_canonical_sql(intent, schema=effective_schema)

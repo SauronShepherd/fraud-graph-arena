@@ -23,6 +23,9 @@ defaults:
   duration_ms: 5600
   transition: fade
   effect: still
+  typewriter:
+    chars_per_second: 38
+    cursor: true
 sequences:
   opening:
     sequence_id: BONE_LEDGER_OPENING
@@ -31,7 +34,7 @@ sequences:
     panels:
     - id: A1_OPENING_BONE_LEDGER_01
       position: 1
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_01.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -42,9 +45,11 @@ sequences:
       transcript: 'Bone Ledger Capital looks polished from the sidewalk, but the complaint
         says the books are polished too. DETECTIVE: Bone Ledger Capital looked polished
         from the sidewalk. The complaint said the books were polished too.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_01-detective
         speaker: DETECTIVE
         text: Bone Ledger Capital looked polished from the sidewalk. The complaint
@@ -60,6 +65,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -67,7 +75,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_02
       position: 2
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_02.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -80,9 +88,11 @@ sequences:
         steady strength, but lenders keep asking about obligations that never seem
         to stay on the page. DETECTIVE: Hidden liabilities? That''s what it feels
         like.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_02-nora-newf
         speaker: NORA NEWF
         text: The statements show steady strength, but lenders keep asking about obligations
@@ -98,6 +108,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -117,6 +130,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -124,7 +140,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_03
       position: 3
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_03.png
       duration_ms: 5600
       transition: cut
       effect: ink-wash
@@ -134,9 +150,11 @@ sequences:
         CURTIS COLLIE: Some assets listed in their reports do not fully match what
         custody records actually hold. DETECTIVE: So the statements may be claiming
         more than custody can verify.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_03-curtis-collie
         speaker: CURTIS COLLIE
         text: Some assets listed in their reports do not fully match what custody
@@ -152,6 +170,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -171,6 +192,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -178,7 +202,7 @@ sequences:
           pitch: 0.88
     - id: A1_OPENING_BONE_LEDGER_04
       position: 4
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_04.png
       duration_ms: 5600
       transition: fade
       effect: rain
@@ -191,9 +215,11 @@ sequences:
         Kennel Leasing has a real asset and a real purpose. APRIL AIREDALE: But Hollow
         Bone Funding keeps absorbing debt, guarantees, and journals that don''t make
         clean economic sense.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_04-april-airedale
         speaker: APRIL AIREDALE
         text: Not every SPV is a trick. River Kennel Leasing has a real asset and
@@ -209,6 +235,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -229,6 +258,9 @@ sequences:
           x: 15
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -236,7 +268,7 @@ sequences:
           pitch: 1.08
     - id: A1_OPENING_BONE_LEDGER_05
       position: 5
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_05.png
       duration_ms: 5600
       transition: slide-left
       effect: lamp-flicker
@@ -247,9 +279,11 @@ sequences:
       transcript: 'The boardroom suggests false journals and shell-like entities are
         hiding the published picture. NARRATOR: Someone may be using false journals
         and shell-like entities to keep the published picture clean.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_05-narrator
         speaker: NARRATOR
         text: Someone may be using false journals and shell-like entities to keep
@@ -265,6 +299,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 34
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -272,7 +309,7 @@ sequences:
           pitch: 1.08
     - id: A1_OPENING_BONE_LEDGER_06
       position: 6
-      image_url: /assets/comics/A1_OPEN_1.png
+      image_url: /assets/comics/A1_OPENING_BONE_LEDGER_01_06.png
       duration_ms: 5600
       transition: zoom
       effect: still
@@ -283,9 +320,11 @@ sequences:
         used as camouflage. DETECTIVE: This one isn''t about a missing cash drawer.
         It''s about hidden debt, polished numbers, and who turned accounting into
         camouflage.'
-      art_source: illustrated-comic
-      art_variant: AUTHORED
+      embedded_dialogue: true
+      art_source: legacy-sheet
+      art_variant: LEGACY_SHEET
       art_fallback: false
+      bubbles:
       - id: a1_opening_bone_ledger_06-detective
         speaker: DETECTIVE
         text: This one isn't about a missing cash drawer. It's about hidden debt,
@@ -301,6 +340,9 @@ sequences:
           x: 72
           y: 100
         style: speech
+        typewriter:
+          chars_per_second: 38
+          cursor: true
         voice:
           enabled: true
           language: en-US
@@ -315,7 +357,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_01
           position: 1
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -327,9 +369,11 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Excellent
             outcome: The ledger''s supported mechanism survives the independent records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_01-detective
             speaker: DETECTIVE
             text: The pattern is clear now. The public numbers were polished, but
@@ -345,6 +389,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -352,7 +399,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_02
           position: 2
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -364,9 +411,11 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Excellent outcome:
             The ledger''s supported mechanism survives the independent records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_02-detective
             speaker: DETECTIVE
             text: Bruno controlled the structure. Clara kept the ledger camouflage
@@ -382,6 +431,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -389,7 +441,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_03
           position: 3
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -400,9 +452,11 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Excellent outcome: The ledger''s supported mechanism
             survives the independent records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_03-narrator
             speaker: NARRATOR
             text: The reported, verified and reviewed actors did not control the scheme.
@@ -417,6 +471,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -424,7 +481,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_04
           position: 4
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -437,9 +494,11 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Excellent outcome: The ledger''s supported mechanism survives the independent
             records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_04-detective
             speaker: DETECTIVE
             text: An SPV isn't guilty by existing. The question is whether it holds
@@ -455,6 +514,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -462,7 +524,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_05
           position: 5
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -474,9 +536,11 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Excellent outcome:
             The ledger''s supported mechanism survives the independent records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_05-narrator
             speaker: NARRATOR
             text: The ledger was used to move risk out of view, not out of existence.
@@ -491,6 +555,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -498,7 +565,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_EXCELLENT_06
           position: 6
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -512,9 +579,11 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Excellent outcome: The ledger''s supported
             mechanism survives the independent records.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_excellent_06-detective
             speaker: DETECTIVE
             text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
@@ -531,6 +600,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -543,7 +615,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_01
           position: 1
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -555,9 +627,11 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_01-detective
             speaker: DETECTIVE
             text: The pattern is clear now. The public numbers were polished, but
@@ -573,6 +647,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -580,7 +657,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_02
           position: 2
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -592,9 +669,11 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_02-detective
             speaker: DETECTIVE
             text: Bruno controlled the structure. Clara kept the ledger camouflage
@@ -610,6 +689,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -617,7 +699,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_03
           position: 3
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -628,9 +710,11 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Partial outcome: The structure is visible, but one
             beneficial-control edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_03-narrator
             speaker: NARRATOR
             text: The reported, verified and reviewed actors did not control the scheme.
@@ -645,6 +729,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -652,7 +739,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_04
           position: 4
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -665,9 +752,11 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Partial outcome: The structure is visible, but one beneficial-control
             edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_04-detective
             speaker: DETECTIVE
             text: An SPV isn't guilty by existing. The question is whether it holds
@@ -683,6 +772,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -690,7 +782,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_05
           position: 5
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -702,9 +794,11 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Partial outcome:
             The structure is visible, but one beneficial-control edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_05-narrator
             speaker: NARRATOR
             text: The ledger was used to move risk out of view, not out of existence.
@@ -719,6 +813,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -726,7 +823,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_PARTIAL_06
           position: 6
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -740,9 +837,11 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Partial outcome: The structure is visible,
             but one beneficial-control edge remains open.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_partial_06-detective
             speaker: DETECTIVE
             text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
@@ -759,6 +858,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -771,7 +873,7 @@ sequences:
         panels:
         - id: A1_CLOSING_BONE_LEDGER_FAILED_01
           position: 1
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_01.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -783,9 +885,11 @@ sequences:
             out of sight. DETECTIVE: The pattern is clear now. The public numbers
             were polished, but the liabilities were pushed out of sight. Failed outcome:
             The first account of the ledger treated paperwork as proof of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_01-detective
             speaker: DETECTIVE
             text: The pattern is clear now. The public numbers were polished, but
@@ -801,6 +905,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -808,7 +915,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_02
           position: 2
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_02.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -820,9 +927,11 @@ sequences:
             as the bookkeeper who maintained the camouflage. DETECTIVE: Bruno controlled
             the structure. Clara kept the ledger camouflage working. Failed outcome:
             The first account of the ledger treated paperwork as proof of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_02-detective
             speaker: DETECTIVE
             text: Bruno controlled the structure. Clara kept the ledger camouflage
@@ -838,6 +947,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -845,7 +957,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_03
           position: 3
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_03.png
           duration_ms: 5600
           transition: cut
           effect: ink-wash
@@ -856,9 +968,11 @@ sequences:
             journals. NARRATOR: The reported, verified and reviewed actors did not
             control the scheme. Failed outcome: The first account of the ledger treated
             paperwork as proof of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_03-narrator
             speaker: NARRATOR
             text: The reported, verified and reviewed actors did not control the scheme.
@@ -873,6 +987,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -880,7 +997,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_04
           position: 4
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_04.png
           duration_ms: 5600
           transition: fade
           effect: rain
@@ -893,9 +1010,11 @@ sequences:
             existing. The question is whether it holds a real purpose—or hides a liability.
             Failed outcome: The first account of the ledger treated paperwork as proof
             of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_04-detective
             speaker: DETECTIVE
             text: An SPV isn't guilty by existing. The question is whether it holds
@@ -911,6 +1030,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -918,7 +1040,7 @@ sequences:
               pitch: 0.88
         - id: A1_CLOSING_BONE_LEDGER_FAILED_05
           position: 5
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_05.png
           duration_ms: 5600
           transition: slide-left
           effect: lamp-flicker
@@ -930,9 +1052,11 @@ sequences:
             and intercompany obligations moved out of view. NARRATOR: The ledger was
             used to move risk out of view, not out of existence. Failed outcome: The
             first account of the ledger treated paperwork as proof of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_05-narrator
             speaker: NARRATOR
             text: The ledger was used to move risk out of view, not out of existence.
@@ -947,6 +1071,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 34
+              cursor: true
             voice:
               enabled: true
               language: en-US
@@ -954,7 +1081,7 @@ sequences:
               pitch: 1.08
         - id: A1_CLOSING_BONE_LEDGER_FAILED_06
           position: 6
-          image_url: /assets/comics/A1_CLOSE_1.png
+          image_url: /assets/comics/A1_CLOSING_BONE_LEDGER_01_06.png
           duration_ms: 5600
           transition: zoom
           effect: still
@@ -968,9 +1095,11 @@ sequences:
             mislead lenders and investors. Nora Newf, Curtis Collie, and April Airedale
             are protected. Case closed. Failed outcome: The first account of the ledger
             treated paperwork as proof of independence.'
-          art_source: illustrated-comic
-          art_variant: AUTHORED
+          embedded_dialogue: true
+          art_source: legacy-sheet
+          art_variant: LEGACY_SHEET
           art_fallback: false
+          bubbles:
           - id: a1_closing_bone_ledger_failed_06-detective
             speaker: DETECTIVE
             text: Bruno Bloodhound and Clara Cocker used sham structures, false journals,
@@ -987,6 +1116,9 @@ sequences:
               x: 72
               y: 100
             style: speech
+            typewriter:
+              chars_per_second: 38
+              cursor: true
             voice:
               enabled: true
               language: en-US

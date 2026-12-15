@@ -2,6 +2,7 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
 from fraud_graph_arena.case_data.registry import TABLE_PATHS, load_registry
 def main():
     model=json.loads((ROOT/'contracts/canonical/v1/canonical-model.json').read_text(encoding='utf-8'))

@@ -6,7 +6,7 @@ from .sqlite import SqliteRoundRepository
 
 
 class LakebaseRoundRepository(SqliteRoundRepository):
-    """Durable round repository backed by the Databricks Lakebase endpoint."""
+    """Durable round repository backed by the optional PostgreSQL store."""
 
     def __init__(self, database: LakebaseDatabase) -> None:
         self._database = database

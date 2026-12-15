@@ -22,9 +22,13 @@ def validate(path: Path = MANIFEST) -> list[str]:
         region_data = json.loads(regions.read_text(encoding="utf-8"))
         if region_data.get("template_version") != data.get("template_version"): errors.append("manifest and region template versions differ")
         if not region_data.get("stacking"): errors.append("stacking levels required")
-        required_regions = {"CASE_PAPER", "GRAPH_VIEWPORT", "TYPEWRITER_CONTROLS", "GRAPH_CONTROLS", "BOARD_STATUS", "DEBUG_OVERLAY", "DECORATIVE_ONLY_ZONE", "DO_NOT_PLACE_TEXT"}
-        missing = required_regions - set(region_data.get("regions", {}))
+        required_regions = {"GRAPH_VIEWPORT", "TYPEWRITER_CONTROLS", "GRAPH_CONTROLS", "BOARD_STATUS", "DECORATIVE_ONLY_ZONE", "DO_NOT_PLACE_TEXT"}
+        retired_regions = {"CASE_PAPER", "DEBUG_OVERLAY"}
+        region_names = set(region_data.get("regions", {}))
+        missing = required_regions - region_names
         if missing: errors.append(f"missing semantic regions: {sorted(missing)}")
+        retired = retired_regions & region_names
+        if retired: errors.append(f"retired semantic regions present: {sorted(retired)}")
         canvas = data["canvas"]
         for name, region in region_data.get("regions", {}).items():
             if any(region.get(key, -1) < 0 for key in ("x", "y", "width", "height")): errors.append(f"invalid region geometry: {name}")
